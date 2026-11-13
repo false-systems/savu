@@ -1,0 +1,68 @@
+{
+  "theorem": "conservation: reservations + shared + debt never pass capacity",
+  "scenarios": [
+    {
+      "name": "a reservation that exactly fills capacity fits; one more byte does not",
+      "start": { "capacity": 100, "debt": 0, "overrun": 0, "buffers": [],
+        "consumers": [ { "id": 1, "kind": "Elastic", "reservation": 0, "priority": 1, "floor": 0 } ] },
+      "ops": [ { "op": "reserve", "consumer": 1, "bytes": 100 },
+               { "op": "reserve", "consumer": 1, "bytes": 1 } ],
+      "expect": { "results": ["ok", "over_capacity"],
+        "end": { "capacity": 100, "debt": 0, "overrun": 0, "buffers": [],
+          "consumers": [ { "id": 1, "kind": "Elastic", "reservation": 100, "priority": 1, "floor": 0 } ] } }
+    },
+    {
+      "name": "debt that cannot fit cuts Elastic memory first, then becomes overrun",
+      "start": { "capacity": 100, "debt": 0, "overrun": 0, "buffers": [],
+        "consumers": [ { "id": 1, "kind": "Elastic", "reservation": 60, "priority": 1, "floor": 0 },
+                       { "id": 2, "kind": "Protected", "reservation": 40, "priority": 5, "floor": 40 } ] },
+      "ops": [ { "op": "grow_debt", "bytes": 80 } ],
+      "expect": { "results": ["ok"],
+        "end": { "capacity": 100, "debt": 60, "overrun": 20, "buffers": [],
+          "consumers": [ { "id": 1, "kind": "Elastic", "reservation": 0, "priority": 1, "floor": 0 },
+                         { "id": 2, "kind": "Protected", "reservation": 40, "priority": 5, "floor": 40 } ] } }
+    },
+    {
+      "name": "a shared buffer counts against capacity",
+      "start": { "capacity": 100, "debt": 0, "overrun": 0, "buffers": [],
+        "consumers": [ { "id": 1, "kind": "Elastic", "reservation": 0, "priority": 1, "floor": 0 },
+                       { "id": 2, "kind": "Elastic", "reservation": 0, "priority": 2, "floor": 0 } ] },
+      "ops": [ { "op": "share", "buffer": 1, "consumer": 1, "size": 60 },
+               { "op": "reserve", "consumer": 2, "bytes": 50 },
+               { "op": "reserve", "consumer": 2, "bytes": 40 } ],
+      "expect": { "results": ["ok", "over_capacity", "ok"],
+        "end": { "capacity": 100, "debt": 0, "overrun": 0,
+          "buffers": [ { "id": 1, "size": 60, "holders": [1] } ],
+          "consumers": [ { "id": 1, "kind": "Elastic", "reservation": 0, "priority": 1, "floor": 0 },
+                         { "id": 2, "kind": "Elastic", "reservation": 40, "priority": 2, "floor": 0 } ] } }
+    },
+    {
+      "name": "a release frees room, and overrun moves back into debt",
+      "start": { "capacity": 100, "debt": 0, "overrun": 0, "buffers": [],
+        "consumers": [ { "id": 1, "kind": "Protected", "reservation": 100, "priority": 0, "floor": 100 } ] },
+      "ops": [ { "op": "grow_debt", "bytes": 30 },
+               { "op": "release", "consumer": 1, "bytes": 50 } ],
+      "expect": { "results": ["ok", "ok"],
+        "end": { "capacity": 100, "debt": 30, "overrun": 0, "buffers": [],
+          "consumers": [ { "id": 1, "kind": "Protected", "reservation": 50, "priority": 0, "floor": 100 } ] } }
+    },
+    {
+      "name": "a new buffer larger than the room is refused and changes nothing",
+      "start": { "capacity": 50, "debt": 0, "overrun": 0, "buffers": [],
+        "consumers": [ { "id": 1, "kind": "Elastic", "reservation": 40, "priority": 1, "floor": 0 } ] },
+      "ops": [ { "op": "share", "buffer": 9, "consumer": 1, "size": 20 } ],
+      "expect": { "results": ["over_capacity"],
+        "end": { "capacity": 50, "debt": 0, "overrun": 0, "buffers": [],
+          "consumers": [ { "id": 1, "kind": "Elastic", "reservation": 40, "priority": 1, "floor": 0 } ] } }
+    },
+    {
+      "name": "debt that fits only adds debt and cuts no one",
+      "start": { "capacity": 100, "debt": 0, "overrun": 0, "buffers": [],
+        "consumers": [ { "id": 1, "kind": "Elastic", "reservation": 50, "priority": 1, "floor": 0 } ] },
+      "ops": [ { "op": "grow_debt", "bytes": 30 } ],
+      "expect": { "results": ["ok"],
+        "end": { "capacity": 100, "debt": 30, "overrun": 0, "buffers": [],
+          "consumers": [ { "id": 1, "kind": "Elastic", "reservation": 50, "priority": 1, "floor": 0 } ] } }
+    }
+  ]
+}

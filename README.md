@@ -1,0 +1,189 @@
+# Savu
+
+Savu shows the smoke before the fire: how much memory DataFusion thinks it
+uses, how much the allocator sees, and how much Linux actually charges.
+
+It is a Rust library for programs built on DataFusion and Arrow. Its first user
+is Ahti.
+
+## Three views
+
+1. **The pool.** DataFusion's `MemoryPool` counts what operators reserve before
+   they build hash tables, sort buffers and batches.
+2. **The allocator.** A counting allocator counts every byte the program asks
+   for and gives back.
+3. **The kernel.** Linux charges the process's cgroup for every page it uses.
+   `memory.current` is that charge. When it reaches `memory.max`, the kernel
+   reclaims what it can, then kills the process.
+
+## Why they disagree
+
+- The pool knows only what operators report. Memory built outside a
+  reservation never reaches it: untracked Arrow buffers, metadata, caches,
+  strings, task state.
+- The allocator counts the bytes it was asked for. It keeps more than that:
+  fragmentation, freed memory not yet returned to the kernel, per-thread caches.
+- The kernel counts pages that were actually touched. A large allocation never
+  written costs little. It also charges what neither of the others sees: page
+  cache from file reads, kernel memory, socket buffers, memory that C libraries
+  allocate on their own.
+
+The gap is the warning. When the kernel's charge climbs while the pool looks
+calm, the process is heading for an out-of-memory kill that DataFusion cannot
+see coming.
+
+## Debt
+
+`Snapshot::debt` puts one number on that gap.
+
+- **charge**: `memory.current` minus the page cache the kernel can drop. That
+  cache is `file` minus `shmem`: shared memory sits inside `file`, but the
+  kernel cannot drop it without swap.
+- **claimed**: the larger of the allocator's bytes in use and the pool's
+  reservations. Pool reservations describe memory the allocator already counts,
+  so they are not added on top.
+- **debt**: charge minus claimed. **overclaim**: claimed minus charge, for
+  example pages allocated but not yet touched. At most one of them is above 0.
+
+When a view or a needed line is missing, the debt is unknown, not 0.
+
+## The ledger of memory promises
+
+The ledger says who holds memory and who loses it first when memory runs short.
+
+- A **Protected** consumer has a floor: a budget it is promised. Its
+  reservation never goes above the floor. A Protected reserve within the floor
+  may cut Elastic memory to make room. Only its own release lowers what it
+  holds.
+- An **Elastic** consumer may be cut. Reclaim cuts the lowest priority first,
+  ties broken by the lower id. The last one cut may lose only part.
+- A **shared buffer** held by several consumers counts its size once.
+- **Debt** is what the kernel charges that no consumer claimed. When debt
+  grows, Elastic memory is cut to make room. What still does not fit is
+  **overrun**.
+- **Overrun is the alarm.** It rings only when nothing is left to cut: no free
+  room and no Elastic memory. When room comes back, overrun moves back into
+  debt.
+
+The ledger decides. Nothing acts on its decisions yet.
+
+## What is proved, and what is only tested
+
+The rules are written twice: in Lean 4 (`spec/`) and in Rust
+(`crates/savu/src/ledger.rs`). Lean proves them. The Rust copy is tested
+against the same scenarios.
+
+Proved in Lean, in `spec/Savu/Theorems.lean`:
+
+| Theorem | Guarantee |
+|---|---|
+| `conservation` | After any operations, reservations plus shared plus debt never exceed the capacity. |
+| `protection` | Only a Protected consumer's own release lowers its reservation. |
+| `reclaim_spares_protected` | Reclaim never cuts a Protected consumer. |
+| `reclaim_order` | Reclaim never cuts a consumer while an Elastic one of lower priority still holds memory. |
+| `reclaim_exact` | Reclaim frees exactly what was asked, or all Elastic memory if that is less. |
+| `floor_available` | If all floors plus shared plus debt fit, a Protected reserve within its floor is granted. |
+| `share_join_keeps_shared`, `unshare_keeps_shared`, `unshare_last_frees_once` | A shared buffer counts once, and is freed once. |
+| `step_valid` | Every operation keeps a valid ledger valid. |
+| `overrun_means_exhausted` | Overrun appears only when no room and no Elastic memory are left. |
+| `charge_kept`, `grow_debt_charges_exactly` | No charge the kernel reports is dropped. |
+| `settle_exact`, `settle_bound` | Per-thread counters plus the global counter equal the true total, and the unflushed part is at most threshold × threads. |
+
+`lake build` fails if any theorem rests on anything but Lean's three standard
+axioms, so a `sorry` cannot slip in.
+
+Tested in Rust, not proved:
+
+- **The Rust ledger.** `vectors/` holds 43 scenarios, each with expected
+  results worked out by hand. Lean (`lake exe savu-vectors`) and Rust
+  (`cargo test`) replay them all, and both must match. The Rust test also
+  checks every theorem's promise after each step, over 4000 random operation
+  sequences too.
+- **Number size.** Lean counts with unbounded numbers, Rust with `u64`. A
+  ledger that `Ledger::new` accepts keeps its sums within `u64`. Overrun past
+  `u64::MAX` is refused with `Refusal::Overflow`, which Lean does not have.
+- **The counting allocator.** Lean proves the settlement scheme, not the code:
+  thread-locals, atomics and thread exit are tested. So is reading while other
+  threads settle: one test places a reading at every point among a few threads'
+  steps, another reads while a thread allocates and frees 1 MiB in a loop.
+- **The cgroup reader and the debt.** Unit tests on sample text, and on Linux a
+  test that reads the process's real cgroup. The sample mount tables cover the
+  whole hierarchy at `/sys/fs/cgroup`, a subtree mounted over it, cgroup v2
+  mounted elsewhere, and cgroups outside every mount.
+
+## Use
+
+Savu needs the same `datafusion-execution` major version as the host: an
+`Arc<dyn MemoryPool>` from another version is a different trait. Savu uses
+55.2.
+
+```toml
+[dependencies]
+savu = { git = "https://github.com/false-systems/savu", rev = "<commit>", features = ["linux"] }
+```
+
+The host installs the allocator. It wraps any allocator, so jemalloc can stay:
+
+```rust
+#[global_allocator]
+static ALLOCATOR: savu::CountingAllocator = savu::CountingAllocator::new(std::alloc::System);
+```
+
+Then it takes snapshots of its pool:
+
+```rust
+let snap = savu::snapshot(&pool); // pool: Arc<dyn MemoryPool>
+println!("{snap}");
+if let Some(debt) = snap.debt() {
+    // debt.debt: bytes Linux charges that neither the allocator nor the pool claims
+}
+```
+
+`crates/savu/examples/watch.rs` prints one line per second. In a 1 GiB cgroup
+on Linux:
+
+```text
+pool 24.0 MiB of 256.0 MiB | allocator 36.0 MiB ±64.0 KiB | kernel 36.7 MiB, file 0 B, shmem 0 B, stalled 0.00% some, 0.00% full (10 s) | debt 685.0 KiB
+```
+
+The allocator figure is bytes allocated minus bytes freed, loaded from one
+counter at one moment. Each thread settles its own counts into that counter
+past 64 KiB, and when it ends, so the figure is off by less than 64 KiB per
+thread still holding bytes. The ± shows that bound.
+
+## What Savu does not do yet
+
+- It does not act. The ledger decides who would be cut; nothing cuts, and no
+  query is stopped.
+- No eBPF.
+- Snapshots and the ledger are not connected. Nothing turns a snapshot's debt
+  into `grow_debt` or `shrink_debt`, and nothing reads `memory.max` as the
+  ledger's capacity. The host decides both.
+- The ledger's consumers are fixed when it is built. There is no register or
+  unregister.
+- A Protected consumer cannot burst above its floor. A burst needs a separate
+  Elastic consumer.
+- The kernel's view needs Linux with cgroup v2. cgroup v1 is not read.
+  Pressure is read only when the kernel has pressure stall information turned
+  on.
+- The cgroup is found through `/proc/self/mountinfo`, so a subtree mounted at
+  `/sys/fs/cgroup` works. A process in a cgroup namespace that kept the host's
+  cgroup2 mount gets no kernel view: from inside the namespace, the directories
+  between that mount and its own cgroup have no visible names. Mounting cgroup2
+  inside the namespace fixes it.
+
+## Layout
+
+- `spec/`: the Lean 4 model, the proofs, and the Lean replayer of the vectors.
+- `crates/savu/`: the Rust library.
+- `vectors/`: shared scenarios, one file per promise.
+
+## Checks
+
+`sykli run` runs them all: Lean build and proofs, Lean replay of the vectors,
+`cargo fmt`, `cargo clippy` and `cargo test`. The Linux-only code is built and
+tested in a Linux machine with `cargo test --features linux`.
+
+## License
+
+Apache-2.0.

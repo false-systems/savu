@@ -1,0 +1,20 @@
+[package]
+name = "savu"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.94"
+license = "Apache-2.0"
+description = "Memory seen three ways, and a proved ledger of memory promises, for DataFusion hosts"
+publish = false
+
+[features]
+# Read the kernel's view from cgroup v2. Has an effect only on Linux.
+linux = []
+
+[dependencies]
+# The same major version as the host, or its `Arc<dyn MemoryPool>` is a
+# different trait. Ahti locks 55.2.
+datafusion-execution = { version = "55.2", default-features = false }
+
+[dev-dependencies]
+serde_json = "1"

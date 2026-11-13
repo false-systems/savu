@@ -1,0 +1,40 @@
+import Lean
+import Savu.Theorems
+
+/-!
+# No gaps in the proofs
+
+Every theorem may rest only on Lean's three standard axioms. A `sorry` shows up
+as the axiom `sorryAx`, and an added `axiom` shows up under its own name; either
+one fails the build here.
+-/
+
+open Lean Elab Command
+
+/-- Fail unless each named theorem depends only on `propext`, `Classical.choice`
+and `Quot.sound`. -/
+elab "#assert_standard_axioms " ids:ident* : command => do
+  let allowed := [``propext, ``Classical.choice, ``Quot.sound]
+  for id in ids do
+    let name ← liftCoreM <| realizeGlobalConstNoOverload id
+    let axioms ← liftCoreM <| collectAxioms name
+    for ax in axioms do
+      unless allowed.contains ax do
+        throwErrorAt id "{name} depends on {ax}"
+
+#assert_standard_axioms
+  Savu.conservation
+  Savu.protection
+  Savu.reclaim_spares_protected
+  Savu.reclaim_order
+  Savu.reclaim_exact
+  Savu.floor_available
+  Savu.share_join_keeps_shared
+  Savu.unshare_keeps_shared
+  Savu.unshare_last_frees_once
+  Savu.step_valid
+  Savu.overrun_means_exhausted
+  Savu.charge_kept
+  Savu.grow_debt_charges_exactly
+  Savu.settle_exact
+  Savu.settle_bound

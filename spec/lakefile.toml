@@ -1,0 +1,10 @@
+name = "savu"
+defaultTargets = ["Savu", "savu-vectors"]
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "Savu"
+
+[[lean_exe]]
+name = "savu-vectors"
+root = "Main"
