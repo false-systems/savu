@@ -3,3 +3,4 @@ defaultTargets = ["Savu"]
 
 [[lean_lib]]
 name = "Savu"
+leanOptions = { warningAsError = true }
