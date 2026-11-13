@@ -1,0 +1,632 @@
+{
+  "schema": "sykli-receipt.v1",
+  "contract_hash": "a14ca63029ae1bc1e20c530040cf51a458bd3b521a7aa618b3220c006c787065",
+  "lock_digest": "4b0e72211f21c459071b191e3076a1d95e57ec7a61021146259e58064e83f5eb",
+  "started_at_ms": 1794573858044,
+  "subject": {
+    "repository": "/Users/yair/projects/_worktrees/savu-ledger-model",
+    "tree_oid": "10fddf9eaf81fb6c460ed397d62e9a28cbc4c664",
+    "inputs_digest": "51a621201689e18289213e29c2f2b9e928af17b3fbd6dfc2df8a732d761754ce",
+    "head_tree_oid": "10fddf9eaf81fb6c460ed397d62e9a28cbc4c664",
+    "dirty": false
+  },
+  "tasks": [
+    {
+      "name": "fmt",
+      "command": "cargo fmt --check",
+      "runtime_fingerprint": "shell:/bin/sh:sha256:84ca7f9b83021621e16059a1c7850df72a462d879e8239d566236ca6ddd00953:env:sha256:f86467ca2c40add47d13e37a4dddd22d24e5b87b332f7195f5041af05b4d51b6:rust:sha256:58aa8638ed38a55591b25e4925a8784914e8a0070f69ec1b555a02ddbfaad19e",
+      "exit_code": 0,
+      "started_at_ms": 1794573858575,
+      "duration_ms": 176,
+      "stdout": "",
+      "stdout_truncated": false,
+      "stdout_bytes_dropped": 0,
+      "stderr": "",
+      "stderr_truncated": false,
+      "stderr_bytes_dropped": 0,
+      "stdout_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_digests": {},
+      "outcome": "passed",
+      "importable": true,
+      "class": null,
+      "retryable": false,
+      "source": "task",
+      "error": null,
+      "provenance": null,
+      "inputs": {
+        "Cargo.lock": {
+          "sha256": "9ebd8d7b47e45e5868db66e39d28f25da112201c306cf6fea800e0c4ae1e1907",
+          "mode": 0,
+          "object": "100644 cafcbfe50b852fff027cea9d6db9d9cd7cb8da9b"
+        },
+        "Cargo.toml": {
+          "sha256": "c46e878b34f7c7f580803114c7fc57838b1d63ce2057b2de18424c5223e7663d",
+          "mode": 0,
+          "object": "100644 f39c60fed57ad95149fbc3f332783aa5cf9fba72"
+        },
+        "crates/savu/Cargo.toml": {
+          "sha256": "0f9d184924b9bdc3038c6c015cc62395fa09be98b4832b35da303c3297cb9547",
+          "mode": 0,
+          "object": "100644 531f3ac3309887579ddf276215caabef7b2e0807"
+        },
+        "crates/savu/examples/watch.rs": {
+          "sha256": "893a01ce9252bebcffa3d640eae150e552858fe473faceba43bf36377c88a57d",
+          "mode": 0,
+          "object": "100644 5f0cfb0ffea81d5fa3742f62f32c7f218c6286ef"
+        },
+        "crates/savu/src/allocator.rs": {
+          "sha256": "a7a956e8fee4e4cff6f4c2511ab14d69167c94fc017e99662d64c45abf85605f",
+          "mode": 0,
+          "object": "100644 184d9e7ba9373739bab7321dc8e693322dd20ac7"
+        },
+        "crates/savu/src/cgroup.rs": {
+          "sha256": "461ebd1d4d3253179265bf9d0390671b6f57cfc1bb25bb3e146045e6a63c3614",
+          "mode": 0,
+          "object": "100644 88f319b67be15fa132f581920e91b2b9de32e3ba"
+        },
+        "crates/savu/src/ledger.rs": {
+          "sha256": "c491126882441c6614c50da983ee7e2e896b5cad3e557aacf32864b31071c070",
+          "mode": 0,
+          "object": "100644 02eed0166715fe41ec5a3b2158d9c4c6e6ea44a7"
+        },
+        "crates/savu/src/lib.rs": {
+          "sha256": "d227fb006447642463638f4471cb80a6d29cef5afeef244304b5f05d616921b7",
+          "mode": 0,
+          "object": "100644 7d8a14571e776947be2258bc2c8618a95feef062"
+        },
+        "crates/savu/src/settle.rs": {
+          "sha256": "4c9cdaccba780ff1340dd969ba4b1d972cc2e0df1e8e2987d18a94b62ea8958f",
+          "mode": 0,
+          "object": "100644 1a26c19d49a4fb83521cc949737a0d4bcf02bbc2"
+        },
+        "crates/savu/src/snapshot.rs": {
+          "sha256": "b36afd83b83c16041d70921794802980466523f548dadc68adae0ffe222b0265",
+          "mode": 0,
+          "object": "100644 06768b23b8ea39587acf24640b00eabc16fd65e6"
+        },
+        "crates/savu/tests/allocator.rs": {
+          "sha256": "a127149ab0134d4d1ce379b8737b64a9cea276e75f77c00d4c55732221c955b0",
+          "mode": 0,
+          "object": "100644 582daac70f52842e6dd95fff608388152b524a7f"
+        },
+        "crates/savu/tests/common/mod.rs": {
+          "sha256": "1301f35a06e353146f8d92b46ff8bd9446b5f965d86f3824db239b72106e4366",
+          "mode": 0,
+          "object": "100644 2ca77f7e20e0eae403aaa5da65c8936f9ea15166"
+        },
+        "crates/savu/tests/random_ops.rs": {
+          "sha256": "c9ab38bd01eee8573fb4b9e436e575ce65f9801ee4be97eb7d9162d32dce6ef6",
+          "mode": 0,
+          "object": "100644 76cf53fe6344bcd68082849bd36dad9af83d997f"
+        },
+        "crates/savu/tests/vectors.rs": {
+          "sha256": "5305c590861873023a332bdaa50aea8bfb6611c2d897b556b9eeca4b0b01e7a0",
+          "mode": 0,
+          "object": "100644 f3498e8f03f970903b49c3e82ca827fad7e5b428"
+        },
+        "rust-toolchain.toml": {
+          "sha256": "559f488c181e0e9e77cf17c29de663977f036ec7ff2e2060585714bf53c52d62",
+          "mode": 0,
+          "object": "100644 010f002cf56497ce0a1b4ac124a2e2d86a97bc3d"
+        }
+      }
+    },
+    {
+      "name": "clippy",
+      "command": "cargo clippy --workspace --all-targets --all-features -- -D warnings",
+      "runtime_fingerprint": "shell:/bin/sh:sha256:84ca7f9b83021621e16059a1c7850df72a462d879e8239d566236ca6ddd00953:env:sha256:f86467ca2c40add47d13e37a4dddd22d24e5b87b332f7195f5041af05b4d51b6:rust:sha256:58aa8638ed38a55591b25e4925a8784914e8a0070f69ec1b555a02ddbfaad19e",
+      "exit_code": 0,
+      "started_at_ms": 1794573858780,
+      "duration_ms": 4062,
+      "stdout": "",
+      "stdout_truncated": false,
+      "stdout_bytes_dropped": 0,
+      "stderr": "    Blocking waiting for file lock on package cache\n    Blocking waiting for file lock on build directory\n    Checking savu v0.1.0 (/Users/yair/projects/_worktrees/savu-ledger-model/crates/savu)\n    Finished `dev` profile [unoptimized] target(s) in 3.99s\n",
+      "stderr_truncated": false,
+      "stderr_bytes_dropped": 0,
+      "stdout_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_digest": "ab78f1ed84cf5521d846b09fd3a20d6e38e4d0812d2988027dab21510283b88d",
+      "output_digests": {},
+      "outcome": "passed",
+      "importable": true,
+      "class": null,
+      "retryable": false,
+      "source": "task",
+      "error": null,
+      "provenance": null,
+      "inputs": {
+        "Cargo.lock": {
+          "sha256": "9ebd8d7b47e45e5868db66e39d28f25da112201c306cf6fea800e0c4ae1e1907",
+          "mode": 0,
+          "object": "100644 cafcbfe50b852fff027cea9d6db9d9cd7cb8da9b"
+        },
+        "Cargo.toml": {
+          "sha256": "c46e878b34f7c7f580803114c7fc57838b1d63ce2057b2de18424c5223e7663d",
+          "mode": 0,
+          "object": "100644 f39c60fed57ad95149fbc3f332783aa5cf9fba72"
+        },
+        "crates/savu/Cargo.toml": {
+          "sha256": "0f9d184924b9bdc3038c6c015cc62395fa09be98b4832b35da303c3297cb9547",
+          "mode": 0,
+          "object": "100644 531f3ac3309887579ddf276215caabef7b2e0807"
+        },
+        "crates/savu/examples/watch.rs": {
+          "sha256": "893a01ce9252bebcffa3d640eae150e552858fe473faceba43bf36377c88a57d",
+          "mode": 0,
+          "object": "100644 5f0cfb0ffea81d5fa3742f62f32c7f218c6286ef"
+        },
+        "crates/savu/src/allocator.rs": {
+          "sha256": "a7a956e8fee4e4cff6f4c2511ab14d69167c94fc017e99662d64c45abf85605f",
+          "mode": 0,
+          "object": "100644 184d9e7ba9373739bab7321dc8e693322dd20ac7"
+        },
+        "crates/savu/src/cgroup.rs": {
+          "sha256": "461ebd1d4d3253179265bf9d0390671b6f57cfc1bb25bb3e146045e6a63c3614",
+          "mode": 0,
+          "object": "100644 88f319b67be15fa132f581920e91b2b9de32e3ba"
+        },
+        "crates/savu/src/ledger.rs": {
+          "sha256": "c491126882441c6614c50da983ee7e2e896b5cad3e557aacf32864b31071c070",
+          "mode": 0,
+          "object": "100644 02eed0166715fe41ec5a3b2158d9c4c6e6ea44a7"
+        },
+        "crates/savu/src/lib.rs": {
+          "sha256": "d227fb006447642463638f4471cb80a6d29cef5afeef244304b5f05d616921b7",
+          "mode": 0,
+          "object": "100644 7d8a14571e776947be2258bc2c8618a95feef062"
+        },
+        "crates/savu/src/settle.rs": {
+          "sha256": "4c9cdaccba780ff1340dd969ba4b1d972cc2e0df1e8e2987d18a94b62ea8958f",
+          "mode": 0,
+          "object": "100644 1a26c19d49a4fb83521cc949737a0d4bcf02bbc2"
+        },
+        "crates/savu/src/snapshot.rs": {
+          "sha256": "b36afd83b83c16041d70921794802980466523f548dadc68adae0ffe222b0265",
+          "mode": 0,
+          "object": "100644 06768b23b8ea39587acf24640b00eabc16fd65e6"
+        },
+        "crates/savu/tests/allocator.rs": {
+          "sha256": "a127149ab0134d4d1ce379b8737b64a9cea276e75f77c00d4c55732221c955b0",
+          "mode": 0,
+          "object": "100644 582daac70f52842e6dd95fff608388152b524a7f"
+        },
+        "crates/savu/tests/common/mod.rs": {
+          "sha256": "1301f35a06e353146f8d92b46ff8bd9446b5f965d86f3824db239b72106e4366",
+          "mode": 0,
+          "object": "100644 2ca77f7e20e0eae403aaa5da65c8936f9ea15166"
+        },
+        "crates/savu/tests/random_ops.rs": {
+          "sha256": "c9ab38bd01eee8573fb4b9e436e575ce65f9801ee4be97eb7d9162d32dce6ef6",
+          "mode": 0,
+          "object": "100644 76cf53fe6344bcd68082849bd36dad9af83d997f"
+        },
+        "crates/savu/tests/vectors.rs": {
+          "sha256": "5305c590861873023a332bdaa50aea8bfb6611c2d897b556b9eeca4b0b01e7a0",
+          "mode": 0,
+          "object": "100644 f3498e8f03f970903b49c3e82ca827fad7e5b428"
+        },
+        "rust-toolchain.toml": {
+          "sha256": "559f488c181e0e9e77cf17c29de663977f036ec7ff2e2060585714bf53c52d62",
+          "mode": 0,
+          "object": "100644 010f002cf56497ce0a1b4ac124a2e2d86a97bc3d"
+        }
+      }
+    },
+    {
+      "name": "test",
+      "command": "cargo test --workspace --all-features",
+      "runtime_fingerprint": "shell:/bin/sh:sha256:84ca7f9b83021621e16059a1c7850df72a462d879e8239d566236ca6ddd00953:env:sha256:f86467ca2c40add47d13e37a4dddd22d24e5b87b332f7195f5041af05b4d51b6:rust:sha256:58aa8638ed38a55591b25e4925a8784914e8a0070f69ec1b555a02ddbfaad19e",
+      "exit_code": 0,
+      "started_at_ms": 1794573858781,
+      "duration_ms": 5510,
+      "stdout": "\nrunning 25 tests\ntest allocator::tests::the_bound_is_threshold_times_threads ... ok\ntest allocator::tests::a_thread_ending_mid_reading_is_allowed_for ... ok\ntest allocator::tests::threads_starting_settling_and_ending_mid_reading_are_allowed_for ... ok\ntest cgroup::tests::a_garbled_stat_value_stays_unknown ... ok\ntest cgroup::tests::a_missing_stat_key_stays_unknown ... ok\ntest cgroup::tests::a_cgroup_namespace_with_its_own_mount ... ok\ntest cgroup::tests::a_subtree_mounted_over_sys_fs_cgroup ... ok\ntest cgroup::tests::mount_points_are_unescaped ... ok\ntest cgroup::tests::cgroup2_mounted_elsewhere ... ok\ntest cgroup::tests::a_cgroup_outside_every_visible_mount_is_not_guessed ... ok\ntest cgroup::tests::finds_the_v2_line_in_proc_self_cgroup ... ok\ntest cgroup::tests::off_linux_the_kernel_view_is_not_built ... ok\ntest cgroup::tests::pressure_with_a_bad_number_is_an_error ... ok\ntest cgroup::tests::reads_pressure ... ok\ntest cgroup::tests::pressure_without_a_full_line_is_an_error ... ok\ntest cgroup::tests::similar_keys_are_not_mistaken ... ok\ntest cgroup::tests::reads_the_six_stat_keys ... ok\ntest cgroup::tests::the_whole_hierarchy_mounted_at_sys_fs_cgroup ... ok\ntest settle::tests::flushes_exactly_at_the_threshold ... ok\ntest settle::tests::global_plus_locals_is_the_true_total ... ok\ntest snapshot::tests::a_claim_above_the_charge_is_overclaim_not_negative_debt ... ok\ntest snapshot::tests::debt_is_charge_minus_claim ... ok\ntest snapshot::tests::missing_views_leave_the_debt_unknown ... ok\ntest snapshot::tests::one_line_for_logs ... ok\ntest snapshot::tests::pool_reservations_are_not_added_to_the_allocator ... ok\n\ntest result: ok. 25 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n\nrunning 4 tests\ntest a_reading_stays_within_its_bound_while_other_threads_churn ... ok\ntest counts_allocations_and_frees ... ok\ntest a_realloc_counts_its_change_in_size ... ok\ntest ending_threads_settle_what_they_hold ... ok\n\ntest result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.00s\n\n\nrunning 1 test\ntest random_sequences_keep_every_promise ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s\n\n\nrunning 1 test\ntest every_vector_matches ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n\nrunning 1 test\ntest crates/savu/src/allocator.rs - allocator (line 5) ... ignored\n\ntest result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n",
+      "stdout_truncated": false,
+      "stdout_bytes_dropped": 0,
+      "stderr": "    Blocking waiting for file lock on package cache\n   Compiling savu v0.1.0 (/Users/yair/projects/_worktrees/savu-ledger-model/crates/savu)\n    Finished `test` profile [unoptimized] target(s) in 2.93s\n     Running unittests src/lib.rs (/Users/yair/projects/savu/.git/sykli/worktrees/0cc6d17b10c4a3f4/cache/cargo-build/debug/deps/savu-fe47e4b948e06281)\n     Running tests/allocator.rs (/Users/yair/projects/savu/.git/sykli/worktrees/0cc6d17b10c4a3f4/cache/cargo-build/debug/deps/allocator-85eb3ab0a6b08a39)\n     Running tests/random_ops.rs (/Users/yair/projects/savu/.git/sykli/worktrees/0cc6d17b10c4a3f4/cache/cargo-build/debug/deps/random_ops-26614e95f7faf9b5)\n     Running tests/vectors.rs (/Users/yair/projects/savu/.git/sykli/worktrees/0cc6d17b10c4a3f4/cache/cargo-build/debug/deps/vectors-5c8ab5872a36f38b)\n   Doc-tests savu\n",
+      "stderr_truncated": false,
+      "stderr_bytes_dropped": 0,
+      "stdout_digest": "e9261d1cafc150c93665a255fa22696e1472babf51450d27401382947a96a928",
+      "stderr_digest": "4afc4fab90b6db3c70936f03ddd00b72871f5f1839119eb05d01b42e8c7344be",
+      "output_digests": {},
+      "outcome": "passed",
+      "importable": true,
+      "class": null,
+      "retryable": false,
+      "source": "task",
+      "error": null,
+      "provenance": null,
+      "inputs": {
+        "Cargo.lock": {
+          "sha256": "9ebd8d7b47e45e5868db66e39d28f25da112201c306cf6fea800e0c4ae1e1907",
+          "mode": 0,
+          "object": "100644 cafcbfe50b852fff027cea9d6db9d9cd7cb8da9b"
+        },
+        "Cargo.toml": {
+          "sha256": "c46e878b34f7c7f580803114c7fc57838b1d63ce2057b2de18424c5223e7663d",
+          "mode": 0,
+          "object": "100644 f39c60fed57ad95149fbc3f332783aa5cf9fba72"
+        },
+        "crates/savu/Cargo.toml": {
+          "sha256": "0f9d184924b9bdc3038c6c015cc62395fa09be98b4832b35da303c3297cb9547",
+          "mode": 0,
+          "object": "100644 531f3ac3309887579ddf276215caabef7b2e0807"
+        },
+        "crates/savu/examples/watch.rs": {
+          "sha256": "893a01ce9252bebcffa3d640eae150e552858fe473faceba43bf36377c88a57d",
+          "mode": 0,
+          "object": "100644 5f0cfb0ffea81d5fa3742f62f32c7f218c6286ef"
+        },
+        "crates/savu/src/allocator.rs": {
+          "sha256": "a7a956e8fee4e4cff6f4c2511ab14d69167c94fc017e99662d64c45abf85605f",
+          "mode": 0,
+          "object": "100644 184d9e7ba9373739bab7321dc8e693322dd20ac7"
+        },
+        "crates/savu/src/cgroup.rs": {
+          "sha256": "461ebd1d4d3253179265bf9d0390671b6f57cfc1bb25bb3e146045e6a63c3614",
+          "mode": 0,
+          "object": "100644 88f319b67be15fa132f581920e91b2b9de32e3ba"
+        },
+        "crates/savu/src/ledger.rs": {
+          "sha256": "c491126882441c6614c50da983ee7e2e896b5cad3e557aacf32864b31071c070",
+          "mode": 0,
+          "object": "100644 02eed0166715fe41ec5a3b2158d9c4c6e6ea44a7"
+        },
+        "crates/savu/src/lib.rs": {
+          "sha256": "d227fb006447642463638f4471cb80a6d29cef5afeef244304b5f05d616921b7",
+          "mode": 0,
+          "object": "100644 7d8a14571e776947be2258bc2c8618a95feef062"
+        },
+        "crates/savu/src/settle.rs": {
+          "sha256": "4c9cdaccba780ff1340dd969ba4b1d972cc2e0df1e8e2987d18a94b62ea8958f",
+          "mode": 0,
+          "object": "100644 1a26c19d49a4fb83521cc949737a0d4bcf02bbc2"
+        },
+        "crates/savu/src/snapshot.rs": {
+          "sha256": "b36afd83b83c16041d70921794802980466523f548dadc68adae0ffe222b0265",
+          "mode": 0,
+          "object": "100644 06768b23b8ea39587acf24640b00eabc16fd65e6"
+        },
+        "crates/savu/tests/allocator.rs": {
+          "sha256": "a127149ab0134d4d1ce379b8737b64a9cea276e75f77c00d4c55732221c955b0",
+          "mode": 0,
+          "object": "100644 582daac70f52842e6dd95fff608388152b524a7f"
+        },
+        "crates/savu/tests/common/mod.rs": {
+          "sha256": "1301f35a06e353146f8d92b46ff8bd9446b5f965d86f3824db239b72106e4366",
+          "mode": 0,
+          "object": "100644 2ca77f7e20e0eae403aaa5da65c8936f9ea15166"
+        },
+        "crates/savu/tests/random_ops.rs": {
+          "sha256": "c9ab38bd01eee8573fb4b9e436e575ce65f9801ee4be97eb7d9162d32dce6ef6",
+          "mode": 0,
+          "object": "100644 76cf53fe6344bcd68082849bd36dad9af83d997f"
+        },
+        "crates/savu/tests/vectors.rs": {
+          "sha256": "5305c590861873023a332bdaa50aea8bfb6611c2d897b556b9eeca4b0b01e7a0",
+          "mode": 0,
+          "object": "100644 f3498e8f03f970903b49c3e82ca827fad7e5b428"
+        },
+        "rust-toolchain.toml": {
+          "sha256": "559f488c181e0e9e77cf17c29de663977f036ec7ff2e2060585714bf53c52d62",
+          "mode": 0,
+          "object": "100644 010f002cf56497ce0a1b4ac124a2e2d86a97bc3d"
+        },
+        "vectors/alarm.json": {
+          "sha256": "9886696a089c632a6504d7e5d217275ce534c2b3e8f5e3a07de258551824bf0f",
+          "mode": 0,
+          "object": "100644 cbaa5319a3dce8bf896d8ddb441367cb0d306c20"
+        },
+        "vectors/conservation.json": {
+          "sha256": "13d96e48b7a6606af5e640fcc276b3cc80374b7c13e46b3041c11120916dcc28",
+          "mode": 0,
+          "object": "100644 5541af8101165b7af78cf36203b207ca832dbc44"
+        },
+        "vectors/floors.json": {
+          "sha256": "7709528c9a332b6b5757b94d0d227a7c6acff862eaafa11a39132ec9ecbace6e",
+          "mode": 0,
+          "object": "100644 03a128e73419174035654c24f83676f42647af2d"
+        },
+        "vectors/protection.json": {
+          "sha256": "351a520e10a5ea2feef8dbfe44ded3de97e0ba6ae5908562f586ab314aa736ba",
+          "mode": 0,
+          "object": "100644 ed222da11f15691b68f9bdb7b7fddf9a8650f4d2"
+        },
+        "vectors/revocation.json": {
+          "sha256": "7175a047f3d84f1a6f5e0783a1135b760d4bc41f8584fe82667c71fd3ca1dd76",
+          "mode": 0,
+          "object": "100644 790cb7b98d7cbf9f4e8bed7887f564cb9ca73608"
+        },
+        "vectors/settle.json": {
+          "sha256": "dc152e3dc0558d8341a723feca52625e359220d96c096b47fb1ecdb819ee2e59",
+          "mode": 0,
+          "object": "100644 7c68ce64df7165e2710b6d72e7230062a25efee9"
+        },
+        "vectors/shared.json": {
+          "sha256": "e71fa4ba1f3da561f4f0c6944c4a61846e5eb378b539949741df1b41feb0cbf1",
+          "mode": 0,
+          "object": "100644 1947aa53c1a784ece1613b4504ca1c2369d0231c"
+        }
+      }
+    },
+    {
+      "name": "lean",
+      "command": "cd spec && lake build",
+      "runtime_fingerprint": "shell:/bin/sh:sha256:84ca7f9b83021621e16059a1c7850df72a462d879e8239d566236ca6ddd00953:env:sha256:f86467ca2c40add47d13e37a4dddd22d24e5b87b332f7195f5041af05b4d51b6:rust:sha256:58aa8638ed38a55591b25e4925a8784914e8a0070f69ec1b555a02ddbfaad19e",
+      "exit_code": null,
+      "started_at_ms": 1794569143205,
+      "duration_ms": 1,
+      "stdout": "",
+      "stdout_truncated": false,
+      "stdout_bytes_dropped": 0,
+      "stderr": "",
+      "stderr_truncated": false,
+      "stderr_bytes_dropped": 0,
+      "stdout_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_digests": {},
+      "outcome": "cached",
+      "importable": true,
+      "class": null,
+      "retryable": false,
+      "source": "cache",
+      "error": null,
+      "provenance": "rcpt_246def2c1b8f36b53fbd46e3577c5c1065459bbab9a6da81118efb0af4680777.json",
+      "inputs": {
+        "spec/Main.lean": {
+          "sha256": "ed678423cf634a97d6ff9f568df1508df0b8e88dc717bc281d09aae29f55af6e",
+          "mode": 0,
+          "object": "100644 6f235ab5ef34808d7486630055baf83c676f8384"
+        },
+        "spec/Savu.lean": {
+          "sha256": "8d7448b7c8d2ac53c8f4408e90952f2c02737cb4ee03157cce4dc92285c1f426",
+          "mode": 0,
+          "object": "100644 728c18f087bbda9d4f545db2eeb9993c1eb3acf5"
+        },
+        "spec/Savu/AccountFacts.lean": {
+          "sha256": "ef9a8234e8449054414e067d08692609a6eef120ea5bcb5b6c9b92e0d3d13971",
+          "mode": 0,
+          "object": "100644 513454756f16a5c6701730436639d009fa7087b2"
+        },
+        "spec/Savu/Axioms.lean": {
+          "sha256": "065bd69403e802327b98a071cf0bb921c638b50748e064b9bbfcb44e870a2dce",
+          "mode": 0,
+          "object": "100644 0c94b3c435779dd35e6226961e42a929127891ee"
+        },
+        "spec/Savu/BlockFacts.lean": {
+          "sha256": "c76d08d938998b1744b8b04455ed63e7d2973e594eef2f6e2e315e46c6dce587",
+          "mode": 0,
+          "object": "100644 34d57f80d5b20a52577392e815ad48a4cc42f76c"
+        },
+        "spec/Savu/Examples.lean": {
+          "sha256": "9220edf17378f04f45c54ffa0f7f1f17881bc113e9873e5ae1eb2296bd3a3f34",
+          "mode": 0,
+          "object": "100644 ff34524c4f05ea295364ec8b822ecfc663169102"
+        },
+        "spec/Savu/Keyed.lean": {
+          "sha256": "a308cce7ea80744cd572f370cb58241389a5520b4de5761042c8f0c419bdf498",
+          "mode": 0,
+          "object": "100644 aa603cdeacb5b48c3accaa8eafab01965d09bb6e"
+        },
+        "spec/Savu/Ledger.lean": {
+          "sha256": "7d8af77d4041f6d1d95a46857a057efc76a93c8229d64c3aa3c7225a8568a567",
+          "mode": 0,
+          "object": "100644 6d5aa7ce0915810ac97a14b7389135ec2f649f9a"
+        },
+        "spec/Savu/Lists.lean": {
+          "sha256": "b81b8a72eb846119b36c636105428f9dd446e284000fba7f661c0a36e6296d15",
+          "mode": 0,
+          "object": "100644 5c9355dcefbe1feb2b971edc0fcff813fef612b0"
+        },
+        "spec/Savu/ReclaimFacts.lean": {
+          "sha256": "1502b0d96b362805cfb34e0a9bdb0ce2f6b05ef98c3c4f782133b0f10b093c86",
+          "mode": 0,
+          "object": "100644 80a86b1bf333e38d3c7efaa8264df04d43f58c18"
+        },
+        "spec/Savu/RunFacts.lean": {
+          "sha256": "63cbe9fea38c4da47ea9145db215c57a1d89f41bd0f9c6c2984c40b6a770b785",
+          "mode": 0,
+          "object": "100644 fb195faa5148835d6afbf8dfac3959017a13e935"
+        },
+        "spec/Savu/Settle.lean": {
+          "sha256": "042d8dae1dcde02dedb232919a4e0f609ec042fa442cd9737236b3de7e2d15f6",
+          "mode": 0,
+          "object": "100644 c0321fd7564a80cfd6a9ea208ca1d068704d0315"
+        },
+        "spec/Savu/SettleFacts.lean": {
+          "sha256": "d018b8a2c9aa09dfcf0f13b2e0f9ffa7015094ceab45066742b4fc6dfe1349f9",
+          "mode": 0,
+          "object": "100644 d72a9462617800888275f4c76b8a1ba99e7e54e3"
+        },
+        "spec/Savu/StepFacts.lean": {
+          "sha256": "8943daaf56b768163de7c932ff1ce7ce708cc455b463b9cbc6e45232b86e4120",
+          "mode": 0,
+          "object": "100644 c9dbdaf2f96eea9e7f9ea4ba0daecb104c7b3330"
+        },
+        "spec/Savu/Theorems.lean": {
+          "sha256": "93117bae9bb21529f89018a9109aa62c59b632eb755b8f1defee6c9d7a7f6ada",
+          "mode": 0,
+          "object": "100644 276d31c25fde7df11a5d7c8fba2f60e9df06308b"
+        },
+        "spec/Savu/Vectors.lean": {
+          "sha256": "cc230b777ac5367bdba118c4809e814f896ba92724b0030302db7b8086288542",
+          "mode": 0,
+          "object": "100644 b5743a0ac7b93993697094f437569b82b2c7787b"
+        },
+        "spec/lake-manifest.json": {
+          "sha256": "ee834122da5b9fad2b00853f4d4472eb9d31c57fb8bf5def29be30b7c1b6f000",
+          "mode": 0,
+          "object": "100644 52a94a2dabb49110108bde1eaa0a13ce4f3f3a8e"
+        },
+        "spec/lakefile.toml": {
+          "sha256": "616061669d812f4773d8e9b9399d8a74b2d9002556b13a7fb7eeb9a28885d567",
+          "mode": 0,
+          "object": "100644 1727f0afddd7781bf4efd7d0932f2e37b5b3be74"
+        },
+        "spec/lean-toolchain": {
+          "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+          "mode": 0,
+          "object": "100644 a6aff065db2882c535684f8c5bcd4f16e9a23915"
+        }
+      }
+    },
+    {
+      "name": "lean-vectors",
+      "command": "cd spec && lake exe savu-vectors ../vectors",
+      "runtime_fingerprint": "shell:/bin/sh:sha256:84ca7f9b83021621e16059a1c7850df72a462d879e8239d566236ca6ddd00953:env:sha256:f86467ca2c40add47d13e37a4dddd22d24e5b87b332f7195f5041af05b4d51b6:rust:sha256:58aa8638ed38a55591b25e4925a8784914e8a0070f69ec1b555a02ddbfaad19e",
+      "exit_code": null,
+      "started_at_ms": 1794569143674,
+      "duration_ms": 8,
+      "stdout": "",
+      "stdout_truncated": false,
+      "stdout_bytes_dropped": 0,
+      "stderr": "",
+      "stderr_truncated": false,
+      "stderr_bytes_dropped": 0,
+      "stdout_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_digests": {},
+      "outcome": "cached",
+      "importable": true,
+      "class": null,
+      "retryable": false,
+      "source": "cache",
+      "error": null,
+      "provenance": "rcpt_246def2c1b8f36b53fbd46e3577c5c1065459bbab9a6da81118efb0af4680777.json",
+      "inputs": {
+        "spec/Main.lean": {
+          "sha256": "ed678423cf634a97d6ff9f568df1508df0b8e88dc717bc281d09aae29f55af6e",
+          "mode": 0,
+          "object": "100644 6f235ab5ef34808d7486630055baf83c676f8384"
+        },
+        "spec/Savu.lean": {
+          "sha256": "8d7448b7c8d2ac53c8f4408e90952f2c02737cb4ee03157cce4dc92285c1f426",
+          "mode": 0,
+          "object": "100644 728c18f087bbda9d4f545db2eeb9993c1eb3acf5"
+        },
+        "spec/Savu/AccountFacts.lean": {
+          "sha256": "ef9a8234e8449054414e067d08692609a6eef120ea5bcb5b6c9b92e0d3d13971",
+          "mode": 0,
+          "object": "100644 513454756f16a5c6701730436639d009fa7087b2"
+        },
+        "spec/Savu/Axioms.lean": {
+          "sha256": "065bd69403e802327b98a071cf0bb921c638b50748e064b9bbfcb44e870a2dce",
+          "mode": 0,
+          "object": "100644 0c94b3c435779dd35e6226961e42a929127891ee"
+        },
+        "spec/Savu/BlockFacts.lean": {
+          "sha256": "c76d08d938998b1744b8b04455ed63e7d2973e594eef2f6e2e315e46c6dce587",
+          "mode": 0,
+          "object": "100644 34d57f80d5b20a52577392e815ad48a4cc42f76c"
+        },
+        "spec/Savu/Examples.lean": {
+          "sha256": "9220edf17378f04f45c54ffa0f7f1f17881bc113e9873e5ae1eb2296bd3a3f34",
+          "mode": 0,
+          "object": "100644 ff34524c4f05ea295364ec8b822ecfc663169102"
+        },
+        "spec/Savu/Keyed.lean": {
+          "sha256": "a308cce7ea80744cd572f370cb58241389a5520b4de5761042c8f0c419bdf498",
+          "mode": 0,
+          "object": "100644 aa603cdeacb5b48c3accaa8eafab01965d09bb6e"
+        },
+        "spec/Savu/Ledger.lean": {
+          "sha256": "7d8af77d4041f6d1d95a46857a057efc76a93c8229d64c3aa3c7225a8568a567",
+          "mode": 0,
+          "object": "100644 6d5aa7ce0915810ac97a14b7389135ec2f649f9a"
+        },
+        "spec/Savu/Lists.lean": {
+          "sha256": "b81b8a72eb846119b36c636105428f9dd446e284000fba7f661c0a36e6296d15",
+          "mode": 0,
+          "object": "100644 5c9355dcefbe1feb2b971edc0fcff813fef612b0"
+        },
+        "spec/Savu/ReclaimFacts.lean": {
+          "sha256": "1502b0d96b362805cfb34e0a9bdb0ce2f6b05ef98c3c4f782133b0f10b093c86",
+          "mode": 0,
+          "object": "100644 80a86b1bf333e38d3c7efaa8264df04d43f58c18"
+        },
+        "spec/Savu/RunFacts.lean": {
+          "sha256": "63cbe9fea38c4da47ea9145db215c57a1d89f41bd0f9c6c2984c40b6a770b785",
+          "mode": 0,
+          "object": "100644 fb195faa5148835d6afbf8dfac3959017a13e935"
+        },
+        "spec/Savu/Settle.lean": {
+          "sha256": "042d8dae1dcde02dedb232919a4e0f609ec042fa442cd9737236b3de7e2d15f6",
+          "mode": 0,
+          "object": "100644 c0321fd7564a80cfd6a9ea208ca1d068704d0315"
+        },
+        "spec/Savu/SettleFacts.lean": {
+          "sha256": "d018b8a2c9aa09dfcf0f13b2e0f9ffa7015094ceab45066742b4fc6dfe1349f9",
+          "mode": 0,
+          "object": "100644 d72a9462617800888275f4c76b8a1ba99e7e54e3"
+        },
+        "spec/Savu/StepFacts.lean": {
+          "sha256": "8943daaf56b768163de7c932ff1ce7ce708cc455b463b9cbc6e45232b86e4120",
+          "mode": 0,
+          "object": "100644 c9dbdaf2f96eea9e7f9ea4ba0daecb104c7b3330"
+        },
+        "spec/Savu/Theorems.lean": {
+          "sha256": "93117bae9bb21529f89018a9109aa62c59b632eb755b8f1defee6c9d7a7f6ada",
+          "mode": 0,
+          "object": "100644 276d31c25fde7df11a5d7c8fba2f60e9df06308b"
+        },
+        "spec/Savu/Vectors.lean": {
+          "sha256": "cc230b777ac5367bdba118c4809e814f896ba92724b0030302db7b8086288542",
+          "mode": 0,
+          "object": "100644 b5743a0ac7b93993697094f437569b82b2c7787b"
+        },
+        "spec/lake-manifest.json": {
+          "sha256": "ee834122da5b9fad2b00853f4d4472eb9d31c57fb8bf5def29be30b7c1b6f000",
+          "mode": 0,
+          "object": "100644 52a94a2dabb49110108bde1eaa0a13ce4f3f3a8e"
+        },
+        "spec/lakefile.toml": {
+          "sha256": "616061669d812f4773d8e9b9399d8a74b2d9002556b13a7fb7eeb9a28885d567",
+          "mode": 0,
+          "object": "100644 1727f0afddd7781bf4efd7d0932f2e37b5b3be74"
+        },
+        "spec/lean-toolchain": {
+          "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+          "mode": 0,
+          "object": "100644 a6aff065db2882c535684f8c5bcd4f16e9a23915"
+        },
+        "vectors/alarm.json": {
+          "sha256": "9886696a089c632a6504d7e5d217275ce534c2b3e8f5e3a07de258551824bf0f",
+          "mode": 0,
+          "object": "100644 cbaa5319a3dce8bf896d8ddb441367cb0d306c20"
+        },
+        "vectors/conservation.json": {
+          "sha256": "13d96e48b7a6606af5e640fcc276b3cc80374b7c13e46b3041c11120916dcc28",
+          "mode": 0,
+          "object": "100644 5541af8101165b7af78cf36203b207ca832dbc44"
+        },
+        "vectors/floors.json": {
+          "sha256": "7709528c9a332b6b5757b94d0d227a7c6acff862eaafa11a39132ec9ecbace6e",
+          "mode": 0,
+          "object": "100644 03a128e73419174035654c24f83676f42647af2d"
+        },
+        "vectors/protection.json": {
+          "sha256": "351a520e10a5ea2feef8dbfe44ded3de97e0ba6ae5908562f586ab314aa736ba",
+          "mode": 0,
+          "object": "100644 ed222da11f15691b68f9bdb7b7fddf9a8650f4d2"
+        },
+        "vectors/revocation.json": {
+          "sha256": "7175a047f3d84f1a6f5e0783a1135b760d4bc41f8584fe82667c71fd3ca1dd76",
+          "mode": 0,
+          "object": "100644 790cb7b98d7cbf9f4e8bed7887f564cb9ca73608"
+        },
+        "vectors/settle.json": {
+          "sha256": "dc152e3dc0558d8341a723feca52625e359220d96c096b47fb1ecdb819ee2e59",
+          "mode": 0,
+          "object": "100644 7c68ce64df7165e2710b6d72e7230062a25efee9"
+        },
+        "vectors/shared.json": {
+          "sha256": "e71fa4ba1f3da561f4f0c6944c4a61846e5eb378b539949741df1b41feb0cbf1",
+          "mode": 0,
+          "object": "100644 1947aa53c1a784ece1613b4504ca1c2369d0231c"
+        }
+      }
+    }
+  ],
+  "outcome": "passed",
+  "run": "db6447daceabc425eb338df3e27daff47787fe083fa907a376445f498212046f"
+}
