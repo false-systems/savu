@@ -1,5 +1,6 @@
 import Savu.Ledger
 import Savu.Settle
+import Savu.SettleFacts
 
 /-!
 # What the ledger promises
@@ -150,7 +151,8 @@ counter. -/
 theorem settle_exact (T n : Nat) (evs : List Event) (h : ∀ e ∈ evs, e.thread < n) :
     ((Settle.init T n).run evs).global + ((Settle.init T n).run evs).locals.sum
       = added evs := by
-  sorry
+  have h0 := Settle.run_exact (Settle.init T n) evs (by simpa [Settle.init] using h)
+  simpa [Settle.init, sum_replicate_zero] using h0
 
 /-- The part not yet flushed is at most the threshold times the number of
 threads.
@@ -159,6 +161,12 @@ Why it matters: a snapshot reads only the global counter, and this bounds how
 far behind the truth it can be. -/
 theorem settle_bound (T n : Nat) (evs : List Event) :
     ((Settle.init T n).run evs).locals.sum ≤ T * n := by
-  sorry
+  obtain ⟨hb, hl, ht⟩ := Settle.run_bounded (Settle.init T n) evs (by
+    intro x hx
+    simp [Settle.init, List.mem_replicate] at hx
+    omega)
+  have h0 := sum_le_mul _ _ hb
+  rw [hl, ht] at h0
+  simpa [Settle.init] using h0
 
 end Savu
