@@ -1,0 +1,73 @@
+{
+  "theorem": "revocation order: lowest priority first, ties by lower id, never Protected, never more than asked",
+  "scenarios": [
+    {
+      "name": "lowest priority is cut first, and the last one cut only partly",
+      "start": { "capacity": 1000, "debt": 0, "overrun": 0, "buffers": [],
+        "consumers": [ { "id": 1, "kind": "Elastic", "reservation": 100, "priority": 7, "floor": 0 },
+                       { "id": 2, "kind": "Elastic", "reservation": 100, "priority": 3, "floor": 0 },
+                       { "id": 3, "kind": "Elastic", "reservation": 100, "priority": 5, "floor": 0 } ] },
+      "ops": [ { "op": "reclaim", "bytes": 150 } ],
+      "expect": { "results": ["ok"],
+        "end": { "capacity": 1000, "debt": 0, "overrun": 0, "buffers": [],
+          "consumers": [ { "id": 1, "kind": "Elastic", "reservation": 100, "priority": 7, "floor": 0 },
+                         { "id": 2, "kind": "Elastic", "reservation": 0, "priority": 3, "floor": 0 },
+                         { "id": 3, "kind": "Elastic", "reservation": 50, "priority": 5, "floor": 0 } ] } }
+    },
+    {
+      "name": "equal priority: the lower id is cut first, whatever the list order",
+      "start": { "capacity": 1000, "debt": 0, "overrun": 0, "buffers": [],
+        "consumers": [ { "id": 2, "kind": "Elastic", "reservation": 100, "priority": 4, "floor": 0 },
+                       { "id": 1, "kind": "Elastic", "reservation": 100, "priority": 4, "floor": 0 } ] },
+      "ops": [ { "op": "reclaim", "bytes": 120 } ],
+      "expect": { "results": ["ok"],
+        "end": { "capacity": 1000, "debt": 0, "overrun": 0, "buffers": [],
+          "consumers": [ { "id": 2, "kind": "Elastic", "reservation": 80, "priority": 4, "floor": 0 },
+                         { "id": 1, "kind": "Elastic", "reservation": 0, "priority": 4, "floor": 0 } ] } }
+    },
+    {
+      "name": "priority decides before id",
+      "start": { "capacity": 1000, "debt": 0, "overrun": 0, "buffers": [],
+        "consumers": [ { "id": 1, "kind": "Elastic", "reservation": 100, "priority": 9, "floor": 0 },
+                       { "id": 9, "kind": "Elastic", "reservation": 100, "priority": 1, "floor": 0 } ] },
+      "ops": [ { "op": "reclaim", "bytes": 100 } ],
+      "expect": { "results": ["ok"],
+        "end": { "capacity": 1000, "debt": 0, "overrun": 0, "buffers": [],
+          "consumers": [ { "id": 1, "kind": "Elastic", "reservation": 100, "priority": 9, "floor": 0 },
+                         { "id": 9, "kind": "Elastic", "reservation": 0, "priority": 1, "floor": 0 } ] } }
+    },
+    {
+      "name": "reclaiming more than all Elastic memory frees only Elastic memory",
+      "start": { "capacity": 1000, "debt": 0, "overrun": 0, "buffers": [],
+        "consumers": [ { "id": 1, "kind": "Elastic", "reservation": 100, "priority": 1, "floor": 0 },
+                       { "id": 2, "kind": "Protected", "reservation": 200, "priority": 0, "floor": 200 } ] },
+      "ops": [ { "op": "reclaim", "bytes": 500 } ],
+      "expect": { "results": ["ok"],
+        "end": { "capacity": 1000, "debt": 0, "overrun": 0, "buffers": [],
+          "consumers": [ { "id": 1, "kind": "Elastic", "reservation": 0, "priority": 1, "floor": 0 },
+                         { "id": 2, "kind": "Protected", "reservation": 200, "priority": 0, "floor": 200 } ] } }
+    },
+    {
+      "name": "reclaiming nothing changes nothing",
+      "start": { "capacity": 1000, "debt": 0, "overrun": 0, "buffers": [],
+        "consumers": [ { "id": 1, "kind": "Elastic", "reservation": 100, "priority": 1, "floor": 0 } ] },
+      "ops": [ { "op": "reclaim", "bytes": 0 } ],
+      "expect": { "results": ["ok"],
+        "end": { "capacity": 1000, "debt": 0, "overrun": 0, "buffers": [],
+          "consumers": [ { "id": 1, "kind": "Elastic", "reservation": 100, "priority": 1, "floor": 0 } ] } }
+    },
+    {
+      "name": "debt growth cuts in the same order",
+      "start": { "capacity": 300, "debt": 0, "overrun": 0, "buffers": [],
+        "consumers": [ { "id": 1, "kind": "Elastic", "reservation": 100, "priority": 2, "floor": 0 },
+                       { "id": 2, "kind": "Elastic", "reservation": 100, "priority": 1, "floor": 0 },
+                       { "id": 3, "kind": "Elastic", "reservation": 100, "priority": 3, "floor": 0 } ] },
+      "ops": [ { "op": "grow_debt", "bytes": 150 } ],
+      "expect": { "results": ["ok"],
+        "end": { "capacity": 300, "debt": 150, "overrun": 0, "buffers": [],
+          "consumers": [ { "id": 1, "kind": "Elastic", "reservation": 50, "priority": 2, "floor": 0 },
+                         { "id": 2, "kind": "Elastic", "reservation": 0, "priority": 1, "floor": 0 },
+                         { "id": 3, "kind": "Elastic", "reservation": 100, "priority": 3, "floor": 0 } ] } }
+    }
+  ]
+}

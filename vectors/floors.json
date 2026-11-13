@@ -1,0 +1,84 @@
+{
+  "theorem": "floor_available: if floors + shared + debt fit, a Protected reserve within its floor is granted",
+  "scenarios": [
+    {
+      "name": "a Protected reserve within its floor cuts Elastic memory to fit",
+      "start": { "capacity": 100, "debt": 0, "overrun": 0, "buffers": [],
+        "consumers": [ { "id": 1, "kind": "Protected", "reservation": 0, "priority": 0, "floor": 60 },
+                       { "id": 2, "kind": "Elastic", "reservation": 90, "priority": 1, "floor": 0 } ] },
+      "ops": [ { "op": "reserve", "consumer": 1, "bytes": 60 } ],
+      "expect": { "results": ["ok"],
+        "end": { "capacity": 100, "debt": 0, "overrun": 0, "buffers": [],
+          "consumers": [ { "id": 1, "kind": "Protected", "reservation": 60, "priority": 0, "floor": 60 },
+                         { "id": 2, "kind": "Elastic", "reservation": 40, "priority": 1, "floor": 0 } ] } }
+    },
+    {
+      "name": "a Protected reserve above its floor is refused",
+      "start": { "capacity": 1000, "debt": 0, "overrun": 0, "buffers": [],
+        "consumers": [ { "id": 1, "kind": "Protected", "reservation": 50, "priority": 0, "floor": 50 } ] },
+      "ops": [ { "op": "reserve", "consumer": 1, "bytes": 1 } ],
+      "expect": { "results": ["above_floor"],
+        "end": { "capacity": 1000, "debt": 0, "overrun": 0, "buffers": [],
+          "consumers": [ { "id": 1, "kind": "Protected", "reservation": 50, "priority": 0, "floor": 50 } ] } }
+    },
+    {
+      "name": "floors fit: the floor is granted though Elastic memory and debt fill the rest",
+      "start": { "capacity": 100, "debt": 40, "overrun": 0, "buffers": [],
+        "consumers": [ { "id": 1, "kind": "Protected", "reservation": 0, "priority": 0, "floor": 50 },
+                       { "id": 2, "kind": "Elastic", "reservation": 60, "priority": 0, "floor": 0 } ] },
+      "ops": [ { "op": "reserve", "consumer": 1, "bytes": 50 } ],
+      "expect": { "results": ["ok"],
+        "end": { "capacity": 100, "debt": 40, "overrun": 0, "buffers": [],
+          "consumers": [ { "id": 1, "kind": "Protected", "reservation": 50, "priority": 0, "floor": 50 },
+                         { "id": 2, "kind": "Elastic", "reservation": 10, "priority": 0, "floor": 0 } ] } }
+    },
+    {
+      "name": "floors do not fit: debt took the room, so a reserve within the floor is refused",
+      "start": { "capacity": 100, "debt": 40, "overrun": 0, "buffers": [],
+        "consumers": [ { "id": 1, "kind": "Protected", "reservation": 0, "priority": 0, "floor": 50 },
+                       { "id": 2, "kind": "Protected", "reservation": 60, "priority": 1, "floor": 60 } ] },
+      "ops": [ { "op": "reserve", "consumer": 1, "bytes": 50 } ],
+      "expect": { "results": ["over_capacity"],
+        "end": { "capacity": 100, "debt": 40, "overrun": 0, "buffers": [],
+          "consumers": [ { "id": 1, "kind": "Protected", "reservation": 0, "priority": 0, "floor": 50 },
+                         { "id": 2, "kind": "Protected", "reservation": 60, "priority": 1, "floor": 60 } ] } }
+    },
+    {
+      "name": "an Elastic reserve never cuts anyone",
+      "start": { "capacity": 100, "debt": 0, "overrun": 0, "buffers": [],
+        "consumers": [ { "id": 1, "kind": "Elastic", "reservation": 90, "priority": 1, "floor": 0 },
+                       { "id": 2, "kind": "Elastic", "reservation": 0, "priority": 9, "floor": 0 } ] },
+      "ops": [ { "op": "reserve", "consumer": 2, "bytes": 20 } ],
+      "expect": { "results": ["over_capacity"],
+        "end": { "capacity": 100, "debt": 0, "overrun": 0, "buffers": [],
+          "consumers": [ { "id": 1, "kind": "Elastic", "reservation": 90, "priority": 1, "floor": 0 },
+                         { "id": 2, "kind": "Elastic", "reservation": 0, "priority": 9, "floor": 0 } ] } }
+    },
+    {
+      "name": "a refused Protected reserve does not keep the cuts it tried",
+      "start": { "capacity": 100, "debt": 0, "overrun": 0, "buffers": [],
+        "consumers": [ { "id": 1, "kind": "Protected", "reservation": 0, "priority": 0, "floor": 60 },
+                       { "id": 2, "kind": "Elastic", "reservation": 30, "priority": 1, "floor": 0 },
+                       { "id": 3, "kind": "Protected", "reservation": 70, "priority": 2, "floor": 70 } ] },
+      "ops": [ { "op": "reserve", "consumer": 1, "bytes": 60 } ],
+      "expect": { "results": ["over_capacity"],
+        "end": { "capacity": 100, "debt": 0, "overrun": 0, "buffers": [],
+          "consumers": [ { "id": 1, "kind": "Protected", "reservation": 0, "priority": 0, "floor": 60 },
+                         { "id": 2, "kind": "Elastic", "reservation": 30, "priority": 1, "floor": 0 },
+                         { "id": 3, "kind": "Protected", "reservation": 70, "priority": 2, "floor": 70 } ] } }
+    },
+    {
+      "name": "a floor reached in two steps, then one byte more is refused",
+      "start": { "capacity": 100, "debt": 0, "overrun": 0, "buffers": [],
+        "consumers": [ { "id": 1, "kind": "Protected", "reservation": 0, "priority": 0, "floor": 60 },
+                       { "id": 2, "kind": "Elastic", "reservation": 80, "priority": 1, "floor": 0 } ] },
+      "ops": [ { "op": "reserve", "consumer": 1, "bytes": 30 },
+               { "op": "reserve", "consumer": 1, "bytes": 30 },
+               { "op": "reserve", "consumer": 1, "bytes": 1 } ],
+      "expect": { "results": ["ok", "ok", "above_floor"],
+        "end": { "capacity": 100, "debt": 0, "overrun": 0, "buffers": [],
+          "consumers": [ { "id": 1, "kind": "Protected", "reservation": 60, "priority": 0, "floor": 60 },
+                         { "id": 2, "kind": "Elastic", "reservation": 40, "priority": 1, "floor": 0 } ] } }
+    }
+  ]
+}

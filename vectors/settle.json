@@ -1,0 +1,54 @@
+{
+  "theorem": "settlement: global + every thread's counter = the true total; unflushed ≤ threshold × threads",
+  "scenarios": [
+    {
+      "name": "a thread flushes when it reaches the threshold; another keeps what it holds",
+      "threshold": 10, "threads": 2,
+      "events": [ { "event": "add", "thread": 0, "bytes": 6 },
+                  { "event": "add", "thread": 1, "bytes": 3 },
+                  { "event": "add", "thread": 0, "bytes": 4 } ],
+      "expect": { "global": 10, "locals": [0, 3] }
+    },
+    {
+      "name": "threshold 0 flushes every add",
+      "threshold": 0, "threads": 1,
+      "events": [ { "event": "add", "thread": 0, "bytes": 5 },
+                  { "event": "add", "thread": 0, "bytes": 0 } ],
+      "expect": { "global": 5, "locals": [0] }
+    },
+    {
+      "name": "a thread that exits flushes what it holds",
+      "threshold": 100, "threads": 2,
+      "events": [ { "event": "add", "thread": 0, "bytes": 30 },
+                  { "event": "add", "thread": 1, "bytes": 20 },
+                  { "event": "exit", "thread": 0 } ],
+      "expect": { "global": 30, "locals": [0, 20] }
+    },
+    {
+      "name": "an event for an unknown thread changes nothing",
+      "threshold": 10, "threads": 1,
+      "events": [ { "event": "add", "thread": 5, "bytes": 99 },
+                  { "event": "exit", "thread": 3 } ],
+      "expect": { "global": 0, "locals": [0] }
+    },
+    {
+      "name": "one byte under the threshold stays with the thread",
+      "threshold": 10, "threads": 1,
+      "events": [ { "event": "add", "thread": 0, "bytes": 9 } ],
+      "expect": { "global": 0, "locals": [9] }
+    },
+    {
+      "name": "the byte that reaches the threshold flushes everything held",
+      "threshold": 10, "threads": 1,
+      "events": [ { "event": "add", "thread": 0, "bytes": 9 },
+                  { "event": "add", "thread": 0, "bytes": 1 } ],
+      "expect": { "global": 10, "locals": [0] }
+    },
+    {
+      "name": "one large add flushes at once",
+      "threshold": 10, "threads": 3,
+      "events": [ { "event": "add", "thread": 2, "bytes": 1000 } ],
+      "expect": { "global": 1000, "locals": [0, 0, 0] }
+    }
+  ]
+}

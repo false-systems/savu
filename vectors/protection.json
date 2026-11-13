@@ -1,0 +1,61 @@
+{
+  "theorem": "protection: only a Protected consumer's own release lowers its reservation",
+  "scenarios": [
+    {
+      "name": "debt larger than all Elastic memory: Protected keeps its reservation, the rest is overrun",
+      "start": { "capacity": 1000, "debt": 0, "overrun": 0, "buffers": [],
+        "consumers": [ { "id": 1, "kind": "Protected", "reservation": 400, "priority": 0, "floor": 400 },
+                       { "id": 2, "kind": "Elastic", "reservation": 500, "priority": 5, "floor": 0 } ] },
+      "ops": [ { "op": "grow_debt", "bytes": 900 } ],
+      "expect": { "results": ["ok"],
+        "end": { "capacity": 1000, "debt": 600, "overrun": 300, "buffers": [],
+          "consumers": [ { "id": 1, "kind": "Protected", "reservation": 400, "priority": 0, "floor": 400 },
+                         { "id": 2, "kind": "Elastic", "reservation": 0, "priority": 5, "floor": 0 } ] } }
+    },
+    {
+      "name": "a Protected consumer with the lowest priority is never cut",
+      "start": { "capacity": 100, "debt": 0, "overrun": 0, "buffers": [],
+        "consumers": [ { "id": 1, "kind": "Protected", "reservation": 50, "priority": 0, "floor": 50 },
+                       { "id": 2, "kind": "Elastic", "reservation": 50, "priority": 9, "floor": 0 } ] },
+      "ops": [ { "op": "reclaim", "bytes": 80 } ],
+      "expect": { "results": ["ok"],
+        "end": { "capacity": 100, "debt": 0, "overrun": 0, "buffers": [],
+          "consumers": [ { "id": 1, "kind": "Protected", "reservation": 50, "priority": 0, "floor": 50 },
+                         { "id": 2, "kind": "Elastic", "reservation": 0, "priority": 9, "floor": 0 } ] } }
+    },
+    {
+      "name": "another Protected consumer's reserve cannot take a Protected reservation",
+      "start": { "capacity": 100, "debt": 0, "overrun": 0, "buffers": [],
+        "consumers": [ { "id": 1, "kind": "Protected", "reservation": 60, "priority": 0, "floor": 60 },
+                       { "id": 2, "kind": "Protected", "reservation": 0, "priority": 1, "floor": 50 } ] },
+      "ops": [ { "op": "reserve", "consumer": 2, "bytes": 50 } ],
+      "expect": { "results": ["over_capacity"],
+        "end": { "capacity": 100, "debt": 0, "overrun": 0, "buffers": [],
+          "consumers": [ { "id": 1, "kind": "Protected", "reservation": 60, "priority": 0, "floor": 60 },
+                         { "id": 2, "kind": "Protected", "reservation": 0, "priority": 1, "floor": 50 } ] } }
+    },
+    {
+      "name": "its own release lowers it, but not below zero",
+      "start": { "capacity": 100, "debt": 0, "overrun": 0, "buffers": [],
+        "consumers": [ { "id": 1, "kind": "Protected", "reservation": 60, "priority": 0, "floor": 60 } ] },
+      "ops": [ { "op": "release", "consumer": 1, "bytes": 10 },
+               { "op": "release", "consumer": 1, "bytes": 60 } ],
+      "expect": { "results": ["ok", "release_exceeds_reservation"],
+        "end": { "capacity": 100, "debt": 0, "overrun": 0, "buffers": [],
+          "consumers": [ { "id": 1, "kind": "Protected", "reservation": 50, "priority": 0, "floor": 60 } ] } }
+    },
+    {
+      "name": "debt growing and shrinking never touches a Protected reservation",
+      "start": { "capacity": 100, "debt": 0, "overrun": 0, "buffers": [],
+        "consumers": [ { "id": 1, "kind": "Protected", "reservation": 70, "priority": 0, "floor": 70 },
+                       { "id": 2, "kind": "Elastic", "reservation": 30, "priority": 1, "floor": 0 } ] },
+      "ops": [ { "op": "grow_debt", "bytes": 50 },
+               { "op": "shrink_debt", "bytes": 40 },
+               { "op": "grow_debt", "bytes": 100 } ],
+      "expect": { "results": ["ok", "ok", "ok"],
+        "end": { "capacity": 100, "debt": 30, "overrun": 80, "buffers": [],
+          "consumers": [ { "id": 1, "kind": "Protected", "reservation": 70, "priority": 0, "floor": 70 },
+                         { "id": 2, "kind": "Elastic", "reservation": 0, "priority": 1, "floor": 0 } ] } }
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "theorem": "overrun_means_exhausted and charge_kept: the alarm rings only when nothing is left to cut, and no charge is dropped",
+  "scenarios": [
+    {
+      "name": "overrun rings only after all Elastic memory is cut",
+      "start": { "capacity": 100, "debt": 0, "overrun": 0, "buffers": [],
+        "consumers": [ { "id": 1, "kind": "Elastic", "reservation": 30, "priority": 1, "floor": 0 },
+                       { "id": 2, "kind": "Elastic", "reservation": 30, "priority": 2, "floor": 0 },
+                       { "id": 3, "kind": "Protected", "reservation": 40, "priority": 0, "floor": 40 } ] },
+      "ops": [ { "op": "grow_debt", "bytes": 70 } ],
+      "expect": { "results": ["ok"],
+        "end": { "capacity": 100, "debt": 60, "overrun": 10, "buffers": [],
+          "consumers": [ { "id": 1, "kind": "Elastic", "reservation": 0, "priority": 1, "floor": 0 },
+                         { "id": 2, "kind": "Elastic", "reservation": 0, "priority": 2, "floor": 0 },
+                         { "id": 3, "kind": "Protected", "reservation": 40, "priority": 0, "floor": 40 } ] } }
+    },
+    {
+      "name": "shrinking debt takes from overrun first",
+      "start": { "capacity": 100, "debt": 60, "overrun": 10, "buffers": [],
+        "consumers": [ { "id": 1, "kind": "Protected", "reservation": 40, "priority": 0, "floor": 40 } ] },
+      "ops": [ { "op": "shrink_debt", "bytes": 15 } ],
+      "expect": { "results": ["ok"],
+        "end": { "capacity": 100, "debt": 55, "overrun": 0, "buffers": [],
+          "consumers": [ { "id": 1, "kind": "Protected", "reservation": 40, "priority": 0, "floor": 40 } ] } }
+    },
+    {
+      "name": "shrinking more than the whole unclaimed charge is refused",
+      "start": { "capacity": 100, "debt": 60, "overrun": 10, "buffers": [],
+        "consumers": [ { "id": 1, "kind": "Protected", "reservation": 40, "priority": 0, "floor": 40 } ] },
+      "ops": [ { "op": "shrink_debt", "bytes": 71 },
+               { "op": "shrink_debt", "bytes": 70 } ],
+      "expect": { "results": ["shrink_exceeds_debt", "ok"],
+        "end": { "capacity": 100, "debt": 0, "overrun": 0, "buffers": [],
+          "consumers": [ { "id": 1, "kind": "Protected", "reservation": 40, "priority": 0, "floor": 40 } ] } }
+    },
+    {
+      "name": "no Elastic reserve fits while overrun rings, except an empty one",
+      "start": { "capacity": 100, "debt": 0, "overrun": 5, "buffers": [],
+        "consumers": [ { "id": 1, "kind": "Protected", "reservation": 100, "priority": 0, "floor": 100 },
+                       { "id": 2, "kind": "Elastic", "reservation": 0, "priority": 1, "floor": 0 } ] },
+      "ops": [ { "op": "reserve", "consumer": 2, "bytes": 1 },
+               { "op": "reserve", "consumer": 2, "bytes": 0 },
+               { "op": "reclaim", "bytes": 50 } ],
+      "expect": { "results": ["over_capacity", "ok", "ok"],
+        "end": { "capacity": 100, "debt": 0, "overrun": 5, "buffers": [],
+          "consumers": [ { "id": 1, "kind": "Protected", "reservation": 100, "priority": 0, "floor": 100 },
+                         { "id": 2, "kind": "Elastic", "reservation": 0, "priority": 1, "floor": 0 } ] } }
+    },
+    {
+      "name": "released memory goes to overrun before anyone else",
+      "start": { "capacity": 100, "debt": 0, "overrun": 5, "buffers": [],
+        "consumers": [ { "id": 1, "kind": "Protected", "reservation": 100, "priority": 0, "floor": 100 },
+                       { "id": 2, "kind": "Elastic", "reservation": 0, "priority": 1, "floor": 0 } ] },
+      "ops": [ { "op": "release", "consumer": 1, "bytes": 3 },
+               { "op": "reserve", "consumer": 2, "bytes": 1 } ],
+      "expect": { "results": ["ok", "over_capacity"],
+        "end": { "capacity": 100, "debt": 3, "overrun": 2, "buffers": [],
+          "consumers": [ { "id": 1, "kind": "Protected", "reservation": 97, "priority": 0, "floor": 100 },
+                         { "id": 2, "kind": "Elastic", "reservation": 0, "priority": 1, "floor": 0 } ] } }
+    }
+  ]
+}
