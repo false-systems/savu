@@ -1,0 +1,149 @@
+{
+  "schema": "sykli-contract.v1",
+  "tasks": [
+    {
+      "name": "fmt",
+      "run": "cargo fmt --check",
+      "inputs": [
+        "Cargo.lock",
+        "Cargo.toml",
+        "crates/savu/Cargo.toml",
+        "crates/savu/examples/watch.rs",
+        "crates/savu/src/allocator.rs",
+        "crates/savu/src/cgroup.rs",
+        "crates/savu/src/ledger.rs",
+        "crates/savu/src/lib.rs",
+        "crates/savu/src/settle.rs",
+        "crates/savu/src/snapshot.rs",
+        "crates/savu/tests/allocator.rs",
+        "crates/savu/tests/common/mod.rs",
+        "crates/savu/tests/random_ops.rs",
+        "crates/savu/tests/vectors.rs",
+        "rust-toolchain.toml"
+      ]
+    },
+    {
+      "name": "clippy",
+      "run": "cargo clippy --workspace --all-targets --all-features -- -D warnings",
+      "after": [
+        "fmt"
+      ],
+      "inputs": [
+        "Cargo.lock",
+        "Cargo.toml",
+        "crates/savu/Cargo.toml",
+        "crates/savu/examples/watch.rs",
+        "crates/savu/src/allocator.rs",
+        "crates/savu/src/cgroup.rs",
+        "crates/savu/src/ledger.rs",
+        "crates/savu/src/lib.rs",
+        "crates/savu/src/settle.rs",
+        "crates/savu/src/snapshot.rs",
+        "crates/savu/tests/allocator.rs",
+        "crates/savu/tests/common/mod.rs",
+        "crates/savu/tests/random_ops.rs",
+        "crates/savu/tests/vectors.rs",
+        "rust-toolchain.toml"
+      ],
+      "env": {
+        "CARGO_BUILD_BUILD_DIR": "${worktree_cache}/cargo-build",
+        "CARGO_TARGET_DIR": "${worktree_cache}/cargo-target"
+      }
+    },
+    {
+      "name": "test",
+      "run": "cargo test --workspace --all-features",
+      "after": [
+        "fmt"
+      ],
+      "inputs": [
+        "Cargo.lock",
+        "Cargo.toml",
+        "crates/savu/Cargo.toml",
+        "crates/savu/examples/watch.rs",
+        "crates/savu/src/allocator.rs",
+        "crates/savu/src/cgroup.rs",
+        "crates/savu/src/ledger.rs",
+        "crates/savu/src/lib.rs",
+        "crates/savu/src/settle.rs",
+        "crates/savu/src/snapshot.rs",
+        "crates/savu/tests/allocator.rs",
+        "crates/savu/tests/common/mod.rs",
+        "crates/savu/tests/random_ops.rs",
+        "crates/savu/tests/vectors.rs",
+        "rust-toolchain.toml",
+        "vectors/alarm.json",
+        "vectors/conservation.json",
+        "vectors/floors.json",
+        "vectors/protection.json",
+        "vectors/revocation.json",
+        "vectors/settle.json",
+        "vectors/shared.json"
+      ],
+      "env": {
+        "CARGO_BUILD_BUILD_DIR": "${worktree_cache}/cargo-build",
+        "CARGO_TARGET_DIR": "${worktree_cache}/cargo-target"
+      }
+    },
+    {
+      "name": "lean",
+      "run": "cd spec && lake build",
+      "inputs": [
+        "spec/Main.lean",
+        "spec/Savu.lean",
+        "spec/Savu/AccountFacts.lean",
+        "spec/Savu/Axioms.lean",
+        "spec/Savu/BlockFacts.lean",
+        "spec/Savu/Examples.lean",
+        "spec/Savu/Keyed.lean",
+        "spec/Savu/Ledger.lean",
+        "spec/Savu/Lists.lean",
+        "spec/Savu/ReclaimFacts.lean",
+        "spec/Savu/RunFacts.lean",
+        "spec/Savu/Settle.lean",
+        "spec/Savu/SettleFacts.lean",
+        "spec/Savu/StepFacts.lean",
+        "spec/Savu/Theorems.lean",
+        "spec/Savu/Vectors.lean",
+        "spec/lake-manifest.json",
+        "spec/lakefile.toml",
+        "spec/lean-toolchain"
+      ]
+    },
+    {
+      "name": "lean-vectors",
+      "run": "cd spec && lake exe savu-vectors ../vectors",
+      "after": [
+        "lean"
+      ],
+      "inputs": [
+        "spec/Main.lean",
+        "spec/Savu.lean",
+        "spec/Savu/AccountFacts.lean",
+        "spec/Savu/Axioms.lean",
+        "spec/Savu/BlockFacts.lean",
+        "spec/Savu/Examples.lean",
+        "spec/Savu/Keyed.lean",
+        "spec/Savu/Ledger.lean",
+        "spec/Savu/Lists.lean",
+        "spec/Savu/ReclaimFacts.lean",
+        "spec/Savu/RunFacts.lean",
+        "spec/Savu/Settle.lean",
+        "spec/Savu/SettleFacts.lean",
+        "spec/Savu/StepFacts.lean",
+        "spec/Savu/Theorems.lean",
+        "spec/Savu/Vectors.lean",
+        "spec/lake-manifest.json",
+        "spec/lakefile.toml",
+        "spec/lean-toolchain",
+        "vectors/alarm.json",
+        "vectors/conservation.json",
+        "vectors/floors.json",
+        "vectors/protection.json",
+        "vectors/revocation.json",
+        "vectors/settle.json",
+        "vectors/shared.json"
+      ]
+    }
+  ]
+}
