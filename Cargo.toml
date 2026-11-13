@@ -1,3 +1,11 @@
 [workspace]
 resolver = "3"
 members = ["crates/savu"]
+
+# No debug info in dev and test builds, as in Ahti: linking DataFusion with it
+# needs more memory than a 6 GiB VM or a 4 GiB CI runner has.
+[profile.dev]
+debug = 0
+
+[profile.test]
+debug = 0
