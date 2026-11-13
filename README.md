@@ -107,7 +107,9 @@ Tested in Rust, not proved:
   threads settle: one test places a reading at every point among a few threads'
   steps, another reads while a thread allocates and frees 1 MiB in a loop.
 - **The cgroup reader and the debt.** Unit tests on sample text, and on Linux a
-  test that reads the process's real cgroup.
+  test that reads the process's real cgroup. The sample mount tables cover the
+  whole hierarchy at `/sys/fs/cgroup`, a subtree mounted over it, cgroup v2
+  mounted elsewhere, and cgroups outside every mount.
 
 ## Use
 
@@ -141,7 +143,7 @@ if let Some(debt) = snap.debt() {
 on Linux:
 
 ```text
-pool 24.0 MiB of 256.0 MiB | allocator 36.0 MiB ±64.0 KiB | kernel 36.5 MiB, file 0 B, shmem 0 B, stalled 0.00% some, 0.00% full (10 s) | debt 519.3 KiB
+pool 24.0 MiB of 256.0 MiB | allocator 36.0 MiB ±64.0 KiB | kernel 36.7 MiB, file 0 B, shmem 0 B, stalled 0.00% some, 0.00% full (10 s) | debt 685.0 KiB
 ```
 
 The allocator figure is bytes allocated minus bytes freed, loaded from one
@@ -164,6 +166,11 @@ thread still holding bytes. The ± shows that bound.
 - The kernel's view needs Linux with cgroup v2. cgroup v1 is not read.
   Pressure is read only when the kernel has pressure stall information turned
   on.
+- The cgroup is found through `/proc/self/mountinfo`, so a subtree mounted at
+  `/sys/fs/cgroup` works. A process in a cgroup namespace that kept the host's
+  cgroup2 mount gets no kernel view: from inside the namespace, the directories
+  between that mount and its own cgroup have no visible names. Mounting cgroup2
+  inside the namespace fixes it.
 
 ## Layout
 

@@ -5,7 +5,7 @@
 //! built. A value the kernel does not report stays `None`, never 0.
 
 use std::fmt;
-use std::path::PathBuf;
+use std::path::{Component, Path, PathBuf};
 
 /// The lines of `memory.stat` this crate reads. A key the kernel does not
 /// report, or reports in a form that does not parse, is `None`.
@@ -116,6 +116,76 @@ pub fn parse_proc_cgroup(text: &str) -> Option<&str> {
     text.lines().find_map(|line| line.strip_prefix("0::"))
 }
 
+/// The directory of this process's cgroup, from its path in
+/// `/proc/self/cgroup` (`membership`) and the text of `/proc/self/mountinfo`.
+///
+/// A cgroup2 mount shows the hierarchy from its root down, and mountinfo gives
+/// that root in the same terms as `membership`: both are relative to the
+/// process's cgroup namespace. The cgroup is under a mount whose root is the
+/// cgroup or one of its ancestors. When several mounts qualify, the last one
+/// listed wins: a later mount on the same point hides an earlier one.
+///
+/// `None` when no mount qualifies. A path with `..` lies outside the cgroup
+/// namespace, and the names it passes through cannot be seen from inside, so
+/// it is never guessed at.
+pub fn cgroup_dir(membership: &str, mountinfo: &str) -> Option<PathBuf> {
+    let membership = Path::new(membership);
+    if membership.components().any(|c| c == Component::ParentDir) {
+        return None;
+    }
+    mountinfo
+        .lines()
+        .rev()
+        .filter_map(parse_cgroup2_mount)
+        .find_map(|(root, mount_point)| {
+            // Component by component, so `/docker/ab` is not a prefix of
+            // `/docker/abc`.
+            let below = membership.strip_prefix(&root).ok()?;
+            Some(if below.as_os_str().is_empty() {
+                mount_point
+            } else {
+                mount_point.join(below)
+            })
+        })
+}
+
+/// The root and mount point of a cgroup2 line of mountinfo:
+/// `ID PARENT MAJOR:MINOR ROOT MOUNT_POINT OPTIONS [OPTIONAL...] - TYPE SOURCE OPTIONS`.
+fn parse_cgroup2_mount(line: &str) -> Option<(PathBuf, PathBuf)> {
+    let fields: Vec<&str> = line.split(' ').collect();
+    let separator = 6 + fields.get(6..)?.iter().position(|f| *f == "-")?;
+    if *fields.get(separator + 1)? != "cgroup2" {
+        return None;
+    }
+    Some((unescape(fields.get(3)?), unescape(fields.get(4)?)))
+}
+
+/// Undo the kernel's escaping of mountinfo paths: a space, tab, newline or
+/// backslash is written as a backslash and three octal digits.
+fn unescape(field: &str) -> PathBuf {
+    let bytes = field.as_bytes();
+    let mut out = Vec::with_capacity(bytes.len());
+    let mut i = 0;
+    while i < bytes.len() {
+        let code = (bytes[i] == b'\\')
+            .then(|| bytes.get(i + 1..i + 4))
+            .flatten()
+            .filter(|digits| digits.iter().all(|d| (b'0'..=b'7').contains(d)))
+            .and_then(|digits| u8::from_str_radix(std::str::from_utf8(digits).ok()?, 8).ok());
+        match code {
+            Some(byte) => {
+                out.push(byte);
+                i += 4;
+            }
+            None => {
+                out.push(bytes[i]);
+                i += 1;
+            }
+        }
+    }
+    PathBuf::from(String::from_utf8_lossy(&out).into_owned())
+}
+
 /// What the kernel charges to this process's cgroup.
 #[derive(Clone, Debug, PartialEq)]
 pub struct KernelView {
@@ -135,6 +205,11 @@ pub enum KernelUnavailable {
     NotBuilt,
     /// This process is not in a cgroup v2 hierarchy.
     NoCgroupV2,
+    /// This process's cgroup, as `/proc/self/cgroup` names it, is not under
+    /// any cgroup2 mount it can see. See [`cgroup_dir`].
+    NotVisible {
+        membership: String,
+    },
     Read {
         path: PathBuf,
         error: String,
@@ -152,6 +227,10 @@ impl fmt::Display for KernelUnavailable {
                 f.write_str("not built for Linux with the \"linux\" feature")
             }
             KernelUnavailable::NoCgroupV2 => f.write_str("not in a cgroup v2 hierarchy"),
+            KernelUnavailable::NotVisible { membership } => write!(
+                f,
+                "cgroup {membership} is not under any cgroup2 mount this process can see"
+            ),
             KernelUnavailable::Read { path, error } => {
                 write!(f, "cannot read {}: {error}", path.display())
             }
@@ -180,10 +259,11 @@ pub fn read() -> Result<KernelView, KernelUnavailable> {
 mod linux {
     use std::fs;
     use std::io::ErrorKind;
-    use std::path::{Path, PathBuf};
+    use std::path::Path;
 
     use super::{
-        KernelUnavailable, KernelView, parse_memory_stat, parse_pressure, parse_proc_cgroup,
+        KernelUnavailable, KernelView, cgroup_dir, parse_memory_stat, parse_pressure,
+        parse_proc_cgroup,
     };
 
     fn read_file(path: &Path) -> Result<String, KernelUnavailable> {
@@ -195,8 +275,18 @@ mod linux {
 
     pub(super) fn read() -> Result<KernelView, KernelUnavailable> {
         let proc_cgroup = read_file(Path::new("/proc/self/cgroup"))?;
-        let relative = parse_proc_cgroup(&proc_cgroup).ok_or(KernelUnavailable::NoCgroupV2)?;
-        let cgroup = PathBuf::from("/sys/fs/cgroup").join(relative.trim_start_matches('/'));
+        let membership = parse_proc_cgroup(&proc_cgroup).ok_or(KernelUnavailable::NoCgroupV2)?;
+        let mountinfo_path = Path::new("/proc/self/mountinfo");
+        let mountinfo = fs::read(mountinfo_path).map_err(|e| KernelUnavailable::Read {
+            path: mountinfo_path.to_path_buf(),
+            error: e.to_string(),
+        })?;
+        // A mount point that is not UTF-8 garbles only its own line.
+        let mountinfo = String::from_utf8_lossy(&mountinfo);
+        let cgroup =
+            cgroup_dir(membership, &mountinfo).ok_or_else(|| KernelUnavailable::NotVisible {
+                membership: membership.to_string(),
+            })?;
 
         let current_path = cgroup.join("memory.current");
         let current = read_file(&current_path)?
@@ -345,6 +435,93 @@ full avg10=0.50 avg60=0.10 avg300=0.02 total=65432
         );
         assert_eq!(parse_proc_cgroup("0::/\n"), Some("/"));
         assert_eq!(parse_proc_cgroup("12:memory:/user.slice\n"), None);
+    }
+
+    // In the layout of /proc/self/mountinfo on Ubuntu 24.04 (Linux 6.8). Only
+    // the cgroup2 lines matter; the others are there to be skipped.
+    const PROC: &str = "24 1 252:1 / / rw,relatime shared:1 - ext4 /dev/vda1 rw\n";
+    const HOST: &str = "35 29 0:30 / /sys/fs/cgroup rw,nosuid,nodev,noexec,relatime \
+                        shared:8 - cgroup2 cgroup2 rw,nsdelegate,memory_recursiveprot\n";
+    const SESSION: &str = "/user.slice/user-501.slice/session-5.scope";
+
+    fn dir(membership: &str, mountinfo: &str) -> Option<String> {
+        cgroup_dir(membership, mountinfo).map(|d| d.display().to_string())
+    }
+
+    #[test]
+    fn the_whole_hierarchy_mounted_at_sys_fs_cgroup() {
+        let mountinfo = format!("{PROC}{HOST}");
+        assert_eq!(
+            dir(SESSION, &mountinfo).as_deref(),
+            Some("/sys/fs/cgroup/user.slice/user-501.slice/session-5.scope")
+        );
+    }
+
+    #[test]
+    fn a_subtree_mounted_over_sys_fs_cgroup() {
+        // The process's own cgroup bind-mounted over the whole hierarchy, as in
+        // a container without a cgroup namespace. The later mount hides the
+        // earlier one.
+        let subtree = format!(
+            "612 35 0:30 {SESSION} /sys/fs/cgroup rw,nosuid,nodev,noexec,relatime \
+             - cgroup2 cgroup2 rw,nsdelegate,memory_recursiveprot\n"
+        );
+        let mountinfo = format!("{PROC}{HOST}{subtree}");
+        assert_eq!(dir(SESSION, &mountinfo).as_deref(), Some("/sys/fs/cgroup"));
+        let below = format!("{SESSION}/worker");
+        assert_eq!(
+            dir(&below, &mountinfo).as_deref(),
+            Some("/sys/fs/cgroup/worker")
+        );
+    }
+
+    #[test]
+    fn cgroup2_mounted_elsewhere() {
+        // Hybrid systems mount cgroup v2 at /sys/fs/cgroup/unified.
+        let mountinfo = format!(
+            "{PROC}30 24 0:26 / /sys/fs/cgroup/unified rw,nosuid shared:5 master:2 \
+             - cgroup2 cgroup2 rw,nsdelegate\n\
+             31 24 0:27 / /sys/fs/cgroup/memory rw,nosuid shared:6 - cgroup cgroup rw,memory\n"
+        );
+        assert_eq!(
+            dir(SESSION, &mountinfo).as_deref(),
+            Some("/sys/fs/cgroup/unified/user.slice/user-501.slice/session-5.scope")
+        );
+    }
+
+    #[test]
+    fn a_cgroup_namespace_with_its_own_mount() {
+        // Inside a cgroup namespace both paths are relative to its root.
+        let mountinfo = format!("{PROC}{HOST}");
+        assert_eq!(dir("/", &mountinfo).as_deref(), Some("/sys/fs/cgroup"));
+    }
+
+    #[test]
+    fn a_cgroup_outside_every_visible_mount_is_not_guessed() {
+        // A cgroup namespace that kept the host's mount: the mount's root lies
+        // three levels above the namespace's, and the names of those levels
+        // are not visible from inside.
+        let inherited = "35 29 0:30 /../../.. /sys/fs/cgroup rw shared:8 - cgroup2 cgroup2 rw\n";
+        assert_eq!(dir("/", inherited), None);
+        // The process's cgroup lies outside its own namespace.
+        assert_eq!(dir("/../sibling.scope", HOST), None);
+        // A mount whose root matches only part of a name.
+        let partial = "40 29 0:30 /docker/ab /sys/fs/cgroup rw - cgroup2 cgroup2 rw\n";
+        assert_eq!(dir("/docker/abc", partial), None);
+        // No cgroup2 mount at all, and a cgroup2 source on another file system.
+        let v1_only = "31 24 0:27 / /sys/fs/cgroup/memory rw - cgroup cgroup rw,memory\n\
+                       32 24 0:28 / /mnt rw - tmpfs cgroup2 rw\n";
+        assert_eq!(dir(SESSION, v1_only), None);
+    }
+
+    #[test]
+    fn mount_points_are_unescaped() {
+        // The kernel writes a space in a mount point as \040.
+        let mountinfo = "35 29 0:30 / /mnt/cgroup\\040two rw - cgroup2 cgroup2 rw\n";
+        assert_eq!(
+            dir("/a.scope", mountinfo).as_deref(),
+            Some("/mnt/cgroup two/a.scope")
+        );
     }
 
     #[cfg(all(feature = "linux", target_os = "linux"))]
