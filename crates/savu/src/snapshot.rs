@@ -75,7 +75,7 @@ impl Snapshot {
         let charge = kernel.current.saturating_sub(reclaimable);
         // A briefly negative in-use figure claims nothing; the pool's
         // reservations still count.
-        let in_use = u64::try_from(allocator.in_use()).unwrap_or(0);
+        let in_use = u64::try_from(allocator.in_use).unwrap_or(0);
         let claimed = in_use.max(self.pool.reserved);
         Some(Debt {
             charge,
@@ -140,12 +140,11 @@ impl fmt::Display for Snapshot {
         }
         match self.allocator {
             Some(a) => {
-                let in_use = a.in_use();
-                let sign = if in_use < 0 { "-" } else { "" };
+                let sign = if a.in_use < 0 { "-" } else { "" };
                 write!(
                     f,
                     " | allocator {sign}{} ±{}",
-                    Bytes(in_use.unsigned_abs()),
+                    Bytes(a.in_use.unsigned_abs()),
                     Bytes(a.unsettled_bound())
                 )?;
             }
@@ -186,14 +185,7 @@ mod tests {
     use super::*;
     use crate::cgroup::MemoryStat;
 
-    fn snap(
-        allocated: u64,
-        freed: u64,
-        reserved: u64,
-        current: u64,
-        file: u64,
-        shmem: u64,
-    ) -> Snapshot {
+    fn snap(in_use: i64, reserved: u64, current: u64, file: u64, shmem: u64) -> Snapshot {
         Snapshot {
             taken_at: SystemTime::UNIX_EPOCH,
             pool: PoolView {
@@ -202,8 +194,7 @@ mod tests {
                 limit: PoolLimit::Finite(1 << 30),
             },
             allocator: Some(AllocatorView {
-                allocated,
-                freed,
+                in_use,
                 threads: 1,
                 threshold: 64 * 1024,
             }),
@@ -224,7 +215,7 @@ mod tests {
     fn debt_is_charge_minus_claim() {
         // 1000 charged, 300 of it page cache of which 100 is shmem: charge 800.
         // Allocator holds 500, pool 400: claim 500, debt 300.
-        let d = snap(700, 200, 400, 1000, 300, 100).debt().unwrap();
+        let d = snap(500, 400, 1000, 300, 100).debt().unwrap();
         assert_eq!(
             d,
             Debt {
@@ -238,14 +229,14 @@ mod tests {
 
     #[test]
     fn pool_reservations_are_not_added_to_the_allocator() {
-        let d = snap(500, 0, 450, 600, 0, 0).debt().unwrap();
+        let d = snap(500, 450, 600, 0, 0).debt().unwrap();
         assert_eq!(d.claimed, 500);
         assert_eq!(d.debt, 100);
     }
 
     #[test]
     fn a_claim_above_the_charge_is_overclaim_not_negative_debt() {
-        let d = snap(900, 0, 0, 600, 0, 0).debt().unwrap();
+        let d = snap(900, 0, 600, 0, 0).debt().unwrap();
         assert_eq!(
             d,
             Debt {
@@ -259,15 +250,15 @@ mod tests {
 
     #[test]
     fn missing_views_leave_the_debt_unknown() {
-        let mut s = snap(500, 0, 0, 600, 0, 0);
+        let mut s = snap(500, 0, 600, 0, 0);
         s.allocator = None;
         assert_eq!(s.debt(), None);
 
-        let mut s = snap(500, 0, 0, 600, 0, 0);
+        let mut s = snap(500, 0, 600, 0, 0);
         s.kernel = Err(KernelUnavailable::NotBuilt);
         assert_eq!(s.debt(), None);
 
-        let mut s = snap(500, 0, 0, 600, 0, 0);
+        let mut s = snap(500, 0, 600, 0, 0);
         if let Ok(k) = &mut s.kernel {
             k.stat.shmem = None;
         }
@@ -276,7 +267,7 @@ mod tests {
 
     #[test]
     fn one_line_for_logs() {
-        let line = snap(3 << 20, 1 << 20, 1 << 20, 5 << 20, 1 << 20, 0).to_string();
+        let line = snap(2 << 20, 1 << 20, 5 << 20, 1 << 20, 0).to_string();
         assert_eq!(
             line,
             "pool 1.0 MiB of 1.0 GiB | allocator 2.0 MiB ±64.0 KiB | kernel 5.0 MiB, file 1.0 MiB, \

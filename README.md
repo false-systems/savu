@@ -103,7 +103,9 @@ Tested in Rust, not proved:
   ledger that `Ledger::new` accepts keeps its sums within `u64`. Overrun past
   `u64::MAX` is refused with `Refusal::Overflow`, which Lean does not have.
 - **The counting allocator.** Lean proves the settlement scheme, not the code:
-  thread-locals, atomics and thread exit are tested.
+  thread-locals, atomics and thread exit are tested. So is reading while other
+  threads settle: one test places a reading at every point among a few threads'
+  steps, another reads while a thread allocates and frees 1 MiB in a loop.
 - **The cgroup reader and the debt.** Unit tests on sample text, and on Linux a
   test that reads the process's real cgroup.
 
@@ -142,9 +144,10 @@ on Linux:
 pool 24.0 MiB of 256.0 MiB | allocator 36.0 MiB ±64.0 KiB | kernel 36.5 MiB, file 0 B, shmem 0 B, stalled 0.00% some, 0.00% full (10 s) | debt 519.3 KiB
 ```
 
-The allocator figure lags by at most 64 KiB per live thread: each thread
-settles its own count into the global one past that threshold, and when it
-ends.
+The allocator figure is bytes allocated minus bytes freed, loaded from one
+counter at one moment. Each thread settles its own counts into that counter
+past 64 KiB, and when it ends, so the figure is off by less than 64 KiB per
+thread still holding bytes. The ± shows that bound.
 
 ## What Savu does not do yet
 

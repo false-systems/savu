@@ -10,12 +10,19 @@
 //! It wraps any allocator, so a host that uses jemalloc can keep it:
 //! `CountingAllocator<Jemalloc>`.
 //!
-//! Each thread counts in its own counter and adds it to a global counter once
-//! it reaches [`SETTLE_THRESHOLD`] bytes, or when the thread ends. That is the
-//! settlement scheme proved in `spec/Savu/Settle.lean`: the global counters lag
-//! the truth by at most the threshold times the number of live threads, in each
-//! direction. Lean proves the scheme, not this code: thread-locals, atomics and
-//! thread exit are tested here, not proved.
+//! Each thread counts in its own counters, one for bytes allocated and one for
+//! bytes freed. It settles a counter into one global count, allocated minus
+//! freed, once that counter reaches [`SETTLE_THRESHOLD`] bytes, and settles
+//! both when the thread ends. That is the settlement scheme proved in
+//! `spec/Savu/Settle.lean`, once per direction: the global count differs from
+//! the truth by less than the threshold for each thread that holds bytes.
+//!
+//! A reading loads the global count once, so it describes one moment. Two more
+//! counters that only grow, threads started and threads ended, bound how many
+//! threads held bytes at that moment.
+//!
+//! Lean proves the scheme, not this code: thread-locals, atomics, thread exit
+//! and reading while other threads settle are tested here, not proved.
 
 // GlobalAlloc can only be implemented with `unsafe`. This module is the one
 // place in the crate that allows it.
@@ -23,23 +30,80 @@
 
 use std::alloc::{GlobalAlloc, Layout, System};
 use std::cell::Cell;
-use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicI64, AtomicU64, Ordering};
 
 use crate::settle::add_local;
 
-/// Bytes a thread may hold before it adds them to the global counter, per
-/// direction (allocated, freed).
+/// Bytes a thread may hold before it settles them, per direction (allocated,
+/// freed).
 pub const SETTLE_THRESHOLD: u64 = 64 * 1024;
 
-static ALLOCATED: AtomicU64 = AtomicU64::new(0);
-static FREED: AtomicU64 = AtomicU64::new(0);
-/// Threads whose own counters may hold bytes not yet added to the global ones.
-static THREADS: AtomicU64 = AtomicU64::new(0);
+/// The process-wide counters.
+///
+/// Every access is `SeqCst`, so the three counters change in one order that
+/// every thread agrees on; [`Counters::read`] relies on it. A thread touches
+/// them once per [`SETTLE_THRESHOLD`] bytes at most, so the cost does not
+/// matter.
+struct Counters {
+    /// Bytes allocated minus bytes freed, as far as threads have settled them.
+    net: AtomicI64,
+    /// Threads that started counting in their own counters.
+    started: AtomicU64,
+    /// Threads that settled their own counters for the last time.
+    ended: AtomicU64,
+}
+
+impl Counters {
+    const fn new() -> Self {
+        Counters {
+            net: AtomicI64::new(0),
+            started: AtomicU64::new(0),
+            ended: AtomicU64::new(0),
+        }
+    }
+
+    /// A thread is about to hold bytes in its own counters.
+    fn start(&self) {
+        self.started.fetch_add(1, Ordering::SeqCst);
+    }
+
+    /// Add `bytes` to the net count: negative for frees. Wraps on overflow
+    /// instead of panicking.
+    fn settle(&self, bytes: i64) {
+        self.net.fetch_add(bytes, Ordering::SeqCst);
+    }
+
+    /// A thread settles what it holds for the last time.
+    fn end(&self, bytes: i64) {
+        // Settle first: until `ended` counts this thread, a reading still
+        // allows for the bytes it holds.
+        self.settle(bytes);
+        self.ended.fetch_add(1, Ordering::SeqCst);
+    }
+
+    /// The net count, and at least the number of threads that held unsettled
+    /// bytes when it was loaded. `pause` runs between the loads: it does
+    /// nothing outside tests, which use it to put other threads' steps there.
+    fn read(&self, mut pause: impl FnMut()) -> (i64, u64) {
+        // A thread holds bytes when `net` is loaded only if it started before
+        // and had not ended. `ended`, loaded earlier, is at most the threads
+        // ended by then; `started`, loaded later, at least the threads started
+        // by then. Their difference counts every such thread, perhaps more.
+        let ended = self.ended.load(Ordering::SeqCst);
+        pause();
+        let net = self.net.load(Ordering::SeqCst);
+        pause();
+        let started = self.started.load(Ordering::SeqCst);
+        (net, started.saturating_sub(ended))
+    }
+}
+
+static COUNTERS: Counters = Counters::new();
 /// Set by the first allocation a [`CountingAllocator`] serves.
 static INSTALLED: AtomicBool = AtomicBool::new(false);
 
-/// A thread's own counters. Dropping them, when the thread ends, adds what
-/// they hold to the global counters: the `exit` event of the model.
+/// A thread's own counters. Dropping them, when the thread ends, settles what
+/// they hold: the `exit` event of the model.
 struct Local {
     registered: Cell<bool>,
     allocated: Cell<u64>,
@@ -48,10 +112,11 @@ struct Local {
 
 impl Drop for Local {
     fn drop(&mut self) {
-        ALLOCATED.fetch_add(self.allocated.replace(0), Ordering::Relaxed);
-        FREED.fetch_add(self.freed.replace(0), Ordering::Relaxed);
+        // A thread holds bytes only after it registered.
         if self.registered.get() {
-            THREADS.fetch_sub(1, Ordering::Relaxed);
+            let allocated = Direction::Allocated.signed(self.allocated.replace(0));
+            let freed = Direction::Freed.signed(self.freed.replace(0));
+            COUNTERS.end(allocated.wrapping_add(freed));
         }
     }
 }
@@ -72,10 +137,12 @@ enum Direction {
 }
 
 impl Direction {
-    fn global(self) -> &'static AtomicU64 {
+    /// `bytes` as a change to the net count. It fits: no allocation comes near
+    /// `i64::MAX` bytes.
+    fn signed(self, bytes: u64) -> i64 {
         match self {
-            Direction::Allocated => &ALLOCATED,
-            Direction::Freed => &FREED,
+            Direction::Allocated => bytes as i64,
+            Direction::Freed => (bytes as i64).wrapping_neg(),
         }
     }
 }
@@ -84,32 +151,33 @@ impl Direction {
 #[inline]
 fn record(bytes: u64, direction: Direction) {
     // An allocation made while this thread is already counting, for example by
-    // the runtime registering the destructor of `LOCAL` on first use, goes
-    // straight to the global counter instead of re-entering `LOCAL`.
+    // the runtime registering the destructor of `LOCAL` on first use, is
+    // settled at once instead of re-entering `LOCAL`.
     let entered = BUSY.try_with(|busy| !busy.replace(true)).unwrap_or(false);
     if !entered {
-        direction.global().fetch_add(bytes, Ordering::Relaxed);
+        COUNTERS.settle(direction.signed(bytes));
         return;
     }
     let counted = LOCAL
         .try_with(|local| {
+            // Count the thread before it holds any bytes.
             if !local.registered.replace(true) {
-                THREADS.fetch_add(1, Ordering::Relaxed);
+                COUNTERS.start();
             }
             let cell = match direction {
                 Direction::Allocated => &local.allocated,
                 Direction::Freed => &local.freed,
             };
-            let (held, flushed) = add_local(SETTLE_THRESHOLD, cell.get(), bytes);
+            let (held, settled) = add_local(SETTLE_THRESHOLD, cell.get(), bytes);
             cell.set(held);
-            if flushed > 0 {
-                direction.global().fetch_add(flushed, Ordering::Relaxed);
+            if settled > 0 {
+                COUNTERS.settle(direction.signed(settled));
             }
         })
         .is_ok();
     if !counted {
         // The thread is ending and its counters are already gone.
-        direction.global().fetch_add(bytes, Ordering::Relaxed);
+        COUNTERS.settle(direction.signed(bytes));
     }
     let _ = BUSY.try_with(|busy| busy.set(false));
 }
@@ -185,31 +253,22 @@ unsafe impl<A: GlobalAlloc> GlobalAlloc for CountingAllocator<A> {
     }
 }
 
-/// What the allocator has counted, as of the last flushes.
+/// What the allocator had counted at one moment.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct AllocatorView {
-    /// Bytes allocated since the start, as far as threads have flushed them.
-    /// A realloc counts only its growth.
-    pub allocated: u64,
-    /// Bytes freed since the start, as far as threads have flushed them. A
-    /// realloc counts only its shrinkage.
-    pub freed: u64,
-    /// Threads whose own counters may still hold bytes.
+    /// Bytes allocated minus bytes freed, as far as threads had settled them. A
+    /// realloc counts only its change in size. It can be briefly negative: one
+    /// thread can settle a free before another settles the allocation.
+    pub in_use: i64,
+    /// At least the number of threads that held unsettled bytes at that moment.
     pub threads: u64,
-    /// Bytes each such thread may hold per direction.
+    /// Each such thread held less than this many bytes in each direction.
     pub threshold: u64,
 }
 
 impl AllocatorView {
-    /// Bytes in use: allocated minus freed. It can be briefly negative when one
-    /// thread has flushed a free before another flushed the allocation.
-    pub fn in_use(&self) -> i64 {
-        // Two's complement: exact for any difference below 2^63 bytes.
-        self.allocated.wrapping_sub(self.freed) as i64
-    }
-
-    /// How far `in_use` can be from the truth, in either direction: the
-    /// threshold times the threads still holding bytes.
+    /// How far `in_use` can be from the bytes really in use at that moment, in
+    /// either direction: the threshold times the threads holding bytes.
     pub fn unsettled_bound(&self) -> u64 {
         self.threshold.saturating_mul(self.threads)
     }
@@ -221,10 +280,10 @@ pub fn allocator_view() -> Option<AllocatorView> {
     if !INSTALLED.load(Ordering::Relaxed) {
         return None;
     }
+    let (in_use, threads) = COUNTERS.read(|| {});
     Some(AllocatorView {
-        allocated: ALLOCATED.load(Ordering::Relaxed),
-        freed: FREED.load(Ordering::Relaxed),
-        threads: THREADS.load(Ordering::Relaxed),
+        in_use,
+        threads,
         threshold: SETTLE_THRESHOLD,
     })
 }
@@ -234,24 +293,106 @@ mod tests {
     use super::*;
 
     #[test]
-    fn in_use_can_be_briefly_negative() {
-        let view = AllocatorView {
-            allocated: 100,
-            freed: 160,
-            threads: 2,
-            threshold: 64,
-        };
-        assert_eq!(view.in_use(), -60);
-    }
-
-    #[test]
     fn the_bound_is_threshold_times_threads() {
         let view = AllocatorView {
-            allocated: 0,
-            freed: 0,
+            in_use: 0,
             threads: 3,
             threshold: SETTLE_THRESHOLD,
         };
         assert_eq!(view.unsettled_bound(), 3 * 64 * 1024);
+    }
+
+    /// One thread's step on the counters, the way `record` and `Local::drop`
+    /// take it.
+    #[derive(Clone, Copy, Debug)]
+    enum Step {
+        /// Its first count: it is counted as started.
+        Start(usize),
+        /// It counts bytes in its own counters without settling them; negative
+        /// for frees.
+        Hold(usize, i64),
+        /// It settles what it holds.
+        Settle(usize),
+        /// It ends, settling what it holds.
+        End(usize),
+    }
+
+    fn take(counters: &Counters, held: &mut [i64; 2], step: Step) {
+        match step {
+            Step::Start(t) => {
+                assert_eq!(held[t], 0, "thread {t} held bytes before it started");
+                counters.start();
+            }
+            Step::Hold(t, bytes) => held[t] += bytes,
+            Step::Settle(t) => counters.settle(std::mem::take(&mut held[t])),
+            Step::End(t) => counters.end(std::mem::take(&mut held[t])),
+        }
+    }
+
+    /// Run `steps` with a reading placed at every pair of points in them:
+    /// before the reading, during each of its two pauses, and after. Each
+    /// reading must be within its bound of the bytes really in use when it
+    /// loaded the net count.
+    fn every_interleaving_keeps_the_bound(steps: &[Step]) {
+        let t = SETTLE_THRESHOLD as i64;
+        let n = steps.len();
+        for a in 0..=n {
+            for b in a..=n {
+                for c in b..=n {
+                    let counters = Counters::new();
+                    let mut held = [0i64; 2];
+                    for &step in &steps[..a] {
+                        take(&counters, &mut held, step);
+                    }
+                    let mut pauses = 0;
+                    let mut truth = None;
+                    let (in_use, threads) = counters.read(|| {
+                        let range = if pauses == 0 { a..b } else { b..c };
+                        for &step in &steps[range] {
+                            take(&counters, &mut held, step);
+                        }
+                        if pauses == 0 {
+                            // The net count is loaded right after this pause.
+                            let net = counters.net.load(Ordering::SeqCst);
+                            truth = Some(net + held.iter().sum::<i64>());
+                        }
+                        pauses += 1;
+                    });
+                    let truth = truth.unwrap();
+                    assert!(
+                        (truth - in_use).abs() <= t * threads as i64,
+                        "steps {steps:?} split at {a}, {b}, {c}: in use {truth}, \
+                         reading {in_use}, {threads} threads"
+                    );
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn a_thread_ending_mid_reading_is_allowed_for() {
+        let t = SETTLE_THRESHOLD as i64;
+        every_interleaving_keeps_the_bound(&[Step::Start(0), Step::Hold(0, t - 1), Step::End(0)]);
+        every_interleaving_keeps_the_bound(&[
+            Step::Start(0),
+            Step::Hold(0, -(t - 1)),
+            Step::End(0),
+        ]);
+    }
+
+    #[test]
+    fn threads_starting_settling_and_ending_mid_reading_are_allowed_for() {
+        let t = SETTLE_THRESHOLD as i64;
+        every_interleaving_keeps_the_bound(&[
+            Step::Start(0),
+            Step::Hold(0, t - 1),
+            Step::Start(1),
+            Step::Hold(1, -(t - 1)),
+            Step::Settle(0),
+            Step::Hold(0, t - 1),
+            Step::End(1),
+            Step::Hold(0, -(2 * t - 2)),
+            Step::End(0),
+        ]);
     }
 }
