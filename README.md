@@ -57,14 +57,16 @@ A program frees memory to its allocator, not to Linux.
 - Linux charges for pages, and it cannot see inside them. A page full of
   freed pieces costs the same as a page full of data.
 - The allocator hands a page back only when the whole page is free, and
-  usually only after a wait. jemalloc waits about 10 seconds by default.
-- jemalloc splits its memory into arenas, several per CPU it sees. Each arena
-  keeps its own freed pages, so many arenas keep many times more.
+  usually only after a wait. jemalloc waits about 10 seconds by default, and
+  then returns the page only when that part of its memory is next used, unless
+  its background threads are on. Memory that goes quiet can stay held.
+- jemalloc splits its memory into arenas, up to several per CPU it sees. Each
+  arena keeps its own freed pages, so many arenas keep many times more.
 
 A program that builds and drops large buffers quickly can therefore be charged
-far more than it uses. In Ahti's probe, at one moment jemalloc had 96 MiB of pages
-with live data and 1,151 MiB of pages in all, and Linux killed the process at
-its 1 GiB limit.
+far more than it uses. In Ahti's probe, at one moment jemalloc had 96 MiB of
+pages with live data and 1,151 MiB of pages in all, and Linux killed the
+process at its 1 GiB limit.
 
 The counting allocator cannot see this: it counts requests, not pages. Only
 the allocator underneath knows, so a host can give `snapshot` a source of the
@@ -74,13 +76,14 @@ allocator's own figures (`AllocatorStats`). The debt then has two more parts:
   pages hold live data; resident pages are all the pages it has. The
   difference is mostly freed memory not yet returned.
 - **unexplained**: debt minus held by the allocator, or 0 when the allocator
-  holds more than the debt. This is what neither the pool, the program's
-  requests nor the allocator accounts for.
+  holds more than the debt. It is not all a mystery: it still contains the
+  free space inside pages that hold live data (active minus allocated), along
+  with whatever the allocator never saw.
 
 Without a source, or when the allocator does not give a figure, both are
 unknown, not 0. `JemallocStats` (feature `jemalloc`) reads jemalloc's figures
-and its number of arenas. Address space jemalloc calls "retained" has no memory
-behind it and is not counted as held.
+and the most arenas it may run. Address space jemalloc calls "retained" has
+no memory behind it and is not counted as held.
 
 ## The ledger of memory promises
 
@@ -178,9 +181,11 @@ if let Some(debt) = snap.debt() {
 }
 ```
 
-A host on jemalloc adds the `jemalloc` feature and passes the reader. Savu
-needs the same `tikv-jemalloc-ctl` version as the host (0.7), so both reach the
-one jemalloc:
+A host whose global allocator is jemalloc adds the `jemalloc` feature and
+passes the reader. Cargo lets only one crate link jemalloc, so Savu must use
+the host's `tikv-jemalloc-ctl` version (0.7). In a host on another allocator
+the feature would link an idle jemalloc and report that it holds nothing: do
+not use it there.
 
 ```rust
 let snap = savu::snapshot(&pool, Some(&savu::JemallocStats));
@@ -192,7 +197,7 @@ if let Some(debt) = snap.debt() {
 The line then ends with what the allocator holds:
 
 ```text
-... | debt 809.0 MiB: allocator holds 1.0 GiB, unexplained 0 B, 32 arenas
+... | debt 809.0 MiB: allocator holds 1.0 GiB, unexplained 0 B, up to 32 arenas
 ```
 
 Another allocator needs only an `AllocatorStats` of its own.

@@ -10,12 +10,14 @@ publish = false
 [features]
 # Read the kernel's view from cgroup v2. Has an effect only on Linux.
 linux = []
-# Read jemalloc's own figures (`JemallocStats`). The host must already link
-# jemalloc; this adds only the control interface to it.
+# Read jemalloc's own figures (`JemallocStats`). For hosts whose global
+# allocator is jemalloc: the feature builds and links jemalloc, so in any other
+# host it would read an idle one.
 jemalloc = ["dep:tikv-jemalloc-ctl"]
 
 [dependencies]
-# The same version as the host, so both reach the one jemalloc. Ahti locks 0.7.
+# The host's own version: cargo allows only one crate to link jemalloc, and
+# refuses the build otherwise. Ahti locks 0.7.
 tikv-jemalloc-ctl = { version = "0.7", features = ["stats"], optional = true }
 # The same major version as the host, or its `Arc<dyn MemoryPool>` is a
 # different trait. Ahti locks 55.2.

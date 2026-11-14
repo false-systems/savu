@@ -73,7 +73,9 @@ pub struct Debt {
     /// be larger than `debt`.
     pub held_by_allocator: Option<u64>,
     /// `debt - held_by_allocator`, or 0 when the allocator holds more than the
-    /// debt. `None` whenever `held_by_allocator` is.
+    /// debt. `None` whenever `held_by_allocator` is. It still contains the
+    /// free space inside pages that hold live data (the allocator's active
+    /// bytes minus its allocated bytes), which is not held memory.
     pub unexplained: Option<u64>,
 }
 
@@ -206,8 +208,8 @@ impl fmt::Display for Snapshot {
                 optional(debt.and_then(|d| d.unexplained))
             )?;
             match figures.arenas {
-                Some(1) => f.write_str("1 arena")?,
-                Some(arenas) => write!(f, "{arenas} arenas")?,
+                Some(1) => f.write_str("up to 1 arena")?,
+                Some(arenas) => write!(f, "up to {arenas} arenas")?,
                 None => f.write_str("arenas unknown")?,
             }
         }
@@ -348,7 +350,7 @@ mod tests {
         let line = with_figures(809 * MIB, figures(96 * MIB, 1151 * MIB)).to_string();
         assert!(
             line.ends_with(
-                " | debt 809.0 MiB: allocator holds 1.0 GiB, unexplained 0 B, 32 arenas"
+                " | debt 809.0 MiB: allocator holds 1.0 GiB, unexplained 0 B, up to 32 arenas"
             ),
             "{line}"
         );
@@ -356,7 +358,22 @@ mod tests {
         let line = with_figures(300 * MIB, figures(150 * MIB, 250 * MIB)).to_string();
         assert!(
             line.ends_with(
-                " | debt 300.0 MiB: allocator holds 100.0 MiB, unexplained 200.0 MiB, 32 arenas"
+                " | debt 300.0 MiB: allocator holds 100.0 MiB, unexplained 200.0 MiB, up to 32 arenas"
+            ),
+            "{line}"
+        );
+    }
+
+    #[test]
+    fn the_line_names_what_the_allocator_holds_when_there_is_no_debt() {
+        // Claimed 900 MiB against a charge of 600 MiB: overclaim 300 MiB.
+        let mut s = snap(900 << 20, 0, 600 << 20, 0, 0);
+        s.held = Some(figures(150 * MIB, 250 * MIB));
+        let line = s.to_string();
+        assert!(
+            line.ends_with(
+                " | debt 0 B, overclaim 300.0 MiB: allocator holds 100.0 MiB, unexplained 0 B, \
+                 up to 32 arenas"
             ),
             "{line}"
         );
@@ -372,7 +389,7 @@ mod tests {
         let line = with_figures(300 * MIB, one_arena).to_string();
         assert!(
             line.ends_with(
-                " | debt 300.0 MiB: allocator holds unknown, unexplained unknown, 1 arena"
+                " | debt 300.0 MiB: allocator holds unknown, unexplained unknown, up to 1 arena"
             ),
             "{line}"
         );
@@ -393,7 +410,7 @@ mod tests {
         let line = s.to_string();
         assert!(
             line.ends_with(
-                " | debt unknown: allocator holds 100.0 MiB, unexplained unknown, 32 arenas"
+                " | debt unknown: allocator holds 100.0 MiB, unexplained unknown, up to 32 arenas"
             ),
             "{line}"
         );

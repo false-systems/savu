@@ -21,16 +21,18 @@ pub struct AllocatorHeld {
     /// Address space the allocator keeps with no memory behind it. Linux does
     /// not charge it, and it is no part of [`AllocatorHeld::held`].
     pub retained: Option<u64>,
-    /// How many arenas the allocator runs. Each keeps its own freed pages.
+    /// The most arenas the allocator may run; it creates them as threads need
+    /// them. Each keeps its own freed pages.
     pub arenas: Option<u64>,
 }
 
 impl AllocatorHeld {
     /// `resident - active`: memory the allocator holds beyond the pages with
     /// live data, which is mostly freed memory it has not returned. `None`
-    /// when either figure is missing.
+    /// when either figure is missing, or when resident is below active: the
+    /// two were then read at different moments and say nothing together.
     pub fn held(&self) -> Option<u64> {
-        Some(self.resident?.saturating_sub(self.active?))
+        self.resident?.checked_sub(self.active?)
     }
 }
 
@@ -40,8 +42,12 @@ pub trait AllocatorStats {
     fn read(&self) -> AllocatorHeld;
 }
 
-/// jemalloc's figures, read through `tikv-jemalloc-ctl`. The host must link
-/// the same jemalloc it allocates with.
+/// jemalloc's figures, read through `tikv-jemalloc-ctl`.
+///
+/// Use it only in a process whose global allocator is jemalloc. The feature
+/// links a jemalloc of its own otherwise, and an idle jemalloc answers every
+/// figure: the snapshot would say the allocator holds about nothing, where the
+/// truth is unknown. Nothing here can tell the two apart.
 #[cfg(feature = "jemalloc")]
 #[derive(Clone, Copy, Debug, Default)]
 pub struct JemallocStats;
@@ -112,6 +118,17 @@ mod tests {
         assert_eq!(no_active.held(), None);
 
         assert_eq!(AllocatorHeld::default().held(), None);
+    }
+
+    #[test]
+    fn resident_below_active_is_unknown_not_zero() {
+        // Figures read at different moments: they say nothing together.
+        let figures = AllocatorHeld {
+            active: Some(200),
+            resident: Some(150),
+            ..AllocatorHeld::default()
+        };
+        assert_eq!(figures.held(), None);
     }
 
     #[cfg(feature = "jemalloc")]
