@@ -10,8 +10,13 @@ publish = false
 [features]
 # Read the kernel's view from cgroup v2. Has an effect only on Linux.
 linux = []
+# Read jemalloc's own figures (`JemallocStats`). The host must already link
+# jemalloc; this adds only the control interface to it.
+jemalloc = ["dep:tikv-jemalloc-ctl"]
 
 [dependencies]
+# The same version as the host, so both reach the one jemalloc. Ahti locks 0.7.
+tikv-jemalloc-ctl = { version = "0.7", features = ["stats"], optional = true }
 # The same major version as the host, or its `Arc<dyn MemoryPool>` is a
 # different trait. Ahti locks 55.2.
 datafusion-execution = { version = "55.2", default-features = false }

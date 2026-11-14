@@ -8,6 +8,7 @@ use datafusion_execution::memory_pool::{MemoryLimit, MemoryPool};
 
 use crate::allocator::{AllocatorView, allocator_view};
 use crate::cgroup::{self, KernelUnavailable, KernelView};
+use crate::held::{AllocatorHeld, AllocatorStats};
 
 /// The pool's limit. DataFusion's `MemoryLimit`, in a form that can be copied
 /// and compared.
@@ -45,6 +46,9 @@ pub struct Snapshot {
     pub allocator: Option<AllocatorView>,
     /// The kernel's view, or why there is none.
     pub kernel: Result<KernelView, KernelUnavailable>,
+    /// The allocator's own figures. `None` when the host gave no
+    /// [`AllocatorStats`].
+    pub held: Option<AllocatorHeld>,
 }
 
 /// Memory the kernel charges that neither the allocator nor the pool accounts
@@ -63,6 +67,14 @@ pub struct Debt {
     /// `claimed - charge`, or 0 when the charge is larger. Memory claimed but
     /// not yet charged, such as pages allocated but never touched.
     pub overclaim: u64,
+    /// The part the allocator holds: its resident bytes minus its active
+    /// bytes, mostly freed memory it has not returned to the kernel. `None`
+    /// when the host gave no [`AllocatorStats`] or a figure is missing. It can
+    /// be larger than `debt`.
+    pub held_by_allocator: Option<u64>,
+    /// `debt - held_by_allocator`, or 0 when the allocator holds more than the
+    /// debt. `None` whenever `held_by_allocator` is.
+    pub unexplained: Option<u64>,
 }
 
 impl Snapshot {
@@ -77,17 +89,22 @@ impl Snapshot {
         // reservations still count.
         let in_use = u64::try_from(allocator.in_use).unwrap_or(0);
         let claimed = in_use.max(self.pool.reserved);
+        let debt = charge.saturating_sub(claimed);
+        let held_by_allocator = self.held.and_then(|figures| figures.held());
         Some(Debt {
             charge,
             claimed,
-            debt: charge.saturating_sub(claimed),
+            debt,
             overclaim: claimed.saturating_sub(charge),
+            held_by_allocator,
+            unexplained: held_by_allocator.map(|held| debt.saturating_sub(held)),
         })
     }
 }
 
-/// Read all three views now.
-pub fn snapshot(pool: &Arc<dyn MemoryPool>) -> Snapshot {
+/// Read all three views now, and the allocator's own figures when the host
+/// gives a source for them.
+pub fn snapshot(pool: &Arc<dyn MemoryPool>, stats: Option<&dyn AllocatorStats>) -> Snapshot {
     let taken_at = SystemTime::now();
     let allocator = allocator_view();
     let pool = PoolView {
@@ -95,6 +112,7 @@ pub fn snapshot(pool: &Arc<dyn MemoryPool>) -> Snapshot {
         reserved: pool.reserved() as u64,
         limit: pool.memory_limit().into(),
     };
+    let held = stats.map(AllocatorStats::read);
     // The kernel goes last: reading its files allocates, and those allocations
     // should not land in this snapshot's allocator figure.
     let kernel = cgroup::read();
@@ -103,6 +121,7 @@ pub fn snapshot(pool: &Arc<dyn MemoryPool>) -> Snapshot {
         pool,
         allocator,
         kernel,
+        held,
     }
 }
 
@@ -170,13 +189,29 @@ impl fmt::Display for Snapshot {
             }
             Err(why) => write!(f, " | kernel unknown ({why})")?,
         }
-        match self.debt() {
+        let debt = self.debt();
+        match debt {
             Some(d) if d.overclaim > 0 => {
-                write!(f, " | debt 0 B, overclaim {}", Bytes(d.overclaim))
+                write!(f, " | debt 0 B, overclaim {}", Bytes(d.overclaim))?;
             }
-            Some(d) => write!(f, " | debt {}", Bytes(d.debt)),
-            None => f.write_str(" | debt unknown"),
+            Some(d) => write!(f, " | debt {}", Bytes(d.debt))?,
+            None => f.write_str(" | debt unknown")?,
         }
+        // Only when the host gave a source: without one the line is unchanged.
+        if let Some(figures) = self.held {
+            write!(
+                f,
+                ": allocator holds {}, unexplained {}, ",
+                optional(figures.held()),
+                optional(debt.and_then(|d| d.unexplained))
+            )?;
+            match figures.arenas {
+                Some(1) => f.write_str("1 arena")?,
+                Some(arenas) => write!(f, "{arenas} arenas")?,
+                None => f.write_str("arenas unknown")?,
+            }
+        }
+        Ok(())
     }
 }
 
@@ -208,7 +243,160 @@ mod tests {
                 },
                 pressure: None,
             }),
+            held: None,
         }
+    }
+
+    const MIB: u64 = 1 << 20;
+
+    /// A snapshot with the given debt (no page cache, nothing reserved) and the
+    /// allocator's own figures.
+    fn with_figures(debt: u64, figures: AllocatorHeld) -> Snapshot {
+        let mut s = snap(0, 0, debt, 0, 0);
+        s.held = Some(figures);
+        s
+    }
+
+    fn figures(active: u64, resident: u64) -> AllocatorHeld {
+        AllocatorHeld {
+            allocated: Some(active / 2),
+            active: Some(active),
+            resident: Some(resident),
+            retained: Some(0),
+            arenas: Some(32),
+        }
+    }
+
+    /// A source that always gives the same figures.
+    struct Fixed(AllocatorHeld);
+
+    impl AllocatorStats for Fixed {
+        fn read(&self) -> AllocatorHeld {
+            self.0
+        }
+    }
+
+    #[test]
+    fn unexplained_is_debt_minus_what_the_allocator_holds() {
+        // Debt 300; the allocator holds 250 - 150 = 100 of it.
+        let d = with_figures(300, figures(150, 250)).debt().unwrap();
+        assert_eq!(d.debt, 300);
+        assert_eq!(d.held_by_allocator, Some(100));
+        assert_eq!(d.unexplained, Some(200));
+    }
+
+    #[test]
+    fn an_allocator_holding_more_than_the_debt_leaves_nothing_unexplained() {
+        // Ahti's probe: debt 809 MiB, resident 1151 MiB, active 96 MiB.
+        let d = with_figures(809 * MIB, figures(96 * MIB, 1151 * MIB))
+            .debt()
+            .unwrap();
+        assert_eq!(d.held_by_allocator, Some(1055 * MIB));
+        assert_eq!(d.unexplained, Some(0));
+    }
+
+    #[test]
+    fn without_a_source_held_and_unexplained_are_unknown() {
+        let d = snap(0, 0, 300, 0, 0).debt().unwrap();
+        assert_eq!(d.debt, 300);
+        assert_eq!(d.held_by_allocator, None);
+        assert_eq!(d.unexplained, None);
+    }
+
+    #[test]
+    fn a_missing_figure_is_unknown_not_zero() {
+        for missing in [
+            AllocatorHeld {
+                resident: None,
+                ..figures(150, 250)
+            },
+            AllocatorHeld {
+                active: None,
+                ..figures(150, 250)
+            },
+        ] {
+            let d = with_figures(300, missing).debt().unwrap();
+            assert_eq!(d.debt, 300, "the debt itself is still known");
+            assert_eq!(d.held_by_allocator, None);
+            assert_eq!(d.unexplained, None);
+        }
+    }
+
+    #[test]
+    fn the_allocator_can_hold_memory_when_there_is_no_debt() {
+        // Claimed 900 against a charge of 600: overclaim, debt 0.
+        let mut s = snap(900, 0, 600, 0, 0);
+        s.held = Some(figures(150, 250));
+        let d = s.debt().unwrap();
+        assert_eq!(d.debt, 0);
+        assert_eq!(d.held_by_allocator, Some(100));
+        assert_eq!(d.unexplained, Some(0));
+    }
+
+    #[test]
+    fn snapshot_reads_the_source_it_is_given() {
+        use datafusion_execution::memory_pool::GreedyMemoryPool;
+
+        let pool: Arc<dyn MemoryPool> = Arc::new(GreedyMemoryPool::new(1 << 20));
+        let given = figures(150, 250);
+        assert_eq!(snapshot(&pool, Some(&Fixed(given))).held, Some(given));
+        assert_eq!(snapshot(&pool, None).held, None);
+    }
+
+    #[test]
+    fn the_line_names_what_the_allocator_holds() {
+        let line = with_figures(809 * MIB, figures(96 * MIB, 1151 * MIB)).to_string();
+        assert!(
+            line.ends_with(
+                " | debt 809.0 MiB: allocator holds 1.0 GiB, unexplained 0 B, 32 arenas"
+            ),
+            "{line}"
+        );
+
+        let line = with_figures(300 * MIB, figures(150 * MIB, 250 * MIB)).to_string();
+        assert!(
+            line.ends_with(
+                " | debt 300.0 MiB: allocator holds 100.0 MiB, unexplained 200.0 MiB, 32 arenas"
+            ),
+            "{line}"
+        );
+    }
+
+    #[test]
+    fn the_line_says_unknown_for_a_missing_figure() {
+        let one_arena = AllocatorHeld {
+            resident: None,
+            arenas: Some(1),
+            ..figures(150, 250)
+        };
+        let line = with_figures(300 * MIB, one_arena).to_string();
+        assert!(
+            line.ends_with(
+                " | debt 300.0 MiB: allocator holds unknown, unexplained unknown, 1 arena"
+            ),
+            "{line}"
+        );
+
+        let no_arenas = AllocatorHeld {
+            arenas: None,
+            ..figures(150 * MIB, 250 * MIB)
+        };
+        let line = with_figures(300 * MIB, no_arenas).to_string();
+        assert!(
+            line.ends_with(", unexplained 200.0 MiB, arenas unknown"),
+            "{line}"
+        );
+
+        // The debt itself unknown: what the allocator holds is still shown.
+        let mut s = with_figures(300 * MIB, figures(150 * MIB, 250 * MIB));
+        s.allocator = None;
+        let line = s.to_string();
+        assert!(
+            line.ends_with(
+                " | debt unknown: allocator holds 100.0 MiB, unexplained unknown, 32 arenas"
+            ),
+            "{line}"
+        );
     }
 
     #[test]
@@ -222,7 +410,9 @@ mod tests {
                 charge: 800,
                 claimed: 500,
                 debt: 300,
-                overclaim: 0
+                overclaim: 0,
+                held_by_allocator: None,
+                unexplained: None,
             }
         );
     }
@@ -243,7 +433,9 @@ mod tests {
                 charge: 600,
                 claimed: 900,
                 debt: 0,
-                overclaim: 300
+                overclaim: 300,
+                held_by_allocator: None,
+                unexplained: None,
             }
         );
     }

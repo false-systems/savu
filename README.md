@@ -47,6 +47,41 @@ see coming.
 
 When a view or a needed line is missing, the debt is unknown, not 0.
 
+## Freed memory that Linux still charges
+
+A program frees memory to its allocator, not to Linux.
+
+- The allocator takes memory from Linux in pages and cuts them into pieces.
+- When the program frees a piece, the allocator marks it free and keeps the
+  page. The next request may need it, and asking Linux again is slow.
+- Linux charges for pages, and it cannot see inside them. A page full of
+  freed pieces costs the same as a page full of data.
+- The allocator hands a page back only when the whole page is free, and
+  usually only after a wait. jemalloc waits about 10 seconds by default.
+- jemalloc splits its memory into arenas, several per CPU it sees. Each arena
+  keeps its own freed pages, so many arenas keep many times more.
+
+A program that builds and drops large buffers quickly can therefore be charged
+far more than it uses. In Ahti's probe, at one moment jemalloc had 96 MiB of pages
+with live data and 1,151 MiB of pages in all, and Linux killed the process at
+its 1 GiB limit.
+
+The counting allocator cannot see this: it counts requests, not pages. Only
+the allocator underneath knows, so a host can give `snapshot` a source of the
+allocator's own figures (`AllocatorStats`). The debt then has two more parts:
+
+- **held by the allocator**: its resident bytes minus its active bytes. Active
+  pages hold live data; resident pages are all the pages it has. The
+  difference is mostly freed memory not yet returned.
+- **unexplained**: debt minus held by the allocator, or 0 when the allocator
+  holds more than the debt. This is what neither the pool, the program's
+  requests nor the allocator accounts for.
+
+Without a source, or when the allocator does not give a figure, both are
+unknown, not 0. `JemallocStats` (feature `jemalloc`) reads jemalloc's figures
+and its number of arenas. Address space jemalloc calls "retained" has no memory
+behind it and is not counted as held.
+
 ## The ledger of memory promises
 
 The ledger says who holds memory and who loses it first when memory runs short.
@@ -110,6 +145,10 @@ Tested in Rust, not proved:
   test that reads the process's real cgroup. The sample mount tables cover the
   whole hierarchy at `/sys/fs/cgroup`, a subtree mounted over it, cgroup v2
   mounted elsewhere, and cgroups outside every mount.
+- **What the allocator holds.** Unit tests on fixed figures, missing ones
+  included. One test reads the jemalloc linked into the test program, which is
+  not the allocator that program runs on, so it checks only that every figure
+  comes back and that they are in order.
 
 ## Use
 
@@ -132,12 +171,31 @@ static ALLOCATOR: savu::CountingAllocator = savu::CountingAllocator::new(std::al
 Then it takes snapshots of its pool:
 
 ```rust
-let snap = savu::snapshot(&pool); // pool: Arc<dyn MemoryPool>
+let snap = savu::snapshot(&pool, None); // pool: Arc<dyn MemoryPool>
 println!("{snap}");
 if let Some(debt) = snap.debt() {
     // debt.debt: bytes Linux charges that neither the allocator nor the pool claims
 }
 ```
+
+A host on jemalloc adds the `jemalloc` feature and passes the reader. Savu
+needs the same `tikv-jemalloc-ctl` version as the host (0.7), so both reach the
+one jemalloc:
+
+```rust
+let snap = savu::snapshot(&pool, Some(&savu::JemallocStats));
+if let Some(debt) = snap.debt() {
+    // debt.held_by_allocator, debt.unexplained: Option<u64>
+}
+```
+
+The line then ends with what the allocator holds:
+
+```text
+... | debt 809.0 MiB: allocator holds 1.0 GiB, unexplained 0 B, 32 arenas
+```
+
+Another allocator needs only an `AllocatorStats` of its own.
 
 `crates/savu/examples/watch.rs` prints one line per second. In a 1 GiB cgroup
 on Linux:

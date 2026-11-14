@@ -5,6 +5,9 @@
 //!   between them.
 //! - [`CountingAllocator`] is the allocator's view; the host installs it with
 //!   `#[global_allocator]`.
+//! - [`AllocatorStats`] is an optional source of the allocator's own figures,
+//!   so the debt can say how much of it the allocator holds. [`JemallocStats`]
+//!   reads jemalloc's, with the `jemalloc` feature.
 //! - [`cgroup`] is the kernel's view, read on Linux with the `linux` feature.
 //! - [`ledger`] is the ledger of memory promises, specified and proved in Lean
 //!   4 (`spec/`) and implemented here. It decides; nothing acts on it yet.
@@ -13,9 +16,13 @@
 
 pub mod allocator;
 pub mod cgroup;
+mod held;
 pub mod ledger;
 pub mod settle;
 mod snapshot;
 
 pub use allocator::{AllocatorView, CountingAllocator, SETTLE_THRESHOLD, allocator_view};
+#[cfg(feature = "jemalloc")]
+pub use held::JemallocStats;
+pub use held::{AllocatorHeld, AllocatorStats};
 pub use snapshot::{Debt, PoolLimit, PoolView, Snapshot, snapshot};

@@ -28,7 +28,7 @@ fn main() {
     let mut told = Vec::new();
     let mut untold = Vec::new();
     for _ in 0..ticks {
-        println!("{}", snapshot(&pool));
+        println!("{}", snapshot(&pool, None));
         // 8 MiB the pool is told about, 4 MiB it is not. Filled with ones, so
         // the kernel charges every page.
         reservation.grow(8 * MIB);
@@ -36,5 +36,5 @@ fn main() {
         untold.push(vec![1u8; 4 * MIB]);
         std::thread::sleep(Duration::from_secs(1));
     }
-    println!("{}", snapshot(&pool));
+    println!("{}", snapshot(&pool, None));
 }
