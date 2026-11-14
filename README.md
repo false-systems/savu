@@ -70,20 +70,29 @@ process at its 1 GiB limit.
 
 The counting allocator cannot see this: it counts requests, not pages. Only
 the allocator underneath knows, so a host can give `snapshot` a source of the
-allocator's own figures (`AllocatorStats`). The debt then has two more parts:
+allocator's own figures (`AllocatorStats`). The debt then splits into three
+parts:
 
-- **held by the allocator**: its resident bytes minus its active bytes. Active
-  pages hold live data; resident pages are all the pages it has. The
-  difference is mostly freed memory not yet returned.
-- **unexplained**: debt minus held by the allocator, or 0 when the allocator
-  holds more than the debt. It is not all a mystery: it still contains the
-  free space inside pages that hold live data (active minus allocated), along
-  with whatever the allocator never saw.
+- **fragmentation**: the allocator's active bytes minus its allocated bytes.
+  Active pages hold live data, but not only live data: the free pieces
+  between the live ones cannot be returned while the page is in use.
+- **held**: its resident bytes minus its active bytes. Resident pages are all
+  the pages it has. The difference is mostly freed memory not yet returned.
+- **unexplained**: what is left of the charge after the claim and both parts.
+  Where there is a debt, that is the debt minus both.
 
-Without a source, or when the allocator does not give a figure, both are
-unknown, not 0. `JemallocStats` (feature `jemalloc`) reads jemalloc's figures
-and the most arenas it may run. Address space jemalloc calls "retained" has
-no memory behind it and is not counted as held.
+No part is clipped to 0. Unexplained keeps its sign: below 0, the allocator's
+figures account for more than the kernel charges beyond the claim. That
+happens when the views were read at different moments, or when the allocator
+still counts pages the kernel has stopped charging. In Ahti's probe the
+allocator held 1,055 MiB against a debt of 809 MiB.
+
+Without a source, or when the allocator does not give a figure, a part is
+unknown, not 0. So is one whose two figures come out of order.
+
+`JemallocStats` (feature `jemalloc`) reads jemalloc's figures and the most
+arenas it may run. Address space jemalloc calls "retained" has no memory
+behind it and is not counted as held.
 
 ## The ledger of memory promises
 
@@ -190,14 +199,16 @@ not use it there.
 ```rust
 let snap = savu::snapshot(&pool, Some(&savu::JemallocStats));
 if let Some(debt) = snap.debt() {
-    // debt.held_by_allocator, debt.unexplained: Option<u64>
+    // debt.fragmentation, debt.held_by_allocator: Option<u64>
+    // debt.unexplained: Option<i64>, below 0 when the allocator accounts for
+    // more than the debt
 }
 ```
 
-The line then ends with what the allocator holds:
+The line then ends with the three parts:
 
 ```text
-... | debt 809.0 MiB: allocator holds 1.0 GiB, unexplained 0 B, up to 32 arenas
+... | debt 809 MiB: fragmentation 81 MiB, held 1055 MiB, unexplained -327 MiB, up to 32 arenas
 ```
 
 Another allocator needs only an `AllocatorStats` of its own.
@@ -206,8 +217,11 @@ Another allocator needs only an `AllocatorStats` of its own.
 on Linux:
 
 ```text
-pool 24.0 MiB of 256.0 MiB | allocator 36.0 MiB ±64.0 KiB | kernel 36.7 MiB, file 0 B, shmem 0 B, stalled 0.00% some, 0.00% full (10 s) | debt 685.0 KiB
+pool 24 MiB of 256 MiB | allocator 36 MiB ±64.0 KiB | kernel 37 MiB, file 0 B, shmem 0 B, stalled 0.00% some, 0.00% full (10 s) | debt 685.0 KiB
 ```
+
+Figures of 1 MiB and more print as whole MiB, rounded to the nearest, and
+never in a larger unit. The fields of `Snapshot` and `Debt` hold exact bytes.
 
 The allocator figure is bytes allocated minus bytes freed, loaded from one
 counter at one moment. Each thread settles its own counts into that counter

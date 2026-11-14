@@ -6,7 +6,8 @@
 //! - [`CountingAllocator`] is the allocator's view; the host installs it with
 //!   `#[global_allocator]`.
 //! - [`AllocatorStats`] is an optional source of the allocator's own figures,
-//!   so the debt can say how much of it the allocator holds. [`JemallocStats`]
+//!   so the debt splits into fragmentation, memory the allocator holds, and
+//!   what is left unexplained. [`JemallocStats`]
 //!   reads jemalloc's, with the `jemalloc` feature.
 //! - [`cgroup`] is the kernel's view, read on Linux with the `linux` feature.
 //! - [`ledger`] is the ledger of memory promises, specified and proved in Lean
