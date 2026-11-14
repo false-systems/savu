@@ -34,6 +34,14 @@ impl AllocatorHeld {
     pub fn held(&self) -> Option<u64> {
         self.resident?.checked_sub(self.active?)
     }
+
+    /// `active - allocated`: free space inside pages that hold live data. The
+    /// allocator cannot return such a page while any piece of it is in use.
+    /// `None` when either figure is missing, or when active is below
+    /// allocated, for the same reason as [`AllocatorHeld::held`].
+    pub fn fragmentation(&self) -> Option<u64> {
+        self.active?.checked_sub(self.allocated?)
+    }
 }
 
 /// A source of the allocator's own figures.
@@ -118,6 +126,38 @@ mod tests {
         assert_eq!(no_active.held(), None);
 
         assert_eq!(AllocatorHeld::default().held(), None);
+    }
+
+    #[test]
+    fn fragmentation_is_active_minus_allocated() {
+        let figures = AllocatorHeld {
+            allocated: Some(15 * MIB),
+            active: Some(96 * MIB),
+            ..AllocatorHeld::default()
+        };
+        assert_eq!(figures.fragmentation(), Some(81 * MIB));
+    }
+
+    #[test]
+    fn fragmentation_needs_both_figures_in_order() {
+        let no_allocated = AllocatorHeld {
+            active: Some(96),
+            ..AllocatorHeld::default()
+        };
+        assert_eq!(no_allocated.fragmentation(), None);
+
+        let no_active = AllocatorHeld {
+            allocated: Some(15),
+            ..AllocatorHeld::default()
+        };
+        assert_eq!(no_active.fragmentation(), None);
+
+        let out_of_order = AllocatorHeld {
+            allocated: Some(200),
+            active: Some(150),
+            ..AllocatorHeld::default()
+        };
+        assert_eq!(out_of_order.fragmentation(), None);
     }
 
     #[test]

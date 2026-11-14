@@ -67,16 +67,22 @@ pub struct Debt {
     /// `claimed - charge`, or 0 when the charge is larger. Memory claimed but
     /// not yet charged, such as pages allocated but never touched.
     pub overclaim: u64,
-    /// The part the allocator holds: its resident bytes minus its active
-    /// bytes, mostly freed memory it has not returned to the kernel. `None`
-    /// when the host gave no [`AllocatorStats`] or a figure is missing. It can
-    /// be larger than `debt`.
+    /// Free space inside pages that hold live data: the allocator's active
+    /// bytes minus its allocated bytes. `None` when the host gave no
+    /// [`AllocatorStats`] or a figure is missing.
+    pub fragmentation: Option<u64>,
+    /// Memory the allocator holds beyond the pages with live data: its
+    /// resident bytes minus its active bytes, mostly freed memory it has not
+    /// returned to the kernel. `None` like `fragmentation`. It can be larger
+    /// than `debt`.
     pub held_by_allocator: Option<u64>,
-    /// `debt - held_by_allocator`, or 0 when the allocator holds more than the
-    /// debt. `None` whenever `held_by_allocator` is. It still contains the
-    /// free space inside pages that hold live data (the allocator's active
-    /// bytes minus its allocated bytes), which is not held memory.
-    pub unexplained: Option<u64>,
+    /// What is left: `charge - claimed - fragmentation - held_by_allocator`,
+    /// with its sign. Where there is a debt this is the debt minus both parts.
+    /// Below 0, the allocator's figures account for more than the kernel
+    /// charges beyond the claim: the views were read at different moments, or
+    /// the allocator counts pages the kernel no longer charges. It is never
+    /// clipped to 0. `None` when either part is unknown.
+    pub unexplained: Option<i64>,
 }
 
 impl Snapshot {
@@ -91,15 +97,27 @@ impl Snapshot {
         // reservations still count.
         let in_use = u64::try_from(allocator.in_use).unwrap_or(0);
         let claimed = in_use.max(self.pool.reserved);
-        let debt = charge.saturating_sub(claimed);
+        let fragmentation = self.held.and_then(|figures| figures.fragmentation());
         let held_by_allocator = self.held.and_then(|figures| figures.held());
+        // Signed, and wide enough that no subtraction can wrap. A result that
+        // does not fit is unknown; nothing is clipped.
+        let unexplained = fragmentation
+            .zip(held_by_allocator)
+            .and_then(|(fragmentation, held)| {
+                let left = i128::from(charge)
+                    - i128::from(claimed)
+                    - i128::from(fragmentation)
+                    - i128::from(held);
+                i64::try_from(left).ok()
+            });
         Some(Debt {
             charge,
             claimed,
-            debt,
+            debt: charge.saturating_sub(claimed),
             overclaim: claimed.saturating_sub(charge),
+            fragmentation,
             held_by_allocator,
-            unexplained: held_by_allocator.map(|held| debt.saturating_sub(held)),
+            unexplained,
         })
     }
 }
@@ -148,6 +166,17 @@ impl fmt::Display for Bytes {
 
 fn optional(value: Option<u64>) -> String {
     value.map_or_else(|| "unknown".to_string(), |v| Bytes(v).to_string())
+}
+
+/// A signed byte count: a leading `-` below 0.
+fn signed(value: Option<i64>) -> String {
+    value.map_or_else(
+        || "unknown".to_string(),
+        |v| {
+            let sign = if v < 0 { "-" } else { "" };
+            format!("{sign}{}", Bytes(v.unsigned_abs()))
+        },
+    )
 }
 
 /// One line, for logs.
@@ -203,9 +232,10 @@ impl fmt::Display for Snapshot {
         if let Some(figures) = self.held {
             write!(
                 f,
-                ": allocator holds {}, unexplained {}, ",
+                ": fragmentation {}, held {}, unexplained {}, ",
+                optional(figures.fragmentation()),
                 optional(figures.held()),
-                optional(debt.and_then(|d| d.unexplained))
+                signed(debt.and_then(|d| d.unexplained))
             )?;
             match figures.arenas {
                 Some(1) => f.write_str("up to 1 arena")?,
@@ -259,9 +289,9 @@ mod tests {
         s
     }
 
-    fn figures(active: u64, resident: u64) -> AllocatorHeld {
+    fn figures(allocated: u64, active: u64, resident: u64) -> AllocatorHeld {
         AllocatorHeld {
-            allocated: Some(active / 2),
+            allocated: Some(allocated),
             active: Some(active),
             resident: Some(resident),
             retained: Some(0),
@@ -279,60 +309,109 @@ mod tests {
     }
 
     #[test]
-    fn unexplained_is_debt_minus_what_the_allocator_holds() {
-        // Debt 300; the allocator holds 250 - 150 = 100 of it.
-        let d = with_figures(300, figures(150, 250)).debt().unwrap();
+    fn the_debt_splits_into_three_parts() {
+        // Debt 300. Active 150 over allocated 100: fragmentation 50. Resident
+        // 250 over active 150: held 100. Left: 150.
+        let d = with_figures(300, figures(100, 150, 250)).debt().unwrap();
         assert_eq!(d.debt, 300);
+        assert_eq!(d.fragmentation, Some(50));
         assert_eq!(d.held_by_allocator, Some(100));
-        assert_eq!(d.unexplained, Some(200));
+        assert_eq!(d.unexplained, Some(150));
     }
 
     #[test]
-    fn an_allocator_holding_more_than_the_debt_leaves_nothing_unexplained() {
-        // Ahti's probe: debt 809 MiB, resident 1151 MiB, active 96 MiB.
-        let d = with_figures(809 * MIB, figures(96 * MIB, 1151 * MIB))
+    fn held_above_the_debt_makes_unexplained_negative() {
+        // Ahti's probe: debt 809 MiB; allocated 15, active 96, resident 1151.
+        let d = with_figures(809 * MIB, figures(15 * MIB, 96 * MIB, 1151 * MIB))
             .debt()
             .unwrap();
+        assert_eq!(d.fragmentation, Some(81 * MIB));
         assert_eq!(d.held_by_allocator, Some(1055 * MIB));
-        assert_eq!(d.unexplained, Some(0));
+        assert_eq!(d.unexplained, Some(-327 * (MIB as i64)));
     }
 
     #[test]
-    fn without_a_source_held_and_unexplained_are_unknown() {
+    fn without_a_source_every_part_is_unknown() {
         let d = snap(0, 0, 300, 0, 0).debt().unwrap();
         assert_eq!(d.debt, 300);
+        assert_eq!(d.fragmentation, None);
         assert_eq!(d.held_by_allocator, None);
         assert_eq!(d.unexplained, None);
     }
 
     #[test]
     fn a_missing_figure_is_unknown_not_zero() {
-        for missing in [
+        let all = figures(100, 150, 250);
+
+        let d = with_figures(
+            300,
             AllocatorHeld {
                 resident: None,
-                ..figures(150, 250)
+                ..all
             },
+        )
+        .debt()
+        .unwrap();
+        assert_eq!(d.debt, 300, "the debt itself is still known");
+        assert_eq!(d.fragmentation, Some(50), "the part that can be known is");
+        assert_eq!(d.held_by_allocator, None);
+        assert_eq!(d.unexplained, None);
+
+        let d = with_figures(
+            300,
+            AllocatorHeld {
+                allocated: None,
+                ..all
+            },
+        )
+        .debt()
+        .unwrap();
+        assert_eq!(d.fragmentation, None);
+        assert_eq!(d.held_by_allocator, Some(100));
+        assert_eq!(d.unexplained, None);
+
+        let d = with_figures(
+            300,
             AllocatorHeld {
                 active: None,
-                ..figures(150, 250)
+                ..all
             },
-        ] {
-            let d = with_figures(300, missing).debt().unwrap();
-            assert_eq!(d.debt, 300, "the debt itself is still known");
-            assert_eq!(d.held_by_allocator, None);
-            assert_eq!(d.unexplained, None);
-        }
+        )
+        .debt()
+        .unwrap();
+        assert_eq!(d.fragmentation, None);
+        assert_eq!(d.held_by_allocator, None);
+        assert_eq!(d.unexplained, None);
     }
 
     #[test]
-    fn the_allocator_can_hold_memory_when_there_is_no_debt() {
-        // Claimed 900 against a charge of 600: overclaim, debt 0.
+    fn figures_out_of_order_are_unknown_not_zero() {
+        // Active below allocated: read at different moments.
+        let d = with_figures(300, figures(200, 150, 250)).debt().unwrap();
+        assert_eq!(d.fragmentation, None);
+        assert_eq!(d.held_by_allocator, Some(100));
+        assert_eq!(d.unexplained, None);
+    }
+
+    #[test]
+    fn an_overclaim_pushes_unexplained_further_below_zero() {
+        // Claimed 900 against a charge of 600: debt 0, overclaim 300.
+        // 600 - 900 - 50 - 100 = -450; nothing is clipped at the debt's 0.
         let mut s = snap(900, 0, 600, 0, 0);
-        s.held = Some(figures(150, 250));
+        s.held = Some(figures(100, 150, 250));
         let d = s.debt().unwrap();
         assert_eq!(d.debt, 0);
+        assert_eq!(d.overclaim, 300);
+        assert_eq!(d.fragmentation, Some(50));
         assert_eq!(d.held_by_allocator, Some(100));
-        assert_eq!(d.unexplained, Some(0));
+        assert_eq!(d.unexplained, Some(-450));
+    }
+
+    #[test]
+    fn a_remainder_too_large_for_its_type_is_unknown() {
+        let d = with_figures(u64::MAX, figures(0, 0, 0)).debt().unwrap();
+        assert_eq!(d.debt, u64::MAX);
+        assert_eq!(d.unexplained, None);
     }
 
     #[test]
@@ -340,40 +419,42 @@ mod tests {
         use datafusion_execution::memory_pool::GreedyMemoryPool;
 
         let pool: Arc<dyn MemoryPool> = Arc::new(GreedyMemoryPool::new(1 << 20));
-        let given = figures(150, 250);
+        let given = figures(100, 150, 250);
         assert_eq!(snapshot(&pool, Some(&Fixed(given))).held, Some(given));
         assert_eq!(snapshot(&pool, None).held, None);
     }
 
     #[test]
-    fn the_line_names_what_the_allocator_holds() {
-        let line = with_figures(809 * MIB, figures(96 * MIB, 1151 * MIB)).to_string();
+    fn the_line_names_the_three_parts() {
+        let line = with_figures(809 * MIB, figures(15 * MIB, 96 * MIB, 1151 * MIB)).to_string();
         assert!(
             line.ends_with(
-                " | debt 809.0 MiB: allocator holds 1.0 GiB, unexplained 0 B, up to 32 arenas"
+                " | debt 809.0 MiB: fragmentation 81.0 MiB, held 1.0 GiB, \
+                 unexplained -327.0 MiB, up to 32 arenas"
             ),
             "{line}"
         );
 
-        let line = with_figures(300 * MIB, figures(150 * MIB, 250 * MIB)).to_string();
+        let line = with_figures(300 * MIB, figures(100 * MIB, 150 * MIB, 250 * MIB)).to_string();
         assert!(
             line.ends_with(
-                " | debt 300.0 MiB: allocator holds 100.0 MiB, unexplained 200.0 MiB, up to 32 arenas"
+                " | debt 300.0 MiB: fragmentation 50.0 MiB, held 100.0 MiB, \
+                 unexplained 150.0 MiB, up to 32 arenas"
             ),
             "{line}"
         );
     }
 
     #[test]
-    fn the_line_names_what_the_allocator_holds_when_there_is_no_debt() {
+    fn the_line_names_the_parts_when_there_is_no_debt() {
         // Claimed 900 MiB against a charge of 600 MiB: overclaim 300 MiB.
         let mut s = snap(900 << 20, 0, 600 << 20, 0, 0);
-        s.held = Some(figures(150 * MIB, 250 * MIB));
+        s.held = Some(figures(100 * MIB, 150 * MIB, 250 * MIB));
         let line = s.to_string();
         assert!(
             line.ends_with(
-                " | debt 0 B, overclaim 300.0 MiB: allocator holds 100.0 MiB, unexplained 0 B, \
-                 up to 32 arenas"
+                " | debt 0 B, overclaim 300.0 MiB: fragmentation 50.0 MiB, held 100.0 MiB, \
+                 unexplained -450.0 MiB, up to 32 arenas"
             ),
             "{line}"
         );
@@ -381,36 +462,40 @@ mod tests {
 
     #[test]
     fn the_line_says_unknown_for_a_missing_figure() {
+        let all = figures(100 * MIB, 150 * MIB, 250 * MIB);
+
         let one_arena = AllocatorHeld {
             resident: None,
             arenas: Some(1),
-            ..figures(150, 250)
+            ..all
         };
         let line = with_figures(300 * MIB, one_arena).to_string();
         assert!(
             line.ends_with(
-                " | debt 300.0 MiB: allocator holds unknown, unexplained unknown, up to 1 arena"
+                " | debt 300.0 MiB: fragmentation 50.0 MiB, held unknown, \
+                 unexplained unknown, up to 1 arena"
             ),
             "{line}"
         );
 
         let no_arenas = AllocatorHeld {
             arenas: None,
-            ..figures(150 * MIB, 250 * MIB)
+            ..all
         };
         let line = with_figures(300 * MIB, no_arenas).to_string();
         assert!(
-            line.ends_with(", unexplained 200.0 MiB, arenas unknown"),
+            line.ends_with(", unexplained 150.0 MiB, arenas unknown"),
             "{line}"
         );
 
-        // The debt itself unknown: what the allocator holds is still shown.
-        let mut s = with_figures(300 * MIB, figures(150 * MIB, 250 * MIB));
+        // The debt itself unknown: the allocator's parts are still shown.
+        let mut s = with_figures(300 * MIB, all);
         s.allocator = None;
         let line = s.to_string();
         assert!(
             line.ends_with(
-                " | debt unknown: allocator holds 100.0 MiB, unexplained unknown, up to 32 arenas"
+                " | debt unknown: fragmentation 50.0 MiB, held 100.0 MiB, \
+                 unexplained unknown, up to 32 arenas"
             ),
             "{line}"
         );
@@ -428,6 +513,7 @@ mod tests {
                 claimed: 500,
                 debt: 300,
                 overclaim: 0,
+                fragmentation: None,
                 held_by_allocator: None,
                 unexplained: None,
             }
@@ -451,6 +537,7 @@ mod tests {
                 claimed: 900,
                 debt: 0,
                 overclaim: 300,
+                fragmentation: None,
                 held_by_allocator: None,
                 unexplained: None,
             }
