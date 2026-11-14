@@ -208,7 +208,7 @@ if let Some(debt) = snap.debt() {
 The line then ends with the three parts:
 
 ```text
-... | debt 809.0 MiB: fragmentation 81.0 MiB, held 1.0 GiB, unexplained -327.0 MiB, up to 32 arenas
+... | debt 809 MiB: fragmentation 81 MiB, held 1055 MiB, unexplained -327 MiB, up to 32 arenas
 ```
 
 Another allocator needs only an `AllocatorStats` of its own.
@@ -217,8 +217,11 @@ Another allocator needs only an `AllocatorStats` of its own.
 on Linux:
 
 ```text
-pool 24.0 MiB of 256.0 MiB | allocator 36.0 MiB ±64.0 KiB | kernel 36.7 MiB, file 0 B, shmem 0 B, stalled 0.00% some, 0.00% full (10 s) | debt 685.0 KiB
+pool 24 MiB of 256 MiB | allocator 36 MiB ±64.0 KiB | kernel 37 MiB, file 0 B, shmem 0 B, stalled 0.00% some, 0.00% full (10 s) | debt 685.0 KiB
 ```
+
+Figures of 1 MiB and more print as whole MiB, rounded to the nearest, and
+never in a larger unit. The fields of `Snapshot` and `Debt` hold exact bytes.
 
 The allocator figure is bytes allocated minus bytes freed, loaded from one
 counter at one moment. Each thread settles its own counts into that counter

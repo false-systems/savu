@@ -145,22 +145,21 @@ pub fn snapshot(pool: &Arc<dyn MemoryPool>, stats: Option<&dyn AllocatorStats>) 
     }
 }
 
-/// Bytes in the largest unit that keeps the number at or above 1.
+/// Bytes as whole MiB, rounded to the nearest. No larger unit: a line that
+/// switches to GiB with one decimal moves in steps of about 100 MiB, too coarse
+/// to compare readings. Below 1 MiB the figure stays in bytes or KiB, so that a
+/// small amount is not rounded to 0.
 struct Bytes(u64);
 
 impl fmt::Display for Bytes {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        const UNITS: [&str; 4] = ["KiB", "MiB", "GiB", "TiB"];
-        if self.0 < 1024 {
-            return write!(f, "{} B", self.0);
+        const KIB: u64 = 1 << 10;
+        const MIB: u64 = 1 << 20;
+        match self.0 {
+            bytes if bytes < KIB => write!(f, "{bytes} B"),
+            bytes if bytes < MIB => write!(f, "{:.1} KiB", bytes as f64 / KIB as f64),
+            bytes => write!(f, "{} MiB", bytes / MIB + u64::from(bytes % MIB >= MIB / 2)),
         }
-        let mut value = self.0 as f64 / 1024.0;
-        let mut unit = 0;
-        while value >= 1024.0 && unit + 1 < UNITS.len() {
-            value /= 1024.0;
-            unit += 1;
-        }
-        write!(f, "{value:.1} {}", UNITS[unit])
     }
 }
 
@@ -429,8 +428,8 @@ mod tests {
         let line = with_figures(809 * MIB, figures(15 * MIB, 96 * MIB, 1151 * MIB)).to_string();
         assert!(
             line.ends_with(
-                " | debt 809.0 MiB: fragmentation 81.0 MiB, held 1.0 GiB, \
-                 unexplained -327.0 MiB, up to 32 arenas"
+                " | debt 809 MiB: fragmentation 81 MiB, held 1055 MiB, \
+                 unexplained -327 MiB, up to 32 arenas"
             ),
             "{line}"
         );
@@ -438,8 +437,8 @@ mod tests {
         let line = with_figures(300 * MIB, figures(100 * MIB, 150 * MIB, 250 * MIB)).to_string();
         assert!(
             line.ends_with(
-                " | debt 300.0 MiB: fragmentation 50.0 MiB, held 100.0 MiB, \
-                 unexplained 150.0 MiB, up to 32 arenas"
+                " | debt 300 MiB: fragmentation 50 MiB, held 100 MiB, \
+                 unexplained 150 MiB, up to 32 arenas"
             ),
             "{line}"
         );
@@ -453,8 +452,8 @@ mod tests {
         let line = s.to_string();
         assert!(
             line.ends_with(
-                " | debt 0 B, overclaim 300.0 MiB: fragmentation 50.0 MiB, held 100.0 MiB, \
-                 unexplained -450.0 MiB, up to 32 arenas"
+                " | debt 0 B, overclaim 300 MiB: fragmentation 50 MiB, held 100 MiB, \
+                 unexplained -450 MiB, up to 32 arenas"
             ),
             "{line}"
         );
@@ -472,7 +471,7 @@ mod tests {
         let line = with_figures(300 * MIB, one_arena).to_string();
         assert!(
             line.ends_with(
-                " | debt 300.0 MiB: fragmentation 50.0 MiB, held unknown, \
+                " | debt 300 MiB: fragmentation 50 MiB, held unknown, \
                  unexplained unknown, up to 1 arena"
             ),
             "{line}"
@@ -484,7 +483,7 @@ mod tests {
         };
         let line = with_figures(300 * MIB, no_arenas).to_string();
         assert!(
-            line.ends_with(", unexplained 150.0 MiB, arenas unknown"),
+            line.ends_with(", unexplained 150 MiB, arenas unknown"),
             "{line}"
         );
 
@@ -494,7 +493,7 @@ mod tests {
         let line = s.to_string();
         assert!(
             line.ends_with(
-                " | debt unknown: fragmentation 50.0 MiB, held 100.0 MiB, \
+                " | debt unknown: fragmentation 50 MiB, held 100 MiB, \
                  unexplained unknown, up to 32 arenas"
             ),
             "{line}"
@@ -562,12 +561,34 @@ mod tests {
     }
 
     #[test]
+    fn bytes_print_as_whole_mib_and_never_a_larger_unit() {
+        let show = |bytes: u64| Bytes(bytes).to_string();
+        assert_eq!(show(MIB), "1 MiB");
+        assert_eq!(show(1055 * MIB), "1055 MiB");
+        assert_eq!(show(4 << 30), "4096 MiB");
+        assert_eq!(show(5 << 40), "5242880 MiB");
+        // Rounded to the nearest, not cut.
+        assert_eq!(show(MIB + MIB / 2 - 1), "1 MiB");
+        assert_eq!(show(MIB + MIB / 2), "2 MiB");
+        assert_eq!(show(u64::MAX), "17592186044416 MiB");
+    }
+
+    #[test]
+    fn a_small_amount_is_not_rounded_to_zero() {
+        let show = |bytes: u64| Bytes(bytes).to_string();
+        assert_eq!(show(0), "0 B");
+        assert_eq!(show(1023), "1023 B");
+        assert_eq!(show(64 << 10), "64.0 KiB");
+        assert_eq!(show(MIB - 1), "1024.0 KiB");
+    }
+
+    #[test]
     fn one_line_for_logs() {
         let line = snap(2 << 20, 1 << 20, 5 << 20, 1 << 20, 0).to_string();
         assert_eq!(
             line,
-            "pool 1.0 MiB of 1.0 GiB | allocator 2.0 MiB ±64.0 KiB | kernel 5.0 MiB, file 1.0 MiB, \
-             shmem 0 B, stall unknown | debt 2.0 MiB"
+            "pool 1 MiB of 1024 MiB | allocator 2 MiB ±64.0 KiB | kernel 5 MiB, file 1 MiB, \
+             shmem 0 B, stall unknown | debt 2 MiB"
         );
     }
 }
