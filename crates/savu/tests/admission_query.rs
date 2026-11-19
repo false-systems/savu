@@ -531,10 +531,11 @@ mod pressure {
                 assert_eq!(counter(&kernel, "memory.events", Some("oom")), initial_oom);
                 assert_eq!(counter(&kernel, "memory.events", Some("oom_kill")), initial_kills);
                 let elapsed = start.elapsed().as_secs();
-                if elapsed >= 1 && counter(&kernel, "memory.current", None) >= (LIMIT * 4 / 5) as u64 {
-                    if let Some(cancel) = cancel.take() {
-                        cancel.send(()).expect("armed cancellation worker disappeared");
-                    }
+                if cancel.is_some() && elapsed >= 1
+                    && counter(&kernel, "memory.current", None) >= (LIMIT * 4 / 5) as u64
+                    && let Some(cancel) = cancel.take()
+                {
+                    cancel.send(()).expect("armed cancellation worker disappeared");
                 }
                 if elapsed < 5 || elapsed >= next_report {
                     let allocator = savu::allocator_view().expect("counting allocator installed");
