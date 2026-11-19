@@ -5,7 +5,7 @@ use std::thread;
 use datafusion_execution::memory_pool::{
     GreedyMemoryPool, MemoryConsumer, MemoryPool, UnboundedMemoryPool,
 };
-use savu::{AdmissionError, admit};
+use savu::{AdmissionError, AdmissionPanic, admit};
 
 fn pool(bytes: usize) -> Arc<dyn MemoryPool> {
     Arc::new(GreedyMemoryPool::new(bytes))
@@ -54,22 +54,65 @@ fn reservation_exists_before_the_factory_runs() {
 }
 
 #[test]
-fn factory_error_returns_the_grant_and_preserves_the_error() {
+fn factory_error_preserves_the_error_and_returns_the_grant_on_drop() {
     let pool = pool(8);
     let error = admit(&pool, "fallible", 8, || Err::<(), _>("allocation failed")).unwrap_err();
-    assert!(matches!(error, AdmissionError::Build("allocation failed")));
+    assert!(matches!(&error, AdmissionError::Build(owner) if *owner.get() == "allocation failed"));
+    assert_eq!(
+        error.to_string(),
+        "admitted construction failed: allocation failed"
+    );
+    assert_eq!(pool.reserved(), 8);
+    drop(error);
     assert_eq!(pool.reserved(), 0);
 }
 
 #[test]
-fn factory_panic_returns_the_grant() {
+fn factory_panic_preserves_the_payload_and_returns_the_grant_on_drop() {
     let pool = pool(8);
     let outcome = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let _ = admit(&pool, "panic", 8, || -> Result<(), Infallible> {
             panic!("factory panicked")
         });
     }));
-    assert!(outcome.is_err());
+    let payload = outcome.unwrap_err().downcast::<AdmissionPanic>().unwrap();
+    assert_eq!(
+        payload.get().downcast_ref::<&str>(),
+        Some(&"factory panicked")
+    );
+    assert_eq!(payload.reserved(), 8);
+    assert_eq!(pool.reserved(), 8);
+    drop(payload);
+    assert_eq!(pool.reserved(), 0);
+}
+
+#[test]
+fn a_memory_owning_build_error_keeps_the_budget_until_drop() {
+    let pool = pool(8);
+    let error = admit(&pool, "partial", 8, || Err::<(), _>(vec![1u8; 8])).unwrap_err();
+    assert_eq!(pool.reserved(), 8, "error still owns its allocation");
+    assert!(matches!(
+        admit(&pool, "second", 8, || Ok::<_, Infallible>(vec![2u8; 8])),
+        Err(AdmissionError::Reservation(_))
+    ));
+    drop(error);
+    assert_eq!(pool.reserved(), 0);
+    let recovered = admit(&pool, "recovered", 8, || Ok::<_, Infallible>(vec![3u8; 8])).unwrap();
+    assert_eq!(recovered.get().as_slice(), &[3u8; 8]);
+}
+
+#[test]
+fn a_memory_owning_panic_keeps_the_budget_until_drop() {
+    let pool = pool(8);
+    let panic = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        let _ = admit(&pool, "panic-payload", 8, || -> Result<(), Infallible> {
+            std::panic::panic_any(vec![1u8; 8]);
+        });
+    }))
+    .unwrap_err();
+    assert_eq!(pool.reserved(), 8, "caught panic still owns its allocation");
+    assert!(admit(&pool, "second", 8, || Ok::<_, Infallible>(())).is_err());
+    drop(panic);
     assert_eq!(pool.reserved(), 0);
 }
 
@@ -88,6 +131,33 @@ fn value_is_destroyed_before_its_reservation() {
     })
     .unwrap();
     drop(value);
+    assert_eq!(pool.reserved(), 0);
+}
+
+#[test]
+fn error_source_is_preserved_and_destroyed_before_its_reservation() {
+    #[derive(Debug)]
+    struct FailedBuild(Arc<dyn MemoryPool>);
+    impl std::fmt::Display for FailedBuild {
+        fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+            f.write_str("partial allocation")
+        }
+    }
+    impl std::error::Error for FailedBuild {}
+    impl Drop for FailedBuild {
+        fn drop(&mut self) {
+            assert_eq!(self.0.reserved(), 8, "live error lost its grant");
+        }
+    }
+    let pool = pool(8);
+    let error = admit(&pool, "error-order", 8, || {
+        Err::<(), _>(FailedBuild(Arc::clone(&pool)))
+    })
+    .unwrap_err();
+    let source = std::error::Error::source(&error).unwrap();
+    assert!(source.downcast_ref::<FailedBuild>().is_some());
+    assert_eq!(source.to_string(), "partial allocation");
+    drop(error);
     assert_eq!(pool.reserved(), 0);
 }
 

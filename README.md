@@ -131,8 +131,12 @@ The ledger decides. Nothing acts on its decisions yet.
 
 `admit` reserves from the **same pool** passed to DataFusion, before calling an
 application's constructor. Refusal does not call the constructor. A constructor
-error or unwinding panic returns the reservation; success keeps it attached to
-the returned `Admitted<T>` until the value is destroyed.
+keeps its reservation attached to the returned `Admitted<T>` on success, or to
+`AdmissionError::Build(Admitted<E>)` on failure: errors can own partial allocations.
+An unwinding panic resumes with an `AdmissionPanic` payload that owns the original
+payload and reservation. Capacity returns only when that owner is destroyed.
+Callers catching a panic can downcast to `AdmissionPanic` and inspect the original
+payload through `get()`; its original type is not the outer panic payload type.
 
 ```rust
 use std::{collections::TryReserveError, sync::Arc};

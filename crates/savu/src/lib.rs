@@ -26,7 +26,7 @@ pub mod ledger;
 pub mod settle;
 mod snapshot;
 
-pub use admission::{AdmissionError, Admitted, admit};
+pub use admission::{AdmissionError, AdmissionPanic, Admitted, admit};
 pub use allocator::{AllocatorView, CountingAllocator, SETTLE_THRESHOLD, allocator_view};
 #[cfg(feature = "jemalloc")]
 pub use held::JemallocStats;

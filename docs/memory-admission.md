@@ -32,7 +32,8 @@ usage. Its deterministic ledger assigns Protected and Elastic reservations,
 counts shared buffers once, orders cuts and records debt and overrun.
 
 `admit` shares a finite pool with DataFusion, refuses before running a factory
-and keeps the reservation with its returned value. It trusts the host's declared
+and keeps the reservation with its returned value, construction error, or
+unwinding panic payload until that owner is destroyed. It trusts the host's declared
 allocation bound and ownership discipline. Infallible DataFusion growth and
 unmanaged allocations can bypass that pool. It neither samples the kernel nor
 uses the Protected/Elastic ledger for admission.

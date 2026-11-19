@@ -6,8 +6,10 @@
 //! Neither the factory nor allocations made through the value are intercepted.
 //! DataFusion's infallible `grow`/`resize` paths can bypass a pool's limit.
 
+use std::any::Any;
 use std::error::Error;
 use std::fmt;
+use std::panic::{AssertUnwindSafe, catch_unwind, resume_unwind};
 use std::sync::Arc;
 
 use datafusion_execution::memory_pool::{
@@ -41,6 +43,12 @@ impl<T> Admitted<T> {
     }
 }
 
+/// An unwinding factory panic, with its original payload and reservation.
+///
+/// A caller catching the panic can downcast to this type, then use [`Admitted::get`]
+/// to inspect the original payload. Drop it to return the reserved capacity.
+pub type AdmissionPanic = Admitted<Box<dyn Any + Send>>;
+
 /// Why the factory was not called, or the error it returned after admission.
 #[derive(Debug)]
 pub enum AdmissionError<E> {
@@ -52,8 +60,9 @@ pub enum AdmissionError<E> {
     UnboundedPool,
     /// The underlying pool refused. Its original error and source are retained.
     Reservation(Box<dyn Error + Send + Sync>),
-    /// Construction failed; the reservation has already been returned.
-    Build(E),
+    /// Construction failed; the error may own partial allocations, so its
+    /// reservation stays attached until the error is destroyed.
+    Build(Admitted<E>),
 }
 
 impl<E: fmt::Display> fmt::Display for AdmissionError<E> {
@@ -63,7 +72,7 @@ impl<E: fmt::Display> fmt::Display for AdmissionError<E> {
             Self::InvalidLimit { bytes } => write!(f, "invalid pool limit: {bytes} bytes"),
             Self::UnboundedPool => f.write_str("admission requires a known finite pool limit"),
             Self::Reservation(error) => write!(f, "memory reservation refused: {error}"),
-            Self::Build(error) => write!(f, "admitted construction failed: {error}"),
+            Self::Build(error) => write!(f, "admitted construction failed: {}", error.get()),
         }
     }
 }
@@ -72,7 +81,7 @@ impl<E: Error + 'static> Error for AdmissionError<E> {
     fn source(&self) -> Option<&(dyn Error + 'static)> {
         match self {
             Self::Reservation(error) => Some(error.as_ref()),
-            Self::Build(error) => Some(error),
+            Self::Build(error) => Some(error.get()),
             _ => None,
         }
     }
@@ -81,9 +90,10 @@ impl<E: Error + 'static> Error for AdmissionError<E> {
 /// Reserve `bytes` from the host's pool **before** invoking `build`.
 ///
 /// Pass this same pool to DataFusion's runtime. Refusal does not invoke the
-/// factory. A factory error or unwinding panic returns the reservation. On
-/// success, it stays with the value until the value is destroyed. Consumer
-/// registration and error reporting themselves have small unreserved overhead.
+/// factory. The reservation stays with the returned value or construction error
+/// until that owner is destroyed. An unwinding panic resumes with an
+/// [`AdmissionPanic`] payload retaining both the original payload and reservation.
+/// Consumer registration and error/panic reporting have small unreserved overhead.
 ///
 /// The caller must bound all memory owned by the result and peak construction
 /// memory by `bytes`, and must not detach owners or grow through interior
@@ -111,6 +121,11 @@ pub fn admit<T, E>(
     reservation
         .try_grow(bytes)
         .map_err(|error| AdmissionError::Reservation(Box::new(error)))?;
-    let value = build().map_err(AdmissionError::Build)?;
-    Ok(Admitted { value, reservation })
+    // No potentially inconsistent factory state is reused after a panic: we
+    // immediately resume unwinding, retaining any allocation in its payload.
+    match catch_unwind(AssertUnwindSafe(build)) {
+        Ok(Ok(value)) => Ok(Admitted { value, reservation }),
+        Ok(Err(value)) => Err(AdmissionError::Build(Admitted { value, reservation })),
+        Err(value) => resume_unwind(Box::new(AdmissionPanic { value, reservation })),
+    }
 }
