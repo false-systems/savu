@@ -135,3 +135,11 @@ unconditional OOM prevention, allocator reclamation, starvation freedom, or
 multi-node behavior. The positive-grant theorem deliberately refers only to
 the observations used at admission; the conditional physical theorem does not
 remove its environmental assumptions.
+
+The [adversarial audit](pressure-audit.md) demonstrates why these assumptions
+matter: an input buffer can be correctly admitted, then DataFusion can allocate
+unbounded-by-the-guard grouping state before requesting any query growth. Those
+bytes are outside the promised growth and exceed the fixture's allowance. No
+query grant exists to which positive-grant safety could apply; the input grant's
+later physical-charge premise also no longer holds. The OOM does not invalidate
+the theorem, but rules out using it as an unconditional runtime guarantee.

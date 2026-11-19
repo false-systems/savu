@@ -4,6 +4,12 @@ Status: implemented, stacked on the pressure-admission proofs. See the
 [validation report](flight-control-results.md) for measured results; this is not
 a published registry release.
 
+**Audit verdict: experimental, not a general production OOM boundary.** The
+[adversarial audit](pressure-audit.md) reproduced an OOM with the guard enabled:
+DataFusion allocated hash-aggregation state before its first query reservation.
+The successful mission below is a bounded fixture, not a coverage guarantee for
+arbitrary DataFusion plans or input batches.
+
 ## Product and deployment decision
 
 Savu is an embedded Rust crate for DataFusion hosts, not a sidecar, allocator,
@@ -66,8 +72,8 @@ savu = { git = "https://github.com/false-systems/savu", rev = "<reviewed-commit>
 ```
 
 Use the same DataFusion major version in the host (currently 55.2). The repository
-gate uses Rust 1.97.1; the manifest declares 1.94, which this milestone does not
-independently validate. Keep the host's allocator. The optional `jemalloc` feature
+gate uses Rust 1.97.1; the audit checked the all-feature library with Rust 1.94.0
+on macOS, not native Linux runtime/MSRV coverage. Keep the host's allocator. The optional `jemalloc` feature
 is only for a host already using the matching jemalloc version. The guard does
 not require a counting allocator; that allocator adds diagnostic visibility.
 
@@ -139,9 +145,14 @@ automatic downgrade to observation-only mode.
    `status()` from the deployed process; do not weaken hierarchy checks or add
    broad privileges to make it green. Kubernetes manifests are not supplied as a
    claim of support without that environment's acceptance test.
-4. Measure unmanaged allocations, growth during observation and allocator
-   overhead under the real workload. Set allowance, logical capacity and age
-   explicitly. An age limit alone does not bound how many bytes can arrive.
+4. Establish bounds on growth before reservation calls, permanently unreserved
+   allocations, growth during observation and allocator overhead for each supported
+   workload. Hash aggregation and some sort transformations allocate before
+   updating their reservation. Merely lowering a row-count batch setting does not
+   bound bytes, table resizing or temporary copies. Until these bounds and their
+   enforcement exist, do not treat the adapter as a production OOM boundary.
+   Set allowance, logical capacity and age explicitly; an age limit alone does
+   not bound how many bytes can arrive.
 5. Run bounded canary traffic. Collect refusal reasons, correct query results,
    latency, throughput, `memory.current`, `memory.peak` and OOM event deltas.
    Status reads perform synchronous I/O under the guard lock; do not poll per

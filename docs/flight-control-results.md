@@ -5,6 +5,11 @@ stacked on the pressure proofs in #9. Validated implementation commit:
 `dfd7ac672f28736d9f8d182469581c6c964d9975`. Subsequent report-only changes do not
 change the native source tested below. Main has not been changed or merged.
 
+**Later adversarial audit:** the guarded process can OOM before a query's first
+reservation on a large input batch. See [pressure audit](pressure-audit.md). The
+passing results here remain valid for this fixture, but are insufficient to call
+the integration a general production memory-safety boundary.
+
 ## Outcome and scope
 
 Savu now has a usable single-node DataFusion demonstration, an advisory
@@ -146,8 +151,9 @@ The host owns spill, cancellation, bounded retries and recovery resources.
 Conservative double counting remains because DataFusion does not announce page
 materialization. Infallible growth and unreserved allocations remain bypasses.
 
-No production host or Kubernetes deployment was performed. The declared minimum
-Rust version 1.94 was not independently validated here. Registry packaging,
+No production host or Kubernetes deployment was performed. The later audit
+checked the all-feature library with Rust 1.94.0 on macOS, not Linux/MSRV runtime
+coverage. Registry packaging,
 version selection, publication and landing the stacked PRs remain release work
 requiring their own explicit authorization, not actions taken by this report.
 

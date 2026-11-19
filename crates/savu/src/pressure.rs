@@ -235,6 +235,10 @@ impl PressureGuard {
 /// drops, so live bytes may also appear in the kernel charge. It does not infer
 /// reclamation from a logical release. Unreserved operator allocations and
 /// allocator overhead still need the host's explicit unmanaged headroom.
+/// Some DataFusion operators allocate before updating their reservation: hash
+/// aggregation can process an entire input batch before calling `try_resize`.
+/// Such growth can OOM before this adapter is called. The host must bound these
+/// pre-reservation bursts too; wrapping a pool does not establish those bounds.
 ///
 /// **Infallible `grow`/`resize` bypass refusal**, as required by DataFusion's trait.
 /// Their promises are nevertheless accounted for and restrict later fallible

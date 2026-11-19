@@ -21,10 +21,17 @@ demonstration](docs/flight-control.md) to see real SQL succeed, overload refuse
 before construction, and the same runtime recover. The guide covers installation,
 cgroup deployment, readiness reporting and the precise proof boundary.
 
+**Experimental integration, not a general OOM boundary.** A guarded DataFusion
+aggregation can still be OOM-killed before its first query reservation: some
+operators allocate first and update the pool afterwards. The [adversarial
+audit](docs/pressure-audit.md) includes a reproducible counterexample and explains
+what a host must establish before relying on protection.
+
 ## Three views
 
-1. **The pool.** DataFusion's `MemoryPool` counts what operators reserve before
-   they build hash tables, sort buffers and batches.
+1. **The pool.** DataFusion's `MemoryPool` counts reservations reported by
+   operators. Some reserve before growing; others build state first and update
+   their reservation afterwards. It is not an interception point for every allocation.
 2. **The allocator.** A counting allocator counts every byte the program asks
    for and gives back.
 3. **The kernel.** Linux charges the process's cgroup for every page it uses.
@@ -242,8 +249,11 @@ let runtime = RuntimeEnvBuilder::new().with_memory_pool(queries).build_arc()?;
 DataFusion does not report when a reservation becomes resident, so the adapter
 conservatively retains its physical promise until shrink/drop. Live bytes can
 therefore also be counted in the kernel charge. It does not reserve an entire
-query's potential peak at once. Unreserved operator allocations and allocator
-overhead still need measured unmanaged headroom.
+query's potential peak at once. Even allocations later reported to the pool can
+occur before a reservation request. Hash aggregation processes a batch before
+updating its reservation; a large batch can therefore OOM before Savu can refuse.
+These bursts, permanently unreserved allocations and allocator overhead all need
+explicit bounds. A fixed allowance without those bounds is not a safety guarantee.
 
 Pressure refusals preserve a typed `PressureError` inside
 `DataFusionError::External`; they do not imply automatic spilling. **Infallible
