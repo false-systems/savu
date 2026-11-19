@@ -11,6 +11,8 @@
         "crates/savu/examples/watch.rs",
         "crates/savu/examples/flight_control.rs",
         "crates/savu/examples/admission_boundary.rs",
+        "crates/savu/examples/support/gap.rs",
+        "crates/savu/examples/memory_gap_report.rs",
         "crates/savu/src/admission.rs",
         "crates/savu/src/allocator.rs",
         "crates/savu/src/cgroup.rs",
@@ -46,6 +48,8 @@
         "crates/savu/examples/watch.rs",
         "crates/savu/examples/flight_control.rs",
         "crates/savu/examples/admission_boundary.rs",
+        "crates/savu/examples/support/gap.rs",
+        "crates/savu/examples/memory_gap_report.rs",
         "crates/savu/src/admission.rs",
         "crates/savu/src/allocator.rs",
         "crates/savu/src/cgroup.rs",
@@ -74,7 +78,7 @@
     },
     {
       "name": "test",
-      "run": "cargo test --workspace --all-features && cargo test --example flight_control --all-features",
+      "run": "cargo test --workspace --all-features && cargo test --example flight_control --all-features && cargo test --example admission_boundary --all-features && cargo test --example memory_gap_report --all-features",
       "after": [
         "fmt"
       ],
@@ -85,6 +89,8 @@
         "crates/savu/examples/watch.rs",
         "crates/savu/examples/flight_control.rs",
         "crates/savu/examples/admission_boundary.rs",
+        "crates/savu/examples/support/gap.rs",
+        "crates/savu/examples/memory_gap_report.rs",
         "crates/savu/src/admission.rs",
         "crates/savu/src/allocator.rs",
         "crates/savu/src/cgroup.rs",

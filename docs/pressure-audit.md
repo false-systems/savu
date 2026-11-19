@@ -95,6 +95,25 @@ respectively. Unknown required kernel telemetry returns exit 4, not a fabricated
 capacity. Incorrect fixture configuration is refused before input allocation.
 The probe uses synthetic numbers only; no production data or host is involved.
 
+The same oversized query is preserved as the explicitly ignored acceptance test
+`tests::known_failure_large_batch_ooms_before_query_reservation`. It currently
+fails by process OOM-kill, not a catchable Rust panic. Build the test executable
+with `cargo test --example admission_boundary --features linux --no-run`, then
+run that executable in its dedicated 512 MiB, zero-swap cgroup with
+`--ignored --exact tests::known_failure_large_batch_ooms_before_query_reservation
+--nocapture --test-threads=1`. An ordinary green gate skips this known failure.
+The expected failure does not count as successful OOM protection.
+
+For diagnostic runs, `SAVU_SAMPLE_MEMORY=1` emits baseline, periodic (5 ms target)
+and final JSON memory samples. `SAVU_PROBE_ROWS` permits smaller input scales up
+to 16,000,000; it does not change the named acceptance test's fixed input.
+The process installs `CountingAllocator<System>` for observation only. Its
+unsettled-byte bound is emitted alongside the estimate. Readings are sequential,
+sampling can miss peaks, and an OOM-truncated trace has incomplete coverage.
+
+The [upstream assessment](upstream-memory.md) classifies the failure under the
+existing DataFusion issue #13831; no duplicate issue was filed.
+
 ### Consequence and required work
 
 This is a release blocker for a **general OOM-protection claim**, not evidence

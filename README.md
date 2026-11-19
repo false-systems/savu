@@ -1,7 +1,8 @@
 # Savu
 
-Savu shows the smoke before the fire: how much memory DataFusion thinks it
-uses, how much the allocator sees, and how much Linux actually charges.
+**Experimental cooperative admission, not OOM protection.** Savu compares how
+much memory DataFusion reports, how much the allocator sees, and how much Linux
+charges. A guarded query can still be OOM-killed before requesting a reservation.
 
 It is a Rust library for programs built on DataFusion and Arrow. Its first user
 is Ahti.
@@ -26,6 +27,10 @@ aggregation can still be OOM-killed before its first query reservation: some
 operators allocate first and update the pool afterwards. The [adversarial
 audit](docs/pressure-audit.md) includes a reproducible counterexample and explains
 what a host must establish before relying on protection.
+The named, ignored acceptance test
+`known_failure_large_batch_ooms_before_query_reservation` preserves that failure;
+it is not a passing safety test. See the [upstream assessment](docs/upstream-memory.md)
+for the matching issue and capabilities of the pinned DataFusion release.
 
 ## Three views
 

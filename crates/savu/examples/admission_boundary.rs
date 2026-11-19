@@ -2,6 +2,9 @@
 //! Both modes require a dedicated 512 MiB cgroup with swap disabled. `large`
 //! currently OOM-kills this process; `bounded` returns a controlled refusal.
 //! See docs/pressure-audit.md. This is not a production configuration recipe.
+#[path = "support/gap.rs"]
+mod gap;
+
 use datafusion::{
     arrow::{
         array::Int64Array,
@@ -29,6 +32,9 @@ use std::{
 };
 
 const ROWS: usize = 16_000_000;
+
+#[global_allocator]
+static ALLOCATOR: savu::CountingAllocator = savu::CountingAllocator::new(std::alloc::System);
 
 #[derive(Debug)]
 struct ObservedPool {
@@ -78,12 +84,7 @@ impl MemoryPool for ObservedPool {
     }
 }
 
-fn run() -> Result<(), Box<dyn Error>> {
-    let batch_rows = match std::env::args().nth(1).as_deref() {
-        Some("large") => ROWS,
-        Some("bounded") => 8192,
-        _ => return Err("expected large or bounded".into()),
-    };
+fn run(rows: usize, batch_rows: usize) -> Result<(), Box<dyn Error>> {
     let guard = PressureGuard::new(32 << 20, Duration::from_millis(250))?;
     // Fail closed before allocating the fixture. Do not run the destructive
     // control in a shared service cgroup or against an unspecified limit.
@@ -115,8 +116,8 @@ fn run() -> Result<(), Box<dyn Error>> {
     });
     let pool: Arc<dyn MemoryPool> = observed.clone();
     let schema = Arc::new(Schema::new(vec![Field::new("key", DataType::Int64, false)]));
-    let input = admit(&pool, "audit-input", ROWS * 8 + (1 << 20), || {
-        let values: Vec<i64> = (0..ROWS as i64).collect();
+    let input = admit(&pool, "audit-input", rows * 8 + (1 << 20), || {
+        let values: Vec<i64> = (0..rows as i64).collect();
         Ok::<_, Infallible>(
             RecordBatch::try_new(
                 Arc::clone(&schema),
@@ -125,9 +126,9 @@ fn run() -> Result<(), Box<dyn Error>> {
             .unwrap(),
         )
     })?;
-    let batches: Vec<_> = (0..ROWS)
+    let batches: Vec<_> = (0..rows)
         .step_by(batch_rows)
-        .map(|offset| input.get().slice(offset, batch_rows.min(ROWS - offset)))
+        .map(|offset| input.get().slice(offset, batch_rows.min(rows - offset)))
         .collect();
     let runtime = RuntimeEnvBuilder::new()
         .with_memory_pool(Arc::clone(&pool))
@@ -141,12 +142,29 @@ fn run() -> Result<(), Box<dyn Error>> {
     ctx.register_table("input", Arc::new(MemTable::try_new(schema, vec![batches])?))?;
     let status = guard.status()?;
     eprintln!(
-        "before-query rows={ROWS} batch_rows={batch_rows} kernel={} pending={} available={}",
+        "before-query rows={rows} batch_rows={batch_rows} kernel={} pending={} available={}",
         status.observation.current, status.pending, status.available
     );
     let rt = tokio::runtime::Builder::new_current_thread()
         .enable_all()
         .build()?;
+    let sampler = if std::env::var_os("SAVU_SAMPLE_MEMORY").is_some() {
+        let sampled_pool = pool.clone();
+        Some(gap::Sampler::start(
+            move || sampled_pool.reserved(),
+            leaf.join("memory.current"),
+            || {
+                savu::allocator_view()
+                    .map(|view| gap::Allocated {
+                        bytes: view.in_use,
+                        error_bound: Some(view.unsettled_bound()),
+                    })
+                    .ok_or_else(|| "counting allocator unavailable".into())
+            },
+        )?)
+    } else {
+        None
+    };
     let result = rt.block_on(async {
         let frame = ctx
             .sql("SELECT key, COUNT(*) AS n FROM input GROUP BY key")
@@ -158,6 +176,9 @@ fn run() -> Result<(), Box<dyn Error>> {
         );
         datafusion::physical_plan::collect(plan, ctx.task_ctx()).await
     });
+    if let Some(sampler) = sampler {
+        sampler.finish()?;
+    }
     eprintln!(
         "after-query growth_calls={} logical_reserved={}",
         observed.calls.load(Ordering::SeqCst),
@@ -165,8 +186,8 @@ fn run() -> Result<(), Box<dyn Error>> {
     );
     match result {
         Ok(batches) => {
-            let rows: usize = batches.iter().map(RecordBatch::num_rows).sum();
-            if rows != ROWS {
+            let actual_rows: usize = batches.iter().map(RecordBatch::num_rows).sum();
+            if actual_rows != rows {
                 return Err("incorrect result row count".into());
             }
             eprintln!("completed rows={rows}");
@@ -177,15 +198,35 @@ fn run() -> Result<(), Box<dyn Error>> {
     // input remains alive while the context and any query results use its buffer.
 }
 fn main() -> ExitCode {
-    match run() {
-        Ok(()) => ExitCode::SUCCESS,
+    let result = (|| {
+        let rows =
+            std::env::var("SAVU_PROBE_ROWS").map_or(Ok(ROWS), |value| value.parse::<usize>())?;
+        if !(1..=ROWS).contains(&rows) {
+            return Err("SAVU_PROBE_ROWS must be between 1 and 16000000".into());
+        }
+        let batch_rows = match std::env::args().nth(1).as_deref() {
+            Some("large") => rows,
+            Some("bounded") => 8192,
+            _ => return Err("expected large or bounded".into()),
+        };
+        run(rows, batch_rows)
+    })();
+    match result {
+        Ok(()) => {
+            println!(
+                "{}",
+                serde_json::json!({"kind":"query_result", "outcome":"correct"})
+            );
+            ExitCode::SUCCESS
+        }
         Err(error) => {
             eprintln!("audit outcome: {error}");
             let mut cause = Some(error.as_ref());
             while let Some(error) = cause {
-                if error
-                    .downcast_ref::<savu::cgroup::KernelUnavailable>()
-                    .is_some()
+                if error.is::<gap::Unavailable>()
+                    || error
+                        .downcast_ref::<savu::cgroup::KernelUnavailable>()
+                        .is_some()
                     || matches!(
                         error.downcast_ref::<PressureError>(),
                         Some(
@@ -195,17 +236,53 @@ fn main() -> ExitCode {
                         )
                     )
                 {
+                    println!(
+                        "{}",
+                        serde_json::json!({"kind":"query_result", "outcome":"telemetry_unavailable"})
+                    );
                     return ExitCode::from(4);
                 }
                 if matches!(
                     error.downcast_ref::<PressureError>(),
                     Some(PressureError::InsufficientHeadroom { .. })
                 ) {
+                    println!(
+                        "{}",
+                        serde_json::json!({"kind":"query_result", "outcome":"physical_refusal"})
+                    );
                     return ExitCode::from(2);
                 }
                 cause = error.source();
             }
+            println!(
+                "{}",
+                serde_json::json!({"kind":"query_result", "outcome":"unexpected_error"})
+            );
             ExitCode::FAILURE
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    #[ignore = "known failure: expected cgroup OOM-kill, needs its own 512 MiB zero-swap cgroup"]
+    fn known_failure_large_batch_ooms_before_query_reservation() {
+        // This is an unmet acceptance requirement, not #[should_panic]. A
+        // signal, telemetry error or arbitrary query error is not a safety pass.
+        let error = run(ROWS, ROWS).expect_err("oversized fixture must be refused");
+        let mut cause = Some(error.as_ref());
+        while let Some(error) = cause {
+            if matches!(
+                error.downcast_ref::<PressureError>(),
+                Some(PressureError::InsufficientHeadroom { .. })
+            ) {
+                return;
+            }
+            cause = error.source();
+        }
+        panic!("expected controlled physical-pressure refusal, got {error}");
     }
 }
