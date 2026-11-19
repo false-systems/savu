@@ -1,8 +1,10 @@
 # Memory admission and multi-node boundaries
 
-Status: proposed design for review. This document defines the next capability;
-it does not change the current API, ledger rules or proofs. No enforcement or
-distributed protocol described here is implemented by this change.
+Status: design with an initial cooperative fixed-budget primitive. `admit` and
+`Admitted<T>` implement reserve-before-construction and owned reservation
+lifetime using the host's DataFusion pool. Kernel-pressure enforcement,
+acknowledged reclaim and the distributed contract below remain proposed.
+The existing abstract ledger rules and proofs are unchanged.
 
 ## Goal
 
@@ -29,9 +31,16 @@ Today Savu reads DataFusion reservations, counted allocations and Linux cgroup
 usage. Its deterministic ledger assigns Protected and Elastic reservations,
 counts shared buffers once, orders cuts and records debt and overrun.
 
+`admit` shares a finite pool with DataFusion, refuses before running a factory
+and keeps the reservation with its returned value, construction error, or
+unwinding panic payload until that owner is destroyed. It trusts the host's declared
+allocation bound and ownership discipline. Infallible DataFusion growth and
+unmanaged allocations can bypass that pool. It neither samples the kernel nor
+uses the Protected/Elastic ledger for admission.
+
 The ledger has no actuator. A cut changes a reservation number, not a buffer.
 Snapshots do not drive the ledger. Consumer membership is fixed. There is no
-admission guard, cancellation integration or distributed reservation protocol.
+kernel-pressure admission guard, cancellation integration or distributed protocol.
 Lean proves the abstract ledger's rules, not physical reclamation, runtime
 integration or survival under memory pressure.
 
