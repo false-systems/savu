@@ -16,8 +16,12 @@ fn application_and_datafusion_spend_one_budget() {
     let pool = pool(100);
     let query = MemoryConsumer::new("query").register(&pool);
     query.try_grow(60).unwrap();
-    let buffer = admit(&pool, "buffer", 40, || Ok::<_, Infallible>(vec![7; 40])).unwrap();
+    let buffer = admit(&pool, "buffer", 40, || Ok::<_, Infallible>(vec![7u8; 40])).unwrap();
     assert_eq!(buffer.reserved(), 40);
+    assert_eq!(
+        std::mem::size_of_val(buffer.get().as_slice()),
+        buffer.reserved()
+    );
     assert_eq!(buffer.get().as_slice(), &[7; 40]);
     assert_eq!(pool.reserved(), 100);
     assert!(query.try_grow(1).is_err());
