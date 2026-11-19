@@ -18,6 +18,8 @@
         "crates/savu/src/snapshot.rs",
         "crates/savu/tests/allocator.rs",
         "crates/savu/tests/common/mod.rs",
+        "crates/savu/tests/jemalloc.rs",
+        "crates/savu/tests/promises.rs",
         "crates/savu/tests/random_ops.rs",
         "crates/savu/tests/vectors.rs",
         "rust-toolchain.toml"
@@ -43,6 +45,8 @@
         "crates/savu/src/snapshot.rs",
         "crates/savu/tests/allocator.rs",
         "crates/savu/tests/common/mod.rs",
+        "crates/savu/tests/jemalloc.rs",
+        "crates/savu/tests/promises.rs",
         "crates/savu/tests/random_ops.rs",
         "crates/savu/tests/vectors.rs",
         "rust-toolchain.toml"
@@ -72,6 +76,8 @@
         "crates/savu/src/snapshot.rs",
         "crates/savu/tests/allocator.rs",
         "crates/savu/tests/common/mod.rs",
+        "crates/savu/tests/jemalloc.rs",
+        "crates/savu/tests/promises.rs",
         "crates/savu/tests/random_ops.rs",
         "crates/savu/tests/vectors.rs",
         "rust-toolchain.toml",

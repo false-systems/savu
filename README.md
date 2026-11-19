@@ -32,6 +32,11 @@ The gap is the warning. When the kernel's charge climbs while the pool looks
 calm, the process is heading for an out-of-memory kill that DataFusion cannot
 see coming.
 
+The readings are sequential, not an atomic snapshot. The kernel charge covers
+the whole cgroup, including descendant cgroups and other processes in it;
+the allocator and pool views cover this process. Their difference is a signal
+to investigate, not proof that a particular allocation caused it.
+
 ## Debt
 
 `Snapshot::debt` puts one number on that gap.
@@ -143,12 +148,19 @@ Tested in Rust, not proved:
 
 - **The Rust ledger.** `vectors/` holds 43 scenarios, each with expected
   results worked out by hand. Lean (`lake exe savu-vectors`) and Rust
-  (`cargo test`) replay them all, and both must match. The Rust test also
-  checks every theorem's promise after each step, over 4000 random operation
-  sequences too.
+  (`cargo test`) replay them all, and both must match. After each ledger step,
+  Rust also checks state validity, conservation, protection, exhaustion,
+  charge changes, reclaim amount and order (including id ties), floor
+  availability, shared-buffer accounting and unchanged state on refusal, over
+  4000 random operation sequences too. Tests of the checker itself require it
+  to reject deliberately wrong transitions while accepting correct controls.
+  These checks do not establish equivalence to the Lean model.
 - **Number size.** Lean counts with unbounded numbers, Rust with `u64`. A
-  ledger that `Ledger::new` accepts keeps its sums within `u64`. Overrun past
-  `u64::MAX` is refused with `Refusal::Overflow`, which Lean does not have.
+  ledger that `Ledger::new` accepts keeps reservations plus shared plus debt
+  within its `u64` capacity. Debt plus overrun can exceed `u64::MAX`, even
+  though each field fits; the test checker uses `u128` for this sum. Growing
+  overrun past `u64::MAX` is refused with `Refusal::Overflow`, which Lean does
+  not have.
 - **The counting allocator.** Lean proves the settlement scheme, not the code:
   thread-locals, atomics and thread exit are tested. So is reading while other
   threads settle: one test places a reading at every point among a few threads'
@@ -156,11 +168,16 @@ Tested in Rust, not proved:
 - **The cgroup reader and the debt.** Unit tests on sample text, and on Linux a
   test that reads the process's real cgroup. The sample mount tables cover the
   whole hierarchy at `/sys/fs/cgroup`, a subtree mounted over it, cgroup v2
-  mounted elsewhere, and cgroups outside every mount.
+  mounted elsewhere, cgroups outside every mount, hidden mounts and visible
+  alternatives. Visibility follows mount parent ids, not mount-table line
+  order; an overmount of another filesystem can hide cgroup accounting too.
 - **What the allocator holds.** Unit tests on fixed figures, missing ones
-  included. One test reads the jemalloc linked into the test program, which is
-  not the allocator that program runs on, so it checks only that every figure
-  comes back and that they are in order.
+  included. `tests/jemalloc.rs` installs `CountingAllocator<Jemalloc>` in a
+  separate process, allocates and touches 32 MiB, checks the allocator's
+  figures rise and fall with the allocation and free, and reads a snapshot
+  with a real DataFusion pool. On Linux with the `linux` feature it also
+  requires the real cgroup view and a known debt. It does not establish that
+  jemalloc's resident estimate equals the kernel charge, or prevent OOM.
 
 ## Use
 

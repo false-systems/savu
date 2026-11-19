@@ -1,4 +1,4 @@
-//! All three views at one moment, and the debt between them.
+//! Sequential readings of the three views, and the debt between them.
 
 use std::fmt;
 use std::sync::Arc;
