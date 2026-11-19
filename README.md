@@ -143,9 +143,11 @@ Tested in Rust, not proved:
 
 - **The Rust ledger.** `vectors/` holds 43 scenarios, each with expected
   results worked out by hand. Lean (`lake exe savu-vectors`) and Rust
-  (`cargo test`) replay them all, and both must match. The Rust test also
-  checks every theorem's promise after each step, over 4000 random operation
-  sequences too.
+  (`cargo test`) replay them all, and both must match. After each ledger step,
+  Rust also checks state validity, conservation, protection, exhaustion,
+  charge changes and unchanged state on refusal, over 4000 random operation
+  sequences too. These checks do not establish equivalence to the Lean model
+  or check every theorem's promise.
 - **Number size.** Lean counts with unbounded numbers, Rust with `u64`. A
   ledger that `Ledger::new` accepts keeps its sums within `u64`. Overrun past
   `u64::MAX` is refused with `Refusal::Overflow`, which Lean does not have.
