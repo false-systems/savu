@@ -75,7 +75,7 @@ fn random_op(rng: &mut Rng) -> Op {
 }
 
 #[test]
-fn random_sequences_keep_every_promise() {
+fn random_sequences_keep_the_checked_properties() {
     let mut accepted = 0;
     let mut refused = 0;
     let mut overrun_seen = 0;

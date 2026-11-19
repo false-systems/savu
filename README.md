@@ -145,9 +145,11 @@ Tested in Rust, not proved:
   results worked out by hand. Lean (`lake exe savu-vectors`) and Rust
   (`cargo test`) replay them all, and both must match. After each ledger step,
   Rust also checks state validity, conservation, protection, exhaustion,
-  charge changes and unchanged state on refusal, over 4000 random operation
-  sequences too. These checks do not establish equivalence to the Lean model
-  or check every theorem's promise.
+  charge changes, reclaim amount and order (including id ties), floor
+  availability, shared-buffer accounting and unchanged state on refusal, over
+  4000 random operation sequences too. Tests of the checker itself require it
+  to reject deliberately wrong transitions while accepting correct controls.
+  These checks do not establish equivalence to the Lean model.
 - **Number size.** Lean counts with unbounded numbers, Rust with `u64`. A
   ledger that `Ledger::new` accepts keeps its sums within `u64`. Overrun past
   `u64::MAX` is refused with `Refusal::Overflow`, which Lean does not have.
