@@ -7,8 +7,10 @@
 //!
 //! Lean counts with unbounded natural numbers and Rust with `u64`. Every Lean
 //! subtraction stops at zero, and so does every subtraction here. A ledger that
-//! [`Ledger::new`] accepts keeps all its sums within `u64`. The one count that
-//! can still run out is overrun, which only `grow_debt` raises; there the
+//! [`Ledger::new`] accepts keeps reservations plus shared plus debt within
+//! its `u64` capacity. Debt plus overrun may exceed `u64::MAX`; callers adding
+//! them must use a wider type. The overrun field itself can still run out,
+//! and only `grow_debt` raises it; there the
 //! operation is refused with [`Refusal::Overflow`] instead of wrapping. Lean has
 //! no such refusal.
 

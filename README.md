@@ -156,8 +156,11 @@ Tested in Rust, not proved:
   to reject deliberately wrong transitions while accepting correct controls.
   These checks do not establish equivalence to the Lean model.
 - **Number size.** Lean counts with unbounded numbers, Rust with `u64`. A
-  ledger that `Ledger::new` accepts keeps its sums within `u64`. Overrun past
-  `u64::MAX` is refused with `Refusal::Overflow`, which Lean does not have.
+  ledger that `Ledger::new` accepts keeps reservations plus shared plus debt
+  within its `u64` capacity. Debt plus overrun can exceed `u64::MAX`, even
+  though each field fits; the test checker uses `u128` for this sum. Growing
+  overrun past `u64::MAX` is refused with `Refusal::Overflow`, which Lean does
+  not have.
 - **The counting allocator.** Lean proves the settlement scheme, not the code:
   thread-locals, atomics and thread exit are tested. So is reading while other
   threads settle: one test places a reading at every point among a few threads'
