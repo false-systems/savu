@@ -11,8 +11,9 @@ before it exhausts its memory budget, with local authority on every node.
 [Memory admission and multi-node boundaries](docs/memory-admission.md) defines
 that goal, the host's responsibilities and the required acceptance tests.
 The first primitive, `admit`, shares a finite DataFusion pool with application
-values. Kernel-pressure enforcement, reclaim and multi-node coordination remain
-proposed, not capabilities or OOM guarantees of the current library.
+values. `PressureGuard` and `PressurePool` add cooperative physical-growth
+admission. Reclaim and multi-node coordination remain proposed, not capabilities
+or OOM guarantees of the current library.
 
 ## Three views
 
@@ -201,16 +202,49 @@ reservation after a fully materialized construction releases its growth permit.
 
 Dropping a growth permit does not claim to free resident pages. The next attempt
 reads the kernel again; retained memory can keep admission closed. There is no
-automatic purge, eviction, queue, DataFusion pool adapter or distributed authority.
+automatic purge, eviction, queue or distributed authority.
 The synchronous reader performs filesystem I/O while holding the admission lock;
 no allocator or caller-supplied construction runs under that lock.
 
-**Integration is incomplete:** a whole-query 64 MiB growth promise prevented OOM
-in the pressure experiment but failed the query-progress check after allocator
-retention accumulated. The progress assertion is retained. The next integration
-step is finer-grained admission at DataFusion's native reservation boundaries,
-not lowering an unchecked query bound. This guard is not yet a completed
-pressure-acceptance result or an unconditional OOM guarantee.
+### DataFusion reservation growth
+
+`PressurePool::new(pool, guard)` wraps the host's existing logical pool. Install
+the adapter in DataFusion's runtime. Every fallible reservation growth must pass
+the physical check and the underlying pool policy; logical refusal rolls back
+its physical promise. Registration, fair-share policy and logical limits stay
+with the underlying pool. Split reservations, shrinking and dropping keep both
+accounts consistent.
+
+```rust
+use std::{sync::Arc, time::Duration};
+use datafusion_execution::{
+    memory_pool::{GreedyMemoryPool, MemoryPool},
+    runtime_env::RuntimeEnvBuilder,
+};
+use savu::{PressureGuard, PressurePool};
+
+let logical: Arc<dyn MemoryPool> = Arc::new(GreedyMemoryPool::new(448 << 20));
+// Example workload policy, not universal safe defaults.
+let guard = PressureGuard::new(32 << 20, Duration::from_millis(250))?;
+let queries: Arc<dyn MemoryPool> =
+    Arc::new(PressurePool::new(Arc::clone(&logical), guard.clone()));
+let runtime = RuntimeEnvBuilder::new().with_memory_pool(queries).build_arc()?;
+// Application constructors use the same `logical` pool with `admit`, and
+// `guard.try_reserve(bound)` through fully materialized/touched construction.
+```
+
+DataFusion does not report when a reservation becomes resident, so the adapter
+conservatively retains its physical promise until shrink/drop. Live bytes can
+therefore also be counted in the kernel charge. It does not reserve an entire
+query's potential peak at once. Unreserved operator allocations and allocator
+overhead still need measured unmanaged headroom.
+
+Pressure refusals preserve a typed `PressureError` inside
+`DataFusionError::External`; they do not imply automatic spilling. **Infallible
+DataFusion growth still bypasses refusal**, but is accounted for and restricts
+subsequent fallible growth. Releases work even after the guard is poisoned;
+new nonzero fallible growth refuses. This is cooperative protection, not an
+unconditional OOM guarantee.
 
 `tests/admission_query.rs` executes a real aggregation, fills its shared pool
 with a touched application buffer, requires a resource-exhaustion error from
@@ -252,8 +286,9 @@ cgroup and two minutes of load. The normal repository gate does not run it.
 `pressure::guarded_pressure_refuses_recovers_and_cancels` runs the same pool,
 cgroup limit, workers and duration with growth permits and no allocator tuning.
 It uses a fixture-specific 32 MiB unmanaged allowance, a 250 ms observation-age
-limit and a conservative 64 MiB query-growth promise. It currently fails its
-progress assertion; ordinary green tests do not establish that this run passes.
+limit and native incremental query reservation admission. The earlier whole-query
+64 MiB promise survived but failed query progress; its progress assertion is
+retained. Ordinary green tests do not establish that the pressure run passes.
 
 ## What is proved, and what is only tested
 
