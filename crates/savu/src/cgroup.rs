@@ -124,7 +124,8 @@ pub fn parse_proc_cgroup(text: &str) -> Option<&str> {
 /// process's cgroup namespace. The cgroup is under a mount whose root is the
 /// cgroup or one of its ancestors. Mount parent ids determine whether that
 /// path is visible: a mount over it (of any filesystem type) hides it. Line
-/// order is not a visibility guarantee.
+/// order is not a visibility guarantee. The accounting files themselves must
+/// also be uncovered: an individual file can be overmounted independently.
 ///
 /// `None` when no mount qualifies. A path with `..` lies outside the cgroup
 /// namespace, and the names it passes through cannot be seen from inside, so
@@ -147,7 +148,11 @@ pub fn cgroup_dir(membership: &str, mountinfo: &str) -> Option<PathBuf> {
             } else {
                 mount.point.join(below)
             };
-            visible(mount, &path, &mounts).then_some(path)
+            (visible(mount, &path, &mounts)
+                && ["memory.current", "memory.stat", "memory.pressure"]
+                    .iter()
+                    .all(|file| visible(mount, &path.join(file), &mounts)))
+            .then_some(path)
         })
 }
 
@@ -568,6 +573,62 @@ full avg10=0.50 avg60=0.10 avg300=0.02 total=65432
         assert_eq!(
             dir(SESSION, &format!("{PROC}{alternate}{HOST}{top}")).as_deref(),
             Some("/cgroup/user.slice/user-501.slice/session-5.scope")
+        );
+    }
+
+    fn file_overmount(file: &str) -> String {
+        format!("612 35 0:99 /fake /sys/fs/cgroup{SESSION}/{file} rw - tmpfs tmpfs rw\n")
+    }
+
+    #[test]
+    fn an_overmounted_memory_current_is_not_accounting() {
+        assert_eq!(
+            dir(
+                SESSION,
+                &format!("{HOST}{}", file_overmount("memory.current"))
+            ),
+            None
+        );
+    }
+
+    #[test]
+    fn an_overmounted_memory_stat_is_not_accounting() {
+        assert_eq!(
+            dir(SESSION, &format!("{HOST}{}", file_overmount("memory.stat"))),
+            None
+        );
+    }
+
+    #[test]
+    fn an_overmounted_memory_pressure_is_not_accounting() {
+        assert_eq!(
+            dir(
+                SESSION,
+                &format!("{HOST}{}", file_overmount("memory.pressure"))
+            ),
+            None
+        );
+    }
+
+    #[test]
+    fn a_file_overmount_does_not_hide_an_uncovered_alternative() {
+        let alternate = "700 24 0:30 / /cgroup rw - cgroup2 cgroup2 rw\n";
+        let mountinfo = format!(
+            "{PROC}{HOST}{}{alternate}",
+            file_overmount("memory.current")
+        );
+        assert_eq!(
+            dir(SESSION, &mountinfo).as_deref(),
+            Some("/cgroup/user.slice/user-501.slice/session-5.scope")
+        );
+    }
+
+    #[test]
+    fn an_unread_file_overmount_does_not_hide_accounting() {
+        let mountinfo = format!("{HOST}{}", file_overmount("memory.current.backup"));
+        assert_eq!(
+            dir(SESSION, &mountinfo).as_deref(),
+            Some("/sys/fs/cgroup/user.slice/user-501.slice/session-5.scope")
         );
     }
 
