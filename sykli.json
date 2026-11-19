@@ -72,7 +72,7 @@
     },
     {
       "name": "test",
-      "run": "cargo test --workspace --all-features",
+      "run": "cargo test --workspace --all-features && cargo test --example flight_control --all-features",
       "after": [
         "fmt"
       ],

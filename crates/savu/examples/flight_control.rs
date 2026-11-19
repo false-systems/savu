@@ -15,7 +15,7 @@ use datafusion::datasource::MemTable;
 use datafusion::execution::runtime_env::RuntimeEnvBuilder;
 use datafusion::prelude::{SessionConfig, SessionContext};
 use datafusion_execution::memory_pool::{GreedyMemoryPool, MemoryPool};
-use savu::{AdmissionError, PressureError, PressureGuard, PressurePool, admit};
+use savu::{PressureError, PressureGuard, PressurePool, admit};
 use serde_json::json;
 
 // Fixture policy, not recommended universal production settings.
@@ -97,6 +97,26 @@ async fn query(context: &SessionContext) -> Result<(), Box<dyn Error>> {
     Ok(())
 }
 
+fn require_logical_refusal(result: Result<(), Box<dyn Error>>) -> Result<(), Box<dyn Error>> {
+    let error = match result {
+        Ok(()) => return Err("full logical pool did not refuse".into()),
+        Err(error) => error,
+    };
+    let mut source: &(dyn Error + 'static) = error.as_ref();
+    loop {
+        if matches!(
+            source.downcast_ref::<DataFusionError>(),
+            Some(DataFusionError::ResourcesExhausted(_))
+        ) {
+            return Ok(());
+        }
+        match source.source() {
+            Some(next) => source = next,
+            None => return Err(error), // Preserve missing data and unrelated failures.
+        }
+    }
+}
+
 fn run() -> Result<(), Box<dyn Error>> {
     eprintln!("SAVU / FLIGHT CONTROL — query · refuse · recover");
     let guard = PressureGuard::new(ALLOWANCE, Duration::from_millis(250))?;
@@ -130,26 +150,17 @@ fn run() -> Result<(), Box<dyn Error>> {
         called = true;
         Ok::<_, std::convert::Infallible>(())
     });
-    if called || !matches!(refusal, Err(AdmissionError::Reservation(_))) {
-        return Err("refused constructor ran or had the wrong outcome".into());
+    if called {
+        return Err("refused constructor ran".into());
     }
-    let error = runtime
-        .block_on(query(&context))
-        .expect_err("full logical pool must refuse SQL");
+    require_logical_refusal(
+        refusal
+            .map(drop)
+            .map_err(|error| Box::new(error) as Box<dyn Error>),
+    )?;
     // This fixture has physical room: require the logical-pool refusal, not an
     // unrelated query error or an unavailable kernel reading.
-    let mut source: &(dyn Error + 'static) = error.as_ref();
-    loop {
-        if matches!(
-            source.downcast_ref::<DataFusionError>(),
-            Some(DataFusionError::ResourcesExhausted(_))
-        ) {
-            break;
-        }
-        source = source
-            .source()
-            .ok_or("SQL did not report logical exhaustion")?;
-    }
+    require_logical_refusal(runtime.block_on(query(&context)))?;
     println!(
         "{}",
         json!({"phase": "refused", "constructor_called": called,
@@ -169,26 +180,67 @@ fn run() -> Result<(), Box<dyn Error>> {
     Ok(())
 }
 
+fn failure_code(error: &(dyn Error + 'static)) -> ExitCode {
+    let mut source = Some(error);
+    while let Some(error) = source {
+        if matches!(
+            error.downcast_ref::<PressureError>(),
+            Some(
+                PressureError::Unavailable(_)
+                    | PressureError::StaleObservation { .. }
+                    | PressureError::FutureObservation
+            )
+        ) {
+            return ExitCode::from(4);
+        }
+        source = error.source();
+    }
+    ExitCode::FAILURE
+}
+
 fn main() -> ExitCode {
     match run() {
         Ok(()) => ExitCode::SUCCESS,
         Err(error) => {
             eprintln!("flight control stopped: {error}");
-            let mut source: Option<&(dyn Error + 'static)> = Some(error.as_ref());
-            while let Some(error) = source {
-                if matches!(
-                    error.downcast_ref::<PressureError>(),
-                    Some(
-                        PressureError::Unavailable(_)
-                            | PressureError::StaleObservation { .. }
-                            | PressureError::FutureObservation
-                    )
-                ) {
-                    return ExitCode::from(4);
-                }
-                source = error.source();
-            }
-            ExitCode::FAILURE
+            failure_code(error.as_ref())
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn missing_telemetry_is_not_an_expected_refusal_and_keeps_its_source() {
+        let missing = DataFusionError::External(Box::new(PressureError::Unavailable(
+            savu::cgroup::KernelUnavailable::NoCgroupV2,
+        )));
+        let error = require_logical_refusal(Err(Box::new(missing))).unwrap_err();
+        assert_eq!(failure_code(error.as_ref()), ExitCode::from(4));
+        assert!(matches!(error.downcast_ref::<DataFusionError>(),
+            Some(DataFusionError::External(source))
+            if matches!(source.downcast_ref::<PressureError>(),
+                Some(PressureError::Unavailable(savu::cgroup::KernelUnavailable::NoCgroupV2)))));
+        let wrapped = savu::AdmissionError::<std::convert::Infallible>::Reservation(Box::new(
+            DataFusionError::External(Box::new(PressureError::FutureObservation)),
+        ));
+        let error = require_logical_refusal(Err(Box::new(wrapped))).unwrap_err();
+        assert_eq!(failure_code(error.as_ref()), ExitCode::from(4));
+    }
+
+    #[test]
+    fn expected_refusal_requires_exhaustion_not_success_or_an_unrelated_error() {
+        assert!(
+            require_logical_refusal(Err(Box::new(DataFusionError::ResourcesExhausted(
+                "fixture full".into()
+            ))))
+            .is_ok()
+        );
+        assert!(require_logical_refusal(Ok(())).is_err());
+        let error = require_logical_refusal(Err("unrelated failure".into())).unwrap_err();
+        assert_eq!(error.to_string(), "unrelated failure");
+        assert_eq!(failure_code(error.as_ref()), ExitCode::FAILURE);
     }
 }
