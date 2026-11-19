@@ -525,9 +525,9 @@ mod pressure {
                 query_cancelled={query_cancelled} query_pressure_refused={query_pressure_refused}");
             assert!(app_ok > 0 && app_failed > 0);
             assert!(query_ok > 0 && query_cancelled > 0);
-            if guard.is_some() {
+            if let Some(guard) = &guard {
                 assert!(app_pressure_refused > 0 && query_pressure_refused > 0);
-                assert_eq!(guard.as_ref().unwrap().pending().unwrap(), 0);
+                assert_eq!(guard.pending().unwrap(), 0);
             } else {
                 assert!(app_refused > 0 && query_refused > 0);
             }
