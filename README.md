@@ -182,6 +182,38 @@ the same query, then releases the buffer and verifies the query succeeds again.
 This is a fixed-budget integration test, not the design's full OOM-prevention
 or multi-node acceptance test.
 
+The same test binary has an explicit Linux pressure run: four SQL workers and
+four application-allocation workers contend for a 448 MiB pool for 120 seconds
+inside a dedicated 512 MiB cgroup with swap disabled. It holds a touched 384 MiB
+application cache, varies additional allocations, retains partial-construction
+errors, aborts live SQL tasks and drops partially consumed query streams. It
+requires real physical pressure, controlled refusals, correct successful query
+results, reservation recovery and no new kernel OOM events. Pool observations
+are sampled, not proof that every transient state was observed. The workload
+uses `CountingAllocator<System>` to report live Rust allocation estimates and
+their bounds; it does not establish jemalloc retention behavior.
+
+**Known failure:** with the default glibc allocator in `linux-dev`, this workload
+was cgroup-OOM-killed despite pool samples staying within budget. Logical room
+is not physical headroom: a released reservation does not return retained pages
+to Linux. This is a failing pressure acceptance case, not an OOM-prevention claim.
+
+Rebuild in `linux-dev` before running. In the Linux checkout, compile outside
+the constrained cgroup, then set `TEST_BINARY` to the absolute executable path
+printed by Cargo:
+
+```sh
+cargo test --locked --all-features --test admission_query --no-run
+systemd-run --user --unit=savu-pressure --wait --pipe \
+  -p MemoryMax=512M -p MemorySwapMax=0 -p RuntimeMaxSec=180 \
+  --setenv=SAVU_TEST_MEMORY_MAX=536870912 \
+  "$TEST_BINARY" --ignored --exact \
+  pressure::sustained_pressure_refuses_recovers_and_cancels --nocapture
+```
+
+This test is explicitly ignored by ordinary `cargo test`: it needs its own
+cgroup and two minutes of load. The normal repository gate does not run it.
+
 ## What is proved, and what is only tested
 
 The rules are written twice: in Lean 4 (`spec/`) and in Rust
