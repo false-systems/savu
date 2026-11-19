@@ -165,7 +165,9 @@ Tested in Rust, not proved:
 - **The cgroup reader and the debt.** Unit tests on sample text, and on Linux a
   test that reads the process's real cgroup. The sample mount tables cover the
   whole hierarchy at `/sys/fs/cgroup`, a subtree mounted over it, cgroup v2
-  mounted elsewhere, and cgroups outside every mount.
+  mounted elsewhere, cgroups outside every mount, hidden mounts and visible
+  alternatives. Visibility follows mount parent ids, not mount-table line
+  order; an overmount of another filesystem can hide cgroup accounting too.
 - **What the allocator holds.** Unit tests on fixed figures, missing ones
   included. `tests/jemalloc.rs` installs `CountingAllocator<Jemalloc>` in a
   separate process, allocates and touches 32 MiB, checks the allocator's

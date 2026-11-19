@@ -122,8 +122,9 @@ pub fn parse_proc_cgroup(text: &str) -> Option<&str> {
 /// A cgroup2 mount shows the hierarchy from its root down, and mountinfo gives
 /// that root in the same terms as `membership`: both are relative to the
 /// process's cgroup namespace. The cgroup is under a mount whose root is the
-/// cgroup or one of its ancestors. When several mounts qualify, the last one
-/// listed wins: a later mount on the same point hides an earlier one.
+/// cgroup or one of its ancestors. Mount parent ids determine whether that
+/// path is visible: a mount over it (of any filesystem type) hides it. Line
+/// order is not a visibility guarantee.
 ///
 /// `None` when no mount qualifies. A path with `..` lies outside the cgroup
 /// namespace, and the names it passes through cannot be seen from inside, so
@@ -133,31 +134,74 @@ pub fn cgroup_dir(membership: &str, mountinfo: &str) -> Option<PathBuf> {
     if membership.components().any(|c| c == Component::ParentDir) {
         return None;
     }
-    mountinfo
-        .lines()
-        .rev()
-        .filter_map(parse_cgroup2_mount)
-        .find_map(|(root, mount_point)| {
+    let mounts: Vec<_> = mountinfo.lines().filter_map(parse_mount).collect();
+    mounts
+        .iter()
+        .filter(|mount| mount.cgroup2)
+        .find_map(|mount| {
             // Component by component, so `/docker/ab` is not a prefix of
             // `/docker/abc`.
-            let below = membership.strip_prefix(&root).ok()?;
-            Some(if below.as_os_str().is_empty() {
-                mount_point
+            let below = membership.strip_prefix(&mount.root).ok()?;
+            let path = if below.as_os_str().is_empty() {
+                mount.point.clone()
             } else {
-                mount_point.join(below)
-            })
+                mount.point.join(below)
+            };
+            visible(mount, &path, &mounts).then_some(path)
         })
 }
 
-/// The root and mount point of a cgroup2 line of mountinfo:
+struct Mount {
+    id: u64,
+    parent: u64,
+    root: PathBuf,
+    point: PathBuf,
+    cgroup2: bool,
+}
+
+/// All filesystem types matter: a tmpfs can hide a cgroup2 mount.
+/// The fields of mountinfo:
 /// `ID PARENT MAJOR:MINOR ROOT MOUNT_POINT OPTIONS [OPTIONAL...] - TYPE SOURCE OPTIONS`.
-fn parse_cgroup2_mount(line: &str) -> Option<(PathBuf, PathBuf)> {
+fn parse_mount(line: &str) -> Option<Mount> {
     let fields: Vec<&str> = line.split(' ').collect();
     let separator = 6 + fields.get(6..)?.iter().position(|f| *f == "-")?;
-    if *fields.get(separator + 1)? != "cgroup2" {
-        return None;
+    Some(Mount {
+        id: fields.first()?.parse().ok()?,
+        parent: fields.get(1)?.parse().ok()?,
+        root: unescape(fields.get(3)?),
+        point: unescape(fields.get(4)?),
+        cgroup2: *fields.get(separator + 1)? == "cgroup2",
+    })
+}
+
+fn visible(mount: &Mount, path: &Path, mounts: &[Mount]) -> bool {
+    // A child mount over this path changes which filesystem/root it resolves
+    // into, even if that child does not contain the process's cgroup.
+    if mounts
+        .iter()
+        .any(|child| child.parent == mount.id && path.starts_with(&child.point))
+    {
+        return false;
     }
-    Some((unescape(fields.get(3)?), unescape(fields.get(4)?)))
+    // The mount itself can be hidden by an overmount of an ancestor. At each
+    // ancestor, a sibling mounted over our branch's entry hides that branch.
+    let mut branch = mount;
+    for _ in 0..mounts.len() {
+        let Some(parent) = mounts.iter().find(|m| m.id == branch.parent) else {
+            // The parent of a namespace's root is outside its mount table.
+            return true;
+        };
+        if mounts.iter().any(|sibling| {
+            sibling.parent == parent.id
+                && sibling.id != branch.id
+                && branch.point.starts_with(&sibling.point)
+        }) {
+            return false;
+        }
+        branch = parent;
+    }
+    // Malformed cyclic parentage cannot establish a visible path.
+    false
 }
 
 /// Undo the kernel's escaping of mountinfo paths: a space, tab, newline or
@@ -486,6 +530,44 @@ full avg10=0.50 avg60=0.10 avg300=0.02 total=65432
         assert_eq!(
             dir(SESSION, &mountinfo).as_deref(),
             Some("/sys/fs/cgroup/unified/user.slice/user-501.slice/session-5.scope")
+        );
+    }
+
+    #[test]
+    fn a_hidden_mount_is_not_a_fallback_for_an_unrelated_subtree() {
+        let top = "612 35 0:30 /other /sys/fs/cgroup rw - cgroup2 cgroup2 rw\n";
+        assert_eq!(dir(SESSION, &format!("{HOST}{top}")), None);
+    }
+
+    #[test]
+    fn a_non_cgroup_mount_can_hide_the_cgroup_mount() {
+        let top = "612 35 0:99 / /sys/fs/cgroup rw - tmpfs tmpfs rw\n";
+        assert_eq!(dir(SESSION, &format!("{HOST}{top}")), None);
+    }
+
+    #[test]
+    fn mount_parent_ids_not_line_order_determine_visibility() {
+        let top = format!("612 35 0:30 {SESSION} /sys/fs/cgroup rw - cgroup2 cgroup2 rw\n");
+        assert_eq!(
+            dir(SESSION, &format!("{top}{HOST}")).as_deref(),
+            Some("/sys/fs/cgroup")
+        );
+    }
+
+    #[test]
+    fn an_overmount_of_an_ancestor_hides_its_cgroup_mount() {
+        let sys = "29 24 0:10 / /sys rw - sysfs sysfs rw\n";
+        let top = "613 29 0:99 / /sys rw - tmpfs tmpfs rw\n";
+        assert_eq!(dir(SESSION, &format!("{PROC}{sys}{HOST}{top}")), None);
+    }
+
+    #[test]
+    fn an_uncovered_alternate_mount_is_still_usable() {
+        let alternate = "700 24 0:30 / /cgroup rw - cgroup2 cgroup2 rw\n";
+        let top = "612 35 0:30 /other /sys/fs/cgroup rw - cgroup2 cgroup2 rw\n";
+        assert_eq!(
+            dir(SESSION, &format!("{PROC}{alternate}{HOST}{top}")).as_deref(),
+            Some("/cgroup/user.slice/user-501.slice/session-5.scope")
         );
     }
 
