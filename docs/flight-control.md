@@ -1,15 +1,16 @@
 # Savu flight control
 
-Status: implemented, stacked on the pressure-admission proofs. See the validation
-report for measured results; this is not a published registry release.
+Status: implemented, stacked on the pressure-admission proofs. See the
+[validation report](flight-control-results.md) for measured results; this is not
+a published registry release.
 
 ## Product and deployment decision
 
 Savu is an embedded Rust crate for DataFusion hosts, not a sidecar, allocator,
 daemon or cluster scheduler. The host installs one `PressurePool` around its
 finite logical pool and shares its `PressureGuard` with application admission.
-No release dependency or wire protocol is added. DataFusion 55.2 and Rust 1.94
-are the current integration boundary. Publication, version selection and
+No release dependency or wire protocol is added. DataFusion 55.2 is the current
+integration boundary; validation uses Rust 1.97.1. Publication, version selection and
 deployment to an actual service are separate release actions.
 
 This milestone makes that integration inspectable and runnable. Flight control
