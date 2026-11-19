@@ -6,6 +6,12 @@ uses, how much the allocator sees, and how much Linux actually charges.
 It is a Rust library for programs built on DataFusion and Arrow. Its first user
 is Ahti.
 
+The proposed next step is memory admission: helping the host refuse or reclaim
+work before it exhausts its memory budget, with local authority on every node.
+[Memory admission and multi-node boundaries](docs/memory-admission.md) defines
+that goal, the host's responsibilities and the required acceptance tests. It is
+a design proposal, not a capability or OOM guarantee of the current library.
+
 ## Three views
 
 1. **The pool.** DataFusion's `MemoryPool` counts what operators reserve before
