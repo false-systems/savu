@@ -12,9 +12,13 @@
 //! - [`cgroup`] is the kernel's view, read on Linux with the `linux` feature.
 //! - [`ledger`] is the ledger of memory promises, specified and proved in Lean
 //!   4 (`spec/`) and implemented here. It decides; nothing acts on it yet.
+//! - [`admit`] reserves from the host's DataFusion pool before constructing an
+//!   application value, and keeps the reservation with its owner. This is
+//!   cooperative fixed-budget admission, not kernel-pressure enforcement.
 
 #![deny(unsafe_code)]
 
+mod admission;
 pub mod allocator;
 pub mod cgroup;
 mod held;
@@ -22,6 +26,7 @@ pub mod ledger;
 pub mod settle;
 mod snapshot;
 
+pub use admission::{AdmissionError, Admitted, admit};
 pub use allocator::{AllocatorView, CountingAllocator, SETTLE_THRESHOLD, allocator_view};
 #[cfg(feature = "jemalloc")]
 pub use held::JemallocStats;

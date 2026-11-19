@@ -6,11 +6,13 @@ uses, how much the allocator sees, and how much Linux actually charges.
 It is a Rust library for programs built on DataFusion and Arrow. Its first user
 is Ahti.
 
-The proposed next step is memory admission: helping the host refuse or reclaim
-work before it exhausts its memory budget, with local authority on every node.
+The next goal is memory admission: helping the host refuse or reclaim work
+before it exhausts its memory budget, with local authority on every node.
 [Memory admission and multi-node boundaries](docs/memory-admission.md) defines
-that goal, the host's responsibilities and the required acceptance tests. It is
-a design proposal, not a capability or OOM guarantee of the current library.
+that goal, the host's responsibilities and the required acceptance tests.
+The first primitive, `admit`, shares a finite DataFusion pool with application
+values. Kernel-pressure enforcement, reclaim and multi-node coordination remain
+proposed, not capabilities or OOM guarantees of the current library.
 
 ## Three views
 
@@ -124,6 +126,57 @@ The ledger says who holds memory and who loses it first when memory runs short.
   debt.
 
 The ledger decides. Nothing acts on its decisions yet.
+
+## Shared application admission
+
+`admit` reserves from the **same pool** passed to DataFusion, before calling an
+application's constructor. Refusal does not call the constructor. A constructor
+error or unwinding panic returns the reservation; success keeps it attached to
+the returned `Admitted<T>` until the value is destroyed.
+
+```rust
+use std::{collections::TryReserveError, sync::Arc};
+use datafusion_execution::{
+    memory_pool::{GreedyMemoryPool, MemoryPool},
+    runtime_env::RuntimeEnvBuilder,
+};
+use savu::admit;
+
+let pool: Arc<dyn MemoryPool> = Arc::new(GreedyMemoryPool::new(128 << 20));
+let runtime = RuntimeEnvBuilder::new()
+    .with_memory_pool(Arc::clone(&pool))
+    .build_arc()?;
+// Give `runtime` to the host's DataFusion SessionContext.
+let buffer = admit(&pool, "application-buffer", 32 << 20, || {
+    let mut bytes = Vec::new();
+    bytes.try_reserve_exact(32 << 20)?;
+    bytes.resize(32 << 20, 0u8);
+    Ok::<_, TryReserveError>(bytes)
+})?;
+assert_eq!(buffer.get().len(), 32 << 20);
+// The buffer's reservation leaves less room for DataFusion operators.
+drop(buffer); // Drops the value before returning its reservation.
+```
+
+The caller supplies a byte bound covering the value and peak construction
+memory; Savu does not inspect arbitrary `T` or intercept its allocations. Keep
+all owners covered. To share a value, use `Arc<Admitted<T>>`, not an escaping
+clone of an inner `Arc<T>`. Interior mutation or detached clones can bypass the
+bound. There is no mutable access, resizing or extraction API on `Admitted`.
+
+This reuses DataFusion's finite pool policy, not the Protected/Elastic ledger.
+It does not add a second counter, read kernel pressure, cut another consumer or
+guarantee physical memory. Registration/error overhead and allocations outside
+the pool still need headroom. **DataFusion's infallible `grow`/`resize` paths can
+bypass its limit**; only cooperative fallible reservations are constrained.
+Returning a reservation says nothing about pages retained by the allocator.
+Unknown/infinite pool limits and sizes/limits above `isize::MAX` are refused.
+
+`tests/admission_query.rs` executes a real aggregation, fills its shared pool
+with a touched application buffer, requires a resource-exhaustion error from
+the same query, then releases the buffer and verifies the query succeeds again.
+This is a fixed-budget integration test, not the design's full OOM-prevention
+or multi-node acceptance test.
 
 ## What is proved, and what is only tested
 
@@ -253,8 +306,9 @@ thread still holding bytes. The ± shows that bound.
 
 ## What Savu does not do yet
 
-- It does not act. The ledger decides who would be cut; nothing cuts, and no
-  query is stopped.
+- `admit` can refuse application construction through a shared finite pool;
+  the ledger still only decides who would be cut. Nothing executes those cuts
+  or automatically cancels a query.
 - No eBPF.
 - Snapshots and the ledger are not connected. Nothing turns a snapshot's debt
   into `grow_debt` or `shrink_debt`, and nothing reads `memory.max` as the
