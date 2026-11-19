@@ -74,10 +74,12 @@ impl Counters {
     }
 
     /// A thread settles what it holds for the last time.
-    fn end(&self, bytes: i64) {
+    /// `pause` permits a test reading between the two atomic updates.
+    fn end(&self, bytes: i64, pause: impl FnOnce()) {
         // Settle first: until `ended` counts this thread, a reading still
         // allows for the bytes it holds.
         self.settle(bytes);
+        pause();
         self.ended.fetch_add(1, Ordering::SeqCst);
     }
 
@@ -116,7 +118,7 @@ impl Drop for Local {
         if self.registered.get() {
             let allocated = Direction::Allocated.signed(self.allocated.replace(0));
             let freed = Direction::Freed.signed(self.freed.replace(0));
-            COUNTERS.end(allocated.wrapping_add(freed));
+            COUNTERS.end(allocated.wrapping_add(freed), || {});
         }
     }
 }
@@ -325,7 +327,7 @@ mod tests {
             }
             Step::Hold(t, bytes) => held[t] += bytes,
             Step::Settle(t) => counters.settle(std::mem::take(&mut held[t])),
-            Step::End(t) => counters.end(std::mem::take(&mut held[t])),
+            Step::End(t) => counters.end(std::mem::take(&mut held[t]), || {}),
         }
     }
 
@@ -378,6 +380,24 @@ mod tests {
             Step::Hold(0, -(t - 1)),
             Step::End(0),
         ]);
+    }
+
+    #[test]
+    fn a_reading_during_thread_exit_keeps_the_bound() {
+        for bytes in [SETTLE_THRESHOLD as i64 - 1, -(SETTLE_THRESHOLD as i64 - 1)] {
+            let counters = Counters::new();
+            counters.start();
+            // This thread owns `bytes` of unsettled accounting. A read while
+            // it exits must include those bytes or still allow for the thread.
+            counters.end(bytes, || {
+                let (net, threads) = counters.read(|| {});
+                assert!(
+                    (bytes - net).unsigned_abs() <= SETTLE_THRESHOLD * threads,
+                    "exit lost {bytes} bytes: net {net}, threads {threads}"
+                );
+            });
+            assert_eq!(counters.read(|| {}), (bytes, 0));
+        }
     }
 
     #[test]
