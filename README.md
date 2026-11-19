@@ -176,6 +176,42 @@ bypass its limit**; only cooperative fallible reservations are constrained.
 Returning a reservation says nothing about pages retained by the allocator.
 Unknown/infinite pool limits and sizes/limits above `isize::MAX` are refused.
 
+### Bounded physical growth
+
+`PressureGuard` is a separate cooperative guard for physical growth. Share one
+guard (or its clones) across all cooperating callers. Before beginning an
+operation, `try_reserve(bytes)` reads `memory.current` and `memory.max` at every
+ancestor and uses the smallest remaining headroom. It deducts the configured
+unmanaged-memory allowance and all outstanding `GrowthPermit`s under one lock.
+Concurrent operations cannot each spend the same observed room.
+
+The host supplies nonzero headroom and a maximum observation age. Missing,
+malformed, stale or future observations refuse admission. An uncovered complete
+hierarchy and at least one finite limit are required; a container/subtree view
+with hidden ancestor limits is rejected rather than treated as unlimited.
+Limits are read on each attempt, including ancestor usage from sibling cgroups.
+
+Keep the growth permit until **all** bounded growth is materialized (including
+touching pages), or the work and its unfinished owners are genuinely abandoned.
+For an asynchronous operation, retain it through actual completion/cancellation,
+not just submission. Errors, panic payloads and spawned work can retain unfinished
+growth too. Lazy allocations, later page faults, escaping tasks and other
+processes are not intercepted. An `Admitted<T>` still owns the separate logical
+reservation after a fully materialized construction releases its growth permit.
+
+Dropping a growth permit does not claim to free resident pages. The next attempt
+reads the kernel again; retained memory can keep admission closed. There is no
+automatic purge, eviction, queue, DataFusion pool adapter or distributed authority.
+The synchronous reader performs filesystem I/O while holding the admission lock;
+no allocator or caller-supplied construction runs under that lock.
+
+**Integration is incomplete:** a whole-query 64 MiB growth promise prevented OOM
+in the pressure experiment but failed the query-progress check after allocator
+retention accumulated. The progress assertion is retained. The next integration
+step is finer-grained admission at DataFusion's native reservation boundaries,
+not lowering an unchecked query bound. This guard is not yet a completed
+pressure-acceptance result or an unconditional OOM guarantee.
+
 `tests/admission_query.rs` executes a real aggregation, fills its shared pool
 with a touched application buffer, requires a resource-exhaustion error from
 the same query, then releases the buffer and verifies the query succeeds again.
@@ -213,6 +249,11 @@ systemd-run --user --unit="savu-pressure-$(date +%s)" --wait --pipe \
 
 This test is explicitly ignored by ordinary `cargo test`: it needs its own
 cgroup and two minutes of load. The normal repository gate does not run it.
+`pressure::guarded_pressure_refuses_recovers_and_cancels` runs the same pool,
+cgroup limit, workers and duration with growth permits and no allocator tuning.
+It uses a fixture-specific 32 MiB unmanaged allowance, a 250 ms observation-age
+limit and a conservative 64 MiB query-growth promise. It currently fails its
+progress assertion; ordinary green tests do not establish that this run passes.
 
 ## What is proved, and what is only tested
 

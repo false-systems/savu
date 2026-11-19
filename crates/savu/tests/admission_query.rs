@@ -203,6 +203,7 @@ fn sql_is_refused_while_application_owns_budget_and_recovers_after_release() {
 #[cfg(all(feature = "linux", target_os = "linux"))]
 mod pressure {
     use super::*;
+    use savu::{GrowthPermit, PressureError, PressureGuard};
     use std::future::{pending, poll_fn};
     use std::time::{Duration, Instant};
 
@@ -214,6 +215,18 @@ mod pressure {
     const BASE: usize = 384 << 20;
     const SECONDS: u64 = 120;
     const SORT: &str = "SELECT key, value FROM input ORDER BY key DESC";
+    // This fixture's logical query room is at most 64 MiB. Keep that entire
+    // growth promise through query completion/cancellation, not just planning.
+    const QUERY_GROWTH: usize = POOL - BASE;
+
+    fn growth(
+        guard: Option<&PressureGuard>,
+        bytes: usize,
+    ) -> Result<Option<GrowthPermit>, PressureError> {
+        guard
+            .map(|guard| guard.try_reserve(bytes as u64))
+            .transpose()
+    }
 
     fn touched(bytes: usize) -> Vec<u8> {
         let mut buffer = Vec::new();
@@ -247,11 +260,18 @@ mod pressure {
         .expect("reservations did not settle after cancellation/release");
     }
 
-    async fn abort_live_query(ctx: &SessionContext, pool: &Arc<dyn MemoryPool>) {
+    async fn abort_live_query(
+        ctx: &SessionContext,
+        pool: &Arc<dyn MemoryPool>,
+        guard: Option<&PressureGuard>,
+    ) {
         let before = pool.reserved();
+        let before_growth = guard.map(|guard| guard.pending().unwrap());
         let ctx = ctx.clone();
+        let task_guard = guard.cloned();
         let (ready, started) = tokio::sync::oneshot::channel();
         let task = tokio::spawn(async move {
+            let growth = growth(task_guard.as_ref(), QUERY_GROWTH).unwrap();
             let mut stream = ctx.sql(SORT).await.unwrap().execute_stream().await.unwrap();
             let first = poll_fn(|cx| stream.as_mut().poll_next(cx))
                 .await
@@ -260,7 +280,7 @@ mod pressure {
             assert!(first.num_rows() > 0 && first.num_rows() < ROWS);
             ready.send(()).unwrap();
             pending::<()>().await;
-            drop((first, stream));
+            drop((first, stream, growth));
         });
         tokio::time::timeout(Duration::from_secs(10), started)
             .await
@@ -279,13 +299,28 @@ mod pressure {
                 .is_cancelled()
         );
         settles_to(pool, before).await;
+        assert_eq!(guard.map(|guard| guard.pending().unwrap()), before_growth);
         println!("live SQL task aborted; reservations recovered to {before}");
     }
 
-    async fn queries(ctx: SessionContext, until: Instant) -> (u64, u64, u64) {
+    async fn queries(
+        ctx: SessionContext,
+        until: Instant,
+        guard: Option<PressureGuard>,
+    ) -> (u64, u64, u64, u64) {
         let (mut completed, mut refused, mut cancelled) = (0, 0, 0);
+        let mut pressure_refused = 0;
         let mut iteration = 0usize;
         while Instant::now() < until {
+            let _growth = match growth(guard.as_ref(), QUERY_GROWTH) {
+                Ok(permit) => permit,
+                Err(PressureError::InsufficientHeadroom { .. }) => {
+                    pressure_refused += 1;
+                    tokio::time::sleep(Duration::from_millis(1)).await;
+                    continue;
+                }
+                Err(error) => panic!("pressure observation failed: {error}"),
+            };
             // Cancel a real partially consumed result stream, not an unpolled future.
             let result = if iteration.is_multiple_of(8) {
                 async {
@@ -313,14 +348,30 @@ mod pressure {
             iteration += 1;
             tokio::time::sleep(Duration::from_millis(1)).await;
         }
-        (completed, refused, cancelled)
+        (completed, refused, cancelled, pressure_refused)
     }
 
-    fn allocations(pool: Arc<dyn MemoryPool>, worker: usize, until: Instant) -> (u64, u64, u64) {
+    fn allocations(
+        pool: Arc<dyn MemoryPool>,
+        worker: usize,
+        until: Instant,
+        guard: Option<PressureGuard>,
+    ) -> (u64, u64, u64, u64) {
         let (mut completed, mut failed, mut refused) = (0, 0, 0);
+        let mut pressure_refused = 0;
         let mut iteration = worker;
         while Instant::now() < until {
             let bytes = (8 << 20) << (iteration % 4);
+            let growth = match growth(guard.as_ref(), bytes) {
+                Ok(permit) => permit,
+                Err(PressureError::InsufficientHeadroom { .. }) => {
+                    pressure_refused += 1;
+                    std::thread::sleep(Duration::from_millis(5 + (iteration % 4) as u64));
+                    iteration += 1;
+                    continue;
+                }
+                Err(error) => panic!("pressure observation failed: {error}"),
+            };
             let allocation = admit(&pool, "pressure-buffer", bytes, || {
                 assert!(pool.reserved() <= POOL);
                 let buffer = touched(bytes);
@@ -330,6 +381,9 @@ mod pressure {
                     Ok(buffer)
                 }
             });
+            // Every returned buffer/error is fully touched; no later growth is
+            // permitted without another growth permit. The logical grant stays.
+            drop(growth);
             match &allocation {
                 Ok(owner) => {
                     assert_eq!(owner.get().len(), owner.reserved());
@@ -348,12 +402,27 @@ mod pressure {
             drop(allocation);
             iteration += 1;
         }
-        (completed, failed, refused)
+        (completed, failed, refused, pressure_refused)
     }
 
     #[test]
     #[ignore = "requires its own 512 MiB Linux cgroup, swap disabled; runs for 120 seconds"]
     fn sustained_pressure_refuses_recovers_and_cancels() {
+        run(None);
+    }
+
+    #[test]
+    #[ignore = "requires its own 512 MiB Linux cgroup, swap disabled; runs for 120 seconds"]
+    fn guarded_pressure_refuses_recovers_and_cancels() {
+        // Explicit workload policy, not a product default. 32 MiB covers the
+        // fixture's small unmanaged baseline plus observation/allocator slack;
+        // accepted query growth is separately covered by a 64 MiB permit.
+        run(Some(
+            PressureGuard::new(32 << 20, Duration::from_millis(250)).unwrap(),
+        ));
+    }
+
+    fn run(guard: Option<PressureGuard>) {
         let kernel = KernelProbe::new();
         assert_eq!(counter(&kernel, "memory.max", None), LIMIT as u64);
         assert_eq!(counter(&kernel, "memory.swap.max", None), 0);
@@ -373,11 +442,15 @@ mod pressure {
         rt.block_on(async {
             assert_results(&ctx.sql(SQL).await.unwrap().collect().await.unwrap());
             settles_to(&pool, 0).await;
+            let base_growth = growth(guard.as_ref(), BASE).unwrap();
             let base = admit(&pool, "long-lived-cache", BASE, || Ok::<_, Infallible>(touched(BASE))).unwrap();
-            abort_live_query(&ctx, &pool).await;
+            drop(base_growth);
+            abort_live_query(&ctx, &pool, guard.as_ref()).await;
 
+            let partial_growth = growth(guard.as_ref(), POOL - BASE).unwrap();
             let partial = admit(&pool, "failed-construction", POOL - BASE,
                 || Err::<(), _>(touched(POOL - BASE))).unwrap_err();
+            drop(partial_growth);
             assert!(matches!(&partial, AdmissionError::Build(owner) if owner.get().len() == POOL - BASE));
             assert_eq!(pool.reserved(), POOL, "live construction error lost its grant");
             assert!(matches!(admit(&pool, "over-capacity", 1, || -> Result<(), Infallible> {
@@ -386,7 +459,12 @@ mod pressure {
             let mut refused_queries = Vec::new();
             for _ in 0..4 {
                 let ctx = ctx.clone();
+                let guard = guard.clone();
                 refused_queries.push(tokio::spawn(async move {
+                    if let Some(guard) = guard {
+                        assert!(matches!(guard.try_reserve(QUERY_GROWTH as u64), Err(PressureError::InsufficientHeadroom { .. })));
+                        return;
+                    }
                     let error = ctx.sql(SQL).await.unwrap().collect().await.unwrap_err();
                     assert!(is_resource_exhaustion(&error));
                 }));
@@ -406,8 +484,9 @@ mod pressure {
             let mut query_workers = Vec::new();
             for worker in 0..4 {
                 let pool = Arc::clone(&pool);
-                app_workers.push(std::thread::spawn(move || allocations(pool, worker, until)));
-                query_workers.push(tokio::spawn(queries(ctx.clone(), until)));
+                let app_guard = guard.clone();
+                app_workers.push(std::thread::spawn(move || allocations(pool, worker, until, app_guard)));
+                query_workers.push(tokio::spawn(queries(ctx.clone(), until, guard.clone())));
             }
             let mut sampled_pool_peak = BASE;
             let mut next_report = 0;
@@ -428,22 +507,37 @@ mod pressure {
                 tokio::time::sleep(Duration::from_millis(100)).await;
             }
             let (mut app_ok, mut app_failed, mut app_refused) = (0, 0, 0);
+            let mut app_pressure_refused = 0;
             for worker in app_workers {
-                let (ok, failed, refused) = worker.join().unwrap();
+                let (ok, failed, refused, pressure_refused) = worker.join().unwrap();
                 app_ok += ok; app_failed += failed; app_refused += refused;
+                app_pressure_refused += pressure_refused;
             }
             let (mut query_ok, mut query_refused, mut query_cancelled) = (0, 0, 0);
+            let mut query_pressure_refused = 0;
             for worker in query_workers {
-                let (ok, refused, cancelled) = tokio::time::timeout(Duration::from_secs(10), worker).await.unwrap().unwrap();
+                let (ok, refused, cancelled, pressure_refused) = tokio::time::timeout(Duration::from_secs(10), worker).await.unwrap().unwrap();
                 query_ok += ok; query_refused += refused; query_cancelled += cancelled;
+                query_pressure_refused += pressure_refused;
             }
-            assert!(app_ok > 0 && app_failed > 0 && app_refused > 0);
-            assert!(query_ok > 0 && query_refused > 0 && query_cancelled > 0);
+            println!("outcomes: app_ok={app_ok} app_failed={app_failed} app_refused={app_refused} \
+                app_pressure_refused={app_pressure_refused} query_ok={query_ok} query_refused={query_refused} \
+                query_cancelled={query_cancelled} query_pressure_refused={query_pressure_refused}");
+            assert!(app_ok > 0 && app_failed > 0);
+            assert!(query_ok > 0 && query_cancelled > 0);
+            if guard.is_some() {
+                assert!(app_pressure_refused > 0 && query_pressure_refused > 0);
+                assert_eq!(guard.as_ref().unwrap().pending().unwrap(), 0);
+            } else {
+                assert!(app_refused > 0 && query_refused > 0);
+            }
             settles_to(&pool, BASE).await;
-            abort_live_query(&ctx, &pool).await;
+            if guard.is_none() { abort_live_query(&ctx, &pool, None).await; }
             drop(base);
             settles_to(&pool, 0).await;
+            if guard.is_some() { abort_live_query(&ctx, &pool, guard.as_ref()).await; }
             for _ in 0..4 {
+                let _growth = growth(guard.as_ref(), QUERY_GROWTH).unwrap();
                 assert_results(&ctx.sql(SQL).await.unwrap().collect().await.unwrap());
             }
             settles_to(&pool, 0).await;
@@ -452,6 +546,7 @@ mod pressure {
             let final_allocator = savu::allocator_view().expect("counting allocator installed");
             println!("duration={}s app_ok={app_ok} app_failed={app_failed} app_refused={app_refused} \
                 query_ok={query_ok} query_refused={query_refused} query_cancelled={query_cancelled} \
+                app_pressure_refused={app_pressure_refused} query_pressure_refused={query_pressure_refused} \
                 sampled_pool_peak={sampled_pool_peak} kernel_peak={} final_kernel={} final_pool={} \
                 final_allocator={} allocator_bound={} max_events_delta={} oom_delta=0 oom_kill_delta=0",
                 start.elapsed().as_secs(), counter(&kernel, "memory.peak", None),

@@ -6,6 +6,7 @@
 
 use std::fmt;
 use std::path::{Component, Path, PathBuf};
+use std::time::Instant;
 
 /// The lines of `memory.stat` this crate reads. A key the kernel does not
 /// report, or reports in a form that does not parse, is `None`.
@@ -254,6 +255,10 @@ pub enum KernelUnavailable {
     NotBuilt,
     /// This process is not in a cgroup v2 hierarchy.
     NoCgroupV2,
+    /// A finite limit and the complete memory-controller hierarchy are required.
+    IncompleteHierarchy {
+        reason: String,
+    },
     /// This process's cgroup, as `/proc/self/cgroup` names it, is not under
     /// any cgroup2 mount it can see. See [`cgroup_dir`].
     NotVisible {
@@ -276,6 +281,9 @@ impl fmt::Display for KernelUnavailable {
                 f.write_str("not built for Linux with the \"linux\" feature")
             }
             KernelUnavailable::NoCgroupV2 => f.write_str("not in a cgroup v2 hierarchy"),
+            KernelUnavailable::IncompleteHierarchy { reason } => {
+                write!(f, "incomplete cgroup hierarchy: {reason}")
+            }
             KernelUnavailable::NotVisible { membership } => write!(
                 f,
                 "cgroup {membership} is not under any cgroup2 mount this process can see"
@@ -291,6 +299,274 @@ impl fmt::Display for KernelUnavailable {
 }
 
 impl std::error::Error for KernelUnavailable {}
+
+/// The tightest observed headroom in the process's complete cgroup hierarchy.
+/// Reads are sequential, not an atomic kernel snapshot. The timestamp precedes
+/// all I/O so callers can reject an observation that took too long to obtain.
+#[derive(Clone, Debug)]
+pub struct Headroom {
+    pub cgroup: PathBuf,
+    pub current: u64,
+    pub limit: u64,
+    pub observed_at: Instant,
+}
+
+impl Headroom {
+    pub fn remaining(&self) -> u64 {
+        self.limit.saturating_sub(self.current)
+    }
+}
+
+/// Read every ancestor's `memory.current` and `memory.max`, retaining the least
+/// remaining room. Subtree mounts, hidden files, missing data and a namespace
+/// root with hidden parents fail closed. At least one finite limit is required.
+pub fn read_headroom() -> Result<Headroom, KernelUnavailable> {
+    #[cfg(all(feature = "linux", target_os = "linux"))]
+    {
+        linux::read_headroom()
+    }
+    #[cfg(not(all(feature = "linux", target_os = "linux")))]
+    {
+        Err(KernelUnavailable::NotBuilt)
+    }
+}
+
+#[cfg(any(test, all(feature = "linux", target_os = "linux")))]
+fn pressure_paths(membership: &str, mountinfo: &str) -> Option<Vec<PathBuf>> {
+    let membership = Path::new(membership);
+    if !membership.is_absolute() || membership.components().any(|c| c == Component::ParentDir) {
+        return None;
+    }
+    let mounts: Vec<_> = mountinfo.lines().filter_map(parse_mount).collect();
+    mounts
+        .iter()
+        .filter(|mount| mount.cgroup2 && mount.root == Path::new("/"))
+        .find_map(|mount| {
+            let leaf = mount.point.join(membership.strip_prefix("/").ok()?);
+            let mut paths = Vec::new();
+            for path in leaf.ancestors() {
+                if !visible(mount, path, &mounts)
+                    || !["memory.current", "memory.max", "cgroup.controllers"]
+                        .iter()
+                        .all(|file| visible(mount, &path.join(file), &mounts))
+                {
+                    return None;
+                }
+                paths.push(path.to_path_buf());
+                if path == mount.point {
+                    return Some(paths);
+                }
+            }
+            None
+        })
+}
+
+#[cfg(any(test, all(feature = "linux", target_os = "linux")))]
+fn headroom_from_paths(
+    paths: &[PathBuf],
+    observed_at: Instant,
+) -> Result<Headroom, KernelUnavailable> {
+    fn read(path: &Path) -> Result<String, KernelUnavailable> {
+        std::fs::read_to_string(path).map_err(|error| KernelUnavailable::Read {
+            path: path.into(),
+            error: error.to_string(),
+        })
+    }
+    fn number(path: &Path, text: &str) -> Result<u64, KernelUnavailable> {
+        text.trim()
+            .parse()
+            .map_err(|error: std::num::ParseIntError| KernelUnavailable::Parse {
+                path: path.into(),
+                reason: error.to_string(),
+            })
+    }
+    let incomplete = |reason: &str| KernelUnavailable::IncompleteHierarchy {
+        reason: reason.into(),
+    };
+    let root = paths
+        .last()
+        .ok_or_else(|| incomplete("no visible hierarchy root"))?;
+    // Linux exposes memory.current/max on non-root cgroups, including one made
+    // to look like '/' by a cgroup namespace. Such a root hides its ancestors.
+    for file in ["memory.current", "memory.max"] {
+        let path = root.join(file);
+        match std::fs::symlink_metadata(&path) {
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
+            Err(error) => {
+                return Err(KernelUnavailable::Read {
+                    path,
+                    error: error.to_string(),
+                });
+            }
+            Ok(_) => {
+                return Err(incomplete(
+                    "mount root is a non-root cgroup; ancestor limits are hidden",
+                ));
+            }
+        }
+    }
+    if !read(&root.join("cgroup.controllers"))?
+        .split_whitespace()
+        .any(|controller| controller == "memory")
+    {
+        return Err(incomplete(
+            "memory controller is unavailable at the hierarchy root",
+        ));
+    }
+    let mut tightest: Option<Headroom> = None;
+    for path in &paths[..paths.len() - 1] {
+        let current_path = path.join("memory.current");
+        let current = number(&current_path, &read(&current_path)?)?;
+        let limit_path = path.join("memory.max");
+        let limit = read(&limit_path)?;
+        if limit.trim() == "max" {
+            continue;
+        }
+        let sample = Headroom {
+            cgroup: path.clone(),
+            current,
+            limit: number(&limit_path, &limit)?,
+            observed_at,
+        };
+        if tightest
+            .as_ref()
+            .is_none_or(|previous| sample.remaining() < previous.remaining())
+        {
+            tightest = Some(sample);
+        }
+    }
+    tightest.ok_or_else(|| incomplete("no finite memory.max in the visible hierarchy"))
+}
+
+#[cfg(test)]
+mod headroom_tests {
+    use super::*;
+    use std::fs;
+
+    struct Hierarchy {
+        paths: Vec<PathBuf>,
+    }
+    impl Hierarchy {
+        fn new() -> Self {
+            static NEXT: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+            let id = NEXT.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+            let nonce = std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .unwrap()
+                .as_nanos();
+            let root = std::env::temp_dir()
+                .join(format!("savu-headroom-{}-{nonce}-{id}", std::process::id()));
+            fs::create_dir(&root).unwrap();
+            let parent = root.join("parent");
+            let leaf = parent.join("leaf");
+            fs::create_dir_all(&leaf).unwrap();
+            fs::write(root.join("cgroup.controllers"), "cpu memory io").unwrap();
+            for (path, current, limit) in [(&parent, "60", "100"), (&leaf, "10", "1000")] {
+                fs::write(path.join("memory.current"), current).unwrap();
+                fs::write(path.join("memory.max"), limit).unwrap();
+            }
+            Self {
+                paths: vec![leaf, parent, root],
+            }
+        }
+        fn read(&self) -> Result<Headroom, KernelUnavailable> {
+            headroom_from_paths(&self.paths, Instant::now())
+        }
+    }
+    impl Drop for Hierarchy {
+        fn drop(&mut self) {
+            fs::remove_dir_all(self.paths.last().unwrap()).unwrap();
+        }
+    }
+
+    #[test]
+    fn parent_usage_including_siblings_limits_child_growth() {
+        let hierarchy = Hierarchy::new();
+        let headroom = hierarchy.read().unwrap();
+        assert_eq!(headroom.cgroup, hierarchy.paths[1]);
+        assert_eq!(headroom.remaining(), 40);
+        fs::write(hierarchy.paths[1].join("memory.current"), "110").unwrap();
+        assert_eq!(hierarchy.read().unwrap().remaining(), 0);
+    }
+
+    #[test]
+    fn missing_or_malformed_ancestors_are_not_treated_as_unlimited() {
+        let hierarchy = Hierarchy::new();
+        fs::write(hierarchy.paths[1].join("memory.max"), "unknown").unwrap();
+        assert!(matches!(
+            hierarchy.read(),
+            Err(KernelUnavailable::Parse { .. })
+        ));
+        fs::remove_file(hierarchy.paths[1].join("memory.current")).unwrap();
+        assert!(matches!(
+            hierarchy.read(),
+            Err(KernelUnavailable::Read { .. })
+        ));
+    }
+
+    #[test]
+    fn unlimited_levels_are_known_but_not_an_operational_limit() {
+        let hierarchy = Hierarchy::new();
+        fs::write(hierarchy.paths[0].join("memory.max"), "max").unwrap();
+        assert_eq!(hierarchy.read().unwrap().remaining(), 40);
+        fs::write(hierarchy.paths[1].join("memory.max"), "max").unwrap();
+        assert!(matches!(
+            hierarchy.read(),
+            Err(KernelUnavailable::IncompleteHierarchy { .. })
+        ));
+    }
+
+    #[test]
+    fn a_namespaced_root_with_hidden_parents_is_refused() {
+        let hierarchy = Hierarchy::new();
+        fs::write(hierarchy.paths[2].join("memory.max"), "max").unwrap();
+        assert!(matches!(
+            hierarchy.read(),
+            Err(KernelUnavailable::IncompleteHierarchy { .. })
+        ));
+        fs::remove_file(hierarchy.paths[2].join("memory.max")).unwrap();
+        fs::write(hierarchy.paths[2].join("cgroup.controllers"), "cpu io").unwrap();
+        assert!(matches!(
+            hierarchy.read(),
+            Err(KernelUnavailable::IncompleteHierarchy { .. })
+        ));
+    }
+
+    #[test]
+    fn every_ancestor_and_limit_file_must_be_on_the_real_hierarchy() {
+        let mount = "35 24 0:30 / /cgroup rw - cgroup2 cgroup2 rw\n";
+        let paths = pressure_paths("/parent/leaf", mount).unwrap();
+        assert_eq!(
+            paths,
+            vec![
+                PathBuf::from("/cgroup/parent/leaf"),
+                PathBuf::from("/cgroup/parent"),
+                PathBuf::from("/cgroup")
+            ]
+        );
+        for file in [
+            "/cgroup/parent/memory.current",
+            "/cgroup/parent/leaf/memory.max",
+            "/cgroup/cgroup.controllers",
+        ] {
+            let mounts = format!("{mount}612 35 0:99 /fake {file} rw - tmpfs tmpfs rw\n");
+            assert!(pressure_paths("/parent/leaf", &mounts).is_none());
+            let alternate = format!("{mounts}700 24 0:30 / /alternate rw - cgroup2 cgroup2 rw\n");
+            assert_eq!(
+                pressure_paths("/parent/leaf", &alternate).unwrap()[0],
+                PathBuf::from("/alternate/parent/leaf")
+            );
+        }
+        assert!(
+            pressure_paths(
+                "/parent/leaf",
+                "35 24 0:30 /parent /cgroup rw - cgroup2 cgroup2 rw\n"
+            )
+            .is_none()
+        );
+        assert!(pressure_paths("/../hidden", mount).is_none());
+    }
+}
 
 /// Read the kernel's view of this process's cgroup.
 pub fn read() -> Result<KernelView, KernelUnavailable> {
@@ -320,6 +596,26 @@ mod linux {
             path: path.to_path_buf(),
             error: e.to_string(),
         })
+    }
+
+    pub(super) fn read_headroom() -> Result<super::Headroom, KernelUnavailable> {
+        let observed_at = std::time::Instant::now();
+        let membership_file = Path::new("/proc/self/cgroup");
+        let proc_cgroup = read_file(membership_file)?;
+        let membership = parse_proc_cgroup(&proc_cgroup).ok_or(KernelUnavailable::NoCgroupV2)?;
+        let mountinfo = read_file(Path::new("/proc/self/mountinfo"))?;
+        let paths = super::pressure_paths(membership, &mountinfo).ok_or_else(|| {
+            KernelUnavailable::IncompleteHierarchy {
+                reason: "no uncovered mount of the complete hierarchy".into(),
+            }
+        })?;
+        let headroom = super::headroom_from_paths(&paths, observed_at)?;
+        if read_file(membership_file)? != proc_cgroup {
+            return Err(KernelUnavailable::IncompleteHierarchy {
+                reason: "cgroup membership changed during observation".into(),
+            });
+        }
+        Ok(headroom)
     }
 
     pub(super) fn read() -> Result<KernelView, KernelUnavailable> {
