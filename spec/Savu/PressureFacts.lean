@@ -51,6 +51,24 @@ theorem positive_grant_bounded (p : Policy) (s : State) (o : Observation) (n : N
   have bound := room_bounded o.limits
   omega
 
+/-- Conditional physical-charge bound at a chosen later instant, for one observed
+ancestor. The host must establish the growth envelope: pending promises still
+cover all unmaterialized controlled growth, and later grants must be included or
+excluded from this interval. Observation error, unmanaged growth and contraction
+of the ancestor's limit share the explicit allowance. Nothing here proves those
+environmental premises, discovers ancestors, or rules out host-wide OOM. -/
+theorem physical_charge_bounded (p : Policy) (s : State) (o : Observation) (n : Nat)
+    (h : decide p s o n = .ok) (hn : 0 < n)
+    (l : Limit) (hl : l ∈ o.limits)
+    (actualCharge actualLimit observationError unmanagedGrowth limitDrop : Nat)
+    (hcharge : actualCharge ≤ l.current + s.pending + n +
+      observationError + unmanagedGrowth)
+    (hlimit : l.maximum ≤ actualLimit + limitDrop)
+    (hbudget : observationError + unmanagedGrowth + limitDrop ≤ p.allowance) :
+    actualCharge ≤ actualLimit := by
+  have safe := positive_grant_safe p s o n h hn l hl
+  omega
+
 theorem step_accounting (p : Policy) (s : State) (op : Op) (hv : s.Valid) :
     (exec p s op).2.Valid := by
   cases op <;> simp only [exec]

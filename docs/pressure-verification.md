@@ -104,9 +104,34 @@ executables, and runs Rust formatting, Clippy and tests. The shared vector file
 is an input of every compiling Rust task, including Clippy, because it is read
 with `include_str!`. Both readers fail on missing/empty scenarios or mismatches.
 
-Not proved: actual physical memory usage, a global always-under-limit invariant,
+## Conditional physical-charge bound
+
+`physical_charge_bounded` extends the observed positive-grant theorem with
+explicit environmental hypotheses. For each observed finite ancestor, let:
+
+- `C`, `M`: its observed charge and limit;
+- `P`, `N`: existing promises and the newly accepted positive request;
+- `E`, `U`, `D`: upper bounds on observation error, unmanaged growth and limit
+  contraction over the interval being considered;
+- `A`, `L`: actual charge and actual limit at the later instant.
+
+The theorem proves `A ≤ L` given `A ≤ C + P + N + E + U`,
+`M ≤ L + D`, and `E + U + D ≤ allowance`. This names where operational
+headroom goes instead of treating a freshness threshold as a bound on bytes.
+It applies separately to every observed ancestor; sibling growth belongs in its
+unmanaged-growth bound. Later grants must be included in the growth envelope or
+excluded from the interval. Premature permit release, unbounded allocator
+retention growth or a sufficiently large limit reduction invalidates the premises.
+
+The theorem is audited for standard axioms. It does not measure those bounds,
+prove that an arbitrary host satisfies them, or establish a temporal invariant
+for every interleaving. Equality with a limit also does not promise allocation
+success. The existing shared admission vectors remain unchanged because no
+admission rule changed; the new statement composes the existing rule with
+explicit physical assumptions.
+
+Not proved: unconditional actual physical memory usage, a global always-under-limit invariant,
 unconditional OOM prevention, allocator reclamation, starvation freedom, or
-multi-node behavior. A later conditional physical-charge theorem must state
-bounds on observation error and unmanaged growth, valid permit lifetimes and
-limit changes. The current positive-grant theorem deliberately refers only to
-the observations used at admission.
+multi-node behavior. The positive-grant theorem deliberately refers only to
+the observations used at admission; the conditional physical theorem does not
+remove its environmental assumptions.

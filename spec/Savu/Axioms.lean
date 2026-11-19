@@ -44,6 +44,7 @@ elab "#assert_standard_axioms " ids:ident* : command => do
   Savu.Pressure.accepted_checks
   Savu.Pressure.positive_grant_safe
   Savu.Pressure.positive_grant_bounded
+  Savu.Pressure.physical_charge_bounded
   Savu.Pressure.step_accounting
   Savu.Pressure.run_accounting
   Savu.Pressure.refusal_unchanged

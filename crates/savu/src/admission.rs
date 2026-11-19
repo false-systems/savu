@@ -101,8 +101,9 @@ impl<E: Error + 'static> Error for AdmissionError<E> {
 /// available: admission does not guarantee the allocator can satisfy a request.
 ///
 /// This deliberately reuses DataFusion's reservation policy, not the abstract
-/// Savu ledger: there are no Protected floors, automatic cuts, kernel checks,
-/// remote grants, or claims that returning a reservation frees resident pages.
+/// Savu ledger: there are no Protected floors, automatic cuts, remote grants,
+/// or claims that returning a reservation frees resident pages. Kernel checks
+/// are supplied only when the caller passes a [`crate::PressurePool`].
 pub fn admit<T, E>(
     pool: &Arc<dyn MemoryPool>,
     name: impl Into<String>,

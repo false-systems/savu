@@ -15,6 +15,12 @@ values. `PressureGuard` and `PressurePool` add cooperative physical-growth
 admission. Reclaim and multi-node coordination remain proposed, not capabilities
 or OOM guarantees of the current library.
 
+**Memory flight control for DataFusion.** One embedded Rust crate, one shared
+admission authority, three views of memory. Run the [flight-control
+demonstration](docs/flight-control.md) to see real SQL succeed, overload refuse
+before construction, and the same runtime recover. The guide covers installation,
+cgroup deployment, readiness reporting and the precise proof boundary.
+
 ## Three views
 
 1. **The pool.** DataFusion's `MemoryPool` counts what operators reserve before
