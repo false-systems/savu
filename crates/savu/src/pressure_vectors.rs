@@ -193,27 +193,28 @@ fn replay(scenario: &Value) {
     let mut apps = BTreeMap::<String, GrowthPermit>::new();
     let mut queries = BTreeMap::<String, MemoryReservation>::new();
     for (index, step) in scenario["steps"].as_array().unwrap().iter().enumerate() {
-        let id = step["id"].as_str().unwrap_or("");
-        let bytes = step["bytes"].as_u64().unwrap_or(0);
-        let size = usize::try_from(bytes).unwrap();
+        // Decode only fields required by this operation, but never invent them.
+        let id = || text(step, "id");
+        let bytes = || step["bytes"].as_u64().expect("required request size");
+        let size = || usize::try_from(bytes()).unwrap();
         let result = match text(step, "op") {
-            "app" => match guard.reserve_with(bytes, observe) {
+            "app" => match guard.reserve_with(bytes(), observe) {
                 Ok(permit) => {
-                    assert!(apps.insert(id.into(), permit).is_none());
+                    assert!(apps.insert(id().into(), permit).is_none());
                     "ok"
                 }
                 Err(error) => pressure_result(&error),
             },
             "query" | "force" => {
                 let reservation = queries
-                    .entry(id.into())
-                    .or_insert_with(|| MemoryConsumer::new(id).register(&pool));
+                    .entry(id().into())
+                    .or_insert_with(|| MemoryConsumer::new(id()).register(&pool));
                 *parent.hook.lock().unwrap() = step.get("hook").cloned();
                 let result = if text(step, "op") == "force" {
-                    reservation.grow(size);
+                    reservation.grow(size());
                     "ok"
                 } else {
-                    query_result(reservation.try_grow(size))
+                    query_result(reservation.try_grow(size()))
                 };
                 assert!(
                     parent.hook.lock().unwrap().is_none(),
@@ -225,22 +226,22 @@ fn replay(scenario: &Value) {
                 result
             }
             "split" => {
-                assert!(size <= queries[id].size());
-                let other = queries[id].split(size);
+                assert!(size() <= queries[id()].size());
+                let other = queries[id()].split(size());
                 assert!(queries.insert(text(step, "other").into(), other).is_none());
                 "ok"
             }
             "shrink" => {
-                assert!(size <= queries[id].size());
-                queries[id].shrink(size);
+                assert!(size() <= queries[id()].size());
+                queries[id()].shrink(size());
                 "ok"
             }
             "drop_app" => {
-                drop(apps.remove(id).expect("live application owner"));
+                drop(apps.remove(id()).expect("live application owner"));
                 "ok"
             }
             "drop_query" => {
-                drop(queries.remove(id).expect("live query owner"));
+                drop(queries.remove(id()).expect("live query owner"));
                 "ok"
             }
             "observe" => {
@@ -297,6 +298,20 @@ fn shared_pressure_vectors_match_production() {
         replay(scenario);
     }
     println!("{} pressure scenarios matched production", scenarios.len());
+}
+
+#[test]
+fn shared_checker_rejects_missing_request_size() {
+    let scenario = serde_json::json!({
+        "name": "missing is not zero", "budget": 100,
+        "observation": {"limits": [[10,100]], "complete": true, "future": false, "age": 0},
+        "steps": [
+            {"op":"app", "id":"a", "result":"ok", "pending":"0", "logical":0},
+            {"op":"drop_app", "id":"a", "result":"ok", "pending":"0", "logical":0}
+        ]
+    });
+    assert!(std::panic::catch_unwind(|| replay(&scenario)).is_err());
+    SOURCE.with(|source| *source.borrow_mut() = None);
 }
 
 #[test]
