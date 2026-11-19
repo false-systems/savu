@@ -1,5 +1,6 @@
 import Lean
 import Savu.Theorems
+import Savu.PressureFacts
 
 /-!
 # No gaps in the proofs
@@ -38,3 +39,16 @@ elab "#assert_standard_axioms " ids:ident* : command => do
   Savu.grow_debt_charges_exactly
   Savu.settle_exact
   Savu.settle_bound
+  Savu.Pressure.room_le_ancestor
+  Savu.Pressure.room_bounded
+  Savu.Pressure.accepted_checks
+  Savu.Pressure.positive_grant_safe
+  Savu.Pressure.positive_grant_bounded
+  Savu.Pressure.step_accounting
+  Savu.Pressure.run_accounting
+  Savu.Pressure.refusal_unchanged
+  Savu.Pressure.rollback_exact
+  Savu.Pressure.commit_preserves_pending
+  Savu.Pressure.release_exact
+  Savu.Pressure.force_accounted
+  Savu.Pressure.force_representable

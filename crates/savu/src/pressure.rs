@@ -278,6 +278,10 @@ impl MemoryPool for PressurePool {
 }
 
 #[cfg(test)]
+#[path = "pressure_vectors.rs"]
+mod vectors;
+
+#[cfg(test)]
 mod tests {
     use super::*;
     use datafusion_execution::memory_pool::{FairSpillPool, GreedyMemoryPool};

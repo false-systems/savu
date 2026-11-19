@@ -292,6 +292,13 @@ retained. Ordinary green tests do not establish that the pressure run passes.
 
 ## What is proved, and what is only tested
 
+The pressure-admission model now separately proves positive-grant safety,
+aggregate promise accounting and interleaved rollback. Nine shared scenarios run
+against Lean and the production Rust guard/adapter. See
+[pressure verification](docs/pressure-verification.md) for the correspondence,
+theorems and explicit assumptions. This proves neither the Rust binary nor
+physical OOM prevention; the older ledger proofs below remain separate.
+
 The rules are written twice: in Lean 4 (`spec/`) and in Rust
 (`crates/savu/src/ledger.rs`). Lean proves them. The Rust copy is tested
 against the same scenarios.

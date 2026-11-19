@@ -16,6 +16,7 @@
         "crates/savu/src/ledger.rs",
         "crates/savu/src/lib.rs",
         "crates/savu/src/pressure.rs",
+        "crates/savu/src/pressure_vectors.rs",
         "crates/savu/src/settle.rs",
         "crates/savu/src/snapshot.rs",
         "crates/savu/tests/admission.rs",
@@ -26,7 +27,8 @@
         "crates/savu/tests/promises.rs",
         "crates/savu/tests/random_ops.rs",
         "crates/savu/tests/vectors.rs",
-        "rust-toolchain.toml"
+        "rust-toolchain.toml",
+        "vectors/pressure/admission.json"
       ]
     },
     {
@@ -47,6 +49,7 @@
         "crates/savu/src/ledger.rs",
         "crates/savu/src/lib.rs",
         "crates/savu/src/pressure.rs",
+        "crates/savu/src/pressure_vectors.rs",
         "crates/savu/src/settle.rs",
         "crates/savu/src/snapshot.rs",
         "crates/savu/tests/admission.rs",
@@ -57,7 +60,8 @@
         "crates/savu/tests/promises.rs",
         "crates/savu/tests/random_ops.rs",
         "crates/savu/tests/vectors.rs",
-        "rust-toolchain.toml"
+        "rust-toolchain.toml",
+        "vectors/pressure/admission.json"
       ],
       "env": {
         "CARGO_BUILD_BUILD_DIR": "${worktree_cache}/cargo-build",
@@ -82,6 +86,7 @@
         "crates/savu/src/ledger.rs",
         "crates/savu/src/lib.rs",
         "crates/savu/src/pressure.rs",
+        "crates/savu/src/pressure_vectors.rs",
         "crates/savu/src/settle.rs",
         "crates/savu/src/snapshot.rs",
         "crates/savu/tests/admission.rs",
@@ -97,6 +102,7 @@
         "vectors/conservation.json",
         "vectors/floors.json",
         "vectors/protection.json",
+        "vectors/pressure/admission.json",
         "vectors/revocation.json",
         "vectors/settle.json",
         "vectors/shared.json"
@@ -111,6 +117,7 @@
       "run": "cd spec && lake build",
       "inputs": [
         "spec/Main.lean",
+        "spec/PressureMain.lean",
         "spec/Savu.lean",
         "spec/Savu/AccountFacts.lean",
         "spec/Savu/Axioms.lean",
@@ -119,6 +126,9 @@
         "spec/Savu/Keyed.lean",
         "spec/Savu/Ledger.lean",
         "spec/Savu/Lists.lean",
+        "spec/Savu/Pressure.lean",
+        "spec/Savu/PressureFacts.lean",
+        "spec/Savu/PressureVectors.lean",
         "spec/Savu/ReclaimFacts.lean",
         "spec/Savu/RunFacts.lean",
         "spec/Savu/Settle.lean",
@@ -133,12 +143,13 @@
     },
     {
       "name": "lean-vectors",
-      "run": "cd spec && lake exe savu-vectors ../vectors",
+      "run": "cd spec && lake exe savu-vectors ../vectors && lake exe savu-pressure-vectors ../vectors/pressure/admission.json",
       "after": [
         "lean"
       ],
       "inputs": [
         "spec/Main.lean",
+        "spec/PressureMain.lean",
         "spec/Savu.lean",
         "spec/Savu/AccountFacts.lean",
         "spec/Savu/Axioms.lean",
@@ -147,6 +158,9 @@
         "spec/Savu/Keyed.lean",
         "spec/Savu/Ledger.lean",
         "spec/Savu/Lists.lean",
+        "spec/Savu/Pressure.lean",
+        "spec/Savu/PressureFacts.lean",
+        "spec/Savu/PressureVectors.lean",
         "spec/Savu/ReclaimFacts.lean",
         "spec/Savu/RunFacts.lean",
         "spec/Savu/Settle.lean",
@@ -161,6 +175,7 @@
         "vectors/conservation.json",
         "vectors/floors.json",
         "vectors/protection.json",
+        "vectors/pressure/admission.json",
         "vectors/revocation.json",
         "vectors/settle.json",
         "vectors/shared.json"

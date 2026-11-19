@@ -439,6 +439,14 @@ fn headroom_from_paths(
 }
 
 #[cfg(test)]
+pub(crate) fn fixture_headroom(
+    paths: &[PathBuf],
+    observed_at: Instant,
+) -> Result<Headroom, KernelUnavailable> {
+    headroom_from_paths(paths, observed_at)
+}
+
+#[cfg(test)]
 mod headroom_tests {
     use super::*;
     use std::fs;
