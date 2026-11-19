@@ -204,7 +204,7 @@ printed by Cargo:
 
 ```sh
 cargo test --locked --all-features --test admission_query --no-run
-systemd-run --user --unit=savu-pressure --wait --pipe \
+systemd-run --user --unit="savu-pressure-$(date +%s)" --wait --pipe \
   -p MemoryMax=512M -p MemorySwapMax=0 -p RuntimeMaxSec=180 \
   --setenv=SAVU_TEST_MEMORY_MAX=536870912 \
   "$TEST_BINARY" --ignored --exact \
