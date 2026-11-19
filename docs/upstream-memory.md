@@ -27,6 +27,14 @@ its resize adapter calls infallible `MemoryReservation::resize`. It supports
 accounting, but is not a fallible pre-allocation safety hook. Simply wrapping it
 with Savu does not convert these calls into checked grants.
 
+Current upstream `main` was also checked at
+`c6c1cc31d2f433930c9b4f3ca9fea023846ac276`. Its SLT manifest likewise has no
+`memory-accounting` feature; its pool trait lacks the reverted pool-limit resize
+method, and its Arrow adapter still uses infallible `grow`/`resize`. None of the
+allocator wrappers described in #22626/#22834 is a current main-only API that
+Savu can enable. This is a check of those named surfaces, not an exhaustive audit
+of every memory-related change between 55.2.0 and main.
+
 Sources checked include the [55.2.0 SLT manifest](https://github.com/apache/datafusion/blob/55.2.0/datafusion/sqllogictest/Cargo.toml),
 [pool trait](https://github.com/apache/datafusion/blob/55.2.0/datafusion/execution/src/memory_pool/mod.rs),
 and [Arrow adapter](https://github.com/apache/datafusion/blob/55.2.0/datafusion/execution/src/memory_pool/arrow.rs),

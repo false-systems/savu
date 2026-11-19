@@ -126,10 +126,9 @@ impl Drop for Sampler {
 
 #[cfg(test)]
 mod tests {
-    use super::*;
-
     #[test]
     fn missing_sources_are_unknown_not_zero() {
+        use super::*;
         let (reading, complete) = sample(
             &|| 0,
             Path::new("/dev/null/memory.current"),

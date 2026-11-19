@@ -38,3 +38,8 @@ name = "jemalloc"
 required-features = ["jemalloc"]
 # One process, no test-harness threads allocating during the measurements.
 harness = false
+
+[[test]]
+name = "memory_gap"
+required-features = ["linux"]
+harness = false

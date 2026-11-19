@@ -197,7 +197,7 @@ fn run(rows: usize, batch_rows: usize) -> Result<(), Box<dyn Error>> {
     }
     // input remains alive while the context and any query results use its buffer.
 }
-fn main() -> ExitCode {
+pub(crate) fn main() -> ExitCode {
     let result = (|| {
         let rows =
             std::env::var("SAVU_PROBE_ROWS").map_or(Ok(ROWS), |value| value.parse::<usize>())?;
@@ -265,11 +265,10 @@ fn main() -> ExitCode {
 
 #[cfg(test)]
 mod tests {
-    use super::*;
-
     #[test]
     #[ignore = "known failure: expected cgroup OOM-kill, needs its own 512 MiB zero-swap cgroup"]
     fn known_failure_large_batch_ooms_before_query_reservation() {
+        use super::*;
         // This is an unmet acceptance requirement, not #[should_panic]. A
         // signal, telemetry error or arbitrary query error is not a safety pass.
         let error = run(ROWS, ROWS).expect_err("oversized fixture must be refused");

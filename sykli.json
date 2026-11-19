@@ -3,7 +3,7 @@
   "tasks": [
     {
       "name": "fmt",
-      "run": "cargo fmt --check",
+      "run": "cargo fmt --check && rustfmt --edition 2024 --check crates/savu/tests/fixtures/host_memory_gap.rs",
       "inputs": [
         "Cargo.lock",
         "Cargo.toml",
@@ -24,6 +24,8 @@
         "crates/savu/src/settle.rs",
         "crates/savu/src/snapshot.rs",
         "crates/savu/tests/admission.rs",
+        "crates/savu/tests/memory_gap.rs",
+        "crates/savu/tests/fixtures/host_memory_gap.rs",
         "crates/savu/tests/admission_query.rs",
         "crates/savu/tests/allocator.rs",
         "crates/savu/tests/common/mod.rs",
@@ -61,6 +63,7 @@
         "crates/savu/src/settle.rs",
         "crates/savu/src/snapshot.rs",
         "crates/savu/tests/admission.rs",
+        "crates/savu/tests/memory_gap.rs",
         "crates/savu/tests/admission_query.rs",
         "crates/savu/tests/allocator.rs",
         "crates/savu/tests/common/mod.rs",
@@ -102,6 +105,7 @@
         "crates/savu/src/settle.rs",
         "crates/savu/src/snapshot.rs",
         "crates/savu/tests/admission.rs",
+        "crates/savu/tests/memory_gap.rs",
         "crates/savu/tests/admission_query.rs",
         "crates/savu/tests/allocator.rs",
         "crates/savu/tests/common/mod.rs",
