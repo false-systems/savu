@@ -32,6 +32,11 @@ The gap is the warning. When the kernel's charge climbs while the pool looks
 calm, the process is heading for an out-of-memory kill that DataFusion cannot
 see coming.
 
+The readings are sequential, not an atomic snapshot. The kernel charge covers
+the whole cgroup, including descendant cgroups and other processes in it;
+the allocator and pool views cover this process. Their difference is a signal
+to investigate, not proof that a particular allocation caused it.
+
 ## Debt
 
 `Snapshot::debt` puts one number on that gap.
@@ -162,9 +167,12 @@ Tested in Rust, not proved:
   whole hierarchy at `/sys/fs/cgroup`, a subtree mounted over it, cgroup v2
   mounted elsewhere, and cgroups outside every mount.
 - **What the allocator holds.** Unit tests on fixed figures, missing ones
-  included. One test reads the jemalloc linked into the test program, which is
-  not the allocator that program runs on, so it checks only that every figure
-  comes back and that they are in order.
+  included. `tests/jemalloc.rs` installs `CountingAllocator<Jemalloc>` in a
+  separate process, allocates and touches 32 MiB, checks the allocator's
+  figures rise and fall with the allocation and free, and reads a snapshot
+  with a real DataFusion pool. On Linux with the `linux` feature it also
+  requires the real cgroup view and a known debt. It does not establish that
+  jemalloc's resident estimate equals the kernel charge, or prevent OOM.
 
 ## Use
 
