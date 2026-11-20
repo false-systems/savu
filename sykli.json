@@ -5,6 +5,7 @@
       "name": "contract-model",
       "run": "cd contract-spec && lake build",
       "inputs": [
+        "contract-spec/.gitignore",
         "contract-spec/CooperativeContract.lean",
         "contract-spec/CooperativeContract/Model.lean",
         "contract-spec/CooperativeContract/Refutation.lean",
