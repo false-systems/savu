@@ -7,7 +7,7 @@ mod gap;
 
 use datafusion::{
     arrow::{
-        array::Int64Array,
+        array::{Array, Int64Array},
         datatypes::{DataType, Field, Schema},
         record_batch::RecordBatch,
     },
@@ -98,7 +98,71 @@ fn batch_configuration(batches: &[RecordBatch], execution_batch_rows: usize) -> 
     })
 }
 
-fn run(rows: usize, batch_rows: usize, execution_batch_rows: usize) -> Result<(), Box<dyn Error>> {
+fn verify_owned_batches(
+    original: &Int64Array,
+    batches: &[RecordBatch],
+) -> Result<(), Box<dyn Error>> {
+    let original_start = original.values().as_ptr() as usize;
+    let original_end = original_start + original.values().inner().capacity();
+    if original.values().inner().strong_count() != 1 {
+        return Err("original buffer is still shared".into());
+    }
+    let mut ranges = Vec::with_capacity(batches.len());
+    let mut offset = 0;
+    for batch in batches {
+        let values = batch
+            .column(0)
+            .as_any()
+            .downcast_ref::<Int64Array>()
+            .ok_or("expected Int64 input")?;
+        let buffer = values.values().inner();
+        let start = buffer.as_ptr() as usize;
+        let end = start + buffer.capacity();
+        if buffer.strong_count() != 1 || buffer.capacity() != batch.num_rows() * 8 {
+            return Err("batch buffer is shared or retains excess capacity".into());
+        }
+        if start < original_end && original_start < end {
+            return Err("batch overlaps the original buffer".into());
+        }
+        let next = offset + batch.num_rows();
+        if original.values().get(offset..next) != Some(values.values().as_ref()) {
+            return Err("copied input values differ".into());
+        }
+        ranges.push((start, end));
+        offset = next;
+    }
+    ranges.sort_unstable();
+    if ranges.windows(2).any(|pair| pair[0].1 > pair[1].0) || offset != original.len() {
+        return Err("batch buffers overlap or input rows are missing".into());
+    }
+    Ok(())
+}
+
+fn owned_batches(
+    schema: &Arc<Schema>,
+    original: &Int64Array,
+    batch_rows: usize,
+) -> Result<Vec<RecordBatch>, Box<dyn Error>> {
+    let batches = original
+        .values()
+        .chunks(batch_rows)
+        .map(|chunk| {
+            RecordBatch::try_new(
+                schema.clone(),
+                vec![Arc::new(Int64Array::from(chunk.to_vec()))],
+            )
+        })
+        .collect::<Result<Vec<_>, _>>()?;
+    verify_owned_batches(original, &batches)?;
+    Ok(batches)
+}
+
+fn run(
+    rows: usize,
+    batch_rows: usize,
+    execution_batch_rows: usize,
+    owned_groups: Option<usize>,
+) -> Result<(), Box<dyn Error>> {
     let guard = PressureGuard::new(32 << 20, Duration::from_millis(250))?;
     // Fail closed before allocating the fixture. Do not run the destructive
     // control in a shared service cgroup or against an unspecified limit.
@@ -131,7 +195,8 @@ fn run(rows: usize, batch_rows: usize, execution_batch_rows: usize) -> Result<()
     let pool: Arc<dyn MemoryPool> = observed.clone();
     let schema = Arc::new(Schema::new(vec![Field::new("key", DataType::Int64, false)]));
     let input = admit(&pool, "audit-input", rows * 8 + (1 << 20), || {
-        let values: Vec<i64> = (0..rows as i64).collect();
+        let groups = owned_groups.unwrap_or(rows);
+        let values: Vec<i64> = (0..rows).map(|i| (i % groups) as i64).collect();
         Ok::<_, Infallible>(
             RecordBatch::try_new(
                 Arc::clone(&schema),
@@ -140,11 +205,47 @@ fn run(rows: usize, batch_rows: usize, execution_batch_rows: usize) -> Result<()
             .unwrap(),
         )
     })?;
-    let batches: Vec<_> = (0..rows)
-        .step_by(batch_rows)
-        .map(|offset| input.get().slice(offset, batch_rows.min(rows - offset)))
-        .collect();
-    eprintln!("{}", batch_configuration(&batches, execution_batch_rows));
+    let (batches, _source_owner, _owned_owner) = if let Some(groups) = owned_groups {
+        // Both original and copies have reservations while they coexist.
+        // Dropping the original releases its reservation before sampling.
+        let copies = admit(&pool, "audit-owned-input", rows * 8 + (1 << 20), || {
+            let original = input
+                .get()
+                .column(0)
+                .as_any()
+                .downcast_ref::<Int64Array>()
+                .unwrap();
+            owned_batches(&schema, original, batch_rows)
+                .map_err(|error| std::io::Error::other(error.to_string()))
+        })?;
+        let original_weak = Arc::downgrade(input.get().column(0));
+        drop(input);
+        if original_weak.upgrade().is_some() {
+            return Err("original array is still alive".into());
+        }
+        eprintln!(
+            "{}",
+            serde_json::json!({"kind":"ownership_proof",
+            "batches_checked":copies.get().len(), "rows_checked":rows,
+            "pairwise_disjoint":true, "disjoint_from_original":true,
+            "one_buffer_owner_before_registration":true,
+            "buffer_capacity_equals_value_bytes":true, "copied_values_equal":true,
+            "original_array_dropped":true, "original_buffer_owners_before_drop":1,
+            "total_input_value_bytes":rows * 8, "distinct_groups":groups,
+            "pool_reserved_after_original_drop":pool.reserved()})
+        );
+        (copies.get().clone(), None, Some(copies))
+    } else {
+        let batches = (0..rows)
+            .step_by(batch_rows)
+            .map(|offset| input.get().slice(offset, batch_rows.min(rows - offset)))
+            .collect();
+        (batches, Some(input), None)
+    };
+    let mut configuration = batch_configuration(&batches, execution_batch_rows);
+    configuration["distinct_groups"] = owned_groups.unwrap_or(rows).into();
+    configuration["owned_buffers"] = owned_groups.is_some().into();
+    eprintln!("{configuration}");
     let runtime = RuntimeEnvBuilder::new()
         .with_memory_pool(Arc::clone(&pool))
         .build_arc()?;
@@ -202,8 +303,40 @@ fn run(rows: usize, batch_rows: usize, execution_batch_rows: usize) -> Result<()
     match result {
         Ok(batches) => {
             let actual_rows: usize = batches.iter().map(RecordBatch::num_rows).sum();
-            if actual_rows != rows {
+            let groups = owned_groups.unwrap_or(rows);
+            if actual_rows != groups {
                 return Err("incorrect result row count".into());
+            }
+            if owned_groups.is_some() {
+                // Outside the sampled window: verify each group exactly once,
+                // with the expected count, not merely the output row count.
+                let mut seen = vec![false; groups];
+                for batch in &batches {
+                    let keys = batch
+                        .column(0)
+                        .as_any()
+                        .downcast_ref::<Int64Array>()
+                        .ok_or("wrong key type")?;
+                    let counts = batch
+                        .column(1)
+                        .as_any()
+                        .downcast_ref::<Int64Array>()
+                        .ok_or("wrong count type")?;
+                    for (key, count) in keys.iter().zip(counts.iter()) {
+                        let key = usize::try_from(key.ok_or("null key")?)?;
+                        if key >= groups
+                            || seen[key]
+                            || count
+                                != Some((rows / groups + usize::from(key < rows % groups)) as i64)
+                        {
+                            return Err("incorrect grouped result".into());
+                        }
+                        seen[key] = true;
+                    }
+                }
+                if seen.iter().any(|seen| !seen) {
+                    return Err("missing output group".into());
+                }
             }
             eprintln!("completed rows={rows}");
             Ok(())
@@ -219,10 +352,11 @@ pub(crate) fn main() -> ExitCode {
         if !(1..=ROWS).contains(&rows) {
             return Err("SAVU_PROBE_ROWS must be between 1 and 16000000".into());
         }
-        let (batch_rows, execution_batch_rows) = match std::env::args().nth(1).as_deref() {
+        let mode = std::env::args().nth(1);
+        let (batch_rows, execution_batch_rows) = match mode.as_deref() {
             Some("large") => (rows, rows),
             Some("bounded") => (8192, 8192),
-            Some("batch") => {
+            Some("batch" | "owned") => {
                 let size = std::env::args()
                     .nth(2)
                     .ok_or("expected batch ROWS")?
@@ -232,9 +366,21 @@ pub(crate) fn main() -> ExitCode {
                 }
                 (size, rows)
             }
-            _ => return Err("expected large, bounded, or batch ROWS".into()),
+            _ => return Err("expected large, bounded, batch ROWS, or owned ROWS GROUPS".into()),
         };
-        run(rows, batch_rows, execution_batch_rows)
+        let owned_groups = if mode.as_deref() == Some("owned") {
+            let groups = std::env::args()
+                .nth(3)
+                .ok_or("expected owned ROWS GROUPS")?
+                .parse::<usize>()?;
+            if !(1..=rows).contains(&groups) {
+                return Err("groups must be between 1 and input rows".into());
+            }
+            Some(groups)
+        } else {
+            None
+        };
+        run(rows, batch_rows, execution_batch_rows, owned_groups)
     })();
     match result {
         Ok(()) => {
@@ -291,6 +437,48 @@ pub(crate) fn main() -> ExitCode {
 #[cfg(test)]
 mod tests {
     #[test]
+    fn owned_batches_preserve_values_without_retaining_or_sharing_buffers() {
+        use super::*;
+        let schema = Arc::new(Schema::new(vec![Field::new("key", DataType::Int64, false)]));
+        let original = Int64Array::from_iter_values((0..17).map(|i| i % 3));
+        let batches = owned_batches(&schema, &original, 4).unwrap();
+        let values: Vec<_> = batches
+            .iter()
+            .flat_map(|b| {
+                b.column(0)
+                    .as_any()
+                    .downcast_ref::<Int64Array>()
+                    .unwrap()
+                    .values()
+                    .iter()
+                    .copied()
+            })
+            .collect();
+        assert_eq!(values, (0..17).map(|i| i % 3).collect::<Vec<_>>());
+        assert_eq!(
+            batch_configuration(&batches, 17)["largest_input_batch_backing_buffer_bytes"],
+            32
+        );
+    }
+
+    #[test]
+    fn ownership_check_rejects_slices_and_duplicate_buffers() {
+        use super::*;
+        let schema = Arc::new(Schema::new(vec![Field::new("key", DataType::Int64, false)]));
+        let original = Int64Array::from_iter_values(0..8);
+        let slice =
+            RecordBatch::try_new(schema.clone(), vec![Arc::new(original.slice(0, 4))]).unwrap();
+        assert!(verify_owned_batches(&original, &[slice]).is_err());
+        let copy = RecordBatch::try_new(
+            schema.clone(),
+            vec![Arc::new(Int64Array::from(vec![0, 1, 2, 3]))],
+        )
+        .unwrap();
+        let repeated = Int64Array::from(vec![0, 1, 2, 3, 0, 1, 2, 3]);
+        assert!(verify_owned_batches(&repeated, &[copy.clone(), copy]).is_err());
+    }
+
+    #[test]
     fn sliced_batches_report_visible_and_retained_bytes_separately() {
         use super::*;
         let schema = Arc::new(Schema::new(vec![Field::new("key", DataType::Int64, false)]));
@@ -329,7 +517,7 @@ mod tests {
         use super::*;
         // This is an unmet acceptance requirement, not #[should_panic]. A
         // signal, telemetry error or arbitrary query error is not a safety pass.
-        let error = run(ROWS, ROWS, ROWS).expect_err("oversized fixture must be refused");
+        let error = run(ROWS, ROWS, ROWS, None).expect_err("oversized fixture must be refused");
         let mut cause = Some(error.as_ref());
         while let Some(error) = cause {
             if matches!(

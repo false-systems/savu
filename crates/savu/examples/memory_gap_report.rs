@@ -16,6 +16,7 @@ fn summarize(input: &str) -> Result<Value, Box<dyn Error>> {
     let mut outcome = None;
     let mut process_exit = None;
     let mut batch_configuration = None;
+    let mut ownership_proof = None;
     for line in input
         .lines()
         .filter(|line| line.starts_with('{') || line.contains("\"kind\":\"memory_sample\""))
@@ -26,6 +27,7 @@ fn summarize(input: &str) -> Result<Value, Box<dyn Error>> {
         let value: Value = serde_json::from_str(&line[start..])?;
         match value["kind"].as_str() {
             Some("batch_configuration") => batch_configuration = Some(value),
+            Some("ownership_proof") => ownership_proof = Some(value),
             Some("memory_sample") => {
                 if value["complete"] != true {
                     source_missing = true;
@@ -75,6 +77,9 @@ fn summarize(input: &str) -> Result<Value, Box<dyn Error>> {
             else { "partial or missing evidence; values are observed only, not complete peaks" },
         "samples":samples, "outcome":outcome, "process_exit":process_exit,
         "batch_configuration":batch_configuration,
+        "ownership_proof":ownership_proof,
+        "max_observed_gap_percent":at_max_gap.as_ref().and_then(|v| v["pool_reserved"].as_u64())
+            .filter(|pool| *pool > 0).zip(max_gap).map(|(pool, gap)| 100.0 * gap as f64 / pool as f64),
         "oom_kill_reported":input.lines().any(|line| line == "Finished with result: oom-kill"),
         "baseline_allocator_minus_pool":baseline,
         "max_observed_allocator_minus_pool":max_gap,
@@ -139,6 +144,7 @@ mod tests {
         assert_eq!(report["max_observed_allocator_minus_pool"], 80);
         assert_eq!(report["max_observed_gap_above_baseline"], 70);
         assert_eq!(report["at_max_observed_gap"]["pool_reserved"], 10);
+        assert_eq!(report["max_observed_gap_percent"], 800.0);
         assert_eq!(report["complete_observed_window"], true);
     }
 
@@ -147,6 +153,7 @@ mod tests {
         let partial = summarize(&reading("baseline", 0, 10, 20)).unwrap();
         assert_eq!(partial["complete_observed_window"], false);
         assert!(partial["outcome"].is_null());
+        assert!(partial["max_observed_gap_percent"].is_null());
         let empty = summarize("").unwrap();
         assert!(empty["sampled_peak_allocator"].is_null());
         assert!(summarize(r#"{"kind":"memory_sample","complete":true}"#).is_err());
@@ -170,12 +177,14 @@ mod tests {
         let dimensions = json!({"kind":"batch_configuration",
             "largest_input_batch_value_bytes":65536,
             "largest_input_batch_backing_buffer_bytes":128000000});
+        let ownership = json!({"kind":"ownership_proof", "original_array_dropped":true});
         let input = format!(
-            "{dimensions}\n{}\nFinished with result: oom-kill\n",
+            "{dimensions}\n{ownership}\n{}\nFinished with result: oom-kill\n",
             reading("baseline", 100, 120, 150)
         );
         let report = summarize(&input).unwrap();
         assert_eq!(report["batch_configuration"], dimensions);
+        assert_eq!(report["ownership_proof"], ownership);
         assert_eq!(report["oom_kill_reported"], true);
         assert_eq!(report["complete_observed_window"], false);
     }
