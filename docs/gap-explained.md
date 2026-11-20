@@ -195,6 +195,73 @@ The visible closing discussion did not establish its safety.
 The [technical report](batch-bound-report.md#2-why-upstream-changed-course)
 links the statements and separates them from our interpretation.
 
+## Owned buffers and distinct groups
+
+The next experiment gave each input batch its own buffer.
+A **deep copy** copies the values into a separate allocation.
+The harness checked that no two batch buffers overlapped.
+It also checked that none overlapped the original buffer.
+Every copied value had to match the original.
+The original array and its reservation were dropped before the query.
+
+All input batches were still loaded at once.
+Together they still held 128 million bytes of values.
+This tested ownership, not streaming.
+
+The owned batches contained 1,048,576, 65,536 or 8,192 rows.
+Each size ran three times.
+All nine queries returned controlled refusals.
+None was OOM-killed.
+The gaps were about 89.3, 70.0 and 70.2 million bytes.
+Removing shared backing buffers did not remove the large gap.
+
+We then fixed owned batches at 8,192 rows.
+We kept sixteen million total rows.
+Only the number of distinct keys changed.
+This number is called **group cardinality**.
+The key was the row number modulo the requested group count.
+
+The results were:
+
+- 1,000 groups: three successful queries; the measured gap was near zero,
+  within the counter's uncertainty.
+- 100,000 groups: three successful queries; gap 2,148,659 bytes, or 1.64%.
+- 1,000,000 groups: three successful queries; gap 35,080,422 bytes, or 21.36%.
+- 16,000,000 groups: three controlled refusals. Two valid summaries show
+  a gap of 70,207,750 bytes, or 35.22%. The third summary is blocked.
+
+Each successful query passed a check of every returned key and count.
+The high-cardinality queries did not finish.
+Their gaps do not represent sixteen million groups all held at once.
+
+## A reporting limit, not a missing-data guess
+
+One trace contains two JSON records interleaved across stdout and stderr.
+The parser rejects that record.
+The raw outcome says controlled refusal.
+Its summary peaks and gap remain unknown.
+We did not repair the trace, replace the run or insert guessed numbers.
+Experiment work stopped at this reporting block.
+All 21 raw logs are preserved.
+
+There is another observation limit.
+The hash table's **capacity** is the number of entries it can hold before growth.
+That capacity is private inside DataFusion.
+The inspected metrics do not expose it.
+Our harness therefore cannot show whether a gap spike coincided with a resize.
+A rise in pool reservations is not a capacity measurement.
+
+The valid measurements support an effect of group count at fixed batch size.
+They do not prove an exact growth rule or identify every allocation.
+Neither bytes nor percentages stayed constant.
+A descriptive comparison on the eleven valid cardinality summaries gives
+a smaller prediction error for a fixed percentage than for fixed bytes.
+Both errors are large.
+That comparison is not a memory allowance or an admission rule.
+
+The [group-state report](group-state-report.md) contains both per-run tables,
+the ownership checks, the missing record, upstream reasons and source limits.
+
 ## What we cannot conclude
 
 Sampling targeted five milliseconds. Short bursts can be missed. The three
