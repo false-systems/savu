@@ -19,10 +19,10 @@ fn summarize(input: &str) -> Result<Value, Box<dyn Error>> {
     let mut ownership_proof = None;
     for line in input
         .lines()
-        .filter(|line| line.starts_with('{') || line.contains("\"kind\":\"memory_sample\""))
+        .filter(|line| line.starts_with('{') || line.contains("\"kind\":"))
     {
-        // stdout samples can share a line with stderr plan text. Preserve the
-        // JSON sample; malformed or truncated JSON still fails, never vanishes.
+        // stdout records can share a line with stderr diagnostics. Preserve
+        // every JSON record; malformed or truncated JSON still fails.
         let start = line.find('{').ok_or("sample marker without JSON object")?;
         let value: Value = serde_json::from_str(&line[start..])?;
         match value["kind"].as_str() {
@@ -170,6 +170,18 @@ mod tests {
         let report = summarize(&input).unwrap();
         assert_eq!(report["samples"], 3);
         assert_eq!(report["max_observed_allocator_minus_pool"], 500);
+    }
+
+    #[test]
+    fn an_outcome_interleaved_with_error_text_is_not_lost() {
+        let input = format!(
+            "{}\n{}\naudit outcome: {{\"kind\":\"query_result\",\"outcome\":\"physical_refusal\"}}\n",
+            reading("baseline", 100, 120, 150),
+            reading("end", 100, 120, 150)
+        );
+        let report = summarize(&input).unwrap();
+        assert_eq!(report["outcome"], "physical_refusal");
+        assert_eq!(report["complete_observed_window"], true);
     }
 
     #[test]
