@@ -67,8 +67,11 @@ runs. That result does not establish that smaller batches prevent every OOM.
 
 ## Why the guard can be too late
 
-The failing operator is `GroupedHashAggregateStream`. It keeps a lookup table
-of groups and growable arrays of values and group indices.
+The failing operator is a grouped hash aggregate.
+The saved rerun names its newer implementation, `SingleHashAggregateStream`.
+Earlier reports named the legacy `GroupedHashAggregateStream` too specifically.
+The [source audit](aggregate-bound-audit.md) corrects that attribution.
+Both keep a lookup table of groups and growable arrays of values and group indices.
 
 In DataFusion 55.2.0, it processes a batch before updating its reservation.
 The containers can grow during that processing. Savu sees the reservation
@@ -261,6 +264,105 @@ That comparison is not a memory allowance or an admission rule.
 
 The [group-state report](group-state-report.md) contains both per-run tables,
 the ownership checks, the missing record, upstream reasons and source limits.
+
+## The separate rerun
+
+A later [rerun](group-count-rerun.md) supplied a third valid observation.
+It used the same measured program and the same high-cardinality settings.
+It returned a controlled refusal.
+Its largest sampled gap was 70,207,648 bytes.
+The earlier maximum remains 70,207,750 bytes.
+The damaged original trace is still damaged.
+It was not repaired or silently replaced.
+
+## What releasing a reservation means
+
+The next two audits read source only.
+They did not run another query.
+They inspected the exact DataFusion 55.2.0 code used by this checkout.
+The [release audit](release-ordering-audit.md) separates source facts from
+deductions and gives file, function and line references.
+
+A **reservation** is a promise recorded in the memory pool.
+Reducing it does not free a buffer.
+Moving part of it to another reservation of the same consumer does not
+reduce the pool total either.
+
+The contract calls the allowed undeclared memory a **step**.
+A release is valid if memory still held fits within the remaining
+reservation plus that step.
+Releasing before freeing is not automatically a violation.
+There might be enough unused reservation or step to cover the overlap.
+The code's size estimates do not prove that this spare room exists.
+
+The measured aggregate has several different release paths.
+On its normal terminal error path, it destroys the group state first.
+It then releases the reservation.
+When the caller drops the stream mid-query, the field order is different.
+The reservation is destroyed before the field that owns the group state.
+We infer that a step would need to cover that still-live state during teardown.
+It cannot cover only the latest increase in the table.
+Removing the consumer's registration while it still owns bytes also needs
+a separate check against the contract's retirement rule.
+
+Output has another lifetime.
+This aggregate builds a result for all groups, then returns slices of it.
+The last slice can keep the whole result buffer alive.
+The aggregate lowers its reservation to zero before returning that slice.
+At that point the step must cover the retained output still owned locally.
+
+After the batch leaves the aggregate, somebody else holds it.
+The harness collects results without reserving memory for them.
+In the contract these result bytes become **background charge**:
+memory with no reserving consumer responsible for it.
+The margin must cover that charge.
+Moving an object between functions does not make its bytes disappear.
+
+Sort and hash join have their own overlaps.
+A sort can release its batch reservation before writing those batches to disk.
+A join can retain a shared reference to its lookup table after releasing
+the table's reservation.
+The audit lists these sites separately.
+It does not label every release as unsafe, or every operator as step zero.
+
+## What the source says about a bound
+
+An **accumulator** stores an aggregate's state.
+For COUNT it is one counter per group.
+Other accumulators can keep many values for one group.
+For example, ARRAY_AGG builds a list and can retain input across many batches.
+Bounding the number of groups does not bound that list.
+
+The [bound audit](aggregate-bound-audit.md) derives a narrow result.
+For this integer-key hash table, the allocation includes empty buckets and
+control bytes that its reported size does not fully count.
+During growth, the old and new tables coexist while entries are copied.
+That overlap depends on accumulated table capacity.
+It is not determined by the latest input batch alone.
+
+The report also gives a conservative bound for four containers:
+the lookup table, keys, counters and per-row group numbers.
+It requires caps on groups and batch rows, fixed integer keys, COUNT,
+a specified toolchain and no spilling.
+It includes output transfer and cancellation.
+It is not a complete bound for all memory the operator owns.
+Expression work, metadata and other lifetimes still need justified bounds.
+Those unknown terms are not assumed to be zero.
+
+There is a useful lower bound from output alone.
+Sixteen million groups need sixteen million keys and counters.
+Each uses eight bytes.
+A completed result therefore holds at least 256,000,000 value bytes.
+The last output release can leave those bytes alive at zero reservation.
+The refused runs never reached that completed result.
+This is a deduction from source, not a newly measured peak.
+
+No observed number refutes the narrow container calculation.
+That does not validate a full contract.
+Our samples cover the process, not just those containers.
+They can miss short peaks.
+The largest measured 70.2 MB gap remains a candidate, not a lifetime guarantee.
+The unrestricted aggregate is not certified as a bounded consumer.
 
 ## What we cannot conclude
 
