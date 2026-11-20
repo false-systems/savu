@@ -16,8 +16,14 @@ fn summarize(input: &str) -> Result<Value, Box<dyn Error>> {
     let mut outcome = None;
     let mut process_exit = None;
     let mut batch_configuration = None;
-    for line in input.lines().filter(|line| line.starts_with('{')) {
-        let value: Value = serde_json::from_str(line)?;
+    for line in input
+        .lines()
+        .filter(|line| line.starts_with('{') || line.contains("\"kind\":\"memory_sample\""))
+    {
+        // stdout samples can share a line with stderr plan text. Preserve the
+        // JSON sample; malformed or truncated JSON still fails, never vanishes.
+        let start = line.find('{').ok_or("sample marker without JSON object")?;
+        let value: Value = serde_json::from_str(&line[start..])?;
         match value["kind"].as_str() {
             Some("batch_configuration") => batch_configuration = Some(value),
             Some("memory_sample") => {
@@ -144,6 +150,19 @@ mod tests {
         let empty = summarize("").unwrap();
         assert!(empty["sampled_peak_allocator"].is_null());
         assert!(summarize(r#"{"kind":"memory_sample","complete":true}"#).is_err());
+    }
+
+    #[test]
+    fn a_sample_interleaved_with_plan_text_is_not_lost() {
+        let input = format!(
+            "{}\nDataSourceExec: {}\n{}\n",
+            reading("baseline", 0, 10, 20),
+            reading("sample", 100, 600, 700),
+            reading("end", 10, 90, 160)
+        );
+        let report = summarize(&input).unwrap();
+        assert_eq!(report["samples"], 3);
+        assert_eq!(report["max_observed_allocator_minus_pool"], 500);
     }
 
     #[test]
