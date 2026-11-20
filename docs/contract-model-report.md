@@ -1,178 +1,282 @@
-# Abstract contract model: initialization refutation
+# Abstract cooperative-memory contract
 
-This document records modelling choices before attempting a theorem.
-The new package is `contract-spec/`, namespace `CooperativeContract`.
-It imports no existing model. Existing Lean files and runtime code are unchanged.
-There are no engine, column-format or operating-system concepts in the model.
+## Result and explicit amendment
 
-## Ambiguities and choices
+The isolated Lean 4 package `contract-spec/`, namespace
+`CooperativeContract`, proves authorization, conditional safety and same-state
+detection. It also checks all five requested failure traces.
 
-1. **Initial state is unspecified.** Start with no registered consumers, all
-   commitments and holdings zero, and background zero. Reachability includes
-   this state through a zero-transition trace. Arbitrary initial debt is not
-   introduced.
-2. **No relationship between L, B and M is stated.** They are unrestricted
-   natural constants, including zero. Do **not** assume B + M ≤ L. Adding that
-   assumption would change the authorization claim's domain.
-3. **Finite consumers versus registration over time.** A trace has a finite
-   universe `Fin n` of available identifiers. A registration flag selects live
-   consumers. Registration can activate an unused identifier; retirement
-   requires both commitment and holdings to be zero. No identifier outside
-   this universe can own consumer memory.
-4. **Meaning of “exists”.** A consumer is live exactly when registered.
-   Inactive slots must have zero commitment, holdings and step under the
-   envelope. Allocation by an unregistered identifier is not an allowed
-   transition. Bytes not attributed to registered consumers belong to
-   background, bounded separately.
-5. **Class representation.** Every live consumer has a natural step. Step zero
-   denotes class 1; a positive step denotes class 2. Class 3 has no
-   representation in the core model; examples involving it would need an
-   explicitly extended system, not a made-up finite step.
-6. **Step lifetime.** Registration chooses a step; it is immutable while live.
-   Retirement clears it. Re-registration can choose another step only after
-   the old consumer has no holdings or commitment.
-7. **B is an upper bound, not necessarily the exact sum.** The live-step sum
-   must be ≤ B under the envelope. Registration does not silently add a new
-   admission rule checking this sum: an over-subscribed registry violates the
-   envelope hypothesis.
-8. **Scope of envelope conditions.** They are conditions at a state, not
-   automatic postconditions of all environment moves. Grow and background
-   changes may leave the envelope. Safety must explicitly assume it.
-9. **Atomic decisions.** Each transition constructor contains one current-state
-   check and its state update. No checked-but-unrecorded grant exists in the
-   core transition relation. Condition 5 is structural, not a Boolean state
-   field that a caller can assert.
-10. **Zero-sized requests and equality.** Zero requests are allowed. A request
-    succeeds exactly when C + g + B + M ≤ L, including equality. Otherwise it
-    leaves state unchanged. Requests require a registered consumer.
-11. **Release arithmetic.** Require r ≤ committed(c); invalid releases have
-    no transition. Natural subtraction is therefore exact on a valid release,
-    rather than silently accepting over-release by truncation.
-12. **Release timing.** The stated release only reduces commitment. It does
-    not secretly shrink holdings or require the envelope afterward.
-    Consequently premature release can invalidate condition 1; a later
-    counterexample was requested to examine this.
-13. **Environment moves.** Grow adds to one live consumer's holdings; shrink
-    requires its amount ≤ those holdings. Background can change to any
-    natural value. These operations do not change commitments.
-14. **Read timing.** Capturing a reading is a non-mutating observation.
-    A returned reading may refer to any state already in the finite trace,
-    including its current last state (zero delay). A same-state reading is
-    separately defined by O = true charge of that state. No approximation,
-    noise or freshness bound is assumed.
-15. **Subtraction in detection.** O - C means natural, saturating subtraction,
-    as requested for bytes. It is not a signed measurement.
-16. **Task 4's “debt” and margin.** A proposed empirical comparison would use
-    the nonnegative part of the recorded allocator-minus-pool gap as a
-    candidate, not the repository's different kernel-debt definition.
-    This is not a proved per-consumer bound, and a missing run remains unknown.
-    No hypothetical M was specified for an admission calculation; it must not
-    silently become zero or be identified with a previous guard allowance.
+The continuation explicitly adds **valid initialization: B + M ≤ L** at the
+empty start. The user authorized proceeding after the original counterexample
+identified this omission. This is a new, named hypothesis, not a silent change
+to the original theorem. Original Lean files, including the first model and
+its refutation, remain unchanged. No admission logic or adapter changed.
 
-## Claims to attempt, without extra initialization assumptions
+The original unconditional `AuthorizationClaim` is still refuted:
+L = 0, B = 0, M = 1, no consumers and no actions. All envelope conditions hold,
+but C + B + M = 1 > L. The new theorem is named `authorization` and explicitly
+requires `ValidInitialization`. The original `SafetyClaim` is not asserted
+as a theorem either; the proved `safety` has that same explicit hypothesis.
 
-- **Authorization:** for every natural n, policy p and state s,
-  `Reachable p s → Authorized p s`, where
-  `Authorized p s := committedTotal s + p.B + p.M ≤ p.L`.
-- **Safety:** `Reachable p s → Envelope p s → trueCharge s ≤ p.L`.
-- **Detection:** `Envelope p s → ReadAt s O →
-  O - committedTotal s ≤ p.B + p.M`. The commitment and reading refer to s.
+## 1. Ambiguities and choices, recorded before the proofs
 
-These are propositions to investigate, not declarations that they are proved.
-The initial-state check will be attempted first. If it refutes authorization,
-the session stops rather than adding B + M ≤ L and continuing under a different
-claim.
+1. **Initialization.** Start with no registered consumers, zero commitments,
+   zero holdings and zero background. The zero-action state is reachable.
+   The authorized continuation restricts proofs to B + M ≤ L. All byte values
+   remain natural numbers, including zero.
+2. **Finite population.** A history has a finite universe `Fin n` of identifiers.
+   Registration flags select its live consumers. Nothing assumes a constant
+   number of live consumers.
+3. **Existence and ownership.** Only registered consumers may own consumer
+   memory. Inactive slots have zero commitment, holdings and step under the
+   envelope. Unowned charge belongs to background.
+4. **Classes.** Class 1 has step zero; class 2 has a positive natural step.
+   Class 3 has no finite-step representation in the core model. Its example
+   explicitly extends the state with a consumer having no step field.
+5. **Step lifetime.** Registration selects a step, immutable while live.
+   Retirement requires both holdings and commitment zero, then clears the step.
+6. **Allowance.** B is an upper bound, not necessarily the exact live-step sum.
+   Registration does not silently enforce the sum bound. An excessive sum
+   violates an envelope hypothesis.
+7. **Envelope lifetime.** State conditions are hypotheses where used, not
+   postconditions secretly enforced on environment moves. Grow and background
+   changes may leave the envelope.
+8. **Atomicity.** A core transition contains its check and update together.
+   There is no pending checked-but-unrecorded grant. Atomicity is structural.
+   The non-atomic example uses an explicitly different relation.
+9. **Request and refusal.** Requests require registration. Equality at the
+   limit and zero requests are allowed. Requests satisfying the check are
+   granted; failing checks leave the state unchanged.
+10. **Release arithmetic.** Require r ≤ committed(c), so a valid release does
+    not rely on natural subtraction silently truncating an over-release.
+11. **Release timing.** Release reduces commitment only. It does not free
+    holdings or require a safe post-state by definition. Its exact envelope
+    preservation requirement is proved separately below.
+12. **Environment.** Grow adds holdings to a live consumer. Shrink requires
+    its amount no larger than holdings. Background can become any natural
+    value. None changes commitment.
+13. **Readings.** A returned reading equals true charge of a state already in
+    the history, possibly the current state (zero delay). It is not noisy.
+    `ReadAt` names the exact same-state relationship used in detection.
+14. **Difference.** O - C is natural, saturating subtraction, not signed debt.
+15. **Reading-triggered retirement.** The requested broken rule zeros a
+    consumer's commitment because a reading rose, without changing its holdings.
+    A subsequent grant spends that falsely freed budget. This is distinct
+    from safely retiring an empty consumer.
+16. **Empirical mapping.** Treat a whole measured process as one candidate
+    consumer. Pool reserved bytes proxy C; allocator bytes proxy holdings.
+    Candidate step is max(0, largest same-sample allocator-minus-pool gap).
+    This is not the repository's separate kernel-debt metric.
+17. **Empirical margin and coverage.** No M was specified. Keep it symbolic
+    and report how much room remains for it. Do not substitute the old
+    pressure-guard allowance for M. Missing runs stay unknown; refused runs
+    only describe their observed prefix.
 
-## Proof result: stop at authorization
+These choices preceded the continuation proofs. The abstract model itself
+contains no query-engine, column-format or operating-system concepts.
 
-Lean proved **the negation of AuthorizationClaim**. It did not prove a weaker
-replacement. The package builds with no proof gaps; an audit checks that all
-five evidence theorems have **no axiom dependencies at all**.
+## 2. Proved statements and exact hypotheses
 
-The concrete trace is the singleton history `[initial 0]`: zero available
-consumer identifiers, zero actions, zero commitment, zero holdings and zero
-background. Its policy is **L = 0, B = 0, M = 1**.
+Every statement below is universally quantified over a finite identifier
+universe, natural-valued policy and appropriate states unless a concrete
+example is named. `Envelope` includes conditions 1–4; core transitions supply
+atomicity (condition 5).
 
-- Condition 1 holds vacuously: there are no consumers.
-- Condition 2 holds: the live-step sum is 0 ≤ B = 0.
-- Condition 3 holds: background 0 ≤ M = 1.
-- Condition 4 holds vacuously: no unregistered consumer exists or owns memory.
-- Condition 5 holds structurally: this trace has no decisions to interleave.
-- C = 0, but **C + B + M = 1 > L = 0**.
+| Theorem | Hypotheses | Conclusion |
+|---|---|---|
+| `initialAuthorized` | B + M ≤ L | C(initial) + B + M ≤ L |
+| `transitionAuthorized` | Transition p s t; C(s) + B + M ≤ L | C(t) + B + M ≤ L |
+| `traceAuthorized` | B + M ≤ L; Trace p history | Every state in history is authorized |
+| `authorization` | B + M ≤ L; Reachable p s | C(s) + B + M ≤ L |
+| `envelopeCharge` | Envelope p s | trueCharge(s) ≤ C(s) + B + M |
+| `safety` | B + M ≤ L; Reachable p s; Envelope p s | trueCharge(s) ≤ L |
+| `detection` | Envelope p s; O = trueCharge(s) | O - C(s) ≤ B + M |
+| `releaseEnvelopeIff` | Envelope p s; consumer c registered | Envelope after commitment-only subtraction of r iff held(c) ≤ committed(c) - r + step(c) |
 
-This is a reachable state before any request. It is a numerically minimal
-counterexample: zero consumers and zero transitions cannot be reduced; all
-byte quantities except one are zero. With every quantity zero the inequality
-would hold. A positive limit would not by itself repair the problem: the
-same arithmetic obstruction occurs whenever B + M > L.
+For an actual release transition, r ≤ committed(c) is additionally required.
+The last equivalence itself is also valid for saturating subtraction, so it
+does not need that arithmetic guard to hold. To preserve condition 1, memory
+must already have been reduced enough to satisfy the displayed postcondition.
+It need not fall by exactly r if the consumer already had unused commitment
+or step slack. A reading increase alone establishes none of this.
 
-The exact proved propositions are:
+Authorization does not require the envelope: environment moves do not alter C.
+Safety does require it. Detection requires neither valid initialization nor
+reachability, but both sides of the comparison must refer to the same state.
 
-| Lean theorem | Exact proposition |
-|---|---|
-| `minimalTrace` | `Trace minimalPolicy [initial 0]` |
-| `minimalReachable` | `Reachable minimalPolicy (initial 0)` |
-| `minimalEnvelope` | `Envelope minimalPolicy (initial 0)` |
-| `minimalNotAuthorized` | `¬ Authorized minimalPolicy (initial 0)` |
-| `authorizationRefuted` | `¬ AuthorizationClaim` |
+Supporting finite-sum lemmas establish zero totals, splitting off one identifier,
+monotonicity, addition, and the exact replacement balance
+`total(replace f c v) + f(c) = total(f) + v`. They use only Lean's standard
+library, not Mathlib.
 
-These theorems have no additional hypotheses. They use the explicit concrete
-policy and initial-state definitions above. `SafetyClaim` and `DetectionClaim`
-are definitions of the requested propositions, **not proved theorems**.
+### Non-vacuous bounded execution
 
-The missing initialization requirement is at least **B + M ≤ L** for the chosen
-zero-commitment start. For a nonempty start, it would instead need to cover its
-initial commitments too. This identifies the obstacle; it does not adopt that
-extra requirement or claim a proof under it. A transition check alone cannot
-make a false initial invariant true.
+`Examples.boundedWitness` checks a reachable class-2 execution:
+L = 5, B = 1, M = 1; register with step 1, grant 3, grow holdings to 4,
+then raise background to 1. The endpoint satisfies the envelope and has
+true charge exactly 5. The initialized theorems are not vacuous.
 
-Per the stop rule, no remaining core theorem or later task was attempted
-after this refutation. The mathematical result is not a tactic timeout or a
-tooling limitation: the universal authorization statement is false.
+## 3. Concrete failure traces
 
-Build independently with `cd contract-spec && lake build`. This uses the
-already-installed Lean 4.35.0, its standard library, and no external packages.
-The repository gate includes a separate `contract-model` task; existing Lean
-files and their tasks remain unchanged.
+All five examples use valid initialization, with limit 1 byte and B = M = 0.
+Tuples show (commitment, holdings).
+The bounded witness above separately exercises positive B and M.
 
-As a negative control, a separate uncommitted check tried to prove the opposite
-inequality for this same state. Lean rejected it with:
+### Stale comparison
 
-```text
-Tactic `decide` proved that the proposition
-  0 + 0 + 1 ≤ 0
-is false
-```
+`staleTrace`, `staleEnvelope`, `staleComparison`:
 
-The rejected check is not a build target. The committed target proves the
-counterexample and the universal claim's negation instead.
+Empty → register (0,0) → grant (1,0) → grow (1,1) → shrink (1,0)
+→ release (0,0). The reading O = 1 comes from (1,1).
+Compared with the final C = 0, O - C = 1 > B + M = 0.
 
-## Requested later counterexamples
+Lean checks every state of this trace satisfies the envelope. No invalid
+release or non-atomic action is needed. Same-state detection is not refuted.
 
-Stale comparison, non-atomic grants, retiring commitments on a rise in readings,
-class 3, and premature release were **not attempted**, because authorization
-was refuted first. They are not reported as established counterexamples.
-Release is modelled as written, without hiding a post-release holdings check;
-its required prevention condition was not proved in this stopped session.
+### Non-atomic decisions
 
-## Empirical comparison
+`nonAtomicTrace`:
 
-Task 4 was **not reached under the ordered stop rule**. No empirical admission
-table was calculated. The previous measurements do not supply a contractual
-step or a margin M, and the damaged run remains unknown. No new workload ran.
-This session therefore makes no conclusion about a usable or near-empty
-empirical envelope.
+Empty → register two consumers → both check a 1-byte grant against C = 0
+→ record both grants. Each stale check passes 0 + 1 ≤ 1.
+The resulting C = 2 violates authorization.
+
+The registered prefix is a core trace and satisfies the envelope.
+The final edge is explicitly `SplitDecision.twoGrants`, not a core transition.
+The example does not falsely claim the atomic theorem admits this execution.
+
+### Retiring commitment because a reading rose
+
+`retireOnRiseTrace`:
+
+Empty → register (0,0) → grant (1,0), old reading 0 → grow (1,1),
+new reading 1 → incorrectly zero commitment (0,1) → grant again (1,1)
+→ grow again (1,2). The final charge is 2 > L = 1, while C = 1
+still fits authorization.
+
+The reading-triggered edge is explicitly `RetireOnRise`.
+It leaves memory alive and breaks condition 1 at (0,1).
+The final state also violates condition 1. This demonstrates why the envelope
+is essential; it is not a counterexample to the conditional safety theorem.
+The earlier zero reading is from a state in the checked prefix.
+
+### One class-3 consumer
+
+`class3Trace`:
+
+Start with an empty bounded system and an absent extra consumer → register
+that extra consumer → grow its holdings from 0 to 2 without a grant.
+Charge is 2 > L = 1; the bounded system's commitment remains zero.
+
+`WithUnbounded` has a registration flag and holdings for this extra consumer,
+but no step for it. `UnboundedMove` is an explicit extension, not a disguised
+class-2 consumer. The core envelope cannot cover that consumer.
+
+### Release before giving up memory
+
+`earlyReleaseTrace`:
+
+Empty → register (0,0) → grant (1,0) → grow (1,1) → release (0,1).
+The release is a valid commitment-only core transition. Authorization still
+holds, but condition 1 would require 1 ≤ 0 + 0, which is false.
+
+The release does not itself raise true charge above L. Its immediate failure
+is the envelope. Reusing the resulting apparent room can lead to excess
+charge, as the preceding retirement example demonstrates.
+`releaseEnvelopeIff` gives the exact requirement needed to prevent this
+failure without silently changing the existing release relation.
+
+## 4. Candidate envelope from committed group-count evidence
+
+**Every numeric entry in this table is part of a candidate calculation, not
+a contractual bound or a newly measured result.** No new workload ran.
+
+Source: [committed group-count summaries](evidence/group-count-runs.jsonl),
+with settings and warnings from the [group-state report](group-state-report.md).
+There are 11 valid metric summaries and one explicit parse-error record.
+For each configuration take the largest valid sampled pool peak and the
+nonnegative part of the largest valid same-sample gap. Do not subtract the
+independent allocator and pool peaks.
+
+The candidate physical limit L is the recorded cgroup limit, 536,870,912 bytes
+(512 MiB). The underlying pool setting was 469,762,048 bytes (448 MiB);
+it is not silently substituted for L. All inputs were owned 8,192-row batches,
+with 16 million total rows. The comparison uses one candidate consumer, hence
+candidate B = candidate step. It does not establish a bound for concurrent
+consumers.
+
+| Candidate configuration: distinct groups | Valid summaries | Candidate L (bytes) | Candidate peak declared C (bytes) | Candidate step (bytes) | Candidate step / L | Candidate C + step (bytes) | Would the observed declared peak fit the invariant? |
+|---:|---:|---:|---:|---:|---:|---:|---|
+| 1,000 | 3/3 | 536,870,912 | 129,162,976 | 0* | 0.0000%* | 129,162,976 | Yes if candidate M ≤ 407,707,936 bytes |
+| 100,000 | 3/3 | 536,870,912 | 133,446,272 | 2,148,659 | 0.4002% | 135,594,931 | Yes if candidate M ≤ 401,275,981 bytes |
+| 1,000,000 | 3/3 | 536,870,912 | 179,251,456 | 35,080,422 | 6.5342% | 214,331,878 | Yes if candidate M ≤ 322,539,034 bytes |
+| 16,000,000 | 2/3; partial | 536,870,912 | 263,430,144† | 70,207,750† | 13.0772%† | 333,637,894† | Valid observed prefixes fit if candidate M ≤ 203,233,018 bytes; third run and full completion unknown |
+
+*The largest signed gap at 1,000 groups was -14,651 bytes. Zero is its
+explicit nonnegative projection, not missing data converted to zero and not
+evidence of a cooperative class-1 consumer. The sampler's counter uncertainty
+at these maxima was 131,072 bytes. No uncertainty cushion has been silently
+added to the requested observed candidate.
+
+†The third 16-million-group summary is damaged. These are maxima over the two
+valid summaries, not known maxima over all three runs. No record was repaired,
+imputed, discarded without a warning, or replaced by a new run.
+
+The table answers a conditional arithmetic question:
+**candidate C_peak + candidate step + M ≤ candidate L**.
+For a larger M, that observed peak would not fit. Since M is not established,
+an unconditional “admitted” verdict is unknown for every configuration.
+Sampled C peaks also do not reconstruct every request, including refused
+requests. The table therefore does not prove that every request would have
+been granted or that a refused query would finish.
+
+The first three configurations completed successfully in their recorded runs.
+The 16-million-group configurations were cooperatively refused; their later
+memory demand is unknown. These candidate values suggest room rather than
+an almost-empty envelope for the observed windows: even the largest valid
+candidate leaves 203,233,018 bytes for a margin. They do not establish usable
+contractual steps, a safe margin, or feasibility of the unobserved continuation.
+
+## Validation and preserved boundaries
+
+Build with `cd contract-spec && lake build`. Both the original target and
+`ContractContinuation` build under Lean 4.35.0, with warnings treated as errors.
+There are no external packages, proof gaps, newly declared axioms or native
+decision shortcuts.
+
+The original five-theorem audit still finds no axiom dependencies.
+The continuation audits every declaration in namespace `CooperativeContract`
+and permits only Lean's existing `propext` and `Quot.sound` foundations.
+It rejects any new assumption, including unfinished-proof axioms.
+This distinction is explicit: the new general proofs are not claimed to
+have the original concrete refutation's empty axiom dependency set.
+
+The repository's `contract-model` gate includes every new Lean input.
+Existing `spec/`, runtime, adapter and prior contract Lean files are unchanged.
+The original invalid-initialization refutation remains a checked negative case.
+The five concrete traces check the consequences of stale comparisons and
+violated assumptions; the positive bounded witness checks an occupied envelope.
+
+A fault control copied only the model and initialized proofs into an isolated
+scratch package, then removed g from the grant check. The altered model built,
+but the unchanged `transitionAuthorized` proof failed in the grant branch.
+The real model was never edited. Its build passed with all 11 jobs, including
+the namespace-wide foundation audit. The repository's six-task gate passed;
+unchanged tasks may reuse verified input-matched cached results.
 
 ## What the model does not cover
 
-The model does not establish any real consumer's step, background bound,
-registration discipline, or atomicity. It does not identify true holdings from
-readings or allocator counters. It contains no engine-specific behavior,
-allocation failure, integer overflow, distributed protocol or executable
-refinement proof.
+- Whether a measured consumer has any contractual finite step.
+- Whether allocator bytes accurately represent held physical charge.
+- Unsampled spikes, sequential-counter skew, or continuous maxima.
+- A justified M, background accounting, or full high-cardinality completion.
+- A complete metric summary for the damaged third high-cardinality run.
+- A total allowance for other concurrent consumers.
+- Implementing registration, release discipline or atomicity in real code.
+- Machine-integer overflow, allocation failures or scheduler fairness.
+- Distributed coordination or equivalence between the model and Rust binaries.
+- Deployment, publication, merging, or a selected enforcement design.
 
-Authorization's missing initial-budget condition blocks the requested proof
-sequence. Safety, detection, all five requested later traces, and the empirical
-candidate-step table remain outside the completed scope. A clean build means
-the definitions and refutation are checked; it does not mean the proposed
-contract guarantees were proved.
+The initialized abstract guarantees are proved. Their applicability to the
+measured system remains conditional on hypotheses that measurements alone
+have not established.

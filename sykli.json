@@ -10,6 +10,10 @@
         "contract-spec/CooperativeContract/Model.lean",
         "contract-spec/CooperativeContract/Refutation.lean",
         "contract-spec/CooperativeContract/Audit.lean",
+        "contract-spec/ContractContinuation.lean",
+        "contract-spec/CooperativeContract/Initialized.lean",
+        "contract-spec/CooperativeContract/Counterexamples.lean",
+        "contract-spec/CooperativeContract/ContinuationAudit.lean",
         "contract-spec/lakefile.toml",
         "contract-spec/lake-manifest.json",
         "contract-spec/lean-toolchain"
