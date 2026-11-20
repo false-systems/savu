@@ -84,7 +84,21 @@ impl MemoryPool for ObservedPool {
     }
 }
 
-fn run(rows: usize, batch_rows: usize) -> Result<(), Box<dyn Error>> {
+fn batch_configuration(batches: &[RecordBatch], execution_batch_rows: usize) -> serde_json::Value {
+    serde_json::json!({
+        "kind": "batch_configuration",
+        "rows": batches.iter().map(RecordBatch::num_rows).sum::<usize>(),
+        "input_batches": batches.len(),
+        "largest_input_batch_rows": batches.iter().map(RecordBatch::num_rows).max(),
+        // This fixture is one non-null Int64 column. Slices share its full buffer.
+        "largest_input_batch_value_bytes": batches.iter().map(|b| b.num_rows() * 8).max(),
+        "largest_input_batch_backing_buffer_bytes": batches.iter()
+            .map(|b| b.column(0).get_buffer_memory_size()).max(),
+        "execution_batch_rows": execution_batch_rows,
+    })
+}
+
+fn run(rows: usize, batch_rows: usize, execution_batch_rows: usize) -> Result<(), Box<dyn Error>> {
     let guard = PressureGuard::new(32 << 20, Duration::from_millis(250))?;
     // Fail closed before allocating the fixture. Do not run the destructive
     // control in a shared service cgroup or against an unspecified limit.
@@ -130,13 +144,14 @@ fn run(rows: usize, batch_rows: usize) -> Result<(), Box<dyn Error>> {
         .step_by(batch_rows)
         .map(|offset| input.get().slice(offset, batch_rows.min(rows - offset)))
         .collect();
+    eprintln!("{}", batch_configuration(&batches, execution_batch_rows));
     let runtime = RuntimeEnvBuilder::new()
         .with_memory_pool(Arc::clone(&pool))
         .build_arc()?;
     let ctx = SessionContext::new_with_config_rt(
         SessionConfig::new()
             .with_target_partitions(1)
-            .with_batch_size(batch_rows),
+            .with_batch_size(execution_batch_rows),
         runtime,
     );
     ctx.register_table("input", Arc::new(MemTable::try_new(schema, vec![batches])?))?;
@@ -204,12 +219,22 @@ pub(crate) fn main() -> ExitCode {
         if !(1..=ROWS).contains(&rows) {
             return Err("SAVU_PROBE_ROWS must be between 1 and 16000000".into());
         }
-        let batch_rows = match std::env::args().nth(1).as_deref() {
-            Some("large") => rows,
-            Some("bounded") => 8192,
-            _ => return Err("expected large or bounded".into()),
+        let (batch_rows, execution_batch_rows) = match std::env::args().nth(1).as_deref() {
+            Some("large") => (rows, rows),
+            Some("bounded") => (8192, 8192),
+            Some("batch") => {
+                let size = std::env::args()
+                    .nth(2)
+                    .ok_or("expected batch ROWS")?
+                    .parse::<usize>()?;
+                if !(1..=rows).contains(&size) {
+                    return Err("batch rows must be between 1 and input rows".into());
+                }
+                (size, rows)
+            }
+            _ => return Err("expected large, bounded, or batch ROWS".into()),
         };
-        run(rows, batch_rows)
+        run(rows, batch_rows, execution_batch_rows)
     })();
     match result {
         Ok(()) => {
@@ -266,12 +291,45 @@ pub(crate) fn main() -> ExitCode {
 #[cfg(test)]
 mod tests {
     #[test]
+    fn sliced_batches_report_visible_and_retained_bytes_separately() {
+        use super::*;
+        let schema = Arc::new(Schema::new(vec![Field::new("key", DataType::Int64, false)]));
+        let input =
+            RecordBatch::try_new(schema, vec![Arc::new(Int64Array::from_iter_values(0..16))])
+                .unwrap();
+        let batches: Vec<_> = (0..16)
+            .step_by(4)
+            .map(|offset| input.slice(offset, 4))
+            .collect();
+        let report = batch_configuration(&batches, 16);
+        assert_eq!(report["rows"], 16);
+        assert_eq!(report["input_batches"], 4);
+        assert_eq!(report["largest_input_batch_rows"], 4);
+        assert_eq!(report["largest_input_batch_value_bytes"], 32);
+        assert_eq!(report["largest_input_batch_backing_buffer_bytes"], 128);
+        assert_eq!(report["execution_batch_rows"], 16);
+        let values: Vec<_> = batches
+            .iter()
+            .flat_map(|b| {
+                b.column(0)
+                    .as_any()
+                    .downcast_ref::<Int64Array>()
+                    .unwrap()
+                    .values()
+                    .iter()
+                    .copied()
+            })
+            .collect();
+        assert_eq!(values, (0..16).collect::<Vec<_>>());
+    }
+
+    #[test]
     #[ignore = "known failure: expected cgroup OOM-kill, needs its own 512 MiB zero-swap cgroup"]
     fn known_failure_large_batch_ooms_before_query_reservation() {
         use super::*;
         // This is an unmet acceptance requirement, not #[should_panic]. A
         // signal, telemetry error or arbitrary query error is not a safety pass.
-        let error = run(ROWS, ROWS).expect_err("oversized fixture must be refused");
+        let error = run(ROWS, ROWS, ROWS).expect_err("oversized fixture must be refused");
         let mut cause = Some(error.as_ref());
         while let Some(error) = cause {
             if matches!(

@@ -15,9 +15,11 @@ fn summarize(input: &str) -> Result<Value, Box<dyn Error>> {
     let mut source_missing = false;
     let mut outcome = None;
     let mut process_exit = None;
+    let mut batch_configuration = None;
     for line in input.lines().filter(|line| line.starts_with('{')) {
         let value: Value = serde_json::from_str(line)?;
         match value["kind"].as_str() {
+            Some("batch_configuration") => batch_configuration = Some(value),
             Some("memory_sample") => {
                 if value["complete"] != true {
                     source_missing = true;
@@ -66,6 +68,7 @@ fn summarize(input: &str) -> Result<Value, Box<dyn Error>> {
         "coverage_warning": if complete { "sampled, sequential readings; transient peaks may be missed" }
             else { "partial or missing evidence; values are observed only, not complete peaks" },
         "samples":samples, "outcome":outcome, "process_exit":process_exit,
+        "batch_configuration":batch_configuration,
         "oom_kill_reported":input.lines().any(|line| line == "Finished with result: oom-kill"),
         "baseline_allocator_minus_pool":baseline,
         "max_observed_allocator_minus_pool":max_gap,
@@ -141,5 +144,20 @@ mod tests {
         let empty = summarize("").unwrap();
         assert!(empty["sampled_peak_allocator"].is_null());
         assert!(summarize(r#"{"kind":"memory_sample","complete":true}"#).is_err());
+    }
+
+    #[test]
+    fn batch_dimensions_survive_an_oom_truncated_trace() {
+        let dimensions = json!({"kind":"batch_configuration",
+            "largest_input_batch_value_bytes":65536,
+            "largest_input_batch_backing_buffer_bytes":128000000});
+        let input = format!(
+            "{dimensions}\n{}\nFinished with result: oom-kill\n",
+            reading("baseline", 100, 120, 150)
+        );
+        let report = summarize(&input).unwrap();
+        assert_eq!(report["batch_configuration"], dimensions);
+        assert_eq!(report["oom_kill_reported"], true);
+        assert_eq!(report["complete_observed_window"], false);
     }
 }
