@@ -24,7 +24,7 @@ allocator can contribute too.
 
 These numbers overlap. Do not add them together.
 
-## What ran
+## The original measurements
 
 We ran 26 configurations three times each on Linux. Every run had its own
 memory-limited cgroup, with swap disabled. The harnesses were test binaries.
@@ -92,6 +92,108 @@ without merging. The epic #22758 and proposal #22898 remain open.
 Both checked revisions have `ArrowMemoryPool`. It connects Arrow buffer
 accounting to DataFusion's pool. Its growth calls are infallible. That means
 it does not supply the missing checked, before-allocation request.
+
+## The batch-size experiment
+
+We first re-analyzed the 69 successful original runs. Their largest observed
+gaps ranged from 7,973,436 to 414,836,752 bytes. The median was 53,287,845 bytes.
+These numbers describe whole processes, not just the query.
+Eight runs had a zero reservation at their largest gap.
+Their percentages are undefined.
+Among the other 61 runs, percentages ranged from 67.0% to 528,629,115.4%.
+The median was 687.7%.
+The [batch report](batch-bound-report.md) separates every configuration.
+
+The old experiment did not isolate batching.
+It changed both input batches and an execution setting.
+That setting is a target row count for batches the engine creates.
+It is not a hard limit on every input batch.
+The new experiment changes only the input batches.
+All other settings stay fixed at the single-batch baseline.
+
+We ran the same sixteen million unique integer keys.
+We ran the same grouping-and-counting query.
+Each process had the same 512 MiB cgroup limit and no swap.
+The pool and pressure settings were unchanged.
+There were three runs at each input batch size.
+
+- One batch of 16,000,000 rows: three OOM kills.
+- Batches of 1,048,576 rows: three controlled refusals.
+- Batches of 65,536 rows: three controlled refusals.
+- Batches of 8,192 rows: three controlled refusals.
+
+None of these twelve runs finished the query successfully.
+The killed traces are partial.
+Their observed gaps ranged from about 408 million to 689 million bytes.
+They do not show the complete peaks.
+
+The smaller-batch gaps were about 89 million, 70 million and 70 million bytes.
+Making the last two batch sizes eight times smaller did not make the gap
+eight times smaller.
+Their small measured difference is below the counter's uncertainty.
+Each refusal also stopped the query at a different point.
+
+## A small view can retain a large buffer
+
+An Arrow **slice** is a view into an existing column buffer.
+It does not copy the data.
+Our 8,192-row slice shows 65,536 bytes of integer values.
+But it still keeps the original 128,000,000-byte input buffer alive.
+Every slice shares that same buffer.
+Do not count it once per slice.
+
+The new table reports both visible bytes and retained buffer bytes.
+It measures supplied input batches.
+It does not measure every temporary batch or the largest output batch.
+A row limit and a retained-memory limit are not interchangeable.
+
+## Why the gap does not follow only batch size
+
+**Aggregation** means combining rows into groups.
+This query has one distinct group for each input row.
+Its **hash table** maps keys to their group numbers.
+The table remains alive across input batches.
+
+DataFusion can enlarge that table while processing a batch.
+A resize can briefly hold both the old table and its replacement.
+That allocation follows accumulated groups, not just the current batch.
+The array of counts also grows with the number of groups.
+
+Other temporary arrays do follow the current input batch.
+One records the group number for each row.
+The reservation is updated after processing the batch.
+A smaller batch reaches that check sooner.
+
+We verified this order in DataFusion 55.2.0 source.
+The killed runs logged no query reservation request.
+We did not capture the exact allocation that caused each kill.
+We cannot attribute every measured gap byte to a particular container.
+
+Smaller batches changed this query from process kills to controlled errors.
+That is useful evidence about this one query.
+It is not evidence that batch size alone bounds its memory gap.
+The old successful runs also had larger gaps as total groups increased,
+even with the same 8,192-row batches.
+
+## Why upstream reverted the accounting tests
+
+**SQL logic tests** run SQL and check its results.
+PR #22626 added allocator accounting checks to that test runner.
+The revert discussion said those checks imposed a stronger rule than
+DataFusion documented.
+The pool intentionally counts selected operator memory.
+It does not promise to count every allocation or every in-flight batch.
+
+Maintainers wanted an agreed accounting contract.
+They did not want unrelated tests to fail against an unstated rule.
+That was not a finding that memory gaps are harmless.
+
+The `OomGuard` review raised a different question.
+The wrapper acted at the allocator, not at DataFusion's pool.
+The reviewer suggested placing that generic work in a standalone crate.
+The visible closing discussion did not establish its safety.
+The [technical report](batch-bound-report.md#2-why-upstream-changed-course)
+links the statements and separates them from our interpretation.
 
 ## What we cannot conclude
 
