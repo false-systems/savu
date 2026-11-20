@@ -1,6 +1,6 @@
 # Savu
 
-**Experimental cooperative admission, not OOM protection.** Savu compares how
+**Experimental cooperative admission, not an OOM shield.** Savu compares how
 much memory DataFusion reports, how much the allocator sees, and how much Linux
 charges. A guarded query can still be OOM-killed before requesting a reservation.
 
@@ -18,8 +18,9 @@ or OOM guarantees of the current library.
 
 **Memory flight control for DataFusion.** One embedded Rust crate, one shared
 admission authority, three views of memory. Run the [flight-control
-demonstration](docs/flight-control.md) to see real SQL succeed, overload refuse
-before construction, and the same runtime recover. The guide covers installation,
+demonstration](docs/flight-control.md) to see real SQL succeed, an application
+allocation refused before its constructor, and the same runtime recover.
+The guide covers installation,
 cgroup deployment, readiness reporting and the precise proof boundary.
 
 **Experimental integration, not a general OOM boundary.** A guarded DataFusion
@@ -31,6 +32,8 @@ The named, ignored acceptance test
 `known_failure_large_batch_ooms_before_query_reservation` preserves that failure;
 it is not a passing safety test. See the [upstream assessment](docs/upstream-memory.md)
 for the matching issue and capabilities of the pinned DataFusion release.
+The [gap report](docs/gap-report.md) records three Linux runs per configuration,
+including the failing query. [Plain-language explanation](docs/gap-explained.md).
 
 ## Three views
 

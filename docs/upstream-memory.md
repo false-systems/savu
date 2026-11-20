@@ -70,12 +70,12 @@ The gap therefore already has an upstream issue number: **#13831**. No duplicate
 issue was filed. Linking the existing report is not a new upstream contribution;
 no public comment or claim of a novel discovery was made.
 
-## Order of remaining work
+## Measurement boundary
 
-Measure pool reservations, allocator usage and kernel charge per query shape and
-input scale before selecting enforcement. Retain baseline, sample interval,
-allocator error bounds, failed runs and incomplete coverage. Do not subtract
-independent peaks to manufacture a simultaneous gap.
+The [gap report](gap-report.md) records pool reservations, allocator usage and
+kernel charge per query shape and input scale. It retains baselines, sample
+interval, allocator error bounds, failed runs and incomplete coverage. It does
+not subtract independent peaks to manufacture a simultaneous gap.
 
 An allocator wrapper would be installed by the final host executable, not by the
 library. Counting allocations and safely turning failed allocations into query
@@ -83,8 +83,7 @@ errors are different problems: stable Rust infallible allocations do not become
 recoverable query errors merely because `GlobalAlloc::alloc` returns null. No
 unstable hook, allocator panic or new wrapper policy is adopted here.
 
-Only after the enforced mechanism is chosen should its hypotheses be aligned
-with Lean and exercised by corresponding tests. The existing conditional proof
-does not establish the missing pre-allocation discipline. The claim stays frozen
-until repeated adversarial runs yield query errors rather than process kills
-on explicitly named supported paths.
+No enforcement design is selected in this session. Admission logic, the adapter
+and Lean remain unchanged. The existing conditional proof does not establish the
+missing pre-allocation discipline, and the measured counterexample still kills
+the process. The claim remains frozen.
