@@ -88,6 +88,11 @@ An old reading cannot prove that current condition.
 
 ## What the recorded experiments suggest
 
+This section describes the measurements available when the proofs were completed.
+A later [separate rerun](group-count-rerun.md) adds a third valid high-cardinality
+observation. It leaves the candidate step unchanged. The updated room for a
+margin is 203,200,250 bytes. The original damaged record stays unknown.
+
 No new workload ran.
 The calculation uses the committed group-count measurements.
 A **group** is one distinct key collected by the measured query.

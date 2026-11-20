@@ -188,6 +188,13 @@ failure without silently changing the existing release relation.
 
 ## 4. Candidate envelope from committed group-count evidence
 
+**Historical table:** this section records the data available at proof commit
+`6f2cfb0`. A later, separately authorized [rerun](group-count-rerun.md) supplies
+a third valid high-cardinality observation without recovering the damaged one.
+Including that attempt leaves the candidate step unchanged at 70,207,750 bytes;
+the candidate declared peak becomes 263,462,912 bytes and room for M becomes
+203,200,250 bytes. All original caveats and the historical unknown remain.
+
 **Every numeric entry in this table is part of a candidate calculation, not
 a contractual bound or a newly measured result.** No new workload ran.
 

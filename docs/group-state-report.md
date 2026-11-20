@@ -1,5 +1,10 @@
 # Owned buffers and group state — 2026-11-20
 
+**Later follow-up:** a separately authorized [rerun](group-count-rerun.md)
+produced a valid third high-cardinality observation. This original report and
+its damaged-run warning describe the original matrix; the original records
+remain unchanged. The new attempt is separate evidence, not a recovered record.
+
 **Experimental cooperative admission, not OOM protection.** Evidence only:
 no admission design, library, adapter or Lean changes. DataFusion was not patched.
 No upstream issue or PR was opened or drafted.
