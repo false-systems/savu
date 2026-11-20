@@ -2,6 +2,19 @@
   "schema": "sykli-contract.v1",
   "tasks": [
     {
+      "name": "contract-model",
+      "run": "cd contract-spec && lake build",
+      "inputs": [
+        "contract-spec/CooperativeContract.lean",
+        "contract-spec/CooperativeContract/Model.lean",
+        "contract-spec/CooperativeContract/Refutation.lean",
+        "contract-spec/CooperativeContract/Audit.lean",
+        "contract-spec/lakefile.toml",
+        "contract-spec/lake-manifest.json",
+        "contract-spec/lean-toolchain"
+      ]
+    },
+    {
       "name": "fmt",
       "run": "cargo fmt --check && rustfmt --edition 2024 --check crates/savu/tests/fixtures/host_memory_gap.rs",
       "inputs": [
