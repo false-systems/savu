@@ -9,7 +9,7 @@ not be repeated. This program ends at the human gate after Stage 4.
 
 | Stage | Status | Commits / frozen hashes | Verdict | Open problems |
 |---|---|---|---|---|
-| 1: decision points, teardown, cancellation, capacity | **Blocked before freeze** | Starting head above; preparation commit recorded in Git; no frozen hashes | Large predictions not attempted | Literal recording of every free call is impossible at the permitted pool boundary; a scope decision is required |
+| 1: decision points, teardown, cancellation, capacity | **Blocked before freeze** | Preparation `604fe44`; no frozen hashes | Large predictions not attempted | Literal recording of every free call is impossible at the permitted pool boundary; a scope decision is required |
 | 2: datasheets and procedure | Not started | None | Not attempted | Depends on Stage 1 closure |
 | 3: new abstract model and present guard | Not started | None | Not attempted | Depends on Stage 2 closure; existing Lean files stay unchanged |
 | 4: replay and design note | Not started | None | Not attempted | Depends on Stage 3 closure; ends at human decision |
