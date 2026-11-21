@@ -426,6 +426,23 @@ No sampled or predicted-size query has run in this preparation. Only 48-row,
 
 ## Stop rules (still in force)
 
+Stage 5 freeze: 92c13fb1812168bee4bff6cb61feaaf41111cc3a was committed and
+pushed before any sampled control or experimental attempt. Implementation is
+68aa461; 3a2fe16 corrects gate input declarations without changing implementation.
+Prediction SHA-256: 8f3a4fbfca6dc2113fec32b5fbf48f94f5d845b6c16a38c10af3760b7cd4644d.
+Checker SHA-256: 89c30f1cf2d4f52615bdcc8a2f679a0628f958a5b98a8a3a9ca473d98bc118b7.
+Schedule SHA-256: e544744db9fc2a828a876cb060ce4f02a8f93a500456bb5fe592a77111d7ba2c.
+The full manifest and rebuilt native binary hashes are committed under
+docs/evidence/experimental-admission/preparation/. Frozen files must not change.
+The scheduled attempts are three present-guard controls followed by three each
+of varying strings 16M, oversized input refusal, both capacity boundaries and
+COUNT cancellation at 8M. No measured attempt had started when this entry was
+written. Native tests and tiny unmeasured fixtures passed. A preliminary archive
+used the previous commit after a commit command failed; its build stopped with
+an absent manifest before any query. That preparation error is recorded, not
+counted as a measurement or control. The gate also caught undeclared task inputs;
+the declarations were fixed before running the complete gate.
+
 Stop the whole program on a failed control, a false stated proof obligation,
 a missing material decision, or a blocked stage. Record the evidence and stop
 reason here. Do not replace a failed attempt or edit frozen files. The latest
