@@ -2,6 +2,20 @@
   "schema": "sykli-contract.v1",
   "tasks": [
     {
+      "name": "scale-analysis",
+      "run": "cargo fmt --manifest-path docs/evidence/scale/Cargo.toml --check && cargo clippy --locked --offline --manifest-path docs/evidence/scale/Cargo.toml --all-targets -- -D warnings && cargo test --locked --offline --manifest-path docs/evidence/scale/Cargo.toml",
+      "inputs": [
+        "rust-toolchain.toml",
+        "docs/evidence/scale/Cargo.toml",
+        "docs/evidence/scale/Cargo.lock",
+        "docs/evidence/scale/analyze.rs"
+      ],
+      "env": {
+        "CARGO_BUILD_BUILD_DIR": "${worktree_cache}/scale-build",
+        "CARGO_TARGET_DIR": "${worktree_cache}/scale-target"
+      }
+    },
+    {
       "name": "contract-model",
       "run": "cd contract-spec && lake build",
       "inputs": [
