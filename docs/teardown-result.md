@@ -1,6 +1,6 @@
 # Stage 1 pool-effect readings: progress and results
 
-Status: **in progress; 15/39 scheduled attempts completed**.
+Status: **in progress; 21/39 scheduled attempts completed**.
 The original stop is preserved in commit `7ad79f0`. Stage 1 is not closed.
 Stages 2–4 have not started.
 The later implementation stages remain unauthorized.
@@ -16,9 +16,10 @@ The later implementation stages remain unauthorized.
 - The required local gate passed ten tasks. Native Linux compilation passed.
   The gate did not run this memory series. Its pre-existing named OOM test
   remains ignored in the ordinary gate, with its explicit isolated-run reason.
-- Three controls and twelve Int64 teardown attempts completed. Every control
-  passed. Every direct output-capacity prediction matched. String teardown,
-  cancellation and boundary-capacity attempts remain pending.
+- Three controls, twelve Int64 teardown attempts and six fixed-string attempts
+  completed. Every control passed. All eighteen direct output-capacity
+  predictions matched. Varying-string teardown, cancellation and
+  boundary-capacity attempts remain pending.
   Freeze commit: `ee9ddecdabb9aab438225040a90ddad0be43e9e4`.
   Content hashes are in `evidence/program-stage1/frozen-files.sha256` and
   `program-log.md`. The original eight diagnostic tests became nine after the
@@ -53,8 +54,8 @@ not been tested by the Stage 1 large-run schedule.
 
 ## Unknown
 
-Teardown counter drops, cancellation release-time debt, cgroup fall and
-settlement, and the capacity-boundary doubling remain unmeasured here.
+Cancellation release-time debt and the capacity-boundary doubling remain
+unmeasured here. The unfinished configurations have no inferred results.
 The wrapper's fixed-pool parity test is not a proof that its own overhead
 cannot change a real pressure guard's physical admission outcome.
 Source does not predict absolute whole-process counters after drops.
@@ -97,7 +98,9 @@ checker and schedule were subsequently frozen and pushed as recorded above.
 The decision was recognized late in preparation; that delay did not include
 any sampled or predicted-size execution.
 
-Predictions: all large-run predictions **not attempted**; tiny correctness checks passed.
+Predictions so far: three controls and eighteen direct output capacities
+**supported**; result-drop net lower bounds **undecided**; remaining cases
+**not attempted**. No averaging or replacement is used.
 
 Procedure change: verify that the permitted interface exposes the requested
 events before freezing predictions or claiming complete call coverage.

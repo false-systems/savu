@@ -9,7 +9,7 @@ not be repeated. This program ends at the human gate after Stage 4.
 
 | Stage | Status | Commits / frozen hashes | Verdict | Open problems |
 |---|---|---|---|---|
-| 1: decision points, teardown, cancellation, capacity | In progress: controls and both Int64 teardown shapes complete, 15/39 attempts | Freeze `ee9ddecdabb9aab438225040a90ddad0be43e9e4`; controls `adcffa6`; hashes below | Controls 3/3 passed; Int64 output capacities 12/12 supported | Continue with fixed Utf8 teardown; no retries |
+| 1: decision points, teardown, cancellation, capacity | In progress: controls, both Int64 shapes and fixed Utf8 complete, 21/39 attempts | Freeze `ee9ddecdabb9aab438225040a90ddad0be43e9e4`; controls `adcffa6`; Int64 `fc515d5`; hashes below | Controls 3/3 passed; direct output capacities 18/18 supported | Continue with varying Utf8 teardown; no retries |
 | 2: datasheets and procedure | Not started | None | Not attempted | Depends on Stage 1 closure; include three visibility limits in datasheets and visibility check in procedure v2 |
 | 3: new abstract model and present guard | Not started | None | Not attempted | Depends on Stage 2 closure; existing Lean files stay unchanged |
 | 4: replay and design note | Not started | None | Not attempted | Depends on Stage 3 closure; ends at human decision |
@@ -164,7 +164,13 @@ crosses the predicted component, despite the exact Arrow capacity match.
 Input-payload lower bounds are supported. Cgroup fall and finite-window
 settlement vary. No cgroup point prediction was made.
 
-Resume at fixed Utf8, 1M, attempt 1. Never re-execute an existing attempt
+Fixed Utf8 subsequently completed all six scheduled attempts. Its exact output
+capacities matched: 29,360,128 bytes at 1M and 234,881,024 at 8M, three times
+each. Result-drop lower bounds remain undecided within counter uncertainty;
+input-payload lower bounds are supported. Cgroup falls and settlement vary.
+No refusal, kill, timeout, missing channel or replacement occurred.
+
+Resume at varying Utf8, 1M, attempt 1. Never re-execute an existing attempt
 directory, including a partial one; its presence is an attempt record even
 if a later summary is missing. Existing raw files are not scratch output.
 
