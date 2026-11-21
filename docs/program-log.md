@@ -10,9 +10,9 @@ not be repeated. This program ends at the human gate after Stage 4.
 | Stage | Status | Commits / frozen hashes | Verdict | Open problems |
 |---|---|---|---|---|
 | 1: decision points, teardown, cancellation, capacity | Closed | Freeze `ee9ddecdabb9aab438225040a90ddad0be43e9e4`; controls `adcffa6`; Int64 `fc515d5`; fixed strings `06e852f`; varying strings `9a0c1ce`; cancellation `1b7263e`; capacity `2698b67`; hashes below | Controls 3/3 passed; direct output capacities 33/33 supported; cancellation triggers 6/6 matched; net result/cancel drop lower bounds undecided; input lower bounds supported | Absolute allocator residuals and physical settlement remain unknown; no more Stage 1 runs |
-| 2: datasheets and procedure | Closed | Stage 1 closure c47a0e6; docs/datasheets and procedure v2 in this closure commit | Four conditional sheets; historical evidence counts reconciled; no new measurements | No source bound for all residuals or physical charge; sheets are not yet contractual |
-| 3: new abstract model and present guard | Not started | None | Not attempted | Depends on Stage 2 closure; existing Lean files stay unchanged |
-| 4: replay and design note | Not started | None | Not attempted | Depends on Stage 3 closure; ends at human decision |
+| 2: datasheets and procedure | Closed | b318656; Stage 1 closure c47a0e6 | Four conditional sheets; historical evidence counts reconciled; no new measurements | No source bound for all residuals or physical charge; sheets are not yet contractual |
+| 3: new abstract model and present guard | Blocked: false transfer obligation; program stopped | Choices pushed before proof in 935b0e1; isolated peak-contract-spec and counterexample report | Literal byte-preserving transfer refutes authorization, conditional safety and envelope preservation | Human decision on transfer semantics required; do not repair silently or continue to guard comparison |
+| 4: replay and design note | Not started; blocked by Stage 3 | None | Not attempted | Stage 4 human gate not reached |
 
 ## Stage 1 preparation
 
@@ -231,6 +231,34 @@ raw evidence remain unchanged. Stage 2 is documentation only. Source quantities
 and empirical tolerances remain distinct; no datasheet is promoted into an
 all-times whole-process bound. Stage 3 may use explicitly assumed valid
 datasheets, not claim those assumptions were established by measurements.
+
+## Stage 3 stop: transferred bytes do not transfer equal coverage
+
+No measurement ran. Choices were recorded and pushed in 935b0e1 before proof.
+New namespace PeakContractV2 and directory peak-contract-spec leave all old
+Lean files unchanged. The first model fragment checks the literal
+byte-preserving transfer branch with fixed positive integer factors.
+
+Lean proves this concrete counterexample: L=1, M=s=0; register A(k=1) and
+B(k=2); grant A P=1; A holds one byte; atomically move that byte and P=1 to B
+and retire empty A. Ledger charge becomes two, violating authorization.
+B can then hold two bytes within its envelope, violating conditional safety.
+Every forward trace state satisfies the envelope. The reverse factor order,
+with L=2 and A holding two bytes against P=1, immediately breaks the receiver's
+envelope when that P and memory move to B(k=1).
+
+The source and proofs build on Lean 4.35.0 / Std, with no dependencies and an
+empty-axiom-dependency audit over the entire namespace. A deliberately false
+expected charge failed; restoration passed. The new gate task includes every
+Lean input. No weakened transfer theorem or new compatibility rule was added.
+See docs/contract-model-v2-report.md for interpretation, exact claims and traces.
+
+This triggers the program's false-obligation stop rule. Do not continue to
+the general rational model, guard comparison, replay, design note or later
+implementation. The required decision is what commitment/coverage transfers
+between consumers with different fixed factors. Keeping sender commitments
+until destruction is a different allowed branch, not proof of this branch.
+Stages 1 and 2 are closed and must not be rerun. The Stage 4 gate was not reached.
 
 ## Stop rules (still in force)
 

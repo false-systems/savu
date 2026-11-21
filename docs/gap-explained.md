@@ -803,6 +803,37 @@ which events the interface can expose. Its capacity check includes the
 governor's outstanding promises. It keeps the previous execution record.
 It says when to stop with “not predictable” instead of fitting a number.
 
+## The new proof stopped at transfer
+
+A **peak commitment** is the largest grant kept for a live unit of work.
+A **factor** multiplies that commitment to cover memory not yet reported.
+Different query shapes can have different factors.
+
+The new model checked moving memory and the same number of commitment bytes
+from one consumer to another. It kept both registered factors fixed.
+That rule failed. Lean checked the [counterexample](contract-model-v2-report.md).
+
+Take a one-byte limit.
+The first consumer has factor one and a one-byte commitment.
+The second has factor two and no commitment yet.
+Moving the held byte and the one-byte commitment to the second consumer
+changes the ledger charge from one byte to two.
+The move is atomic. No byte is ownerless.
+The ledger still exceeds the limit.
+The receiver could then hold two bytes while obeying its own local rule.
+
+The reverse direction shows the other risk.
+Two bytes held under factor two and commitment one do not fit under factor
+one with that same commitment.
+Moving commitment bytes does not necessarily move equal memory coverage.
+
+This does not show that every transfer design fails.
+The contract must say what moves when the factors differ.
+The agent did not add a new condition and call the original claim proved.
+The program stopped at Stage 3, as required.
+Stages 1 and 2 are complete. The guard comparison and Stage 4 have not run.
+No production admission behavior was changed.
+
 ## What cannot be concluded
 
 Sampling targeted five milliseconds. Short bursts can be missed. The three

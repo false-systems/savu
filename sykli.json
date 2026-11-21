@@ -2,6 +2,20 @@
   "schema": "sykli-contract.v1",
   "tasks": [
     {
+      "name": "peak-contract-check",
+      "run": "cd peak-contract-spec && lake build",
+      "inputs": [
+        "peak-contract-spec/.gitignore",
+        "peak-contract-spec/PeakContractV2.lean",
+        "peak-contract-spec/PeakContractV2/Model.lean",
+        "peak-contract-spec/PeakContractV2/Counterexample.lean",
+        "peak-contract-spec/PeakContractV2/Audit.lean",
+        "peak-contract-spec/lakefile.toml",
+        "peak-contract-spec/lake-manifest.json",
+        "peak-contract-spec/lean-toolchain"
+      ]
+    },
+    {
       "name": "program-stage1-analysis",
       "run": "cargo fmt --manifest-path docs/evidence/program-stage1/Cargo.toml --check && cargo clippy --locked --offline --manifest-path docs/evidence/program-stage1/Cargo.toml --all-targets -- -D warnings && cargo test --locked --offline --manifest-path docs/evidence/program-stage1/Cargo.toml",
       "inputs": ["rust-toolchain.toml", "docs/evidence/program-stage1/Cargo.toml", "docs/evidence/program-stage1/Cargo.lock", "docs/evidence/program-stage1/analyze.rs"],

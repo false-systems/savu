@@ -1,0 +1,6 @@
+name = "peak_contract_check"
+defaultTargets = ["PeakContractV2"]
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "PeakContractV2"
