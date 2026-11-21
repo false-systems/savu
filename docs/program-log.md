@@ -9,7 +9,7 @@ not be repeated. This program ends at the human gate after Stage 4.
 
 | Stage | Status | Commits / frozen hashes | Verdict | Open problems |
 |---|---|---|---|---|
-| 1: decision points, teardown, cancellation, capacity | In progress: three controls passed | Freeze `ee9ddecdabb9aab438225040a90ddad0be43e9e4`; hashes below | Control sequence and held capacity supported, 3/3 | Continue the frozen teardown schedule; no retries |
+| 1: decision points, teardown, cancellation, capacity | In progress: controls and both Int64 teardown shapes complete, 15/39 attempts | Freeze `ee9ddecdabb9aab438225040a90ddad0be43e9e4`; controls `adcffa6`; hashes below | Controls 3/3 passed; Int64 output capacities 12/12 supported | Continue with fixed Utf8 teardown; no retries |
 | 2: datasheets and procedure | Not started | None | Not attempted | Depends on Stage 1 closure; include three visibility limits in datasheets and visibility check in procedure v2 |
 | 3: new abstract model and present guard | Not started | None | Not attempted | Depends on Stage 2 closure; existing Lean files stay unchanged |
 | 4: replay and design note | Not started | None | Not attempted | Depends on Stage 3 closure; ends at human decision |
@@ -149,6 +149,24 @@ All process and checker exit codes were zero. No replacement attempt ran.
 The ten-task gate passed on the frozen code. A verification during concurrent
 documentation preparation found a tree mismatch, not a failed test. A new
 input-matched cached receipt verified the stable preregistration checkout.
+
+## Stage 1 Int64 teardown progress
+
+All twelve scheduled teardown attempts for COUNT and COUNT+SUM completed:
+1M and 8M groups, three attempts for each shape/size. Frozen checker exit zero
+for each. Output buffer capacities matched all twelve exact predictions.
+No refusal, kill, timeout or replacement. Paths: completion in every attempt.
+Raw evidence is in `evidence/program-stage1/teardown-{count,sum}-g*-r*/`.
+
+Net allocator result-drop readings repeat per configuration. Their lower-bound
+comparison with the named payload is **undecided** because the counter interval
+crosses the predicted component, despite the exact Arrow capacity match.
+Input-payload lower bounds are supported. Cgroup fall and finite-window
+settlement vary. No cgroup point prediction was made.
+
+Resume at fixed Utf8, 1M, attempt 1. Never re-execute an existing attempt
+directory, including a partial one; its presence is an attempt record even
+if a later summary is missing. Existing raw files are not scratch output.
 
 ## Stop rules (still in force)
 

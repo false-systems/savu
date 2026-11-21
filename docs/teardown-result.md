@@ -1,6 +1,6 @@
 # Stage 1 pool-effect readings: progress and results
 
-Status: **frozen and pushed; controls pending**.
+Status: **in progress; 15/39 scheduled attempts completed**.
 The original stop is preserved in commit `7ad79f0`. Stage 1 is not closed.
 Stages 2–4 have not started.
 The later implementation stages remain unauthorized.
@@ -16,8 +16,10 @@ The later implementation stages remain unauthorized.
 - The required local gate passed ten tasks. Native Linux compilation passed.
   The gate did not run this memory series. Its pre-existing named OOM test
   remains ignored in the ordinary gate, with its explicit isolated-run reason.
-- No experimental controls, large measurements, cancellations or capacity
-  attempts ran yet. Freeze commit: `ee9ddecdabb9aab438225040a90ddad0be43e9e4`.
+- Three controls and twelve Int64 teardown attempts completed. Every control
+  passed. Every direct output-capacity prediction matched. String teardown,
+  cancellation and boundary-capacity attempts remain pending.
+  Freeze commit: `ee9ddecdabb9aab438225040a90ddad0be43e9e4`.
   Content hashes are in `evidence/program-stage1/frozen-files.sha256` and
   `program-log.md`. The original eight diagnostic tests became nine after the
   lifecycle test; all nine passed on Linux and the Mac.
