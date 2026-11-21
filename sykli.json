@@ -2,6 +2,15 @@
   "schema": "sykli-contract.v1",
   "tasks": [
     {
+      "name": "string-key-analysis",
+      "run": "cargo fmt --manifest-path docs/evidence/string-key/Cargo.toml --check && cargo clippy --locked --offline --manifest-path docs/evidence/string-key/Cargo.toml --all-targets -- -D warnings && cargo test --locked --offline --manifest-path docs/evidence/string-key/Cargo.toml && cargo run --locked --offline --manifest-path docs/evidence/string-key/Cargo.toml --bin string-source-arithmetic > /dev/null",
+      "inputs": ["rust-toolchain.toml", "docs/evidence/string-key/Cargo.toml", "docs/evidence/string-key/Cargo.lock", "docs/evidence/string-key/analyze.rs", "docs/evidence/string-key/arithmetic.rs"],
+      "env": {
+        "CARGO_BUILD_BUILD_DIR": "${worktree_cache}/string-key-build",
+        "CARGO_TARGET_DIR": "${worktree_cache}/string-key-target"
+      }
+    },
+    {
       "name": "count-sum-analysis",
       "run": "cargo fmt --manifest-path docs/evidence/count-sum/analysis/Cargo.toml --check && cargo clippy --locked --offline --manifest-path docs/evidence/count-sum/analysis/Cargo.toml --all-targets -- -D warnings && cargo test --locked --offline --manifest-path docs/evidence/count-sum/analysis/Cargo.toml",
       "inputs": ["rust-toolchain.toml", "docs/evidence/count-sum/analysis/Cargo.toml", "docs/evidence/count-sum/analysis/Cargo.lock", "docs/evidence/count-sum/analysis/main.rs"],
@@ -54,6 +63,7 @@
         "crates/savu/examples/admission_boundary.rs",
         "crates/savu/examples/support/gap.rs",
         "crates/savu/examples/memory_gap_report.rs",
+        "crates/savu/examples/support/string_keys.rs",
         "crates/savu/src/admission.rs",
         "crates/savu/src/allocator.rs",
         "crates/savu/src/cgroup.rs",
@@ -93,6 +103,7 @@
         "crates/savu/examples/admission_boundary.rs",
         "crates/savu/examples/support/gap.rs",
         "crates/savu/examples/memory_gap_report.rs",
+        "crates/savu/examples/support/string_keys.rs",
         "crates/savu/src/admission.rs",
         "crates/savu/src/allocator.rs",
         "crates/savu/src/cgroup.rs",
@@ -135,6 +146,7 @@
         "crates/savu/examples/admission_boundary.rs",
         "crates/savu/examples/support/gap.rs",
         "crates/savu/examples/memory_gap_report.rs",
+        "crates/savu/examples/support/string_keys.rs",
         "crates/savu/src/admission.rs",
         "crates/savu/src/allocator.rs",
         "crates/savu/src/cgroup.rs",

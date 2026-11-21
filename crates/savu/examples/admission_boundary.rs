@@ -5,10 +5,12 @@
 //! See docs/pressure-audit.md. This is not a production configuration recipe.
 #[path = "support/gap.rs"]
 mod gap;
+#[path = "support/string_keys.rs"]
+mod string_keys;
 
 use datafusion::{
     arrow::{
-        array::{Array, Int64Array},
+        array::{Array, Int64Array, StringArray},
         datatypes::{DataType, Field, Schema},
         record_batch::RecordBatch,
     },
@@ -100,8 +102,10 @@ fn batch_configuration(batches: &[RecordBatch], execution_batch_rows: usize) -> 
         "rows": batches.iter().map(RecordBatch::num_rows).sum::<usize>(),
         "input_batches": batches.len(),
         "largest_input_batch_rows": batches.iter().map(RecordBatch::num_rows).max(),
-        // This fixture is one non-null Int64 column. Slices share its full buffer.
-        "largest_input_batch_value_bytes": batches.iter().map(|b| b.num_rows() * 8).max(),
+        "largest_input_batch_value_bytes": batches.iter().map(|b| {
+            b.column(0).as_any().downcast_ref::<StringArray>()
+                .map_or(b.num_rows() * 8, |a| a.value_data().len())
+        }).max(),
         "largest_input_batch_backing_buffer_bytes": batches.iter()
             .map(|b| b.column(0).get_buffer_memory_size()).max(),
         "execution_batch_rows": execution_batch_rows,
@@ -262,6 +266,15 @@ fn run(
         Err(error) => return Err(error.into()),
     };
     let count_sum = count_sum_enabled(query_profile.as_deref())?;
+    let key_profile = match std::env::var("SAVU_PROBE_KEY") {
+        Ok(value) => Some(value),
+        Err(std::env::VarError::NotPresent) => None,
+        Err(error) => return Err(error.into()),
+    };
+    let string_case = string_keys::Case::parse(key_profile.as_deref())?;
+    if string_case.is_some() && (count_sum || owned_groups.is_none() || temporary_files) {
+        return Err("string keys require COUNT-only owned-no-spill mode".into());
+    }
     if count_sum && (owned_groups.is_none() || temporary_files) {
         return Err("COUNT plus SUM requires owned-no-spill mode".into());
     }
@@ -300,9 +313,35 @@ fn run(
         peak_reserved: AtomicUsize::new(0),
     });
     let pool: Arc<dyn MemoryPool> = observed.clone();
-    let schema = Arc::new(Schema::new(vec![Field::new("key", DataType::Int64, false)]));
-    let input = admit(&pool, "audit-input", rows * 8 + (1 << 20), || {
+    let schema = Arc::new(Schema::new(vec![Field::new(
+        "key",
+        if string_case.is_some() {
+            DataType::Utf8
+        } else {
+            DataType::Int64
+        },
+        false,
+    )]));
+    let input_value_bytes = string_case.map_or(rows * 8, |case| {
+        case.value_bytes(rows, owned_groups.unwrap())
+    });
+    let original_bytes = input_value_bytes
+        + if string_case.is_some() {
+            4 * (rows + 1)
+        } else {
+            0
+        };
+    let input = admit(&pool, "audit-input", original_bytes + (1 << 20), || {
         let groups = owned_groups.unwrap_or(rows);
+        if let Some(case) = string_case {
+            return Ok::<_, Infallible>(
+                RecordBatch::try_new(
+                    Arc::clone(&schema),
+                    vec![Arc::new(case.original(rows, groups))],
+                )
+                .unwrap(),
+            );
+        }
         let values: Vec<i64> = (0..rows).map(|i| (i % groups) as i64).collect();
         Ok::<_, Infallible>(
             RecordBatch::try_new(
@@ -315,7 +354,23 @@ fn run(
     let (batches, _source_owner, _owned_owner) = if let Some(groups) = owned_groups {
         // Both original and copies have reservations while they coexist.
         // Dropping the original releases its reservation before sampling.
-        let copies = admit(&pool, "audit-owned-input", rows * 8 + (1 << 20), || {
+        let copied_bytes = input_value_bytes
+            + if string_case.is_some() {
+                4 * (rows + rows.div_ceil(batch_rows))
+            } else {
+                0
+            };
+        let copies = admit(&pool, "audit-owned-input", copied_bytes + (1 << 20), || {
+            if string_case.is_some() {
+                let original = input
+                    .get()
+                    .column(0)
+                    .as_any()
+                    .downcast_ref::<StringArray>()
+                    .unwrap();
+                return string_keys::owned_batches(&schema, original, batch_rows)
+                    .map_err(|error| std::io::Error::other(error.to_string()));
+            }
             let original = input
                 .get()
                 .column(0)
@@ -330,17 +385,25 @@ fn run(
         if original_weak.upgrade().is_some() {
             return Err("original array is still alive".into());
         }
-        eprintln!(
-            "{}",
-            serde_json::json!({"kind":"ownership_proof",
+        let mut ownership = serde_json::json!({"kind":"ownership_proof",
             "batches_checked":copies.get().len(), "rows_checked":rows,
             "pairwise_disjoint":true, "disjoint_from_original":true,
             "one_buffer_owner_before_registration":true,
             "buffer_capacity_equals_value_bytes":true, "copied_values_equal":true,
             "original_array_dropped":true, "original_buffer_owners_before_drop":1,
-            "total_input_value_bytes":rows * 8, "distinct_groups":groups,
-            "pool_reserved_after_original_drop":pool.reserved()})
-        );
+            "total_input_value_bytes":input_value_bytes, "distinct_groups":groups,
+            "key_type":if string_case.is_some() { "Utf8" } else { "Int64" },
+            "pool_reserved_after_original_drop":pool.reserved()});
+        if string_case.is_some() {
+            ownership
+                .as_object_mut()
+                .unwrap()
+                .remove("buffer_capacity_equals_value_bytes");
+            ownership["buffer_capacity_equals_logical_buffer_bytes"] = true.into();
+            ownership["buffers_per_batch"] = 2.into();
+            ownership["total_input_offset_bytes"] = (4 * (rows + rows.div_ceil(batch_rows))).into();
+        }
+        eprintln!("{ownership}");
         (copies.get().clone(), None, Some(copies))
     } else {
         let batches = (0..rows)
@@ -356,6 +419,12 @@ fn run(
     configuration["pool_limit_bytes"] = limits.pool_bytes.into();
     configuration["guard_margin_bytes"] = limits.guard_margin_bytes.into();
     configuration["query_shape"] = if count_sum { "count-sum" } else { "count" }.into();
+    if let Some(case) = string_case {
+        configuration["key_case"] = case.name().into();
+        configuration["key_type"] = "Utf8".into();
+        configuration["group_number_base"] = 0.into();
+        configuration["filler_byte"] = "x".into();
+    }
     let runtime = probe_runtime(Arc::clone(&pool), temporary_files)?;
     let actual_temporary_files = runtime.disk_manager.tmp_files_enabled();
     if actual_temporary_files != temporary_files {
@@ -370,7 +439,11 @@ fn run(
         runtime,
     );
     ctx.register_table(
-        if count_sum { "t" } else { "input" },
+        if count_sum || string_case.is_some() {
+            "t"
+        } else {
+            "input"
+        },
         Arc::new(MemTable::try_new(schema, vec![batches])?),
     )?;
     let status = guard.status()?;
@@ -402,11 +475,19 @@ fn run(
         let frame = ctx
             .sql(if count_sum {
                 "SELECT key, COUNT(*), SUM(key) FROM t GROUP BY key"
+            } else if string_case.is_some() {
+                "SELECT key, COUNT(*) FROM t GROUP BY key"
             } else {
                 "SELECT key, COUNT(*) AS n FROM input GROUP BY key"
             })
             .await?;
         let plan = frame.create_physical_plan().await?;
+        if string_case.is_some() {
+            if plan.schema().field(0).data_type() != &DataType::Utf8 {
+                return Err(datafusion::common::DataFusionError::Execution("expected plain Utf8 physical output".into()));
+            }
+            eprintln!("physical-key-type=Utf8; source-selected GroupValuesBytes<i32> (group_values/mod.rs:180-182)");
+        }
         eprintln!(
             "{}",
             datafusion::physical_plan::displayable(plan.as_ref()).indent(true)
@@ -439,18 +520,27 @@ fn run(
                 // with the expected count, not merely the output row count.
                 let mut seen = vec![false; groups];
                 for batch in &batches {
-                    let keys = batch
-                        .column(0)
-                        .as_any()
-                        .downcast_ref::<Int64Array>()
-                        .ok_or("wrong key type")?;
+                    let integer_keys = batch.column(0).as_any().downcast_ref::<Int64Array>();
+                    let utf8_keys = batch.column(0).as_any().downcast_ref::<StringArray>();
                     let counts = batch
                         .column(1)
                         .as_any()
                         .downcast_ref::<Int64Array>()
                         .ok_or("wrong count type")?;
-                    for (key, count) in keys.iter().zip(counts.iter()) {
-                        let key = usize::try_from(key.ok_or("null key")?)?;
+                    for (row, count) in counts.iter().enumerate() {
+                        let key = if let Some(case) = string_case {
+                            let keys = utf8_keys.ok_or("wrong Utf8 result key type")?;
+                            if keys.is_null(row) {
+                                return Err("null string key".into());
+                            }
+                            case.decode(keys.value(row))?
+                        } else {
+                            let keys = integer_keys.ok_or("wrong key type")?;
+                            if keys.is_null(row) {
+                                return Err("null key".into());
+                            }
+                            usize::try_from(keys.value(row))?
+                        };
                         if key >= groups
                             || seen[key]
                             || count
