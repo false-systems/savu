@@ -477,6 +477,35 @@ Larger batches, variable-length keys and different aggregate functions can
 change it too. Other process growth is not bounded by that calculation.
 The report does not choose an admission design.
 
+## One prediction tested on a new run
+
+We then made a prediction before running the query again.
+The [prediction file](no-spill-prediction.md) was committed and pushed first.
+We kept the million groups and sixteen million input rows.
+We kept the same owned batches, memory limit, pool and query.
+We disabled only temporary files.
+This removes the extra reservation for sorting before disk spill.
+
+We predicted 31,522,816 bytes of reservation growth at the largest
+pre-release gap. We also fixed a ratio band of 2.23 to 2.25.
+The rule for choosing that sample did not look for those numbers.
+
+Exactly one run was made.
+It completed and its output keys and counts were checked.
+The selected reservation growth was exactly 31,522,816 bytes.
+Whole-process allocator growth was 70,520,191 bytes.
+Their ratio was 2.2371.
+Allowing for the recorded counter uncertainty gives 2.2309 to 2.2434.
+That entire interval fits the band fixed in advance.
+The [result report](no-spill-result.md) preserves the raw trace and comparison.
+
+This supports the prediction at that growth point.
+It does not prove a ratio bound for the whole run.
+An earlier startup sample had a ratio of about 3.09.
+At the end, the result remained alive after its reservation was released.
+The trace still does not record hash-table resize events directly.
+No admission design was changed or selected.
+
 ## What we cannot conclude
 
 Sampling targeted five milliseconds. Short bursts can be missed. The three
