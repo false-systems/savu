@@ -1,7 +1,8 @@
 # Relative step: every recorded sample
 
-Evidence committed at **4c6cde7**, analyzed on 2026-11-21. No new query runs
-or measurements. No harness, admission, adapter or Lean changes.
+Evidence committed at **4c6cde7**, analyzed on 2026-11-21. This analysis uses
+no new query runs or measurements. No harness, admission, adapter or Lean
+changes. Separately authorized repository validation is recorded below.
 
 **Observed:** the proposed offset of about 279,000 bytes does **not** cover
 every sample, even when the reservation term uses the largest value seen
@@ -287,6 +288,18 @@ recomputed every sample. For all **18** traces it reproduced the committed
 sample count, largest raw allocator-minus-pool gap and exact first maximum
 record. It rejected a deliberately missing summary with **exit 4**, emitting
 no numeric output. It does not read live memory counters or execute queries.
+
+The separately authorized repository gate passed all six tasks in a clean,
+detached checkout of **fada520**, with exact-commit verification of 161 declared
+inputs. This rebuilt and ran ordinary native query/allocator tests, example
+unit tests, strict Clippy, and both Lean packages/vector suites. Those test
+outputs are **not new trace evidence** for this report. The dedicated large
+memory diagnostic explicitly reported `NOT RUN`; its named OOM test remained
+explicitly ignored with its cgroup requirement, not passed. Native linking
+reported a compact-unwind-size warning; the gate still passed. No new Linux
+memory experiment ran. The original worktree's unrelated untracked `.DS_Store`
+prevented exact-commit verification there and was left untouched; the clean
+checkout was used without changing exclusions or weakening checks.
 
 Archive SHA-256 values:
 

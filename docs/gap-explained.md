@@ -422,8 +422,10 @@ The report keeps both definitions explicit.
 ## Checking the factor of two
 
 We checked every saved sample, not just the largest gaps.
-No new query ran.
+No new diagnostic query ran.
 The [relative-step report](relative-step-check.md) gives each run separately.
+The separately authorized repository checks ran ordinary tests.
+Their output is not used as new memory evidence here.
 
 Call the allocator's increase above its starting reading **H**.
 This is growth of the whole process, not just the grouping operator.
