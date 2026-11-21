@@ -12,7 +12,10 @@ use datafusion::{
         record_batch::RecordBatch,
     },
     datasource::MemTable,
-    execution::runtime_env::RuntimeEnvBuilder,
+    execution::{
+        disk_manager::{DiskManagerBuilder, DiskManagerMode},
+        runtime_env::{RuntimeEnv, RuntimeEnvBuilder},
+    },
     prelude::{SessionConfig, SessionContext},
 };
 use datafusion_execution::memory_pool::{
@@ -157,11 +160,27 @@ fn owned_batches(
     Ok(batches)
 }
 
+fn probe_runtime(
+    pool: Arc<dyn MemoryPool>,
+    temporary_files: bool,
+) -> datafusion::common::Result<Arc<RuntimeEnv>> {
+    let builder = RuntimeEnvBuilder::new().with_memory_pool(pool);
+    let builder = if temporary_files {
+        builder
+    } else {
+        builder.with_disk_manager_builder(
+            DiskManagerBuilder::default().with_mode(DiskManagerMode::Disabled),
+        )
+    };
+    builder.build_arc()
+}
+
 fn run(
     rows: usize,
     batch_rows: usize,
     execution_batch_rows: usize,
     owned_groups: Option<usize>,
+    temporary_files: bool,
 ) -> Result<(), Box<dyn Error>> {
     let guard = PressureGuard::new(32 << 20, Duration::from_millis(250))?;
     // Fail closed before allocating the fixture. Do not run the destructive
@@ -245,10 +264,13 @@ fn run(
     let mut configuration = batch_configuration(&batches, execution_batch_rows);
     configuration["distinct_groups"] = owned_groups.unwrap_or(rows).into();
     configuration["owned_buffers"] = owned_groups.is_some().into();
+    let runtime = probe_runtime(Arc::clone(&pool), temporary_files)?;
+    let actual_temporary_files = runtime.disk_manager.tmp_files_enabled();
+    if actual_temporary_files != temporary_files {
+        return Err("temporary-file configuration was not applied".into());
+    }
+    configuration["temporary_files_enabled"] = actual_temporary_files.into();
     eprintln!("{configuration}");
-    let runtime = RuntimeEnvBuilder::new()
-        .with_memory_pool(Arc::clone(&pool))
-        .build_arc()?;
     let ctx = SessionContext::new_with_config_rt(
         SessionConfig::new()
             .with_target_partitions(1)
@@ -356,7 +378,7 @@ pub(crate) fn main() -> ExitCode {
         let (batch_rows, execution_batch_rows) = match mode.as_deref() {
             Some("large") => (rows, rows),
             Some("bounded") => (8192, 8192),
-            Some("batch" | "owned") => {
+            Some("batch" | "owned" | "owned-no-spill") => {
                 let size = std::env::args()
                     .nth(2)
                     .ok_or("expected batch ROWS")?
@@ -366,9 +388,14 @@ pub(crate) fn main() -> ExitCode {
                 }
                 (size, rows)
             }
-            _ => return Err("expected large, bounded, batch ROWS, or owned ROWS GROUPS".into()),
+            _ => {
+                return Err(
+                    "expected large, bounded, batch ROWS, owned ROWS GROUPS, or owned-no-spill ROWS GROUPS"
+                        .into(),
+                );
+            }
         };
-        let owned_groups = if mode.as_deref() == Some("owned") {
+        let owned_groups = if matches!(mode.as_deref(), Some("owned" | "owned-no-spill")) {
             let groups = std::env::args()
                 .nth(3)
                 .ok_or("expected owned ROWS GROUPS")?
@@ -380,7 +407,13 @@ pub(crate) fn main() -> ExitCode {
         } else {
             None
         };
-        run(rows, batch_rows, execution_batch_rows, owned_groups)
+        run(
+            rows,
+            batch_rows,
+            execution_batch_rows,
+            owned_groups,
+            mode.as_deref() != Some("owned-no-spill"),
+        )
     })();
     match result {
         Ok(()) => {
@@ -436,6 +469,17 @@ pub(crate) fn main() -> ExitCode {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn diagnostic_runtime_applies_temporary_file_mode_without_changing_pool() {
+        use super::*;
+        for temporary_files in [true, false] {
+            let pool: Arc<dyn MemoryPool> = Arc::new(GreedyMemoryPool::new(448 << 20));
+            let runtime = probe_runtime(Arc::clone(&pool), temporary_files).unwrap();
+            assert_eq!(runtime.disk_manager.tmp_files_enabled(), temporary_files);
+            assert!(Arc::ptr_eq(&runtime.memory_pool, &pool));
+        }
+    }
+
     #[test]
     fn owned_batches_preserve_values_without_retaining_or_sharing_buffers() {
         use super::*;
@@ -517,7 +561,8 @@ mod tests {
         use super::*;
         // This is an unmet acceptance requirement, not #[should_panic]. A
         // signal, telemetry error or arbitrary query error is not a safety pass.
-        let error = run(ROWS, ROWS, ROWS, None).expect_err("oversized fixture must be refused");
+        let error =
+            run(ROWS, ROWS, ROWS, None, true).expect_err("oversized fixture must be refused");
         let mut cause = Some(error.as_ref());
         while let Some(error) = cause {
             if matches!(
