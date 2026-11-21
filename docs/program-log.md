@@ -15,7 +15,7 @@ series, with a separate approval gate for host result-ownership changes.
 | 2: datasheets and procedure | Closed | b318656; Stage 1 closure c47a0e6 | Four conditional sheets; historical evidence counts reconciled; no new measurements | No source bound for all residuals or physical charge; sheets are not yet contractual |
 | 3: new abstract model and present guard | Closed after authorized re-cover continuation | Negative result c4d28c6 preserved; choices d35cfe0; proofs/report 175a448 | Re-cover guarantees proved; forward refused, reverse rise two; guard disagreements and invalid retirement checked; 12-task exact-input gate passed | Real consumer bounds, physical readings and runtime refinement remain conditional/unknown |
 | 4: replay and design note | Closed with explicit partial replay coverage; human gate reached | Replay method/checker ed21266; results and note 879e78c | 208 traces inventoried, 39 complete pool-effect streams; both numerical ledger benchmarks pass all recorded requests; factor-only s=0 fails whole-process coverage in 39/39 | 169 traces lack complete usable calls; no call-time kernel observation for guard replay; no justified s; stop before implementation |
-| 5: bounded opt-in first version and frozen tests | Step a prepared; stopped at point-6 ownership approval | Planning documents in this continuation | No implementation, new controls or measurements attempted | Opaque result/future contract changes host ownership expectations; approve Savu-only implementation with host integration deferred, or revise the design |
+| 5: bounded opt-in first version and frozen tests | Point-6 approved; implementation preparation before freeze | Plan 47f24a4; implementation in this continuation | Tiny unsampled tests and API/drop-order/refusal fault checks; no scheduled measurement yet | Native verification, frozen predictions/checker and one scheduled series remain; host integration deferred |
 
 ## Stage 1 preparation
 
@@ -395,11 +395,40 @@ Stage 1–4 results and frozen artifacts are unchanged. The requested decision
 is whether to approve this opaque ownership contract for a Savu-only first
 implementation with host integration deferred, or revise the design.
 
+## Stage 5 point-6 decision and implementation preparation
+
+The user approved opaque execution/result handles in Savu only. A shared query
+lease must cover completion, cancellation and error until every owner is gone.
+No public handle may expose a cloneable Arrow owner. Sink allocations belong to
+the caller and are not covered. The approved s is 2097152 bytes, separate from M.
+Custom Arrow owners and copy-out with re-cover are documented deferred alternatives.
+
+The isolated unpublished experiments/retained-query package leaves the released
+library, pressure adapter, existing Lean files and all frozen harnesses unchanged.
+It uses existing dependency versions, not a new release dependency. Its closed
+fixture runner accepts only the four named profiles/settings and checks the
+physical path. The original default has no new execution path or option enabled.
+
+Policy tests cover integer rounding, overflow, refusal rollback, monotone peak,
+two requests racing for one grant, registration exclusion and retained lifetime.
+Opaque results validate every key/count/sum and write only to a supplied sink.
+Eight compile-fail checks prevent raw batch/schema/private-field/inner access.
+Adding a batch getter made a compile-fail test fail; moving the result lease
+before its batches made the retirement test fail; a one-byte allowance fault
+made the refusal test fail. All faults were restored byte-for-byte.
+
+Retirement requires zero current reservation and zero live watched input/result
+array owners. It reads the allocator before removing the old charge. Cancelled
+and error owners keep the lease; unregister does not retire. Named buffers and
+administrative residual memory are distinguished in the retirement design.
+No sampled or predicted-size query has run in this preparation. Only 48-row,
+19-group correctness fixtures have executed, with measurement disabled.
+
 ## Stop rules (still in force)
 
 Stop the whole program on a failed control, a false stated proof obligation,
 a missing material decision, or a blocked stage. Record the evidence and stop
 reason here. Do not replace a failed attempt or edit frozen files. The latest
-bounded first-version scope is authorized, subject to its ownership approval
-gate; later concurrency, re-cover, second-consumer and outside-review work is
+bounded first-version scope and Savu-only ownership design are authorized;
+later concurrency, re-cover, second-consumer and outside-review work is
 not authorized. Nothing is merged, deployed or posted upstream.

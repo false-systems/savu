@@ -1,8 +1,9 @@
 # Opt-in experimental admission: implementation plan
 
-Status: preparation only. The human gate authorized a first implementation,
-subject to approval if retirement changes the host's result ownership.
-That approval point is reached. No implementation or measurement has started.
+Status: the point-6 ownership gate was approved for Savu-only implementation.
+The isolated experiments/retained-query package implements the first version.
+It is unpublished and is not a dependency of the existing Savu release build.
+Host integration stays deferred. No measurement has preceded the freeze.
 The separate [retirement design](experimental-retirement-design.md) explains
 the required ownership contract and alternatives.
 
@@ -155,10 +156,27 @@ excess is a negative result, not permission to raise s or adjust a factor.
 Stop after the scheduled report. No concurrency feature, re-cover, second
 consumer or outside review follows.
 
-## Current stop
+## Implementation boundary after approval
 
-Step a is documented. Step b has not started. The retirement contract changes
-how a host may hold and expose results, so the user's explicit approval
-condition applies. The design can first be implemented in a Savu-only closed
-runner, but that is not claimed to preserve the existing host result interface.
-No host edit is authorized by this plan.
+The user approved the opaque handles, fixed s=2 MiB, retain-only lifetime and
+caller-owned sink boundary. Public access is limited to scalar metadata,
+complete value validation and sink writing. No engine/schema/Arrow object is
+returned. The default Savu library and guard have no reference to this package.
+An explicit --experimental command is required to run its measurement binary.
+
+The fixture runner constructs only the named data/order and hardcoded queries.
+It does not accept arbitrary SQL, providers or Arrow batches. Runtime settings
+and the physical path are checked; unmatched shapes are not routed to the guard.
+Compiler/dependency versions are checked at build and unsupported builds refuse
+the experimental path. The frozen lockfile remains the dependency authority.
+
+The private pool supports the fallible growth used by the pinned paths.
+Unexpected infallible growth panics and becomes an opaque retained failure;
+it is not silently granted. This is not a general-purpose MemoryPool adapter
+that promises arbitrary infallible growth. No supported-path infallible call
+was found in the inspected Single aggregate code. A recorded such call would
+be an unsupported-path failure, not a successful admission.
+
+Eight API compile-fail tests and deliberate API/drop-order/one-byte faults
+exercise the principal obligations. Ordinary tests execute only tiny unsampled
+fixtures before the measurement freeze. No host edit is authorized or made.
