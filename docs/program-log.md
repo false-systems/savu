@@ -9,7 +9,7 @@ not be repeated. This program ends at the human gate after Stage 4.
 
 | Stage | Status | Commits / frozen hashes | Verdict | Open problems |
 |---|---|---|---|---|
-| 1: decision points, teardown, cancellation, capacity | Frozen and pushed; controls pending | Freeze `ee9ddecdabb9aab438225040a90ddad0be43e9e4`; hashes below | Large predictions not attempted | Complete gate, then controls first |
+| 1: decision points, teardown, cancellation, capacity | In progress: three controls passed | Freeze `ee9ddecdabb9aab438225040a90ddad0be43e9e4`; hashes below | Control sequence and held capacity supported, 3/3 | Continue the frozen teardown schedule; no retries |
 | 2: datasheets and procedure | Not started | None | Not attempted | Depends on Stage 1 closure; include three visibility limits in datasheets and visibility check in procedure v2 |
 | 3: new abstract model and present guard | Not started | None | Not attempted | Depends on Stage 2 closure; existing Lean files stay unchanged |
 | 4: replay and design note | Not started | None | Not attempted | Depends on Stage 3 closure; ends at human decision |
@@ -136,6 +136,19 @@ The native binary hash is in the resumption validation above. Its two changed
 source hashes match the frozen manifest. There are no retries, replacements or
 changes to selection after this freeze. The first failed control stops the
 program, including the remaining control attempts.
+
+## Stage 1 controls
+
+Control attempts 1, 2 and 3 completed once each. The frozen checker passed each:
+exact full Int64 reservation sequence, the 31,522,816-byte pre-growth value,
+one Single aggregate, 16,777,216-byte result buffers, required phase readings
+and register/unregister coverage. Intended and observed path: completion.
+Raw evidence and analysis are in `evidence/program-stage1/control-r{1,2,3}/`.
+All process and checker exit codes were zero. No replacement attempt ran.
+
+The ten-task gate passed on the frozen code. A verification during concurrent
+documentation preparation found a tree mismatch, not a failed test. A new
+input-matched cached receipt verified the stable preregistration checkout.
 
 ## Stop rules (still in force)
 
