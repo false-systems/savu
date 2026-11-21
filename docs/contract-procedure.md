@@ -1,7 +1,7 @@
-# Procedure actually followed: COUNT plus SUM
+# Procedure actually followed: source to tested prediction
 
-This is the record for the second query shape, not a general recipe or an
-enforced contract. See the [frozen derivation](count-sum-derivation.md),
+The first section records COUNT plus SUM. The Utf8 extension follows below.
+This is not a general recipe or an enforced contract. See the [frozen derivation](count-sum-derivation.md),
 [frozen predictions](count-sum-prediction.md), and [results](count-sum-result.md).
 Source references S1–S13 below are file/function/line citations in the derivation.
 
@@ -97,3 +97,99 @@ preregistration.
 These are places another reviewer could reasonably choose a different
 inventory, observability prediction, output comparison or conservative range.
 Changing any of them after seeing results would be a new experiment.
+
+## Utf8 extension: what held and what changed
+
+The [frozen Utf8 derivation](string-key-derivation.md) and
+[predictability table](string-key-prediction.md) were committed and pushed
+at `73f0ef039a95b02ad1711c28d2570e9b616f4162` before measured execution.
+References S1–S12 in this section refer to that derivation's pinned citations.
+
+What held:
+
+- [x] Read pinned sources first. Kept memory sampling, baseline subtraction,
+  recorded counter error bounds and the witness rule unchanged.
+- [x] Used the old residual range only as an empirical tolerance. Did not reuse
+  an observed ratio, residual point, key size per group or capacity pattern.
+- [x] Enumerated growth events in code order, then compared their debt before
+  selecting the predicted event. Kept the selected sample independent of R.
+- [x] Wrote and pushed the arithmetic and judgment alternatives before runs.
+  The nine-task gate passed and verified 177 declared inputs at the frozen
+  commit. The diagnostic was rebuilt natively in Linux.
+
+What had to change:
+
+- [x] Started the storage inventory again. Plain Utf8 selects a byte map, not
+  the primitive key store. It owns offsets, bytes and a per-batch hash vector
+  in addition to the table, group indexes and COUNT state [S1–S4, S8, S9].
+  The 16–32-byte keys do not use its eight-byte inline path [S3].
+- [x] Re-derived the table entry and control layout. Found that the initial
+  table allocation is omitted by its incremental size counter. Recorded the
+  resulting 7,168-byte difference rather than fitting it from observations
+  [S3–S6]. Checked the inferred 160-byte key-store layout with a tiny unit test.
+- [x] Traced the byte and terminal-offset growth separately. Bytes and offsets
+  are appended before table growth, unlike the relevant Int64 insertion order
+  [S3]. The two key cases reach different byte capacities at the same group
+  count. Replaced a fixed-width-key calculation with an exact length-sum formula.
+- [x] Retained source ranges for in-place versus moving vector reallocations.
+  Marked all listed nonzero ranges weak because they exceed 2% of midpoint.
+  Ranked with their upper endpoints; did not shrink them to fit acceptance.
+- [x] Wrote a numerical alternative for each main judgment: include another
+  184 fixed header bytes; use either endpoint of each realloc range; select
+  the preceding table overlap if sampling misses larger events; compare held
+  memory with retained capacity rather than just logical output bytes.
+- [x] Distinguished exact result-buffer capacity from whole-process H. Utf8
+  output retains both bytes and offsets without shrinking [S11]. Logical
+  content size and retained capacity differ substantially, especially in B.
+- [x] Built and verified both data and offset buffers as owned copies. Their
+  extra terminal offsets make the copied reservation differ from the original;
+  `2 * baseline pool` is no longer the exact setup peak.
+- [x] Ran only two permitted pre-push SQL checks: 48 rows/19 groups each,
+  sampling disabled. They validated keys, all filler lengths and counts. Plans
+  retained plain Utf8 and a Single aggregate; the private key-store type is a
+  source inference from that schema, not a runtime type printed by the plan.
+
+Steps source inspection could not complete:
+
+- No exact source prediction for all process growth X, cgroup charge, or
+  whole-process H with the result held. Those remain explicitly unknown;
+  the container calculation is not an inventory of every process allocation.
+- No source guarantee that a five-millisecond sampler catches a particular
+  overlap. The exact-R prediction is conditional on the written event choice.
+  A mismatching selected R is still a contradiction, not permission to reselect.
+- No exact physical-overlap prediction for vector realloc. Keeping the range
+  is the result of that step. It did not prevent ranking because the last map
+  event exceeds even those upper endpoints.
+
+What happened in the frozen schedule:
+
+- [x] Three Int64 controls passed. A completed and supported its prediction
+  in all twelve attempts. B did so in all nine attempts through 8M groups.
+  Both reservation peaks and the logical held-result minimum matched in
+  those 21 completed string attempts. Each attempt is reported separately.
+- [x] All three B16M attempts were cooperatively refused after a matching
+  witness. Preserved the supported prefix arithmetic and the **undecided
+  full-run verdict** separately. No successful handoff or completed-query
+  charge comparison exists for those attempts. No tuning or retry followed.
+- [x] Replayed selection and analysis for all 27 attempts from saved files;
+  results reproduced byte for byte. Strict reports covered each attempt's
+  observed window, including the three refusals, without calling those windows
+  successful completed queries.
+- [x] Kept the stronger output-capacity alternative undecided for all 21
+  completed string attempts: its threshold falls within the counter interval.
+  The extra-184-byte inventory alternative also fits the tolerance, so the
+  observations do not uniquely validate the chosen container boundary.
+- [ ] The capacity preflight did **not** establish guard admission. It compared
+  footprint plus margin with the cgroup limit and reservation peak with the
+  pool limit, but omitted the guard's separate outstanding-promises deduction.
+  This completeness judgment failed at B16M. The source-derived arithmetic
+  itself was not repaired. The [post-hoc note](string-key-post-mortem.md) records
+  the omitted condition and exact source locations. None of the four written
+  main alternatives supplied that missing guard analysis.
+- [ ] Successful B16M peak, output and full-run cost predictions could not be
+  checked. The fixed limits and guard were left alone. The prefix-only cost
+  must not be presented as reduced completed-query overhead.
+
+The [Utf8 result report](string-key-result.md) records the scheduled attempts,
+the per-run verdicts, any post-mortem and the cost comparison. This procedure
+does not convert a matching sampled prediction into an enforced contract.

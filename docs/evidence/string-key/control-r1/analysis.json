@@ -1,0 +1,171 @@
+{
+  "baseline": {
+    "allocator_bytes": 128658547,
+    "allocator_error": null,
+    "allocator_error_bound": 65536,
+    "complete": true,
+    "elapsed_us": 10,
+    "kernel_error": null,
+    "kind": "memory_sample",
+    "memory_current": 132993024,
+    "phase": "baseline",
+    "pool_reserved": 129048576
+  },
+  "case": "control",
+  "checked_completion": true,
+  "configuration": {
+    "cgroup_limit_bytes": 4294967296,
+    "distinct_groups": 1000000,
+    "execution_batch_rows": 16000000,
+    "guard_margin_bytes": 67108864,
+    "input_batches": 1954,
+    "kind": "batch_configuration",
+    "largest_input_batch_backing_buffer_bytes": 65536,
+    "largest_input_batch_rows": 8192,
+    "largest_input_batch_value_bytes": 65536,
+    "owned_buffers": true,
+    "pool_limit_bytes": 3221225472,
+    "query_shape": "count",
+    "rows": 16000000,
+    "temporary_files_enabled": false
+  },
+  "control_may_proceed": true,
+  "coverage": "completed sampled window; not continuous peaks",
+  "expected_R": 31522816,
+  "first_decrease": {
+    "H": 16790761,
+    "H_minus_R": 16790761,
+    "R": 0,
+    "Rpeak": 46202880,
+    "U": 196608,
+    "line": 2411,
+    "ratio": null,
+    "ratio_high": null,
+    "ratio_low": null,
+    "sample": {
+      "allocator_bytes": 145449308,
+      "allocator_error": null,
+      "allocator_error_bound": 131072,
+      "complete": true,
+      "elapsed_us": 14364908,
+      "kernel_error": null,
+      "kind": "memory_sample",
+      "memory_current": 157450240,
+      "phase": "end",
+      "pool_reserved": 129048576
+    }
+  },
+  "full_max_H_minus_R": {
+    "H": 70520201,
+    "H_minus_R": 38997385,
+    "R": 31522816,
+    "Rpeak": 31522816,
+    "U": 196608,
+    "line": 101,
+    "ratio": 2.2371161573889844,
+    "ratio_high": 2.243353163625991,
+    "ratio_low": 2.2308791511519783,
+    "sample": {
+      "allocator_bytes": 199178748,
+      "allocator_error": null,
+      "allocator_error_bound": 131072,
+      "complete": true,
+      "elapsed_us": 591395,
+      "kernel_error": null,
+      "kind": "memory_sample",
+      "memory_current": 176332800,
+      "phase": "sample",
+      "pool_reserved": 160571392
+    }
+  },
+  "full_pool_peak": 258097152,
+  "groups": 1000000,
+  "held_result": {
+    "H": 16790761,
+    "H_high": 16987369,
+    "H_low": 16594153,
+    "R": 0,
+    "U": 196608,
+    "line": 2411,
+    "sample": {
+      "allocator_bytes": 145449308,
+      "allocator_error": null,
+      "allocator_error_bound": 131072,
+      "complete": true,
+      "elapsed_us": 14364908,
+      "kernel_error": null,
+      "kind": "memory_sample",
+      "memory_current": 157450240,
+      "phase": "end",
+      "pool_reserved": 129048576
+    }
+  },
+  "larger_after_count": 0,
+  "largest_later_gap": {
+    "H_minus_R": 38997385,
+    "difference_error_bound": 262144,
+    "excess_over_primary": 0,
+    "line": 102
+  },
+  "outcome": "correct",
+  "peak_H": 70520201,
+  "peak_H_point": {
+    "H": 70520201,
+    "H_high": 70716809,
+    "H_low": 70323593,
+    "R": 31522816,
+    "U": 196608,
+    "line": 101,
+    "sample": {
+      "allocator_bytes": 199178748,
+      "allocator_error": null,
+      "allocator_error_bound": 131072,
+      "complete": true,
+      "elapsed_us": 591395,
+      "kernel_error": null,
+      "kind": "memory_sample",
+      "memory_current": 176332800,
+      "phase": "sample",
+      "pool_reserved": 160571392
+    }
+  },
+  "peak_R": 46202880,
+  "peaks": {
+    "allocator": 199178748,
+    "cgroup": 208052224,
+    "pool": 175251456
+  },
+  "plan": [
+    "ProjectionExec: expr=[key@0 as key, count(Int64(1))@1 as n]",
+    "  AggregateExec: mode=Single, gby=[key@0 as key], aggr=[count(Int64(1))]",
+    "    DataSourceExec: partitions=1, partition_sizes=[1954]"
+  ],
+  "primary": {
+    "H": 70520201,
+    "H_minus_R": 38997385,
+    "R": 31522816,
+    "Rpeak": 31522816,
+    "U": 196608,
+    "line": 101,
+    "ratio": 2.2371161573889844,
+    "ratio_high": 2.243353163625991,
+    "ratio_low": 2.2308791511519783,
+    "sample": {
+      "allocator_bytes": 199178748,
+      "allocator_error": null,
+      "allocator_error_bound": 131072,
+      "complete": true,
+      "elapsed_us": 591395,
+      "kernel_error": null,
+      "kind": "memory_sample",
+      "memory_current": 176332800,
+      "phase": "sample",
+      "pool_reserved": 160571392
+    }
+  },
+  "primary_verdict": "supported",
+  "process_exit": 0,
+  "samples": 2411,
+  "single_stream_logged": true,
+  "witness_allocator_minus_cgroup": 22845948
+}

@@ -627,6 +627,96 @@ The [procedure record](contract-procedure.md) marks where judgment was needed.
 Matching a second query shape tests the method more widely.
 It does not establish a bound for every query.
 
+## String keys: rebuilding the prediction
+
+The next query still counts rows in each group.
+Only the key type changes.
+Utf8 is Arrow's ordinary variable-length text format.
+It stores text bytes in one buffer.
+It stores offsets in another buffer.
+An offset marks where a string starts or ends in the byte buffer.
+There is one extra offset at the end.
+
+Case A uses a 16-byte decimal group number with leading zeros.
+Case B adds zero through sixteen `x` bytes.
+The number of added bytes is the group number modulo 17.
+The input has no missing keys.
+These are bounded-length test cases, not arbitrary text.
+
+We started the storage calculation again from the pinned source.
+We did not reuse the integer table layout or its capacity pattern.
+This key type selects a different key store.
+Its table has 32-byte entries on the measured target.
+The keys are too long for its eight-byte inline shortcut.
+The store keeps separate key bytes, offsets and per-batch hashes.
+It also needs group indexes and count values.
+A group index tells an input row which count to update.
+
+The source gives two different witness predictions.
+The witness is the sample selected by the rule fixed before testing.
+Let b be the table's bucket count before its last doubling.
+For A, reservation growth is `56*b + 124,064` bytes.
+Its named buffer storage is `127*b + 131,088` bytes.
+For B, the two formulas are `72*b + 124,064` and `143*b + 131,088`.
+These are conditional source predictions for these inputs and this build.
+They do not predict every allocation in the process.
+
+We also kept ranges where source could not give a point.
+Reallocation means growing an existing buffer.
+The allocator may grow it in place or move it.
+Moving it can temporarily keep old and new storage alive together.
+Those ranges were wide, and we labelled them weak.
+Even their upper ends were smaller than the predicted last table-growth gap.
+The table growth explicitly keeps both tables alive during rehashing.
+Rehashing places the existing groups in the larger table.
+The pool update happens after the input batch has been processed.
+
+The result takes ownership of the key and count buffers.
+It does not shrink away their spare capacity on this path.
+We therefore recorded both logical output bytes and retained buffer capacity.
+Whole-process allocator growth at the end cannot isolate either quantity.
+The counter's error interval still matters.
+A point just above a prediction does not establish support if its interval
+also extends below that prediction.
+
+The [frozen derivation](string-key-derivation.md) records a numerical alternative
+for each main judgment call.
+The [predictions](string-key-prediction.md) were pushed before sampling.
+The [result report](string-key-result.md) preserves every attempt separately.
+Only the earlier measured residual range was reused as a numerical tolerance.
+No earlier ratio or residual point was used to make the new predictions fit.
+
+Three integer-key controls passed first.
+Then all twelve fixed-length attempts completed and supported the prediction.
+The varying-length attempts did so at 1, 2 and 8 million groups.
+There were three attempts at each size.
+Each completed string run matched both predicted reservation peaks.
+Each also passed the logical result-size minimum.
+The stronger retained-capacity check remained undecided within counter error.
+
+All three varying-length attempts at 16 million groups were refused.
+They reached a sample that matched the predicted growth arithmetic.
+But they did not produce a complete result.
+Their full-run verdict is therefore undecided.
+Their end samples show cleanup, not a result handoff.
+No run was retried. No limits or settings were changed.
+There were no process kills or timeouts.
+
+The capacity check missed an admission condition.
+The guard tracks outstanding promises as well as observed memory use.
+It subtracts those promises and its margin from available cgroup headroom.
+Fitting the expected buffers under 4 GiB does not prove that check will pass.
+The [post-hoc note](string-key-post-mortem.md) records this omission separately.
+The original derivation and predictions remain unchanged.
+
+The hypothetical charge was about 49.84% to 49.99% above sampled peak growth
+in the completed fixed-length attempts.
+It was about 38.75% to 38.87% above in the completed varying-length attempts.
+The individual tables preserve each observation. These are not averages.
+There is no completed-query cost for the refused 16-million-group case.
+Its prefix-only charge is close to its sampled prefix maximum within error.
+That is not evidence of lower overhead for a completed query.
+
 ## What we cannot conclude
 
 Sampling targeted five milliseconds. Short bursts can be missed. The three
