@@ -9,7 +9,7 @@ not be repeated. This program ends at the human gate after Stage 4.
 
 | Stage | Status | Commits / frozen hashes | Verdict | Open problems |
 |---|---|---|---|---|
-| 1: decision points, teardown, cancellation, capacity | In progress: controls, both Int64 shapes and fixed Utf8 complete, 21/39 attempts | Freeze `ee9ddecdabb9aab438225040a90ddad0be43e9e4`; controls `adcffa6`; Int64 `fc515d5`; hashes below | Controls 3/3 passed; direct output capacities 18/18 supported | Continue with varying Utf8 teardown; no retries |
+| 1: decision points, teardown, cancellation, capacity | In progress: controls and all teardown shapes complete, 27/39 attempts | Freeze `ee9ddecdabb9aab438225040a90ddad0be43e9e4`; controls `adcffa6`; Int64 `fc515d5`; fixed strings `06e852f`; hashes below | Controls 3/3 passed; direct output capacities 24/24 supported | Continue with COUNT cancellation at 8M, attempt 1; no retries |
 | 2: datasheets and procedure | Not started | None | Not attempted | Depends on Stage 1 closure; include three visibility limits in datasheets and visibility check in procedure v2 |
 | 3: new abstract model and present guard | Not started | None | Not attempted | Depends on Stage 2 closure; existing Lean files stay unchanged |
 | 4: replay and design note | Not started | None | Not attempted | Depends on Stage 3 closure; ends at human decision |
@@ -170,7 +170,14 @@ each. Result-drop lower bounds remain undecided within counter uncertainty;
 input-payload lower bounds are supported. Cgroup falls and settlement vary.
 No refusal, kill, timeout, missing channel or replacement occurred.
 
-Resume at varying Utf8, 1M, attempt 1. Never re-execute an existing attempt
+Varying Utf8 also completed all six scheduled attempts. Exact output capacities
+matched: 46,137,344 bytes at 1M and 369,098,752 at 8M, three times each.
+All 24 teardown result-drop net lower bounds are undecided under counter
+uncertainty. All 24 input-payload net lower bounds are supported. The direct
+capacity checks are separate exact observations. All 13 frozen hashes still
+match. No refusal, kill, timeout, missing channel or replacement occurred.
+
+Resume at COUNT cancellation, 8M, attempt 1. Never re-execute an existing attempt
 directory, including a partial one; its presence is an attempt record even
 if a later summary is missing. Existing raw files are not scratch output.
 
