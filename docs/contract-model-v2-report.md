@@ -168,6 +168,12 @@ The new isolated build is a required repository gate task with all inputs listed
 Existing Lean files, admission logic, adapter and frozen Stage 1 inputs remain
 unchanged. No engine was patched and no additional query was run.
 
+At counterexample commit `c4d28c6`, all eleven repository gate tasks passed.
+The new Lean task ran; unchanged tasks used matching cached passes.
+Exact-commit verification checked 195 declared inputs in a clean checkout.
+[Receipt](evidence/program-stage3/gate-c4d28c6.json) and
+[verification](evidence/program-stage3/gate-c4d28c6-verification.txt) record it.
+
 ## What is still unknown
 
 - Whether a clarified transfer rule, with the necessary compatibility or
