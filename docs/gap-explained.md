@@ -364,6 +364,61 @@ They can miss short peaks.
 The largest measured 70.2 MB gap remains a candidate, not a lifetime guarantee.
 The unrestricted aggregate is not certified as a bounded consumer.
 
+## Checking handoff in the saved traces
+
+We then checked the nine completed group-count runs again.
+We used only the saved traces.
+No new query ran.
+The [handoff check](handoff-gap-check.md) reports every run separately.
+
+There are three different moments to distinguish.
+**Birth** is when new query state is allocated or grows before it is declared.
+**Handoff** is when a live result passes to another holder and its producer
+releases the reservation.
+**Teardown** is when held state or results are destroyed.
+A large gap at one moment does not tell us the gap at the others.
+
+The harness collects the whole result and keeps it alive.
+It takes one final memory sample after collection.
+It stops sampling before checking and dropping the result.
+So these traces can show held results after handoff.
+They cannot show result teardown.
+
+The pool does not fall to zero.
+The input still has a reservation of 129,048,576 bytes.
+Every completed run ends at that input-only floor.
+The aggregate has no additional reservation then.
+
+We subtracted each run's own pre-query allocator reading.
+That reading already includes input data and much of the harness and runtime.
+The subtraction measures the process's net change.
+It does not isolate the result's bytes.
+
+At the final sample, all three 100,000-group runs retain
+2,110,695 bytes above baseline.
+All three million-group runs retain 16,790,760 bytes above baseline.
+Those figures exceed the predicted 1.6 million and 16 million bytes.
+They still exceed them after allowing for the recorded counter uncertainty.
+Together with the known held result, this supports the handoff gap.
+We cannot attribute every extra byte to the result alone.
+
+The 1,000-group case does not give a clean numeric answer.
+All three final readings show 15,472 bytes above baseline.
+That is 528 bytes below the 16,000-byte prediction.
+The literal prediction for that reported difference fails.
+But the difference has a conservative counter uncertainty of 196,608 bytes.
+Other process allocations can also disappear between samples.
+These readings therefore do not refute the result's physical size.
+They cannot resolve such a small result reliably.
+
+The earlier 2.15 MB and 35.08 MB candidate gaps happened much earlier.
+The pool increased again after those samples.
+We infer that they belong to active aggregation and growth: the birth side.
+They did not measure handoff or teardown.
+The final raw allocator-minus-pool gaps were about 1.72 MB and 16.40 MB instead.
+Those raw gaps differ from the baseline-subtracted figures above.
+The report keeps both definitions explicit.
+
 ## What we cannot conclude
 
 Sampling targeted five milliseconds. Short bursts can be missed. The three
