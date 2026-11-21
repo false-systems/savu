@@ -1,6 +1,6 @@
 # Stage 1 pool-effect readings: progress and results
 
-Status: **resumed after acceptance of pool-effect coverage; before freeze**.
+Status: **frozen and pushed; controls pending**.
 The original stop is preserved in commit `7ad79f0`. Stage 1 is not closed.
 Stages 2–4 have not started.
 The later implementation stages remain unauthorized.
@@ -17,7 +17,10 @@ The later implementation stages remain unauthorized.
   The gate did not run this memory series. Its pre-existing named OOM test
   remains ignored in the ordinary gate, with its explicit isolated-run reason.
 - No experimental controls, large measurements, cancellations or capacity
-  attempts ran. No frozen derivation/prediction/checker hashes exist yet.
+  attempts ran yet. Freeze commit: `ee9ddecdabb9aab438225040a90ddad0be43e9e4`.
+  Content hashes are in `evidence/program-stage1/frozen-files.sha256` and
+  `program-log.md`. The original eight diagnostic tests became nine after the
+  lifecycle test; all nine passed on Linux and the Mac.
 
 Evidence is under [preparation](evidence/program-stage1/preparation).
 The source and proposed schedule are in [the derivation](teardown-derivation.md)
@@ -88,7 +91,7 @@ shrink and excluding zero frees is a narrower observation contract.
 
 The program stopped for a human decision. The user accepted the explicitly
 limited pool-effect trace. That decision resolves this block. The diagnostic,
-checker and schedule remain preparation until their preregistration push.
+checker and schedule were subsequently frozen and pushed as recorded above.
 The decision was recognized late in preparation; that delay did not include
 any sampled or predicted-size execution.
 

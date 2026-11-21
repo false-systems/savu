@@ -9,7 +9,7 @@ not be repeated. This program ends at the human gate after Stage 4.
 
 | Stage | Status | Commits / frozen hashes | Verdict | Open problems |
 |---|---|---|---|---|
-| 1: decision points, teardown, cancellation, capacity | Resumed: accepted pool-effect coverage; preparing freeze | Preparation `604fe44`, log `7ad79f0`; no frozen hashes yet | Large predictions not attempted | Freeze accepted coverage, then controls first |
+| 1: decision points, teardown, cancellation, capacity | Frozen and pushed; controls pending | Freeze `ee9ddecdabb9aab438225040a90ddad0be43e9e4`; hashes below | Large predictions not attempted | Complete gate, then controls first |
 | 2: datasheets and procedure | Not started | None | Not attempted | Depends on Stage 1 closure; include three visibility limits in datasheets and visibility check in procedure v2 |
 | 3: new abstract model and present guard | Not started | None | Not attempted | Depends on Stage 2 closure; existing Lean files stay unchanged |
 | 4: replay and design note | Not started | None | Not attempted | Depends on Stage 3 closure; ends at human decision |
@@ -118,6 +118,24 @@ status. No sampled or predicted-size query preceded this decision.
 - Fresh capacity and allocator environment: evidence/program-stage1/resumption/.
   Native example SHA-256:
   `90243ccf2e4565f1a8e2452bf48ee7b6e70697e68507cd60df817886a5c3da6c`.
+
+## Stage 1 preregistration
+
+Derivation, predictions, checker and diagnostic were frozen and pushed in
+`ee9ddecdabb9aab438225040a90ddad0be43e9e4`, before any sampled query.
+The manifest `docs/evidence/program-stage1/frozen-files.sha256` records all
+13 frozen inputs. All hashes were checked after the push.
+
+| Frozen artifact | SHA-256 |
+|---|---|
+| docs/teardown-derivation.md | ed71a7d263fb0cbda91ced8de92d6f032227266eba8040e489e55416ba5182fd |
+| docs/teardown-prediction.md | 1c55a75b89e73db409384d942a1d6a78e25dc2d63a3b072be45cf6ee81b69bd6 |
+| docs/evidence/program-stage1/analyze.rs | 8c9d7c11e1f94cdd7d6551e121ea563b35b0ea2451b7db80ba72b24416099389 |
+
+The native binary hash is in the resumption validation above. Its two changed
+source hashes match the frozen manifest. There are no retries, replacements or
+changes to selection after this freeze. The first failed control stops the
+program, including the remaining control attempts.
 
 ## Stop rules (still in force)
 
