@@ -1,0 +1,18 @@
+✔ [3/9] Built ReCoverContract.Model (5.0s)
+✖ [4/9] Building ReCoverContract.Facts (495ms)
+trace: .> LEAN_PATH=/private/tmp/savu-flight-control-1795094497/recover-contract-spec/.lake/build/lib/lean /Users/yair/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean /private/tmp/savu-flight-control-1795094497/recover-contract-spec/ReCoverContract/Facts.lean -o /private/tmp/savu-flight-control-1795094497/recover-contract-spec/.lake/build/lib/lean/ReCoverContract/Facts.olean -i /private/tmp/savu-flight-control-1795094497/recover-contract-spec/.lake/build/lib/lean/ReCoverContract/Facts.ilean -c /private/tmp/savu-flight-control-1795094497/recover-contract-spec/.lake/build/ir/ReCoverContract/Facts.c --setup /private/tmp/savu-flight-control-1795094497/recover-contract-spec/.lake/build/ir/ReCoverContract/Facts.setup.json --json
+error: ReCoverContract/Facts.lean:49:6: Tactic `assumption` failed
+
+case recover.isTrue
+n : Nat
+p : Policy n
+s : State n
+before : Authorized p s
+giver receiver : Fin n
+x : Nat
+ready✝ : CanRecover s giver receiver x
+h✝ : True
+⊢ Authorized p (candidate p s giver receiver x)
+Some required targets logged failures:
+- ReCoverContract.Facts
+error: build failed

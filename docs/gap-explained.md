@@ -834,6 +834,36 @@ The program stopped at Stage 3, as required.
 Stages 1 and 2 are complete. The guard comparison and Stage 4 have not run.
 No production admission behavior was changed.
 
+## Re-cover resolves the transfer failure
+
+The user chose a new rule. A commitment never moves between consumers.
+**Retain** keeps the memory charged to its giver.
+**Re-cover** asks the receiver to cover the incoming bytes under its own rule.
+Its peak rises by the smallest amount needed. A nonempty giver keeps its peak.
+An empty giver can retire in the same atomic decision.
+The final ledger must fit. Otherwise nothing changes and retain applies.
+
+Factors remain fractions, such as 67/30.
+The ledger rounds each charge upward to a whole byte.
+The proof shows that rounding never charges less than the fraction.
+It adds less than one byte per live consumer.
+That small rounding allowance does not cover the unknown process residual.
+
+The new [Lean model](contract-model-v2-report.md) proves authorization,
+conditional safety, envelope preservation and the minimum receiver peak.
+The old forward example is now refused.
+The reverse example is granted with a receiver peak rise of two.
+Retirement still needs zero holdings as a hypothesis.
+An unregistration callback does not establish that fact.
+
+The present guard has a different rule.
+It subtracts observed use, margin and outstanding promises from the limit.
+It can refuse a safe ledger grant because observed use overlaps those promises.
+It can also grant raw bytes without covering the larger growth allowed by a factor.
+The proof gives concrete examples of both directions.
+It does not prove that real consumers obey the assumed envelope.
+No production admission code changed.
+
 ## What cannot be concluded
 
 Sampling targeted five milliseconds. Short bursts can be missed. The three

@@ -2,6 +2,23 @@
   "schema": "sykli-contract.v1",
   "tasks": [
     {
+      "name": "recover-contract",
+      "run": "cd recover-contract-spec && lake build",
+      "inputs": [
+        "recover-contract-spec/.gitignore",
+        "recover-contract-spec/lean-toolchain",
+        "recover-contract-spec/lakefile.toml",
+        "recover-contract-spec/lake-manifest.json",
+        "recover-contract-spec/ReCoverContract.lean",
+        "recover-contract-spec/ReCoverContract/Arithmetic.lean",
+        "recover-contract-spec/ReCoverContract/Model.lean",
+        "recover-contract-spec/ReCoverContract/Facts.lean",
+        "recover-contract-spec/ReCoverContract/Examples.lean",
+        "recover-contract-spec/ReCoverContract/Guard.lean",
+        "recover-contract-spec/ReCoverContract/Audit.lean"
+      ]
+    },
+    {
       "name": "peak-contract-check",
       "run": "cd peak-contract-spec && lake build",
       "inputs": [

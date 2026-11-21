@@ -11,8 +11,8 @@ not be repeated. This program ends at the human gate after Stage 4.
 |---|---|---|---|---|
 | 1: decision points, teardown, cancellation, capacity | Closed | Freeze `ee9ddecdabb9aab438225040a90ddad0be43e9e4`; controls `adcffa6`; Int64 `fc515d5`; fixed strings `06e852f`; varying strings `9a0c1ce`; cancellation `1b7263e`; capacity `2698b67`; hashes below | Controls 3/3 passed; direct output capacities 33/33 supported; cancellation triggers 6/6 matched; net result/cancel drop lower bounds undecided; input lower bounds supported | Absolute allocator residuals and physical settlement remain unknown; no more Stage 1 runs |
 | 2: datasheets and procedure | Closed | b318656; Stage 1 closure c47a0e6 | Four conditional sheets; historical evidence counts reconciled; no new measurements | No source bound for all residuals or physical charge; sheets are not yet contractual |
-| 3: new abstract model and present guard | Blocked: false transfer obligation; program stopped | Choices pushed before proof in 935b0e1; counterexample and stop c4d28c6 | Literal byte-preserving transfer refutes authorization, conditional safety and envelope preservation | Human decision on transfer semantics required; do not repair silently or continue to guard comparison |
-| 4: replay and design note | Not started; blocked by Stage 3 | None | Not attempted | Stage 4 human gate not reached |
+| 3: new abstract model and present guard | Closed after authorized re-cover continuation | Negative result c4d28c6 preserved; new choices d35cfe0; recover-contract-spec and revised report in closure commit | Re-cover guarantees proved; forward refused, reverse rise two; guard disagreements and invalid retirement checked | Real consumer bounds, physical readings and runtime refinement remain conditional/unknown |
+| 4: replay and design note | Ready to start | None | Not attempted | Replay coverage must distinguish missing calls and missing call-time kernel observations; stop at human gate |
 
 ## Stage 1 preparation
 
@@ -265,6 +265,35 @@ Exact-commit verification checked 195 declared inputs in the clean verification
 worktree. The new peak-contract-check task executed; ten unchanged tasks reused
 input-matched passes. Receipt and verification are committed under
 docs/evidence/program-stage3/gate-c4d28c6*. No new query experiment was run.
+
+## Stage 3 resumption and closure: re-cover, no moved commitment
+
+The user supplied the missing decision: retain attribution or re-cover at the
+receiver's own terms, with an atomic final-ledger check and empty-giver retirement.
+This resolves the historical stop above. The old model and traces are unchanged.
+Choices for rational factors and rounded charge were pushed in d35cfe0 before proof.
+
+New recover-contract-spec proves rounded-charge authorization, exact-envelope
+conditional safety, re-cover/retain envelope preservation, minimal receiver peak,
+same-state detection, exact retirement charge, holdings conservation and peak
+monotonicity. The forward example is refused; reverse is granted with rise two.
+Retirement-on-unregistration breaks the ownership envelope before a subsequent
+grant can make true charge exceed the limit. Zero holdings remains a hypothesis.
+
+The current guard model follows saturating observed room minus margin minus
+outstanding promises. It proves the positive-request budget and a sufficient
+coverage bridge for scaled safety. Concrete traces show a safe ledger grant
+that the guard refuses and a guard grant that fails scaled future coverage.
+Zero/infallible bypass and sequential inner-pool rollback are explicit.
+These requested counterexamples do not refute the new re-cover invariant.
+
+Std-only Lean build passes with declared standard foundations and no proof
+placeholders or new axioms. The dependency audit was not widened after detecting
+Classical.choice in convenience proofs; constructive proofs replaced them.
+Removing the candidate-ledger check made the authorization proof fail;
+byte-identical restoration passed. No query measurement or production edit.
+Stage 4 may now use existing traces, retaining unknowns instead of reconstructing
+unrecorded events or observations. The next stop is the human gate.
 
 ## Stop rules (still in force)
 
