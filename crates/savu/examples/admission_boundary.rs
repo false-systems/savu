@@ -1,5 +1,6 @@
 //! Reproduce DataFusion's allocation-before-reservation boundary.
-//! Both modes require a dedicated 512 MiB cgroup with swap disabled. `large`
+//! Modes require a dedicated cgroup with swap disabled: 512 MiB by default,
+//! or 4 GiB with the explicit `SAVU_PROBE_LIMITS=scale` profile. `large`
 //! currently OOM-kills this process; `bounded` returns a controlled refusal.
 //! See docs/pressure-audit.md. This is not a production configuration recipe.
 #[path = "support/gap.rs"]
@@ -175,6 +176,38 @@ fn probe_runtime(
     builder.build_arc()
 }
 
+#[derive(Clone, Copy, Debug)]
+struct ProbeLimits {
+    cgroup_bytes: u64,
+    pool_bytes: usize,
+    guard_margin_bytes: u64,
+}
+
+impl ProbeLimits {
+    fn from_profile(profile: Option<&str>) -> Result<Self, &'static str> {
+        match profile {
+            None => Ok(Self {
+                cgroup_bytes: 512 << 20,
+                pool_bytes: 448 << 20,
+                guard_margin_bytes: 32 << 20,
+            }),
+            Some("scale") => Ok(Self {
+                cgroup_bytes: 4 << 30,
+                pool_bytes: 3 << 30,
+                guard_margin_bytes: 64 << 20,
+            }),
+            Some(_) => Err("SAVU_PROBE_LIMITS must be unset or scale"),
+        }
+    }
+
+    fn validate_cgroup(self, memory_max: &str, swap_max: &str) -> Result<(), Box<dyn Error>> {
+        if memory_max.trim().parse::<u64>()? != self.cgroup_bytes || swap_max.trim() != "0" {
+            return Err("probe cgroup must match its exact limit profile with zero swap".into());
+        }
+        Ok(())
+    }
+}
+
 fn run(
     rows: usize,
     batch_rows: usize,
@@ -182,7 +215,13 @@ fn run(
     owned_groups: Option<usize>,
     temporary_files: bool,
 ) -> Result<(), Box<dyn Error>> {
-    let guard = PressureGuard::new(32 << 20, Duration::from_millis(250))?;
+    let profile = match std::env::var("SAVU_PROBE_LIMITS") {
+        Ok(value) => Some(value),
+        Err(std::env::VarError::NotPresent) => None,
+        Err(error) => return Err(error.into()),
+    };
+    let limits = ProbeLimits::from_profile(profile.as_deref())?;
+    let guard = PressureGuard::new(limits.guard_margin_bytes, Duration::from_millis(250))?;
     // Fail closed before allocating the fixture. Do not run the destructive
     // control in a shared service cgroup or against an unspecified limit.
     guard.status()?;
@@ -194,9 +233,7 @@ fn run(
             error: error.to_string(),
         })
     };
-    if read("memory.max")?.trim() != "536870912" || read("memory.swap.max")?.trim() != "0" {
-        return Err("probe requires its own 512 MiB cgroup with zero swap".into());
-    }
+    limits.validate_cgroup(&read("memory.max")?, &read("memory.swap.max")?)?;
     let members: Vec<u32> = read("cgroup.procs")?
         .lines()
         .map(str::parse)
@@ -206,7 +243,7 @@ fn run(
     }
     let observed = Arc::new(ObservedPool {
         inner: Arc::new(PressurePool::new(
-            Arc::new(GreedyMemoryPool::new(448 << 20)),
+            Arc::new(GreedyMemoryPool::new(limits.pool_bytes)),
             guard.clone(),
         )),
         calls: AtomicUsize::new(0),
@@ -264,6 +301,9 @@ fn run(
     let mut configuration = batch_configuration(&batches, execution_batch_rows);
     configuration["distinct_groups"] = owned_groups.unwrap_or(rows).into();
     configuration["owned_buffers"] = owned_groups.is_some().into();
+    configuration["cgroup_limit_bytes"] = limits.cgroup_bytes.into();
+    configuration["pool_limit_bytes"] = limits.pool_bytes.into();
+    configuration["guard_margin_bytes"] = limits.guard_margin_bytes.into();
     let runtime = probe_runtime(Arc::clone(&pool), temporary_files)?;
     let actual_temporary_files = runtime.disk_manager.tmp_files_enabled();
     if actual_temporary_files != temporary_files {
@@ -469,6 +509,24 @@ pub(crate) fn main() -> ExitCode {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn scale_profile_preserves_exact_cgroup_and_zero_swap_requirements() {
+        use super::*;
+        let standard = ProbeLimits::from_profile(None).unwrap();
+        let scale = ProbeLimits::from_profile(Some("scale")).unwrap();
+        assert!(standard.validate_cgroup("536870912\n", "0\n").is_ok());
+        assert!(standard.validate_cgroup("4294967296", "0").is_err());
+        assert!(scale.validate_cgroup("4294967296\n", "0\n").is_ok());
+        assert!(scale.validate_cgroup("536870912", "0").is_err());
+        assert!(scale.validate_cgroup("4294967296", "1").is_err());
+        assert!(scale.validate_cgroup("max", "0").is_err());
+        assert!(ProbeLimits::from_profile(Some("typo")).is_err());
+        assert_eq!(scale.pool_bytes, 3_221_225_472);
+        assert_eq!(scale.guard_margin_bytes, 67_108_864);
+        assert_eq!(standard.pool_bytes, 469_762_048);
+        assert_eq!(standard.guard_margin_bytes, 33_554_432);
+    }
+
     #[test]
     fn diagnostic_runtime_applies_temporary_file_mode_without_changing_pool() {
         use super::*;

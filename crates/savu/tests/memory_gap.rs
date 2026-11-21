@@ -7,7 +7,7 @@ fn main() -> std::process::ExitCode {
     if std::env::args_os().len() == 1 {
         eprintln!(
             "memory_gap: NOT RUN: requires large/bounded/batch ROWS/owned ROWS GROUPS/owned-no-spill ROWS GROUPS and a dedicated \
-             512 MiB zero-swap Linux cgroup; see docs/gap-report.md. \
+             zero-swap Linux cgroup matching the explicit limit profile (512 MiB by default); see docs/gap-report.md. \
              The known OOM failure is not a passing safety test."
         );
         return std::process::ExitCode::SUCCESS;
