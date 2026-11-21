@@ -928,3 +928,30 @@ that an earlier allocation was covered.
 The program has reached its human gate. The [design note](admission-design.md)
 describes the proposal and its missing conditions. No production rule changed.
 No new query ran. Implementation and further experiments require a new decision.
+
+## First experimental version: ownership approval before code
+
+The user has now authorized a separate opt-in experiment. The present behavior
+must remain the default. Unsupported queries must be refused by the new mode.
+Only one query may remain admitted at a time, including while its result lives.
+
+A **query lease** is a proposed owner of the query's kept charge. It must stay
+alive until execution state and every retained result have been destroyed.
+Dropping the engine's reservation handle is not enough. Stage 1 showed why.
+
+Arrow batches can share their buffers. A caller can clone a batch obtained
+through a borrowed reference. That clone can outlive a wrapper placed around
+the original result. The proposed result handle therefore hides raw Arrow
+owners. Cloning the handle keeps the same query lease alive instead.
+
+This changes the result ownership contract expected by the host. The user
+required approval for that change. Work has stopped before implementation.
+The design and alternatives are in [the retirement note](experimental-retirement-design.md).
+A Savu-only implementation could test the design without changing the host,
+but that would not establish compatibility with its present result interface.
+
+The proposed fixed part is 2 MiB per query. It comes from recorded startup
+growth plus its counter uncertainty, rounded up. It is a measured candidate,
+not a guarantee. It stays separate from the background margin. The later test
+must retain any reading above the frozen charge as a negative result.
+No new query or measurement was run for this preparation.

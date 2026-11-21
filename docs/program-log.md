@@ -3,7 +3,9 @@
 Start: draft PR #10, `6c29b301d23997558d14fb433578a561045e8ccb`.
 The remote branch head was checked before work. No prior program log existed.
 Existing reports are the authority for historical numbers. Closed stages must
-not be repeated. This program ends at the human gate after Stage 4.
+not be repeated. The original program ended at the human gate after Stage 4.
+The user subsequently authorized a bounded opt-in implementation and test
+series, with a separate approval gate for host result-ownership changes.
 
 ## Stage status
 
@@ -13,6 +15,7 @@ not be repeated. This program ends at the human gate after Stage 4.
 | 2: datasheets and procedure | Closed | b318656; Stage 1 closure c47a0e6 | Four conditional sheets; historical evidence counts reconciled; no new measurements | No source bound for all residuals or physical charge; sheets are not yet contractual |
 | 3: new abstract model and present guard | Closed after authorized re-cover continuation | Negative result c4d28c6 preserved; choices d35cfe0; proofs/report 175a448 | Re-cover guarantees proved; forward refused, reverse rise two; guard disagreements and invalid retirement checked; 12-task exact-input gate passed | Real consumer bounds, physical readings and runtime refinement remain conditional/unknown |
 | 4: replay and design note | Closed with explicit partial replay coverage; human gate reached | Replay method/checker ed21266; results and note 879e78c | 208 traces inventoried, 39 complete pool-effect streams; both numerical ledger benchmarks pass all recorded requests; factor-only s=0 fails whole-process coverage in 39/39 | 169 traces lack complete usable calls; no call-time kernel observation for guard replay; no justified s; stop before implementation |
+| 5: bounded opt-in first version and frozen tests | Step a prepared; stopped at point-6 ownership approval | Planning documents in this continuation | No implementation, new controls or measurements attempted | Opaque result/future contract changes host ownership expectations; approve Savu-only implementation with host integration deferred, or revise the design |
 
 ## Stage 1 preparation
 
@@ -355,9 +358,48 @@ artifact hashes still match. No production or existing Lean diff from 27d09b9.
 The factor-only H finding does not establish an excess over charge plus M;
 assigning residual process bytes between query slack and background is unresolved.
 
+## Stage 5 authorization and retirement-design stop
+
+The user authorized a separate opt-in experimental mode, with the present
+behavior unchanged by default. Exactly four datasheet shapes, one query at a
+time, rounded factor times kept peak plus explicit measured s, retain only,
+zero-held retirement and pre-engine input byte validation. A fixed experiment
+schedule must be frozen and pushed before measuring. No re-cover, concurrency
+feature, second consumer or outside review is authorized.
+
+Step a is written in docs/experimental-admission-plan.md and
+docs/experimental-retirement-design.md. The proposed s is 2097152 bytes:
+the recorded startup excess 1434412 plus counter bound 196608 gives 1631020;
+rounding up to MiB is explicitly a judgment, not a source bound. It remains
+separate from M. Input grants belong to the one query; the freeze must not
+silently reuse a post-input baseline as if input were a second consumer.
+
+The host result interface was inspected read-only. It exposes cloneable Arrow
+owners and has response buffers that can outlive the original result. A plain
+wrapper around a borrowed RecordBatch cannot enforce retirement: clones escape.
+Arrow's custom buffer owner could address that alternative but requires unsafe
+construction. No unsafe-code safeguard was relaxed. No host code was changed.
+Private host source references remain in the local handover, not public docs.
+
+Proposed safe design: opaque execution/result owners share one query lease.
+No raw Arrow owner escapes. Owned state is destroyed before the final lease
+retires. Cancellation, error and retained output keep that same lease. This
+changes the host-facing result ownership contract, so the user's explicit
+point-6 approval condition applies. A Savu-only closed runner could test the
+design while deferring host integration, but that boundary is stated for
+approval, not silently substituted for compatibility with the existing API.
+
+**Stopped before step b.** No implementation, frozen predictions, sampled
+controls, measured attempts, retries or new runtime dependencies. Existing
+Stage 1–4 results and frozen artifacts are unchanged. The requested decision
+is whether to approve this opaque ownership contract for a Savu-only first
+implementation with host integration deferred, or revise the design.
+
 ## Stop rules (still in force)
 
 Stop the whole program on a failed control, a false stated proof obligation,
 a missing material decision, or a blocked stage. Record the evidence and stop
-reason here. Do not replace a failed attempt or edit frozen files. No work
-beyond Stage 4 is authorized. Nothing is merged, deployed or posted upstream.
+reason here. Do not replace a failed attempt or edit frozen files. The latest
+bounded first-version scope is authorized, subject to its ownership approval
+gate; later concurrency, re-cover, second-consumer and outside-review work is
+not authorized. Nothing is merged, deployed or posted upstream.
