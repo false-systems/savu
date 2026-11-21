@@ -1,11 +1,12 @@
-# Stage 1 predictions and proposed schedule — not frozen
+# Stage 1 pool-effect predictions and frozen schedule
 
-**Blocked before preregistration.** Recording every free invocation is not
-possible through the permitted pool wrapper. The proposed interpretation
-records pool effects instead. It has not been accepted. None of the large
-attempts below has run. This document is preparation, not a frozen prediction.
+The user accepted pool-effect coverage. Nonzero free is recorded as shrink;
+zero-byte free and caller identity are not observable. Register and unregister
+callbacks are recorded with allocator readings. Path attribution comes from
+the experiment design: teardown mode triggers completion, cancel mode triggers
+cancellation. A failed attempt is labelled error, not inferred completion.
 
-After the blocking scope decision, freeze this file, [the derivation](teardown-derivation.md), diagnostic and
+Freeze this file, [the derivation](teardown-derivation.md), diagnostic and
 [checker](evidence/program-stage1/analyze.rs) together. Do not edit them after
 the preregistration push. Record the commit and content hashes separately.
 
@@ -51,6 +52,12 @@ The gap to the limit is capacity headroom, not a proven bound on all omitted
 metadata/kernel charges. Record actual refusal/kill if one occurs. Check free
 memory and ancestor limits before the series. Do not tune limits or resize runs.
 
+The [resumption preflight](evidence/program-stage1/resumption/environment.txt)
+recorded 5,610,936 KiB available, zero swap, and `system.slice/memory.max=max`.
+The cgroup root has no memory.max/current files. Each experiment receives its
+own explicit 4 GiB child limit. The native binary and source hashes are in
+that preflight. Native tests passed after the pool-effect rename.
+
 Settings: 4 GiB dedicated cgroup, zero swap, 3 GiB pool, 64 MiB guard margin,
 250 ms observation-age bound, 300-second timeout, current-thread Tokio runtime.
 Owned 8192-row input batches; 16M rows; one partition; no temporary files.
@@ -72,7 +79,7 @@ Control acceptance: correct completed output, all required telemetry, one
 Single aggregate, exact complete reservation sequence, known pre-growth
 31522816 reading, exact output-buffer capacity. A failed or undecided control
 stops the entire program. This control does not require a periodic sampler to
-catch a transient rehash; the new decision readings validate its sequence.
+catch a transient rehash; the new pool-effect readings validate its sequence.
 
 Non-control refusal, kill or timeout is an attempt, never a full peak. Record
 the partial evidence. A missing instrument channel that prevents the stage's
@@ -96,7 +103,7 @@ The unchanged ordinary 5 ms sampler also runs until workload scope ends.
 Its baseline includes input, runtime and diagnostic setup. Its allocator H
 always means whole-process growth, not the aggregate alone. The old sampled
 witness rule remains available for comparison, but does not select the new
-synchronous release readings or replace failed control checks.
+synchronous pool-effect release readings or replace failed control checks.
 
 ## Before freeze
 

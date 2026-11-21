@@ -1,0 +1,19 @@
+   Compiling savu v0.1.0 (/tmp/savu-program-stage1-1795094497/crates/savu)
+    Finished `dev` profile [unoptimized] target(s) in 10.88s
+   Compiling savu v0.1.0 (/tmp/savu-program-stage1-1795094497/crates/savu)
+    Finished `test` profile [unoptimized] target(s) in 5.08s
+     Running unittests examples/program_probe.rs (/tmp/savu-flight-1795094497/target/debug/examples/program_probe-bc5d549bb7a1a6b0)
+
+running 9 tests
+test gap::tests::missing_sources_are_unknown_not_zero ... ok
+test pool_effect_readings::tests::registration_lifetime_is_visible_but_zero_free_is_not ... ok
+test pool_effect_readings::tests::lost_trace_is_visible_without_changing_delegated_outcome ... ok
+test pool_effect_readings::tests::delegated_outcomes_and_order_match_with_stable_event_storage ... ok
+test string_keys::tests::source_derived_utf8_layout ... ok
+test string_keys::tests::owned_copies_reject_sharing_and_wrong_values ... ok
+test string_keys::tests::key_cases_and_validation ... ok
+test tests::integer_copies_own_disjoint_exact_buffers ... ok
+test tests::input_gate_suspends_before_the_next_batch_without_a_timer ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

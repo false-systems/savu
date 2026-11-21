@@ -9,8 +9,8 @@ not be repeated. This program ends at the human gate after Stage 4.
 
 | Stage | Status | Commits / frozen hashes | Verdict | Open problems |
 |---|---|---|---|---|
-| 1: decision points, teardown, cancellation, capacity | **Blocked before freeze** | Preparation `604fe44`; no frozen hashes | Large predictions not attempted | Literal recording of every free call is impossible at the permitted pool boundary; a scope decision is required |
-| 2: datasheets and procedure | Not started | None | Not attempted | Depends on Stage 1 closure |
+| 1: decision points, teardown, cancellation, capacity | Resumed: accepted pool-effect coverage; preparing freeze | Preparation `604fe44`, log `7ad79f0`; no frozen hashes yet | Large predictions not attempted | Freeze accepted coverage, then controls first |
+| 2: datasheets and procedure | Not started | None | Not attempted | Depends on Stage 1 closure; include three visibility limits in datasheets and visibility check in procedure v2 |
 | 3: new abstract model and present guard | Not started | None | Not attempted | Depends on Stage 2 closure; existing Lean files stay unchanged |
 | 4: replay and design note | Not started | None | Not attempted | Depends on Stage 3 closure; ends at human decision |
 
@@ -61,7 +61,7 @@ not be repeated. This program ends at the human gate after Stage 4.
   blocks the literal instrumentation requirement. It must not be silently
   replaced with a pool-effect-only requirement.
 
-## Program stop: Stage 1a observation boundary
+## Historical stop: Stage 1a observation boundary (resolved below)
 
 The source check establishes a mismatch with the requested instrument contract.
 DataFusion 55.2.0 `memory_pool/mod.rs`, MemoryPool 188–228, has no free method.
@@ -89,7 +89,37 @@ interpretation. Stages 2–4 remain unstarted. The Stage 4 human gate was not re
 See docs/teardown-result.md for the stop report. Resume from this blocked stage,
 not from Stage 2. Do not rerun the already completed tiny checks without reason.
 
-## Stop rules
+## Resumption decision
+
+The user explicitly accepted pool-effect coverage. This resolves the prior
+Stage 1a stop; the historical stop above is retained as history, not current
+status. No sampled or predicted-size query preceded this decision.
+
+- Rename the instrument and records to pool-effect readings.
+- Record grow, shrink, refused requests, registration and unregistration.
+  The pinned interface exposes both lifetime callbacks. Each record includes
+  the allocator count and its uncertainty bound at that instant.
+- Nonzero free is reported as shrink. Zero-byte free is **not observable**,
+  never inferred. Callback caller identity is **not observable**.
+- Attribute completion, error or cancellation from experiment design/outcome,
+  not from the callback. Carry all three limits into the Stage 1 report and
+  every datasheet using these records.
+- Keep “verify event visibility before freezing” in the Stage 2 procedure.
+- No instrumentation inside DataFusion. No existing production or Lean edits.
+
+### Resumption validation before freeze
+
+- Nine diagnostic unit tests passed on both native Linux and the Mac. The new
+  lifecycle test observes register/unregister, waits for the final split handle,
+  and checks that a zero free produces no reading.
+- Three read-only checker tests passed. Complete runs must have matching
+  registration/unregistration coverage and the intended release-path label.
+- The four earlier tiny SQL checks were not repeated. No sampled query has run.
+- Fresh capacity and allocator environment: evidence/program-stage1/resumption/.
+  Native example SHA-256:
+  `90243ccf2e4565f1a8e2452bf48ee7b6e70697e68507cd60df817886a5c3da6c`.
+
+## Stop rules (still in force)
 
 Stop the whole program on a failed control, a false stated proof obligation,
 a missing material decision, or a blocked stage. Record the evidence and stop

@@ -1,4 +1,4 @@
-//! Diagnostic pool effects, recorded without allocating inside callbacks.
+//! Pool-effect readings. Zero-byte free is not observable at this boundary.
 use datafusion_execution::memory_pool::{
     MemoryConsumer, MemoryLimit, MemoryPool, MemoryReservation,
 };
@@ -39,7 +39,7 @@ pub struct Event {
 }
 
 #[derive(Debug)]
-pub struct Trace {
+pub struct PoolEffectReadings {
     pub events: Vec<Event>,
     pub error: Option<&'static str>,
     enabled: bool,
@@ -55,7 +55,7 @@ fn allocator() -> (Option<i64>, Option<u64>) {
     }
 }
 
-impl Trace {
+impl PoolEffectReadings {
     pub fn new(enabled: bool, capacity: usize) -> Self {
         Self {
             events: Vec::with_capacity(if enabled { capacity } else { 0 }),
@@ -83,7 +83,7 @@ impl Trace {
         let (allocated, uncertainty) = (self.read)();
         let elapsed_us = self.started.elapsed().as_micros();
         if self.events.len() == self.events.capacity() {
-            self.error = Some("decision trace capacity exhausted");
+            self.error = Some("pool-effect readings capacity exhausted");
             return;
         }
         if c.name().len() > 64 {
@@ -112,7 +112,7 @@ impl Trace {
         // Publish each complete record before returning from this callback.
         // Primitive formatting and serializing a borrowed string need no heap buffer.
         if self.stream && self.events.last().unwrap().write_json().is_err() {
-            self.error = Some("decision trace output failed");
+            self.error = Some("pool-effect reading output failed");
         }
     }
 }
@@ -122,7 +122,7 @@ impl Event {
         let mut out = std::io::stdout().lock();
         write!(
             out,
-            "{{\"kind\":\"pool_event\",\"sequence\":{},\"operation\":\"{:?}\",\"consumer_id\":{},\"consumer\":",
+            "{{\"kind\":\"pool_effect_reading\",\"sequence\":{},\"operation\":\"{:?}\",\"consumer_id\":{},\"consumer\":",
             self.sequence, self.operation, self.consumer
         )?;
         serde_json::to_writer(
@@ -143,16 +143,16 @@ impl Event {
 }
 
 #[derive(Debug)]
-pub struct DecisionPool {
+pub struct PoolEffectPool {
     inner: Arc<dyn MemoryPool>,
-    pub trace: Arc<Mutex<Trace>>,
+    pub trace: Arc<Mutex<PoolEffectReadings>>,
     /// Used only by the diagnostic input gate; never changes a pool decision.
     pub cancellation_requested: Arc<AtomicBool>,
     pub cancel_at_reservation: Option<usize>,
 }
 
-impl DecisionPool {
-    pub fn new(inner: Arc<dyn MemoryPool>, trace: Arc<Mutex<Trace>>) -> Self {
+impl PoolEffectPool {
+    pub fn new(inner: Arc<dyn MemoryPool>, trace: Arc<Mutex<PoolEffectReadings>>) -> Self {
         Self {
             inner,
             trace,
@@ -171,13 +171,13 @@ impl DecisionPool {
     }
 }
 
-impl fmt::Display for DecisionPool {
+impl fmt::Display for PoolEffectPool {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         self.inner.fmt(f)
     }
 }
 
-impl MemoryPool for DecisionPool {
+impl MemoryPool for PoolEffectPool {
     fn name(&self) -> &str {
         self.inner.name()
     }
@@ -300,11 +300,11 @@ mod tests {
                 (true, 0)
             ]
         );
-        let trace = Arc::new(Mutex::new(Trace::new(true, 32)));
+        let trace = Arc::new(Mutex::new(PoolEffectReadings::new(true, 32)));
         trace.lock().unwrap().read = || (Some(1234), Some(0));
         trace.lock().unwrap().stream = false;
         let pointer = trace.lock().unwrap().events.as_ptr();
-        let pool = Arc::new(DecisionPool::new(
+        let pool = Arc::new(PoolEffectPool::new(
             Arc::new(GreedyMemoryPool::new(64)),
             trace.clone(),
         ));
@@ -337,8 +337,8 @@ mod tests {
 
     #[test]
     fn lost_trace_is_visible_without_changing_delegated_outcome() {
-        let t = Arc::new(Mutex::new(Trace::new(true, 0)));
-        let pool = Arc::new(DecisionPool::new(
+        let t = Arc::new(Mutex::new(PoolEffectReadings::new(true, 0)));
+        let pool = Arc::new(PoolEffectPool::new(
             Arc::new(GreedyMemoryPool::new(64)),
             t.clone(),
         ));
@@ -348,7 +348,44 @@ mod tests {
         );
         assert_eq!(
             t.lock().unwrap().error,
-            Some("decision trace capacity exhausted")
+            Some("pool-effect readings capacity exhausted")
         );
+    }
+
+    #[test]
+    fn registration_lifetime_is_visible_but_zero_free_is_not() {
+        let readings = Arc::new(Mutex::new(PoolEffectReadings::new(true, 16)));
+        readings.lock().unwrap().read = || (Some(1234), Some(0));
+        readings.lock().unwrap().stream = false;
+        let pool: Arc<dyn MemoryPool> = Arc::new(PoolEffectPool::new(
+            Arc::new(GreedyMemoryPool::new(64)),
+            readings.clone(),
+        ));
+        let reservation = MemoryConsumer::new("lifetime").register(&pool);
+        assert!(matches!(
+            readings.lock().unwrap().events[0].operation,
+            Operation::Register
+        ));
+        assert_eq!(reservation.free(), 0);
+        assert_eq!(readings.lock().unwrap().events.len(), 1);
+        reservation.try_grow(12).unwrap();
+        let sibling = reservation.split(4);
+        drop(reservation);
+        assert!(
+            !readings
+                .lock()
+                .unwrap()
+                .events
+                .iter()
+                .any(|e| matches!(e.operation, Operation::Unregister))
+        );
+        drop(sibling);
+        let r = readings.lock().unwrap();
+        let last = r.events.last().unwrap();
+        assert!(matches!(last.operation, Operation::Unregister));
+        assert_eq!(last.after, 0);
+        assert_eq!(last.allocated, Some(1234));
+        assert_eq!(last.uncertainty, Some(0));
+        assert_eq!(r.events.len(), 5);
     }
 }

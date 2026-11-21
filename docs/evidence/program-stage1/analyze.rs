@@ -178,7 +178,7 @@ fn analyze(dir: &Path, control: bool) -> Result<Value> {
     let complete = exit == 0 && result.is_some_and(|r| r["outcome"] == expected_outcome);
     let mut prior = None;
     let mut events = vec![];
-    for e in stdout.iter().filter(|v| v["kind"] == "pool_event") {
+    for e in stdout.iter().filter(|v| v["kind"] == "pool_effect_reading") {
         check_event(e, events.len(), prior)?;
         prior = Some(number(e, "pool_after")?);
         events.push(e);
@@ -222,7 +222,12 @@ fn analyze(dir: &Path, control: bool) -> Result<Value> {
     };
     let mut out = json!({"configuration":config,"process_exit":exit,"outcome":result,
         "coverage":if complete {"completed diagnostic window; sampled extrema, not continuous peaks"} else {"partial trace; extrema are not full peaks"},
-        "completed":complete,"baseline":base,"pool_event_count":events.len(),
+        "completed":complete,"baseline":base,"pool_effect_reading_count":events.len(),
+        "zero_byte_free":"not observable", "nonzero_free":"reported as shrink",
+        "caller_identity":"not observable", "release_path":result.map(|r| &r["release_path"]),
+        "release_path_attribution":"experiment design/outcome, not callback",
+        "registration_readings":events.iter().filter(|e|e["operation"]=="Register").collect::<Vec<_>>(),
+        "unregistration_readings":events.iter().filter(|e|e["operation"]=="Unregister").collect::<Vec<_>>(),
         "query_reservation_sequence":grants,"expected_query_sequence":expected_sequence,"sequence_matches":sequence_matches,
         "control":control,"control_passed":false,"drops":[],"query_release_events":[]});
     let mut sample_h = None;
@@ -252,6 +257,30 @@ fn analyze(dir: &Path, control: bool) -> Result<Value> {
             out["control_stop_reason"] = "control did not complete".into();
         }
         return Ok(out);
+    }
+    if config["instrument"] != "pool-effect readings"
+        || config["zero_byte_free"] != "not observable"
+        || config["registration_callbacks"] != true
+        || config["unregistration_callbacks"] != true
+        || config["intended_release_path"]
+            != if cancelled {
+                "cancellation"
+            } else {
+                "completion"
+            }
+        || result.unwrap()["release_path"] != config["intended_release_path"]
+    {
+        return Err("pool-effect coverage or release-path label missing".into());
+    }
+    for e in events.iter().filter(|e| e["operation"] == "Register") {
+        if events
+            .iter()
+            .filter(|u| u["operation"] == "Unregister" && u["consumer_id"] == e["consumer_id"])
+            .count()
+            != 1
+        {
+            return Err("completed run lacks one unregistration per registered consumer".into());
+        }
     }
     one(&stdout, "phase", "end")?;
     if cancelled {

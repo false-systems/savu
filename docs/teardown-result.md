@@ -1,7 +1,8 @@
-# Stage 1 stop report
+# Stage 1 pool-effect readings: progress and results
 
-Status: **blocked before preregistration and sampled execution**.
-Stage 1 is not closed. Stages 2–4 have not started.
+Status: **resumed after acceptance of pool-effect coverage; before freeze**.
+The original stop is preserved in commit `7ad79f0`. Stage 1 is not closed.
+Stages 2–4 have not started.
 The later implementation stages remain unauthorized.
 
 ## Observed
@@ -55,17 +56,39 @@ Source does not predict absolute whole-process counters after drops.
 The prepared derivation marks that uncertainty rather than inserting a fitted
 residual. No conclusions about the proposed admission design follow yet.
 
-## Blocked
+## Accepted observation limits
+
+The user accepted the governor's pool view as the measurement subject.
+The instrument and output kind are now pool-effect readings. The limits are:
+
+1. Nonzero free is reported as shrink, not separately identified as free.
+2. Zero-byte free is **not observable**, never inferred.
+3. Caller identity is **not observable**. Free, shrink, resize and drop can
+   have identical visible effects.
+
+DataFusion 55.2.0 `memory_pool/mod.rs` exposes register and unregister at
+188–205. `MemoryConsumer::register` at 341–350 invokes the first callback.
+`SharedRegistration::drop` at 363–367 invokes the second after the last shared
+reservation handle disappears. Both callbacks record allocator count and
+uncertainty. Unregistration is observable registered-consumer retirement, not
+evidence that all its former buffers have been freed.
+
+Each run names its intended release path in its configuration: completion or
+cancellation. A failed run's outcome names error. Path attribution comes from
+experiment design and outcome, not callback identity. A kill without an outcome
+does not imply completed release. Datasheets using these readings must retain
+these limits. No instrumentation was added inside DataFusion.
+
+## Blocked (historical, resolved)
 
 Stage 1a requests synchronous records of every grow, shrink, free and refused
 request, including the call. The permitted pool-wrapper boundary cannot meet
 that literally. DataFusion must not be patched. Treating all nonzero frees as
 shrink and excluding zero frees is a narrower observation contract.
 
-The program stops for the required human decision. Accept that explicitly
-limited pool-effect trace, or retain every-call recording and authorize a
-boundary that can expose it. No such authorization is inferred. The diagnostic,
-checker and schedule are retained as tested preparation, not frozen artifacts.
+The program stopped for a human decision. The user accepted the explicitly
+limited pool-effect trace. That decision resolves this block. The diagnostic,
+checker and schedule remain preparation until their preregistration push.
 The decision was recognized late in preparation; that delay did not include
 any sampled or predicted-size execution.
 
@@ -74,5 +97,5 @@ Predictions: all large-run predictions **not attempted**; tiny correctness check
 Procedure change: verify that the permitted interface exposes the requested
 events before freezing predictions or claiming complete call coverage.
 
-Next stage clear: **no**. Resolve Stage 1a's observation boundary, then freeze
-and push the accepted experiment before its first control. Do not skip Stage 1.
+Next stage clear: **Stage 1 may resume**. Freeze and push the accepted experiment
+before its first control. Stage 2 still depends on Stage 1 closure.

@@ -1,9 +1,8 @@
-# Stage 1: decision readings and teardown derivation
+# Stage 1: pool-effect readings and teardown derivation
 
-**Unfrozen preparation. Stage 1a is blocked.** The pool-effect interpretation
-below does not satisfy literal recording of every free invocation. It requires
-a user decision before preregistration or large execution. See
-[the stop report](teardown-result.md).
+The user accepted pool-effect coverage after the initial Stage 1a stop.
+The governor's exposed pool effects are the intended measurement boundary.
+This file is frozen with the prediction and checker before sampled execution.
 
 Freeze this file before sampled execution. Corrections belong in a separate
 post-hoc report. Base: PR #10 at `6c29b301d23997558d14fb433578a561045e8ccb`.
@@ -25,7 +24,7 @@ lines. The linked earlier derivations retain their detailed buffer inventories.
 
 | ID | Pinned file, function and lines | Fact |
 |---|---|---|
-| S1 | [datafusion-execution 55.2.0, memory_pool/mod.rs](https://docs.rs/crate/datafusion-execution/55.2.0/source/src/memory_pool/mod.rs), MemoryPool 188–228; free 393–398; shrink 403–416; resize/try_resize 445–460; grow/try_grow 465–477; Drop 518–521 | Pool callbacks expose grow, try_grow and shrink. Grow changes the reservation's own size after the callback. Shrink changes it before the callback. Free swaps to zero and calls shrink only for a nonzero release. |
+| S1 | [datafusion-execution 55.2.0, memory_pool/mod.rs](https://docs.rs/crate/datafusion-execution/55.2.0/source/src/memory_pool/mod.rs), MemoryPool 188–228; MemoryConsumer::register 341–350; SharedRegistration::drop 363–367; free 393–399; shrink 406–417; resize/try_resize 442–462; grow/try_grow 465–477; Drop 518–522 | Pool callbacks expose register, unregister, grow, try_grow and shrink. Grow changes the reservation's own size after the callback. Shrink changes it before the callback. Free swaps to zero and calls shrink only for a nonzero release. |
 | S2 | [physical-plan 55.2.0, aggregates/single_stream.rs](https://docs.rs/crate/datafusion-physical-plan/55.2.0/source/src/aggregates/single_stream.rs), fields 87–102, state 136–158, handle_reading_input 438–479, handle_producing_output 665–697 | Batch aggregation precedes reservation resize. Successful final output drops the table and resizes to zero while the output batch is alive. Reservation is declared before state. |
 | S3 | [physical-plan, aggregate_hash_table/common.rs](https://docs.rs/crate/datafusion-physical-plan/55.2.0/source/src/aggregates/aggregate_hash_table/common.rs), aggregate_batch_inner 188–213, next_output_batch_inner 225–268, memory_size 271–287, start_output 341–349 | Intern keys, update accumulators, then report key store, accumulators and index capacity. Full output moves state. |
 | S4 | [COUNT+SUM derivation](count-sum-derivation.md#pinned-source-index), S1–S13 | Primitive key, count and sum Vec layouts, null-state exclusion, table layout and pinned Vec growth rule. Reused source arithmetic, not a fit to prior runs. |
@@ -37,19 +36,31 @@ lines. The linked earlier derivations retain their detailed buffer inventories.
 
 ## What the diagnostic can observe
 
-S/I: `DecisionPool` wraps the unchanged PressurePool and GreedyMemoryPool.
+S/I: `PoolEffectPool` wraps the unchanged PressurePool and GreedyMemoryPool.
 It records every delegated grow, try_grow, refused try_grow and shrink in
 order. It reads the allocator after the delegated call. It records the pool
 total and the reservation size visible inside that callback. The trace has
 4,096 preallocated entries. Overflow and failed output are explicit errors.
-Records are written before callback return, not buffered until process exit.
+Records named `pool_effect_reading` are written before callback return, not
+buffered until process exit. Register and unregister are recorded too, with
+the allocator count and bound at that instant. S1 calls register before creating
+the shared registration. Its Drop calls unregister after the last reservation
+sharing it is destroyed. This observes registered-consumer lifetime, not a proof
+that all associated memory has gone. A lifecycle unit test checks split/drop.
 
-S1 limits the word **free**: every nonzero free effect is recorded as shrink.
-A zero-byte free has no callback. A pool wrapper cannot distinguish free,
-explicit shrink, smaller resize and drop callers. The trace must not invent
-that distinction. Reading all public API invocations would require a different
-instrumentation boundary. The prepared diagnostic records pool-changing
-decisions only. Accepting that scope is unresolved, so the program is stopped.
+The three accepted limits are mandatory in reports and derived datasheets:
+
+1. A nonzero free effect is recorded as shrink, not a separately identified free.
+2. A zero-byte free is **not observable**. It is never inferred from silence.
+3. Caller identity is **not observable**. Free, explicit shrink, smaller resize
+   and drop can produce the same effect.
+
+Run configuration names its intended path: completion or cancellation. An error
+outcome is labelled error. Attribution to a release code path comes from that
+experiment design and outcome, never from a callback-name guess. A killed trace
+without an outcome has no inferred completed release path. No DataFusion
+instrumentation is added. Registration and unregistration remain distinct
+observable lifetime events, even when their byte effect is zero.
 
 The parity test compares the same operation sequence with and without the
 wrapper. It includes refusal, infallible over-limit growth, shrinking resize,
@@ -122,6 +133,8 @@ Its partition yields the same owned batches. After a successful reservation
 reaches the final-growth batch value, the next input poll returns Pending.
 The driver then drops the collection future. No timer decides the trigger.
 The actual plan and consumer name must establish one Single aggregate.
+S: datafusion-catalog 55.2.0 `src/streaming.rs`, StreamingTable::try_new 50–72,
+sets `infinite: false`. The diagnostic does not enable infinite-table mode.
 The trigger values are `44*8388608+65536` for COUNT and
 `100*8388608+124064` for varying Utf8. Before dropping the future, the last
 batch update is complete. No output has been produced.

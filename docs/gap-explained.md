@@ -739,14 +739,20 @@ The measurement will use a fixed observation window and say when it is too short
 Four tiny correctness checks passed with memory sampling disabled.
 They are not evidence for the large-run predictions.
 
-Stage 1 stopped before the large runs. The requested wrapper cannot see every
+Stage 1 initially stopped before the large runs. The wrapper cannot see every
 free call. DataFusion turns a nonzero free into a shrink callback. Freeing an
 already-empty reservation makes no callback at all. The wrapper also cannot
 tell free, shrink, resize and drop apart from the pool effect alone.
-The user must decide whether recording every pool-changing effect is enough.
-That narrower reading has not been silently substituted for the requested one.
-The proposed schedule remains unfrozen. The [stop report](teardown-result.md)
-records the source evidence and the unfinished work.
+The user then accepted recording every pool-changing effect. The instrument
+and its records are called **pool-effect readings**. A nonzero free appears as
+shrink. A zero-byte free is not observable. The callback cannot identify its
+caller. These three limits also belong in every datasheet using the readings.
+
+The interface reports registration and unregistration. Both are recorded.
+**Unregistration** means the last shared reservation handle has gone. It does
+not prove that every related buffer has gone. Each run names the release path
+it deliberately triggers: completion or cancellation. An error is reported
+separately. That label comes from the experiment, not from the callback.
 
 ## What cannot be concluded
 

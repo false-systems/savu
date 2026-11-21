@@ -1,8 +1,8 @@
 //! Stage 1 diagnostic. Never used by production admission.
-#[path = "support/decision_trace.rs"]
-mod decision_trace;
 #[path = "support/gap.rs"]
 mod gap;
+#[path = "support/pool_effect_readings.rs"]
+mod pool_effect_readings;
 #[path = "support/string_keys.rs"]
 mod string_keys;
 
@@ -25,8 +25,8 @@ use datafusion::{
     prelude::{SessionConfig, SessionContext},
 };
 use datafusion_execution::memory_pool::{GreedyMemoryPool, MemoryPool};
-use decision_trace::{DecisionPool, Trace};
 use futures::Future;
+use pool_effect_readings::{PoolEffectPool, PoolEffectReadings};
 use savu::{PressureError, PressureGuard, PressurePool, admit};
 use serde_json::json;
 use std::{
@@ -265,8 +265,8 @@ fn run(shape: Shape, groups: usize, cancel: bool, tiny: bool) -> Result<()> {
     {
         return Err("requires a dedicated 4 GiB zero-swap cgroup".into());
     }
-    let trace = Arc::new(Mutex::new(Trace::new(!tiny, 4096)));
-    let mut observed = DecisionPool::new(
+    let trace = Arc::new(Mutex::new(PoolEffectReadings::new(!tiny, 4096)));
+    let mut observed = PoolEffectPool::new(
         Arc::new(PressurePool::new(
             Arc::new(GreedyMemoryPool::new(POOL)),
             guard.clone(),
@@ -297,7 +297,12 @@ fn run(shape: Shape, groups: usize, cancel: bool, tiny: bool) -> Result<()> {
         return Err(gap::Unavailable(error.into()).into());
     }
     let outcome = result?;
-    println!("{}", json!({"kind":"program_result","outcome":outcome}));
+    println!(
+        "{}",
+        json!({"kind":"program_result","outcome":outcome,
+        "release_path":if cancel {"cancellation"} else {"completion"},
+        "release_path_attribution":"experiment design, not callback"})
+    );
     Ok(())
 }
 
@@ -437,7 +442,12 @@ fn workload(
         "guard_available":status.available,"input_value_bytes":value_bytes,
         "input_owned_buffer_bytes":copied_bytes,"original_dropped":true,
         "owned_buffers_checked":true,"allocator":"CountingAllocator<System>",
-        "key_case":shape.case().map(|c|c.name()),"trace_capacity":4096})
+        "key_case":shape.case().map(|c|c.name()),"pool_effect_readings_capacity":4096,
+        "instrument":"pool-effect readings", "zero_byte_free":"not observable",
+        "nonzero_free":"reported as shrink", "caller_identity":"not observable",
+        "registration_callbacks":true,"unregistration_callbacks":true,
+        "intended_release_path":if cancel {"cancellation"}else{"completion"},
+        "release_path_attribution":"experiment design, not callback"})
         );
     } else {
         eprintln!(
@@ -613,7 +623,8 @@ pub(crate) fn main() -> ExitCode {
             }
             println!(
                 "{}",
-                json!({"kind":"program_result","outcome":if physical {"physical_refusal"}else{"error"}})
+                json!({"kind":"program_result","outcome":if physical {"physical_refusal"}else{"error"},
+                    "release_path":"error", "release_path_attribution":"experiment outcome, not callback"})
             );
             if physical {
                 ExitCode::from(2)
