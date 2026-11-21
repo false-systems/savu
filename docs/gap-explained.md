@@ -568,6 +568,65 @@ These results support the arithmetic for this query and these settings.
 They do not prove a general memory bound or OOM protection.
 No admission design was changed or selected.
 
+## A second query: count and sum
+
+The second query groups by the same integer key.
+It counts rows and also sums the key values in each group.
+The input did not change.
+An accumulator is the state used to compute an aggregate such as a count or sum.
+The sum adds one vector of integer values.
+It does not add a second grouping table.
+It needs no null bitmap here.
+A null bitmap records which values are missing.
+This input has no missing values and no aggregate filter.
+
+We read the pinned source before measuring this query.
+We committed and pushed the derivation and predictions first.
+Only one tiny correctness check ran beforehand, without memory sampling.
+No earlier ratio or residual was used to predict the new numbers.
+The earlier residual range was reused only as an explicitly measured tolerance.
+
+The source predicts what happens when the grouping table doubles.
+Let b be the number of table buckets before that growth.
+A bucket is a slot used to find a group's stored state.
+The predicted reservation growth is `38*b + 65,536` bytes.
+The predicted container storage is `75*b + 65,552` bytes.
+During growth, the old and new table storage coexist.
+The pool has not yet been updated for the new table.
+The source explains that order.
+Whether a periodic sample catches it is still a judgment.
+
+Three count-only controls passed first.
+Then all twelve count-and-sum attempts supported the frozen predictions.
+There were three attempts each at 1, 2, 8 and 16 million groups.
+Every result was checked for correct keys, counts and sums.
+There were no retries or changes to the settings.
+The predicted largest reservations also matched exactly.
+
+At 16 million groups, each attempt still held its full result at the end.
+The pool had returned to its input baseline.
+Whole-process allocator growth was still 402,668,270 bytes.
+That exceeded the independently derived 384,000,000-byte minimum.
+The source gives three eight-byte values per group for this output.
+We did not reuse the earlier query's output size.
+
+The cost comparison uses the new source-derived factor `75/38`.
+We multiply it by the largest reservation growth above baseline.
+We compare that charge with the largest sampled allocator growth above baseline.
+Both readings exclude their starting values.
+The allocator growth still covers the whole process, not just the aggregate.
+No residual tolerance is added to the factor.
+This is a recorded comparison, not a new admission design.
+The charge was about 36.54% above sampled peak growth at 1 million groups.
+It was about 36.69% above at 2 million and 36.80% above at 8 million.
+At 16 million it was about 36.82% above, in every attempt.
+We report that excess rather than tuning it away.
+
+The [individual results](count-sum-result.md) preserve every attempt.
+The [procedure record](contract-procedure.md) marks where judgment was needed.
+Matching a second query shape tests the method more widely.
+It does not establish a bound for every query.
+
 ## What we cannot conclude
 
 Sampling targeted five milliseconds. Short bursts can be missed. The three
