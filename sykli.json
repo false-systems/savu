@@ -2,6 +2,15 @@
   "schema": "sykli-contract.v1",
   "tasks": [
     {
+      "name": "program-replay",
+      "run": "cargo fmt --manifest-path docs/evidence/program-replay/Cargo.toml --check && cargo clippy --locked --offline --manifest-path docs/evidence/program-replay/Cargo.toml --all-targets -- -D warnings && cargo test --locked --offline --manifest-path docs/evidence/program-replay/Cargo.toml",
+      "inputs": ["rust-toolchain.toml", "docs/evidence/program-replay/Cargo.toml", "docs/evidence/program-replay/Cargo.lock", "docs/evidence/program-replay/replay.rs"],
+      "env": {
+        "CARGO_BUILD_BUILD_DIR": "${worktree_cache}/program-replay-build",
+        "CARGO_TARGET_DIR": "${worktree_cache}/program-replay-target"
+      }
+    },
+    {
       "name": "recover-contract",
       "run": "cd recover-contract-spec && lake build",
       "inputs": [

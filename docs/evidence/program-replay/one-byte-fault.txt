@@ -1,0 +1,33 @@
+   Compiling program-replay v0.0.0 (/private/tmp/savu-flight-control-1795094497/docs/evidence/program-replay)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.33s
+     Running unittests replay.rs (/Users/yair/.cargo-target/debug/deps/program_replay-e301197dffe09766)
+
+running 4 tests
+test tests::uncertainty_is_preserved ... ok
+test tests::rounding_and_capacity ... FAILED
+test tests::missing_is_not_zero ... ok
+test tests::lifecycle_and_first_refusal ... FAILED
+
+failures:
+
+---- tests::rounding_and_capacity stdout ----
+
+thread 'tests::rounding_and_capacity' (5950836) panicked at replay.rs:353:9:
+assertion failed: !fits(10, 21, 2, 32)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- tests::lifecycle_and_first_refusal stdout ----
+
+thread 'tests::lifecycle_and_first_refusal' (5950834) panicked at replay.rs:339:9:
+assertion `left == right` failed
+  left: Null
+ right: 2
+
+
+failures:
+    tests::lifecycle_and_first_refusal
+    tests::rounding_and_capacity
+
+test result: FAILED. 2 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--bin program-replay`
