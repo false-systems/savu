@@ -9,7 +9,7 @@ not be repeated. This program ends at the human gate after Stage 4.
 
 | Stage | Status | Commits / frozen hashes | Verdict | Open problems |
 |---|---|---|---|---|
-| 1: decision points, teardown, cancellation, capacity | In progress: controls and all teardown shapes complete, 27/39 attempts | Freeze `ee9ddecdabb9aab438225040a90ddad0be43e9e4`; controls `adcffa6`; Int64 `fc515d5`; fixed strings `06e852f`; hashes below | Controls 3/3 passed; direct output capacities 24/24 supported | Continue with COUNT cancellation at 8M, attempt 1; no retries |
+| 1: decision points, teardown, cancellation, capacity | In progress: controls, teardown and cancellation complete, 33/39 attempts | Freeze `ee9ddecdabb9aab438225040a90ddad0be43e9e4`; controls `adcffa6`; Int64 `fc515d5`; fixed strings `06e852f`; varying strings `9a0c1ce`; hashes below | Controls 3/3 passed; direct output capacities 24/24 supported; cancellation triggers 6/6 matched | Continue with capacity G=1048576, attempt 1; no retries |
 | 2: datasheets and procedure | Not started | None | Not attempted | Depends on Stage 1 closure; include three visibility limits in datasheets and visibility check in procedure v2 |
 | 3: new abstract model and present guard | Not started | None | Not attempted | Depends on Stage 2 closure; existing Lean files stay unchanged |
 | 4: replay and design note | Not started | None | Not attempted | Depends on Stage 3 closure; ends at human decision |
@@ -177,7 +177,18 @@ uncertainty. All 24 input-payload net lower bounds are supported. The direct
 capacity checks are separate exact observations. All 13 frozen hashes still
 match. No refusal, kill, timeout, missing channel or replacement occurred.
 
-Resume at COUNT cancellation, 8M, attempt 1. Never re-execute an existing attempt
+All six cancellation attempts then completed at their exact frozen triggers.
+Each retained one Single aggregate; its input node was StreamingTableExec as
+declared. COUNT trigger R=369164288; varying-string trigger R=838984864.
+At aggregate shrink and unregister, query R was zero. Whole-process H was
+419500288 for COUNT and 922882240 for varying strings, in each of three runs.
+The respective ±196608 intervals contain the source-derived named state
+419495944 and 922877960. Attribution is cancellation by experiment design.
+Unregistration did not establish buffer destruction. Net whole-process drop
+lower-bound tests remain undecided; input-payload lower bounds are supported.
+No refusal, kill, timeout, missing channel or replacement occurred.
+
+Resume at capacity G=1048576, attempt 1. Never re-execute an existing attempt
 directory, including a partial one; its presence is an attempt record even
 if a later summary is missing. Existing raw files are not scratch output.
 

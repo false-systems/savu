@@ -1,6 +1,6 @@
 # Stage 1 pool-effect readings: progress and results
 
-Status: **in progress; 27/39 scheduled attempts completed**.
+Status: **in progress; 33/39 scheduled attempts completed**.
 The original stop is preserved in commit `7ad79f0`. Stage 1 is not closed.
 Stages 2–4 have not started.
 The later implementation stages remain unauthorized.
@@ -17,8 +17,9 @@ The later implementation stages remain unauthorized.
   The gate did not run this memory series. Its pre-existing named OOM test
   remains ignored in the ordinary gate, with its explicit isolated-run reason.
 - Three controls and all 24 teardown attempts completed. Every control passed.
-  All 24 direct output-capacity predictions matched. Cancellation and
-  boundary-capacity attempts remain pending. Frozen hashes remain unchanged.
+  All 24 direct output-capacity predictions matched. All six cancellations
+  reached their exact triggers. Only boundary-capacity attempts remain pending.
+  Frozen hashes remain unchanged.
   Freeze commit: `ee9ddecdabb9aab438225040a90ddad0be43e9e4`.
   Content hashes are in `evidence/program-stage1/frozen-files.sha256` and
   `program-log.md`. The original eight diagnostic tests became nine after the
@@ -53,8 +54,10 @@ not been tested by the Stage 1 large-run schedule.
 
 ## Unknown
 
-Cancellation release-time debt and the capacity-boundary doubling remain
-unmeasured here. The unfinished configurations have no inferred results.
+The capacity-boundary doubling remains unmeasured here. The unfinished
+configurations have no inferred results. Cancellation release readings show
+large positive allocator growth while query reservation is zero; attribution
+of named buffers and destruction order uses the pinned source.
 The wrapper's fixed-pool parity test is not a proof that its own overhead
 cannot change a real pressure guard's physical admission outcome.
 Source does not predict absolute whole-process counters after drops.
