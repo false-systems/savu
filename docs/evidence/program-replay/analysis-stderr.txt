@@ -1,0 +1,4 @@
+   Compiling program-replay v0.0.0 (/private/tmp/savu-flight-control-1795094497/docs/evidence/program-replay)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.61s
+     Running `/Users/yair/.cargo-target/debug/program-replay /private/tmp/savu-flight-control-1795094497`
+WARNING: replay coverage is partial; unknown fields remain null

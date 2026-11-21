@@ -879,3 +879,49 @@ Cold-data queries, joins, concurrent server work and release performance have
 not been measured here. No universal memory bound is established. Admission
 logic, the adapter and Lean are unchanged. The claim remains experimental
 cooperative admission, not OOM protection.
+# Stage 4: what replay can and cannot decide
+
+A **replay** applies a decision rule to events already recorded. It does not
+run the query again. The analysis read 208 measured attempts. Only 39 contain
+the full sequence of pool effects. Older logs print only a short prefix of
+growth requests. A sampled total cannot reveal all the calls between samples.
+
+Both ledger comparisons allow all recorded requests in those 39 traces.
+Thirty-three queries completed. Six were deliberately cancelled. Passing a
+cancelled prefix does not show that the query would later complete.
+
+The present pressure guard uses a kernel reading at each decision. That
+reading was not saved in the pool-effect trace. Its exact numerical decision
+cannot be reconstructed. Its actual accepted pool effects can be reported.
+The analysis keeps that distinction. Missing information stays unknown.
+
+A **kept peak** is the largest commitment granted to a query so far. It does
+not fall when an operator releases a reservation. That keeps coverage for
+**handoff**, when output outlives its producer, and **teardown**, when state
+still exists during destruction. Unregistration is not proof of destruction.
+
+Keeping the peak does not solve **birth**. Birth is memory allocated before
+its commitment exists. All 39 instrumented traces exceeded the factor-only
+charge beyond counter uncertainty at some moment. The largest recorded excess
+was 1,434,412 bytes, before the first query reservation in a varying-string
+run. Its uncertainty was 196,608 bytes in either direction.
+
+These figures count all process growth above the input baseline. They do not
+isolate the aggregate. They do not measure the kernel's physical charge.
+The old residual tolerance was tested at a later table-growth event. It is
+not a proved allowance for startup or for every moment of a query.
+
+The mathematical model has an extra allowance, called s, for such uncovered
+memory. This analysis does not choose it. A measured maximum is not a guarantee
+that a future run cannot exceed it. The proof still needs a valid bound.
+
+Peak charge also has a cost. In one completed 8-million-group attempt per
+shape, the factor charge exceeded recorded peak process growth by 46.62% for
+count, 36.80% for count plus sum, 49.98% for fixed strings, and 38.87% for varying
+strings. The count case just above a vector-capacity boundary reached 99.46%.
+These are individual results, not averages. A large peak charge does not prove
+that an earlier allocation was covered.
+
+The program has reached its human gate. The [design note](admission-design.md)
+describes the proposal and its missing conditions. No production rule changed.
+No new query ran. Implementation and further experiments require a new decision.

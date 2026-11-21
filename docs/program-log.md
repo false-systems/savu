@@ -11,8 +11,8 @@ not be repeated. This program ends at the human gate after Stage 4.
 |---|---|---|---|---|
 | 1: decision points, teardown, cancellation, capacity | Closed | Freeze `ee9ddecdabb9aab438225040a90ddad0be43e9e4`; controls `adcffa6`; Int64 `fc515d5`; fixed strings `06e852f`; varying strings `9a0c1ce`; cancellation `1b7263e`; capacity `2698b67`; hashes below | Controls 3/3 passed; direct output capacities 33/33 supported; cancellation triggers 6/6 matched; net result/cancel drop lower bounds undecided; input lower bounds supported | Absolute allocator residuals and physical settlement remain unknown; no more Stage 1 runs |
 | 2: datasheets and procedure | Closed | b318656; Stage 1 closure c47a0e6 | Four conditional sheets; historical evidence counts reconciled; no new measurements | No source bound for all residuals or physical charge; sheets are not yet contractual |
-| 3: new abstract model and present guard | Closed after authorized re-cover continuation | Negative result c4d28c6 preserved; new choices d35cfe0; recover-contract-spec and revised report in closure commit | Re-cover guarantees proved; forward refused, reverse rise two; guard disagreements and invalid retirement checked | Real consumer bounds, physical readings and runtime refinement remain conditional/unknown |
-| 4: replay and design note | Ready to start | None | Not attempted | Replay coverage must distinguish missing calls and missing call-time kernel observations; stop at human gate |
+| 3: new abstract model and present guard | Closed after authorized re-cover continuation | Negative result c4d28c6 preserved; choices d35cfe0; proofs/report 175a448 | Re-cover guarantees proved; forward refused, reverse rise two; guard disagreements and invalid retirement checked; 12-task exact-input gate passed | Real consumer bounds, physical readings and runtime refinement remain conditional/unknown |
+| 4: replay and design note | Closed with explicit partial replay coverage; human gate reached | Replay method/checker ed21266; results and note in closure commit | 208 traces inventoried, 39 complete pool-effect streams; both numerical ledger benchmarks pass all recorded requests; factor-only s=0 fails whole-process coverage in 39/39 | 169 traces lack complete usable calls; no call-time kernel observation for guard replay; no justified s; stop before implementation |
 
 ## Stage 1 preparation
 
@@ -294,6 +294,58 @@ Removing the candidate-ledger check made the authorization proof fail;
 byte-identical restoration passed. No query measurement or production edit.
 Stage 4 may now use existing traces, retaining unknowns instead of reconstructing
 unrecorded events or observations. The next stop is the human gate.
+
+## Stage 3 validation receipt
+
+The twelve-task gate passed on 175a448fac5b. Exact-commit verification checked
+206 declared inputs in the clean verification checkout. The receipt and its
+verification text are in docs/evidence/recover-model/gate-175a448.*.
+No existing Lean file or production source changed. The new rounding model
+allows only the declared standard foundations propext and Quot.sound; it
+does not add axioms or accept Classical.choice. Prior audits stay unchanged.
+
+## Stage 4 closure and human gate
+
+Replay interpretation and Rust analyzer were committed and pushed in ed21266
+before analysis. No new query run occurred. Source inputs are that commit's
+canonical trace blobs and three unchanged raw archives. Results are in
+docs/evidence/program-replay/results.json; every attempt is listed in
+docs/replay-result.md. Source commit and excluded non-measurement logs are
+recorded. The analyzer exited 4, with its warning preserved: coverage is partial.
+One damaged group-count trace remains malformed, not silently repaired.
+
+There are 208 measured attempts, including 39 complete pool-effect streams.
+Both ledger comparisons accept all requests in those 39 recorded paths.
+Thirty-three paths complete; six are deliberate cancellations, not evidence
+of counterfactual completion. Numerical replay of the present guard is unknown
+without its call-time kernel observation. Older prefix-only logs are not a
+complete decision stream. These limits are reported as the Stage 4 task permits.
+
+All 39 instrumented traces exceed factor-only s=0 charge beyond counter bounds
+at some point. Maximum point excess: 1434412 bytes before first query growth
+in varying Utf8 8M r3, with summed counter bound 196608. This is whole-process
+growth H, not isolated aggregate memory. It refutes a factor-only all-times
+H bound, not the conditional proof or the earlier tolerance at a different
+witness. No residual constant is selected. The capacity-boundary cost reaches
+99.4597% over recorded H maximum; it is retained without tuning.
+
+The proposed rule, adapter requirements, unchanged default, measured costs,
+unknowns and later refutation tests are in docs/admission-design.md.
+The plain-language update is in docs/gap-explained.md. No new datasheet claim
+or enforcement design was silently substituted for missing evidence.
+
+Validation: four replay unit tests pass; formatting and Clippy pass. A deliberate
+one-byte allowance fault made two tests fail, then byte-identical restoration
+passed. The first fault-test invocation was blocked by the shared Cargo cache
+sandbox; it ran normally after tool approval. This was not a measurement retry.
+The renderer only turns existing JSON into tables. The required gate now also
+covers its source. Existing frozen experiment artifacts remain unchanged.
+
+Procedure change: separate complete decision coverage from periodic samples,
+peak overcharge from all-times coverage, and a numerical s=0 benchmark from
+a justified contract. Do not infer retirement or kernel observations.
+No next stage is authorized. **Stop at the human gate.** A human must decide
+whether to authorize a separate opt-in prototype and the next frozen tests.
 
 ## Stop rules (still in force)
 
