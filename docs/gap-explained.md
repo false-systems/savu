@@ -517,6 +517,57 @@ The [repeat report](no-spill-repeats.md) lists all three runs separately.
 That is three supporting attempts out of three under this setup.
 It supports repeatability here, not a guarantee for other inputs or future runs.
 
+## Predicting larger group counts before running them
+
+We next wrote down the larger-size predictions before making any run.
+We committed and pushed them first.
+We also froze the rule for choosing the sample to judge.
+That rule does not search for the predicted reservation.
+It chooses the first largest gap before the pool first reports a decrease.
+
+We used three attempts at each size, as requested.
+The machine had enough available memory for 16 million groups.
+We did not use the smaller fallback.
+All runs used a 4 GiB cgroup limit and a 3 GiB pool limit.
+The guard kept a 64 MiB margin. The timeout was 300 seconds.
+The input still had 16 million rows in owned batches of 8,192 rows.
+Temporary files stayed disabled.
+
+All three 1-million-group controls passed at the raised limits.
+Then all three attempts at each larger size passed too.
+Each 2-million-group attempt reported reservation growth of 62,980,096 bytes.
+Each 8-million-group attempt reported 251,723,776 bytes.
+Each 16-million-group attempt reported 503,382,016 bytes.
+Every value matched its prediction exactly.
+
+We call the allocator's growth above its starting reading H.
+It covers the whole process, not just the query's grouping work.
+We subtracted the predicted container bytes from H to get the remainder X.
+At 2 and 8 million groups, X was 200,069 bytes in each attempt.
+Its counter interval was 3,461 to 396,677 bytes.
+At 16 million groups, X was 200,070 bytes in each attempt.
+Its interval was 3,462 to 396,678 bytes.
+Every interval fit wholly inside the range fixed in advance.
+The ratio of H to reservation growth was about 2.2352, 2.2338 and 2.2336.
+Those ratios describe the result. They were not the acceptance rule.
+
+We also observed the result handoff at 16 million groups, three times.
+Handoff means the query has produced its result, but that result is still alive.
+The pool had returned to its starting input reservation.
+H was still 268,448,999 bytes in each attempt.
+Even its lower counter bound, 268,252,391 bytes, exceeded the predicted
+256,000,000-byte minimum.
+This is whole-process growth while the result is held.
+It is not a counter that isolates the result alone.
+
+No later recorded sample had a larger gap in any of the twelve runs.
+Short events between samples remain unknown.
+The [scale result report](scale-prediction-result.md) gives one table per run.
+It links the raw readings and the unchanged [prediction](scale-prediction.md).
+These results support the arithmetic for this query and these settings.
+They do not prove a general memory bound or OOM protection.
+No admission design was changed or selected.
+
 ## What we cannot conclude
 
 Sampling targeted five milliseconds. Short bursts can be missed. The three
