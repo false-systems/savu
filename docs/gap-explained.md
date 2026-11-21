@@ -419,6 +419,62 @@ The final raw allocator-minus-pool gaps were about 1.72 MB and 16.40 MB instead.
 Those raw gaps differ from the baseline-subtracted figures above.
 The report keeps both definitions explicit.
 
+## Checking the factor of two
+
+We checked every saved sample, not just the largest gaps.
+No new query ran.
+The [relative-step report](relative-step-check.md) gives each run separately.
+
+Call the allocator's increase above its starting reading **H**.
+This is growth of the whole process, not just the grouping operator.
+Call the pool's increase above its starting reading **R**.
+The input reservation remains in place, so R can be zero while the pool is not.
+Call the largest R seen so far **Rpeak**.
+It remembers earlier reservations even after they have been released.
+It does not reserve those bytes again.
+
+The proposed rule was H at most twice Rpeak plus about 279,000 bytes.
+It fails in the saved traces.
+One million-group run has H=661,174 while Rpeak is still zero.
+That is an early startup sample, not output handoff.
+The excess is larger than the recorded counter uncertainty of 196,608 bytes.
+Smaller excesses within that uncertainty are undecided, not clear failures.
+
+For the nine completed runs and three valid refused runs, an offset of
+661,174 bytes covers every recorded point value.
+An offset of 857,782 covers their counter upper bounds too.
+We fitted those numbers after reading the traces.
+Neither is a promise about future runs or the time between samples.
+
+All six saved single-batch kill traces have R=0 at every sample.
+The largest recorded H among them is 690,063,620 bytes.
+Their traces are partial. That number is not a complete-run peak.
+Including them needs that much fitted offset, not about 279,000 bytes.
+The small-offset rule does not extend to those inputs.
+
+The ratio also changes during a run.
+In the million-group runs it approaches two several times and falls again.
+The longest sampled spans near two last about 108–110 milliseconds.
+Earlier ratios can be higher because the reservation is small.
+At the end, R becomes zero while the full result is still alive.
+That is handoff, not result teardown.
+
+The source gives a possible reason for the growth pattern.
+A **hash table** is the lookup structure used to find a group from its key.
+During a resize, both the old and new table stay alive while entries move.
+The pool still holds the previous batch's reservation then.
+That reservation includes extra room for sorting before writing data to disk.
+Under stated capacity assumptions, adding these terms produces a factor of two.
+The saved samples fit that arithmetic at the two selected growth points.
+But they do not record table capacities or resize events.
+The explanation is inferred, not a measured instruction trace.
+
+The source does not establish a factor-two bound.
+Disabling disk spill changes the arithmetic.
+Larger batches, variable-length keys and different aggregate functions can
+change it too. Other process growth is not bounded by that calculation.
+The report does not choose an admission design.
+
 ## What we cannot conclude
 
 Sampling targeted five milliseconds. Short bursts can be missed. The three
