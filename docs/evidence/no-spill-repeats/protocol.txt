@@ -1,0 +1,29 @@
+Two additional attempts authorized after the original run, 2026-11-21.
+These are runs 2 and 3, not replacements for run 1 and not retries until success.
+Original prediction and selection rules remain unchanged:
+docs/no-spill-prediction.md at 0f14108571cad7424843a4ea1bb2239025bb1d70.
+Prediction SHA-256: 0e71bcee903cf2c7d6153f3b5086cf482fa077f9544efca14c2c140afbc740c4
+Measured binary SHA-256 must match run 1:
+f1a57c7c53acd31f9551e6fd3eb7b4e97b2780a47bf31fc3d2f0e1654c3c4786
+
+Rebuild inside linux-dev from a fresh git archive of the original source commit:
+CARGO_TARGET_DIR=/tmp/savu-flight-1795094497/target CARGO_PROFILE_DEV_DEBUG=0 CARGO_PROFILE_TEST_DEBUG=0 cargo test --locked --offline --test memory_gap --features linux -j 1 --no-run
+
+Run 2 (inside linux-dev):
+systemd-run --user --unit=savu-no-spill-0f14108-2 --wait --pipe -p MemoryMax=512M -p MemorySwapMax=0 -p RuntimeMaxSec=120 --setenv=SAVU_SAMPLE_MEMORY=1 --setenv=SAVU_PROBE_ROWS=16000000 /tmp/savu-flight-1795094497/target/debug/deps/memory_gap-446d8a73f6efa1ce owned-no-spill 8192 1000000
+
+Run 3, sequentially after run 2 (inside linux-dev):
+systemd-run --user --unit=savu-no-spill-0f14108-3 --wait --pipe -p MemoryMax=512M -p MemorySwapMax=0 -p RuntimeMaxSec=120 --setenv=SAVU_SAMPLE_MEMORY=1 --setenv=SAVU_PROBE_ROWS=16000000 /tmp/savu-flight-1795094497/target/debug/deps/memory_gap-446d8a73f6efa1ce owned-no-spill 8192 1000000
+
+Each invocation captures separate stdout.log and stderr.log in its own run
+directory. The enclosing shell appends a process_exit JSON record and returns
+the systemd-run exit status. Preserve failures and partial evidence.
+Each report-input.log is stderr followed by stdout, not a chronological merge.
+
+Use the unchanged strict memory_gap_report and the read-only Rust helper
+embedded in docs/no-spill-result.md. Select the first largest H-R among ordinary
+samples before the first observed pool decrease. No selection by predicted R.
+H is process-wide allocator minus baseline allocator; R is pool minus baseline.
+Exact predicted R: 31522816. Ratio band: [2.23,2.25]. Use each run's recorded
+allocator error bounds. Supported requires the whole ratio interval inside
+the band, not only the point estimate. Report each run, not an average.

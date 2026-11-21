@@ -9,6 +9,10 @@ its one million output keys and counts passed the existing validation.
 This supports one growth-point prediction. It does **not** establish an
 all-times ratio, a contractual step, or OOM protection.
 
+**Follow-up:** [two separately authorized repeats](no-spill-repeats.md) also
+support the unchanged prediction. This page retains the original run's record;
+the follow-up reports all three attempts individually.
+
 ## What was fixed before seeing the result
 
 The [prediction](no-spill-prediction.md) and diagnostic setting were committed

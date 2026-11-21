@@ -490,7 +490,7 @@ We predicted 31,522,816 bytes of reservation growth at the largest
 pre-release gap. We also fixed a ratio band of 2.23 to 2.25.
 The rule for choosing that sample did not look for those numbers.
 
-Exactly one run was made.
+The first session made exactly one run.
 It completed and its output keys and counts were checked.
 The selected reservation growth was exactly 31,522,816 bytes.
 Whole-process allocator growth was 70,520,191 bytes.
@@ -505,6 +505,17 @@ An earlier startup sample had a ratio of about 3.09.
 At the end, the result remained alive after its reservation was released.
 The trace still does not record hash-table resize events directly.
 No admission design was changed or selected.
+
+We then ran two more attempts at the user's request.
+The rebuilt binary matched the first run's hash exactly.
+The settings, sample-selection rule and prediction band did not change.
+Both repeats completed with their output checks passing.
+Each selected sample again had reservation growth of 31,522,816 bytes
+and whole-process allocator growth of 70,520,191 bytes.
+Each ratio was 2.2371, with counter interval 2.2309 to 2.2434.
+The [repeat report](no-spill-repeats.md) lists all three runs separately.
+That is three supporting attempts out of three under this setup.
+It supports repeatability here, not a guarantee for other inputs or future runs.
 
 ## What we cannot conclude
 
