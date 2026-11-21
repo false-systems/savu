@@ -955,3 +955,25 @@ growth plus its counter uncertainty, rounded up. It is a measured candidate,
 not a guarantee. It stays separate from the background margin. The later test
 must retain any reading above the frozen charge as a negative result.
 No new query or measurement was run for this preparation.
+
+## Approved opaque handles: implementation preparation
+
+The user approved the Savu-only result interface. The host is unchanged.
+The experiment is a separate, unpublished package. It is not a dependency of
+the released library. Existing admission remains the default.
+
+An **opaque handle** hides the engine's memory owners. It exposes a row count,
+full value validation and output to a caller's sink. Clones share the query
+lease. The sink's own allocations are the caller's and are not covered.
+Eight compile-fail tests check that raw batches and schemas cannot escape.
+An intentionally added batch getter made one of those tests fail.
+
+The lease stays alive through completion, error and cancellation. Unregistering
+an engine consumer only records an event. It does not retire the query.
+Retirement requires zero reservations and no live tracked input or result
+arrays. It reads the allocator before removing the charge.
+
+The fixed part is now explicitly 2 MiB, separate from the margin. The new
+baseline is taken before input allocation. Input grants belong to the query.
+The largest planned string case fits the admission formula with only 1497545
+bytes left. This is a capacity prediction, not a measured success.

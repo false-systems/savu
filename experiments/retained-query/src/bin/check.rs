@@ -204,6 +204,9 @@ fn analyze_text(path: &str, raw: &str) -> Result<Value, String> {
         kernel_max = Some(kernel_max.map_or(k, |old: u64| old.max(k)));
         allocator_max = Some(allocator_max.map_or(a, |old: u64| old.max(a)));
     }
+    if kernel_max.is_none() || allocator_max.is_none() {
+        complete = false;
+    }
     if let Some(o) = outcome {
         if o["outcome"] != expected["outcome"] {
             violations.push(json!({"reason":"outcome differs","observed":o["outcome"]}));
@@ -309,6 +312,7 @@ mod tests {
         }
         rows.push(json!({"kind":"retirement_ownership","live_arrays":0}));
         rows.push(json!({"kind":"experimental_result","outcome":"input_refusal"}));
+        rows.push(json!({"kind":"memory_sample","complete":true,"memory_current":1000,"allocator_bytes":1000}));
         let render = |rows: &Vec<Value>| {
             rows.iter()
                 .map(Value::to_string)
@@ -319,6 +323,12 @@ mod tests {
             analyze_text("synthetic", &render(&rows)).unwrap()["verdict"],
             "supported"
         );
+        let sample = rows.pop().unwrap();
+        assert_eq!(
+            analyze_text("synthetic", &render(&rows)).unwrap()["verdict"],
+            "undecided"
+        );
+        rows.push(sample);
         rows[2]["allocator_bytes"] = (1000 + S + 1).into();
         assert_eq!(
             analyze_text("synthetic", &render(&rows)).unwrap()["verdict"],

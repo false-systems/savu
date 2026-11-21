@@ -145,7 +145,7 @@ impl Request {
         {
             return Err(error("group configuration outside datasheet"));
         }
-        if self.cancel && (self.shape != Shape::Count || self.groups != 8_000_000) {
+        if self.cancel && !tiny && (self.shape != Shape::Count || self.groups != 8_000_000) {
             return Err(error("unsupported cancellation path"));
         }
         Ok(())
@@ -757,6 +757,25 @@ mod tests {
         req.spill = true;
         assert!(req.validate(true).is_err());
         assert_eq!(Shape::parse("join"), None);
+    }
+    #[test]
+    fn tiny_cancellation_plan_uses_the_allowed_streaming_leaf() {
+        let rt = tokio::runtime::Builder::new_current_thread()
+            .enable_all()
+            .build()
+            .unwrap();
+        let g = Governor::new(LIMIT, MARGIN, false).unwrap();
+        let mut r = Request::new(Shape::Count, 19);
+        r.batch_rows = 8;
+        r.cancel = true;
+        let failed = rt.block_on(begin(&g, r, true).unwrap()).err().unwrap();
+        assert!(
+            failed
+                .to_string()
+                .contains("completed before cancellation trigger")
+        );
+        drop(failed);
+        assert!(!g.status().live);
     }
     #[test]
     fn cancellation_and_error_destroy_payload_before_retirement() {
