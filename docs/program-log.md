@@ -424,7 +424,7 @@ administrative residual memory are distinguished in the retirement design.
 No sampled or predicted-size query has run in this preparation. Only 48-row,
 19-group correctness fixtures have executed, with measurement disabled.
 
-## Stop rules (still in force)
+## Stage 5 freeze and completed schedule
 
 Stage 5 freeze: 92c13fb1812168bee4bff6cb61feaaf41111cc3a was committed and
 pushed before any sampled control or experimental attempt. Implementation is
@@ -442,6 +442,37 @@ used the previous commit after a commit command failed; its build stopped with
 an absent manifest before any query. That preparation error is recorded, not
 counted as a measurement or control. The gate also caught undeclared task inputs;
 the declarations were fixed before running the complete gate.
+
+The schedule completed all 18 attempts once. Three present-guard controls passed.
+All 15 experimental verdicts are supported: nine correct completions, three
+pre-engine byte refusals and three deliberate cancellations. No retries, tuning,
+kills, timeouts, unexpected refusals or above-charge pool-effect readings.
+Every exact predicted peak grant, charge and completed output capacity matched.
+Every retirement recorded zero current reservation and live watched arrays.
+All retirement counter intervals are inside the frozen ±2097152-byte range.
+No frozen file changed; the manifest check passed after the runs.
+
+Raw stdout/stderr, process exit, checker exit and per-attempt analysis are under
+docs/evidence/experimental-admission/. The per-run report is
+docs/experimental-admission-result.md. This includes partial-path labels for
+refusal/cancellation and the cost of keeping the input-inclusive peak.
+No contradicted prediction required a post-mortem. No s or factor was tuned.
+
+Before controls, clean verifier run
+4a33673d645aa6cabf7c5ddf4c6d79f57790e090a9474186d7e59071511f5563
+passed all 14 gate tasks and verified 236 declared inputs against 3a2fe16.
+Native tests passed 13 library, three checker, one sampler and eight compile-fail
+checks. Source/API/drop-order/admission fault controls are preserved in preparation.
+The result commit must receive final exact-commit verification before completion.
+
+**Stage 5 steps a–e are complete, subject to that final gate. Stop here.**
+The isolated unpublished package is not a release dependency. The default guard,
+adapter, existing Lean files and host remain unchanged. Deferred/open: host
+integration, contractual s, continuous/physical safety, hidden sub-resolution
+allocations and large new-mode tests for the other two shapes. No concurrency,
+re-cover, second consumer or outside review starts under this authorization.
+
+## Stop rules (still in force)
 
 Stop the whole program on a failed control, a false stated proof obligation,
 a missing material decision, or a blocked stage. Record the evidence and stop

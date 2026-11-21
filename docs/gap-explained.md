@@ -977,3 +977,49 @@ The fixed part is now explicitly 2 MiB, separate from the margin. The new
 baseline is taken before input allocation. Input grants belong to the query.
 The largest planned string case fits the admission formula with only 1497545
 bytes left. This is a capacity prediction, not a measured success.
+
+## Retained-query experiment: completed
+
+The [frozen schedule](experimental-admission-prediction.md) ran once.
+All three old-guard controls passed. All 15 new-mode attempts matched their
+predictions. There were no retries or changes to the settings.
+The [report](experimental-admission-result.md) lists every attempt separately.
+
+Three varying-string queries with 16 million groups completed. Their peak
+reservation was 2126902020 bytes. Their kept charge was 4226360887 bytes.
+The charge stayed below the limit after adding the separate margin.
+No pool-effect reading exceeded its charge.
+
+Three oversized single batches were refused before input construction and
+before the engine ran. A **byte bound** limits the backing memory of a batch.
+It cannot be evaded by taking a short slice of a large buffer.
+
+At 1048576 groups, the result kept 16777216 buffer bytes. Adding one group
+doubled that capacity to 33554432 bytes. Each case matched three times.
+The query charge stayed the same in both cases. Copying the input earlier
+had already set a larger peak grant.
+
+Three queries were cancelled at a chosen reservation event. Cancellation did
+not depend on elapsed time. The charge remained while a cancelled handle clone
+was alive. It disappeared only after the last clone was destroyed.
+
+**Retirement** removes the query's charge after its owners are destroyed.
+Every experimental attempt recorded zero reservations and zero live tracked
+input or result arrays at that moment. Every allocator interval fitted the
+frozen range of plus or minus 2 MiB from the pre-input baseline.
+Unregistration alone never retired a query.
+
+These readings include process bookkeeping. They cannot identify every hidden
+allocation. They also cannot rule out a small leak below the counter's resolution.
+The 2 MiB fixed part is still a measured candidate, not a contractual guarantee.
+Pool-effect readings do not observe every instant between calls.
+
+The large string charge was 48.38% above the sampled allocator maximum in each
+attempt. The boundary cases were about 126% above it. Those comparisons include
+input grants. They are not the older post-input comparisons. No factor was
+reduced to make these figures smaller.
+
+The experiment is a separate, unpublished package. Present behavior stays
+unchanged. The host is unchanged. Memory allocated by a caller's output sink
+is outside the lease. No protection claim follows from these passing tests.
+The authorized work stops after this report.
