@@ -79,6 +79,9 @@ is zero at that sample. This is whole-process growth, not isolated aggregate
 debt. It refutes an all-times bound on that growth with s=0.
 It does **not** refute the historical [0,857782] residual tolerance at its
 specified last-table-growth witness. Startup is a different moment.
+It also does not show that the full ledger plus its 64 MiB margin is exceeded.
+Whether these bytes belong in query slack s or unowned background M requires
+an ownership argument that the whole-process counter cannot supply.
 
 Old traces lack complete call streams. The old logger prints only its first
 eight growth calls and no releases (`admission_boundary.rs`, ObservedPool,

@@ -914,6 +914,9 @@ not a proved allowance for startup or for every moment of a query.
 The mathematical model has an extra allowance, called s, for such uncovered
 memory. This analysis does not choose it. A measured maximum is not a guarantee
 that a future run cannot exceed it. The proof still needs a valid bound.
+Some process growth might instead belong to background memory covered by the
+margin. The readings cannot decide that ownership. They do not show that the
+factor charge plus the full margin was exceeded.
 
 Peak charge also has a cost. In one completed 8-million-group attempt per
 shape, the factor charge exceeded recorded peak process growth by 46.62% for

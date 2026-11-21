@@ -12,7 +12,7 @@ not be repeated. This program ends at the human gate after Stage 4.
 | 1: decision points, teardown, cancellation, capacity | Closed | Freeze `ee9ddecdabb9aab438225040a90ddad0be43e9e4`; controls `adcffa6`; Int64 `fc515d5`; fixed strings `06e852f`; varying strings `9a0c1ce`; cancellation `1b7263e`; capacity `2698b67`; hashes below | Controls 3/3 passed; direct output capacities 33/33 supported; cancellation triggers 6/6 matched; net result/cancel drop lower bounds undecided; input lower bounds supported | Absolute allocator residuals and physical settlement remain unknown; no more Stage 1 runs |
 | 2: datasheets and procedure | Closed | b318656; Stage 1 closure c47a0e6 | Four conditional sheets; historical evidence counts reconciled; no new measurements | No source bound for all residuals or physical charge; sheets are not yet contractual |
 | 3: new abstract model and present guard | Closed after authorized re-cover continuation | Negative result c4d28c6 preserved; choices d35cfe0; proofs/report 175a448 | Re-cover guarantees proved; forward refused, reverse rise two; guard disagreements and invalid retirement checked; 12-task exact-input gate passed | Real consumer bounds, physical readings and runtime refinement remain conditional/unknown |
-| 4: replay and design note | Closed with explicit partial replay coverage; human gate reached | Replay method/checker ed21266; results and note in closure commit | 208 traces inventoried, 39 complete pool-effect streams; both numerical ledger benchmarks pass all recorded requests; factor-only s=0 fails whole-process coverage in 39/39 | 169 traces lack complete usable calls; no call-time kernel observation for guard replay; no justified s; stop before implementation |
+| 4: replay and design note | Closed with explicit partial replay coverage; human gate reached | Replay method/checker ed21266; results and note 879e78c | 208 traces inventoried, 39 complete pool-effect streams; both numerical ledger benchmarks pass all recorded requests; factor-only s=0 fails whole-process coverage in 39/39 | 169 traces lack complete usable calls; no call-time kernel observation for guard replay; no justified s; stop before implementation |
 
 ## Stage 1 preparation
 
@@ -346,6 +346,14 @@ peak overcharge from all-times coverage, and a numerical s=0 benchmark from
 a justified contract. Do not infer retirement or kernel observations.
 No next stage is authorized. **Stop at the human gate.** A human must decide
 whether to authorize a separate opt-in prototype and the next frozen tests.
+
+Closure validation: all 13 gate tasks passed at 879e78cc34ef. The replay task
+executed; 12 unchanged tasks reused input-matched passes. Exact-commit
+verification checked all 211 declared inputs. The receipt and verification are
+saved under docs/evidence/program-replay/gate-879e78c.*. All 13 Stage 1 frozen
+artifact hashes still match. No production or existing Lean diff from 27d09b9.
+The factor-only H finding does not establish an excess over charge plus M;
+assigning residual process bytes between query slack and background is unresolved.
 
 ## Stop rules (still in force)
 
