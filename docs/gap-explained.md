@@ -14,8 +14,8 @@ DataFusion's **memory pool** is a reservation ledger. Operators tell it how many
 bytes they want to reserve. The pool can reject a fallible reservation request.
 It does not intercept every allocation the process makes.
 
-The **allocator** supplies memory to the program. We measured Rust allocation
-counts in the adversarial test. In the host test, we read jemalloc's own count
+The **allocator** supplies memory to the program. The adversarial test measured Rust allocation
+counts. The host test read jemalloc's own count
 of allocated bytes. jemalloc is the host's memory allocator.
 
 The third number is the cgroup's `memory.current`. It includes more than live
@@ -26,7 +26,7 @@ These numbers overlap. Do not add them together.
 
 ## The original measurements
 
-We ran 26 configurations three times each on Linux. Every run had its own
+The original experiment ran 26 configurations three times each on Linux. Every run had its own
 memory-limited cgroup, with swap disabled. The harnesses were test binaries.
 They did not install an allocator inside the Savu library.
 
@@ -48,7 +48,7 @@ the exact versions and links to the raw evidence.
 
 The raw allocator-minus-pool gap is not all a query bug. The host owns stored
 data before the query starts. That data contributes to allocator usage even
-when the query pool is empty. We therefore also kept a query-start baseline.
+when the query pool is empty. The records therefore also kept a query-start baseline.
 
 The count query's largest observed increase above that baseline was about
 1.32 million bytes. With 512-byte padding, distinct-payload counting showed
@@ -80,12 +80,12 @@ first query growth request reached Savu.
 
 This matches the mechanism in upstream issue
 [#13831](https://github.com/apache/datafusion/issues/13831). The full report
-names the source files and lines. We did not capture the precise allocation
+names the source files and lines. The experiment did not capture the precise allocation
 stack at the kill. No duplicate issue was posted.
 
 ## What upstream already provides
 
-We checked DataFusion 55.2.0 and the recorded current main revision.
+The audit checked DataFusion 55.2.0 and the recorded current main revision.
 
 PR #22626 added allocator auditing for SQL logic tests. It merged on 2 June
 2026. PR #22860 reverted it on 10 June. It is not an allocator API available
@@ -98,7 +98,7 @@ it does not supply the missing checked, before-allocation request.
 
 ## The batch-size experiment
 
-We first re-analyzed the 69 successful original runs. Their largest observed
+The batch study first re-analyzed the 69 successful original runs. Their largest observed
 gaps ranged from 7,973,436 to 414,836,752 bytes. The median was 53,287,845 bytes.
 These numbers describe whole processes, not just the query.
 Eight runs had a zero reservation at their largest gap.
@@ -114,8 +114,8 @@ It is not a hard limit on every input batch.
 The new experiment changes only the input batches.
 All other settings stay fixed at the single-batch baseline.
 
-We ran the same sixteen million unique integer keys.
-We ran the same grouping-and-counting query.
+The runs used the same sixteen million unique integer keys.
+They used the same grouping-and-counting query.
 Each process had the same 512 MiB cgroup limit and no swap.
 The pool and pressure settings were unchanged.
 There were three runs at each input batch size.
@@ -167,10 +167,10 @@ One records the group number for each row.
 The reservation is updated after processing the batch.
 A smaller batch reaches that check sooner.
 
-We verified this order in DataFusion 55.2.0 source.
+The audit verified this order in DataFusion 55.2.0 source.
 The killed runs logged no query reservation request.
-We did not capture the exact allocation that caused each kill.
-We cannot attribute every measured gap byte to a particular container.
+The traces did not capture the exact allocation that caused each kill.
+Not every measured gap byte can be attributed to a particular container.
 
 Smaller batches changed this query from process kills to controlled errors.
 That is useful evidence about this one query.
@@ -218,8 +218,8 @@ None was OOM-killed.
 The gaps were about 89.3, 70.0 and 70.2 million bytes.
 Removing shared backing buffers did not remove the large gap.
 
-We then fixed owned batches at 8,192 rows.
-We kept sixteen million total rows.
+The next experiment fixed owned batches at 8,192 rows.
+It kept sixteen million total rows.
 Only the number of distinct keys changed.
 This number is called **group cardinality**.
 The key was the row number modulo the requested group count.
@@ -243,7 +243,7 @@ One trace contains two JSON records interleaved across stdout and stderr.
 The parser rejects that record.
 The raw outcome says controlled refusal.
 Its summary peaks and gap remain unknown.
-We did not repair the trace, replace the run or insert guessed numbers.
+The trace was not repaired. The run was not replaced. No guessed numbers were inserted.
 Experiment work stopped at this reporting block.
 All 21 raw logs are preserved.
 
@@ -300,7 +300,7 @@ On its normal terminal error path, it destroys the group state first.
 It then releases the reservation.
 When the caller drops the stream mid-query, the field order is different.
 The reservation is destroyed before the field that owns the group state.
-We infer that a step would need to cover that still-live state during teardown.
+The inference is that a step would need to cover that still-live state during teardown.
 It cannot cover only the latest increase in the table.
 Removing the consumer's registration while it still owns bytes also needs
 a separate check against the contract's retirement rule.
@@ -366,8 +366,8 @@ The unrestricted aggregate is not certified as a bounded consumer.
 
 ## Checking handoff in the saved traces
 
-We then checked the nine completed group-count runs again.
-We used only the saved traces.
+The handoff check examined the nine completed group-count runs again.
+It used only the saved traces.
 No new query ran.
 The [handoff check](handoff-gap-check.md) reports every run separately.
 
@@ -389,7 +389,7 @@ The input still has a reservation of 129,048,576 bytes.
 Every completed run ends at that input-only floor.
 The aggregate has no additional reservation then.
 
-We subtracted each run's own pre-query allocator reading.
+The analysis subtracted each run's own pre-query allocator reading.
 That reading already includes input data and much of the harness and runtime.
 The subtraction measures the process's net change.
 It does not isolate the result's bytes.
@@ -400,7 +400,7 @@ All three million-group runs retain 16,790,760 bytes above baseline.
 Those figures exceed the predicted 1.6 million and 16 million bytes.
 They still exceed them after allowing for the recorded counter uncertainty.
 Together with the known held result, this supports the handoff gap.
-We cannot attribute every extra byte to the result alone.
+Not every extra byte can be attributed to the result alone.
 
 The 1,000-group case does not give a clean numeric answer.
 All three final readings show 15,472 bytes above baseline.
@@ -413,7 +413,7 @@ They cannot resolve such a small result reliably.
 
 The earlier 2.15 MB and 35.08 MB candidate gaps happened much earlier.
 The pool increased again after those samples.
-We infer that they belong to active aggregation and growth: the birth side.
+The inference is that they belong to active aggregation and growth: the birth side.
 They did not measure handoff or teardown.
 The final raw allocator-minus-pool gaps were about 1.72 MB and 16.40 MB instead.
 Those raw gaps differ from the baseline-subtracted figures above.
@@ -421,7 +421,7 @@ The report keeps both definitions explicit.
 
 ## Checking the factor of two
 
-We checked every saved sample, not just the largest gaps.
+The relative-step check examined every saved sample, not just the largest gaps.
 No new diagnostic query ran.
 The [relative-step report](relative-step-check.md) gives each run separately.
 The separately authorized repository checks ran ordinary tests.
@@ -445,7 +445,7 @@ Smaller excesses within that uncertainty are undecided, not clear failures.
 For the nine completed runs and three valid refused runs, an offset of
 661,174 bytes covers every recorded point value.
 An offset of 857,782 covers their counter upper bounds too.
-We fitted those numbers after reading the traces.
+Those numbers were fitted after reading the traces.
 Neither is a promise about future runs or the time between samples.
 
 All six saved single-batch kill traces have R=0 at every sample.
@@ -479,15 +479,15 @@ The report does not choose an admission design.
 
 ## One prediction tested on a new run
 
-We then made a prediction before running the query again.
+The next experiment made a prediction before running the query again.
 The [prediction file](no-spill-prediction.md) was committed and pushed first.
-We kept the million groups and sixteen million input rows.
-We kept the same owned batches, memory limit, pool and query.
-We disabled only temporary files.
+It kept the million groups and sixteen million input rows.
+It kept the same owned batches, memory limit, pool and query.
+Only temporary files were disabled.
 This removes the extra reservation for sorting before disk spill.
 
-We predicted 31,522,816 bytes of reservation growth at the largest
-pre-release gap. We also fixed a ratio band of 2.23 to 2.25.
+The prediction was 31,522,816 bytes of reservation growth at the largest
+pre-release gap. The ratio band was fixed at 2.23 to 2.25.
 The rule for choosing that sample did not look for those numbers.
 
 The first session made exactly one run.
@@ -506,7 +506,7 @@ At the end, the result remained alive after its reservation was released.
 The trace still does not record hash-table resize events directly.
 No admission design was changed or selected.
 
-We then ran two more attempts at the user's request.
+Two more attempts followed at the user's request.
 The rebuilt binary matched the first run's hash exactly.
 The settings, sample-selection rule and prediction band did not change.
 Both repeats completed with their output checks passing.
@@ -519,15 +519,15 @@ It supports repeatability here, not a guarantee for other inputs or future runs.
 
 ## Predicting larger group counts before running them
 
-We next wrote down the larger-size predictions before making any run.
-We committed and pushed them first.
-We also froze the rule for choosing the sample to judge.
+The next series recorded the larger-size predictions before making any run.
+They were committed and pushed first.
+The rule for choosing the sample to judge was also frozen.
 That rule does not search for the predicted reservation.
 It chooses the first largest gap before the pool first reports a decrease.
 
-We used three attempts at each size, as requested.
+There were three attempts at each size, as requested.
 The machine had enough available memory for 16 million groups.
-We did not use the smaller fallback.
+The smaller fallback was not used.
 All runs used a 4 GiB cgroup limit and a 3 GiB pool limit.
 The guard kept a 64 MiB margin. The timeout was 300 seconds.
 The input still had 16 million rows in owned batches of 8,192 rows.
@@ -540,9 +540,9 @@ Each 8-million-group attempt reported 251,723,776 bytes.
 Each 16-million-group attempt reported 503,382,016 bytes.
 Every value matched its prediction exactly.
 
-We call the allocator's growth above its starting reading H.
+H means the allocator's growth above its starting reading.
 It covers the whole process, not just the query's grouping work.
-We subtracted the predicted container bytes from H to get the remainder X.
+Subtracting the predicted container bytes from H gives the remainder X.
 At 2 and 8 million groups, X was 200,069 bytes in each attempt.
 Its counter interval was 3,461 to 396,677 bytes.
 At 16 million groups, X was 200,070 bytes in each attempt.
@@ -551,7 +551,7 @@ Every interval fit wholly inside the range fixed in advance.
 The ratio of H to reservation growth was about 2.2352, 2.2338 and 2.2336.
 Those ratios describe the result. They were not the acceptance rule.
 
-We also observed the result handoff at 16 million groups, three times.
+The result handoff at 16 million groups was also observed three times.
 Handoff means the query has produced its result, but that result is still alive.
 The pool had returned to its starting input reservation.
 H was still 268,448,999 bytes in each attempt.
@@ -580,8 +580,8 @@ It needs no null bitmap here.
 A null bitmap records which values are missing.
 This input has no missing values and no aggregate filter.
 
-We read the pinned source before measuring this query.
-We committed and pushed the derivation and predictions first.
+The pinned source was read before measuring this query.
+The derivation and predictions were committed and pushed first.
 Only one tiny correctness check ran beforehand, without memory sampling.
 No earlier ratio or residual was used to predict the new numbers.
 The earlier residual range was reused only as an explicitly measured tolerance.
@@ -608,11 +608,11 @@ The pool had returned to its input baseline.
 Whole-process allocator growth was still 402,668,270 bytes.
 That exceeded the independently derived 384,000,000-byte minimum.
 The source gives three eight-byte values per group for this output.
-We did not reuse the earlier query's output size.
+The earlier query's output size was not reused.
 
 The cost comparison uses the new source-derived factor `75/38`.
-We multiply it by the largest reservation growth above baseline.
-We compare that charge with the largest sampled allocator growth above baseline.
+Multiplying it by the largest reservation growth above baseline gives the charge.
+That charge is compared with the largest sampled allocator growth above baseline.
 Both readings exclude their starting values.
 The allocator growth still covers the whole process, not just the aggregate.
 No residual tolerance is added to the factor.
@@ -620,7 +620,7 @@ This is a recorded comparison, not a new admission design.
 The charge was about 36.54% above sampled peak growth at 1 million groups.
 It was about 36.69% above at 2 million and 36.80% above at 8 million.
 At 16 million it was about 36.82% above, in every attempt.
-We report that excess rather than tuning it away.
+The report retains that excess rather than tuning it away.
 
 The [individual results](count-sum-result.md) preserve every attempt.
 The [procedure record](contract-procedure.md) marks where judgment was needed.
@@ -643,8 +643,8 @@ The number of added bytes is the group number modulo 17.
 The input has no missing keys.
 These are bounded-length test cases, not arbitrary text.
 
-We started the storage calculation again from the pinned source.
-We did not reuse the integer table layout or its capacity pattern.
+The storage calculation started again from the pinned source.
+The integer table layout and its capacity pattern were not reused.
 This key type selects a different key store.
 Its table has 32-byte entries on the measured target.
 The keys are too long for its eight-byte inline shortcut.
@@ -661,11 +661,11 @@ For B, the two formulas are `72*b + 124,064` and `143*b + 131,088`.
 These are conditional source predictions for these inputs and this build.
 They do not predict every allocation in the process.
 
-We also kept ranges where source could not give a point.
+Ranges were kept where source could not give a point.
 Reallocation means growing an existing buffer.
 The allocator may grow it in place or move it.
 Moving it can temporarily keep old and new storage alive together.
-Those ranges were wide, and we labelled them weak.
+Those ranges were wide and labelled weak.
 Even their upper ends were smaller than the predicted last table-growth gap.
 The table growth explicitly keeps both tables alive during rehashing.
 Rehashing places the existing groups in the larger table.
@@ -673,7 +673,7 @@ The pool update happens after the input batch has been processed.
 
 The result takes ownership of the key and count buffers.
 It does not shrink away their spare capacity on this path.
-We therefore recorded both logical output bytes and retained buffer capacity.
+The report therefore recorded both logical output bytes and retained buffer capacity.
 Whole-process allocator growth at the end cannot isolate either quantity.
 The counter's error interval still matters.
 A point just above a prediction does not establish support if its interval
@@ -717,18 +717,49 @@ There is no completed-query cost for the refused 16-million-group case.
 Its prefix-only charge is close to its sampled prefix maximum within error.
 That is not evidence of lower overhead for a completed query.
 
-## What we cannot conclude
+## The next experiment: reading at release
+
+The new diagnostic reads the allocator inside each memory-pool callback.
+A **callback** is the function the pool calls when a reservation changes.
+This gives a reading at release, rather than hoping a periodic sample catches it.
+The allocator counter still has an error bound. It counts the whole process.
+
+**Birth** is memory created before its commitment is recorded.
+**Handoff** is memory passed to the next holder while it remains alive.
+**Teardown** is the destruction of a result or unfinished query state.
+The next experiment separates these moments. It holds the result, drops it,
+drops the input, then drops the query context and runtime. The observer stays alive.
+
+Source predicts that one extra group at a vector capacity boundary doubles
+the Int64 result buffers. The prediction is 16,777,216 bytes at 1,048,576 groups
+and 33,554,432 bytes at 1,048,577 groups. This has not been measured in Stage 1 yet.
+Source does not predict how quickly libc returns physical pages to the kernel.
+The measurement will use a fixed observation window and say when it is too short.
+
+Four tiny correctness checks passed with memory sampling disabled.
+They are not evidence for the large-run predictions.
+
+Stage 1 stopped before the large runs. The requested wrapper cannot see every
+free call. DataFusion turns a nonzero free into a shrink callback. Freeing an
+already-empty reservation makes no callback at all. The wrapper also cannot
+tell free, shrink, resize and drop apart from the pool effect alone.
+The user must decide whether recording every pool-changing effect is enough.
+That narrower reading has not been silently substituted for the requested one.
+The proposed schedule remains unfrozen. The [stop report](teardown-result.md)
+records the source evidence and the unfinished work.
+
+## What cannot be concluded
 
 Sampling targeted five milliseconds. Short bursts can be missed. The three
 readings are sequential, not simultaneous. The Rust counter has a recorded
-uncertainty bound. We have no numerical error bound for the jemalloc readings.
+uncertainty bound. No numerical error bound is established for the jemalloc readings.
 
 The table keeps separate peaks. Its gap uses readings from one sample, not
 unrelated peaks. Percentages divide that gap by the reservation in that sample.
 A zero reservation makes the percentage undefined. A tiny reservation can make
 the percentage huge without showing a similarly huge increase caused by a query.
 
-We have not measured cold-data queries, joins, concurrent server work or release
-performance here. We have not established a universal memory bound. Admission
+Cold-data queries, joins, concurrent server work and release performance have
+not been measured here. No universal memory bound is established. Admission
 logic, the adapter and Lean are unchanged. The claim remains experimental
 cooperative admission, not OOM protection.
