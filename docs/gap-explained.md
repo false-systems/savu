@@ -784,6 +784,25 @@ It does not mean pages will never be returned.
 Source did not predict physical release amounts or timing.
 The report preserves each attempt, interval and observation window.
 
+## What the datasheets promise
+
+A **datasheet** lists one query shape's conditions, formulas and evidence.
+There are four [sheets](datasheets/).
+Each says which numbers came from source and which were only measured.
+Each carries the three limits of pool-effect readings.
+No new queries ran to write them.
+
+A **growth factor** compares named storage at a table resize with its prior
+reservation. It is not yet a bound on the whole process at every moment.
+The unexplained residual still has no source-derived bound.
+The physical pages kept after a free are also outside that arithmetic.
+The sheets do not turn those unknowns into zero.
+
+The [procedure's second version](contract-procedure.md) now starts by checking
+which events the interface can expose. Its capacity check includes the
+governor's outstanding promises. It keeps the previous execution record.
+It says when to stop with “not predictable” instead of fitting a number.
+
 ## What cannot be concluded
 
 Sampling targeted five milliseconds. Short bursts can be missed. The three

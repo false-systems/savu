@@ -1,4 +1,145 @@
-# Procedure actually followed: source to tested prediction
+# Source-to-evidence procedure, version 2
+
+Purpose: produce a conditional, reviewable operator datasheet.
+A matching prediction does not itself establish a protection envelope.
+The historical record is retained in the appendix. Stage 2 added no runs.
+
+## Checklist and required outputs
+
+1. [ ] **Pin the subject.** Record repository commit, lockfile, engine/toolchain,
+   architecture, allocator, query, schema, null/filter/distinct behavior, row
+   order, batch bound, partitions, output batching and spill setting.
+   Read pinned source, not main. Produce a condition list and hashed source
+   inventory. Separate assumptions from enforced constraints.
+2. [ ] **Verify event visibility before freezing.** List what the permitted
+   interface actually exposes, including zero effects and lifetime callbacks.
+   Test delegation and make the check fail under a deliberate fault before
+   restoring it. Produce the boundary contract and its limits.
+   Stop for a decision if the requested observation is impossible there.
+   Do not patch the engine or infer invisible events.
+3. [ ] **Check the actual path without peeking.** Run only the authorized tiny
+   query, with measurement disabled, to validate every result and inspect the
+   plan. Infer private implementation types from the pinned factory and schema,
+   not from plan text that does not print them. Produce plan and correctness
+   evidence. Do not use tiny allocator values to fit formulas.
+4. [ ] **Inventory ownership and reporting.** Name every table, value vector,
+   byte/offset buffer, bitmap, per-row temporary and metadata class. For each,
+   cite file, function and line; record owner, allocation/growth/free order,
+   reported quantity and omitted bytes. Produce an inventory, not a fitted
+   process-byte total. Keep unknown components named.
+5. [ ] **Derive event intervals.** Trace startup, table growth, each vector
+   growth, reservation updates, output, cancellation and destruction.
+   Record capacities and the pinned growth implementation. Distinguish explicit
+   old/new coexistence from a possible realloc transient. Produce formulas or
+   justified ranges for each interval, including birth, handoff and teardown.
+   Rank upper endpoints; do not add overlaps that cannot coexist in code.
+6. [ ] **Write the predictability table.** Each requested quantity is exact,
+   a justified range, or not predictable. Give conditions and source references.
+   Label ranges wider than 2% of midpoint weak. Leave absolute process growth
+   or physical-page timing unknown when source cannot derive them.
+   If exact witness R is required and cannot be predicted, stop that case
+   before execution. “Not predictable” is a result.
+7. [ ] **Write the judgments and alternatives.** Record every inventory,
+   capacity, observation, baseline and output-comparison choice. Give a
+   reasonable numerical alternative when source supports one; otherwise
+   explicitly say no numeric bound is available. Use the table below.
+   Do not reuse an observed ratio, residual point or capacity pattern as source.
+8. [ ] **Check capacity against every admission condition.** Record physical
+   free memory, child/ancestor limits, pool limit and timeout. Read the current
+   governor. For the present guard, account for observed charge, margin,
+   outstanding promises **and the next request**. Include original-plus-copy
+   setup and result coexistence. Identify unbounded omissions. Produce the
+   arithmetic and actual environment, not only “fits in 4 GiB.”
+   A capacity forecast does not authorize tuning after a failure.
+9. [ ] **Freeze before measuring.** Fix source derivation, predictability table,
+   numbers/ranges, witness selector, checker, controls, ordered attempt
+   schedule, limits, stop rules and acceptance. Commit and push. Record commit
+   and content hashes separately. Do not edit frozen files afterwards.
+   Build the same source natively on the measurement host and record its hash.
+10. [ ] **Run exactly the frozen schedule.** Controls first; a failed control
+    stops the stage. Record every attempt including refusal, kill, timeout or
+    missing telemetry. No retries, replacement, tuning or selection changes.
+    Mark partial traces as partial, never complete peaks. Record intended and
+    observed release path separately from callback identity.
+11. [ ] **Check each attempt independently.** Apply the frozen checker; preserve
+    exit codes, warnings and raw channels. Reproduce analysis from saved data.
+    Report counter intervals, sample coverage and exact versus assumed event
+    correspondence. No averaging. Missing is unknown, never zero.
+12. [ ] **Classify and preserve contradictions.** An exact R mismatch or direct
+    capacity mismatch contradicts that prediction. For a residual range,
+    wholly inside tolerance supports, wholly outside contradicts, crossing
+    is undecided. Counter-overlapping deviations are not refutations.
+    A contradiction gets a separate post-hoc file naming the failed term or
+    judgment and checking its prewritten alternative. Never repair the freeze.
+    A false stated theorem, failed control or missing material decision stops
+    the program. A non-control failed attempt remains evidence under its
+    frozen continuation rules.
+13. [ ] **Close the evidence boundary.** Produce the per-run report and
+    datasheet. Label derived-and-tested, derived-only, measured-only and
+    unknown quantities. Carry observation limits and untested paths. Record
+    hypothetical overcharge using the frozen comparison, without reducing it.
+    Update the plain-language report and program log. Do not redo a closed stage.
+
+## Judgments exposed by the four shapes and Stage 1
+
+| Judgment | Choice actually made | Alternative considered; consequence |
+|---|---|---|
+| Container inventory | Dynamic buffers represented by state reporting, with true table layout substituted; other objects named in X | Utf8 fixed box headers add 184 bytes at every primary. Both inventories fit the old tolerance. Neither bounds all X |
+| Capacity policy | Pinned Rust growth rule and target layout | A future Vec implementation is outside the claim. For current realloc, retain in-place lower and moving upper endpoints; do not assume one |
+| Event ranking | Rank named debt including conservative vector upper endpoints | Source event tables retain alternatives; unrelated process growth can change the sampled maximum |
+| Sampling | First maximum H−R among ordinary samples before first recorded pool decrease; never select by predicted R | A missed last table overlap could select the preceding one; exact alternatives are in the frozen Utf8 derivation. No guarantee of 5 ms capture |
+| Held-result comparison | Earlier secondary H minimum used logical result bytes; direct buffer capacity added in Stage 1 | Retained capacity can be much larger. Whole-process H is not an isolated output counter; stronger earlier capacity-floor tests were undecided |
+| Residual | Reuse [0,857782] solely as a measured tolerance in historical growth acceptance | Source-only X has no numeric bound. The earlier roughly 200000 point is descriptive, not a prediction |
+| Baseline/error | Subtract each run's baseline; add both recorded counter bounds | Assuming error cancellation narrows the interval without evidence; rejected |
+| Pool peak window | Distinguish query-only Rpeak from setup-inclusive total peak | Original plus owned copies coexist; Utf8 extra terminal offsets make 2P0 wrong for setup |
+| Governor capacity | Stage 1 includes outstanding promises and next grant | Earlier string preflight omitted this and three B16M attempts were refused. None of the four earlier written alternatives supplied the missing condition |
+| Pool-event visibility | Accepted pool-effect boundary after explicit user decision | Literal every-free-call coverage is impossible without a different boundary. Zero-byte free is not observable; no engine patch allowed |
+| Cancellation trigger | Suspend next input poll after exact successful growth target, then drop future | Wall-clock cancellation was rejected. StreamingTable changes the input node; plan must still show one Single aggregate |
+| End of scope | Drop workload context/runtime/schema, leave observer alive | An external observer could see process exit, but not an in-process allocator reading after death |
+| Physical settlement | 400 post-drop readings, 5 ms sleeps; first remaining ≥200 ms suffix in a 64 KiB band | Longer windows were not run. No matching suffix is right-censored, not “never settles” |
+
+## Mandatory interpretation rules
+
+H means **whole-process** allocator growth from baseline, not operator-only
+memory. R means pool minus its baseline. An allocator counter tracks requested
+live bytes; cgroup memory.current tracks physical charge. Neither is substituted
+for the other. Sequential reads are not an atomic snapshot.
+No empirical residual tolerance becomes contractual merely by repetition.
+
+For pool-effect data, always state:
+1. Nonzero free appears as shrink.
+2. Zero-byte free is not observable, never inferred.
+3. Caller identity is not observable.
+
+Registration/unregistration are visible in the pinned interface and are recorded.
+Unregistration does not prove that all buffers have gone. Label release paths
+from experiment design/outcome, not from callbacks. A killed trace without an
+outcome has no inferred completed release.
+
+A source component can be exact while its net process-drop lower bound remains
+undecided. Keep direct capacity equality, net allocator change and physical
+charge as separate checks. No result after the observed window is invented.
+
+## Stage 2 outcome
+
+The four [datasheets](datasheets/) use this classification. COUNT has 21 historical
+supported completed predictions, COUNT+SUM 12, fixed Utf8 12 and varying Utf8 nine:
+54 total, with integer controls counted once. The three varying Utf8 16M
+refusals remain partial and full-run undecided, not included in 54.
+Stage 1 separately added 39 diagnostic attempts with different checks.
+They are not 39 new growth-factor predictions.
+
+The procedure can derive conditional named-container arithmetic and test selected
+events. It has not established a whole-process residual contract, all-times
+bound, reliable retirement event or physical-page return rule.
+Those gaps are assumptions or unknowns for a later model, not hidden guarantees.
+
+## Appendix A: original COUNT+SUM and Utf8 execution record
+
+The record below is preserved from the prior procedure. Statements about what
+was known then are historical; Stage 1's direct capacity evidence above is newer.
+
+### Original procedure actually followed: source to tested prediction
 
 The first section records COUNT plus SUM. The Utf8 extension follows below.
 This is not a general recipe or an enforced contract. See the [frozen derivation](count-sum-derivation.md),
@@ -77,7 +218,7 @@ The results report records every attempt and its validation. A future
 contradiction requires a separate post-hoc explanation, not a repaired
 preregistration.
 
-## Interpretation choices made before reporting
+### Interpretation choices made before reporting
 
 - **Judgment:** continued to use the first maximum H−R among ordinary samples
   before the first recorded pool decrease. Baseline and forced end are not
@@ -98,7 +239,7 @@ These are places another reviewer could reasonably choose a different
 inventory, observability prediction, output comparison or conservative range.
 Changing any of them after seeing results would be a new experiment.
 
-## Utf8 extension: what held and what changed
+### Utf8 extension: what held and what changed
 
 The [frozen Utf8 derivation](string-key-derivation.md) and
 [predictability table](string-key-prediction.md) were committed and pushed

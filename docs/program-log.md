@@ -10,7 +10,7 @@ not be repeated. This program ends at the human gate after Stage 4.
 | Stage | Status | Commits / frozen hashes | Verdict | Open problems |
 |---|---|---|---|---|
 | 1: decision points, teardown, cancellation, capacity | Closed | Freeze `ee9ddecdabb9aab438225040a90ddad0be43e9e4`; controls `adcffa6`; Int64 `fc515d5`; fixed strings `06e852f`; varying strings `9a0c1ce`; cancellation `1b7263e`; capacity `2698b67`; hashes below | Controls 3/3 passed; direct output capacities 33/33 supported; cancellation triggers 6/6 matched; net result/cancel drop lower bounds undecided; input lower bounds supported | Absolute allocator residuals and physical settlement remain unknown; no more Stage 1 runs |
-| 2: datasheets and procedure | Not started | None | Not attempted | Depends on Stage 1 closure; include three visibility limits in datasheets and visibility check in procedure v2 |
+| 2: datasheets and procedure | Closed | Stage 1 closure c47a0e6; docs/datasheets and procedure v2 in this closure commit | Four conditional sheets; historical evidence counts reconciled; no new measurements | No source bound for all residuals or physical charge; sheets are not yet contractual |
 | 3: new abstract model and present guard | Not started | None | Not attempted | Depends on Stage 2 closure; existing Lean files stay unchanged |
 | 4: replay and design note | Not started | None | Not attempted | Depends on Stage 3 closure; ends at human decision |
 
@@ -198,8 +198,6 @@ Never re-execute an existing attempt directory, including a partial one;
 its presence is an attempt record even if a later summary is missing.
 Existing raw files are not scratch output.
 
-## Stop rules (still in force)
-
 ## Stage 1 closure
 
 All 39 committed analyses were reproduced byte-for-byte by the unchanged
@@ -215,6 +213,24 @@ three accepted boundary limits in all datasheets. Registration and
 unregistration are visible but do not establish destruction of all buffers.
 Stage 2 is clear to start. No further Stage 1 attempt is authorized by its
 completed schedule.
+
+## Stage 2 closure
+
+Four standalone datasheets record source conditions, formulas, kinds, evidence,
+birth/handoff/teardown coverage and all three accepted pool-effect limitations.
+Procedure v2 includes event visibility before freeze, governor-aware capacity,
+judgment alternatives, stopping rules and the prior per-shape record as an
+appendix. No new runs. Historical completed supported predictions total 54:
+COUNT 21, COUNT+SUM 12, fixed Utf8 12, varying Utf8 nine. The three B16M
+refused prefixes remain full-run undecided. The initial COUNT ratio test and
+smaller limits are distinguished from the later residual test and raised limits.
+
+Stage 1 exact-commit gate: ten tasks passed; 187 declared inputs verified
+against c47a0e644939 in the clean verification worktree. Frozen artifacts and
+raw evidence remain unchanged. Stage 2 is documentation only. Source quantities
+and empirical tolerances remain distinct; no datasheet is promoted into an
+all-times whole-process bound. Stage 3 may use explicitly assumed valid
+datasheets, not claim those assumptions were established by measurements.
 
 ## Stop rules (still in force)
 
