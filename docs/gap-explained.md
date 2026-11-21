@@ -717,42 +717,72 @@ There is no completed-query cost for the refused 16-million-group case.
 Its prefix-only charge is close to its sampled prefix maximum within error.
 That is not evidence of lower overhead for a completed query.
 
-## The next experiment: reading at release
+## Reading at release and watching destruction
 
-The new diagnostic reads the allocator inside each memory-pool callback.
-A **callback** is the function the pool calls when a reservation changes.
-This gives a reading at release, rather than hoping a periodic sample catches it.
-The allocator counter still has an error bound. It counts the whole process.
+A **pool-effect reading** records what the memory pool exposes.
+A **callback** is the function invoked at that boundary.
+It records grow, shrink, refused requests, registration and unregistration.
+The allocator is read before the callback returns.
+The counter still has an error bound. It counts the whole process.
+
+Three limits matter.
+A nonzero free appears as shrink.
+A zero-byte free is **not observable**, never inferred.
+The callback cannot identify whether free, shrink, resize or drop caused it.
+The user accepted these limits before the measurement schedule began.
 
 **Birth** is memory created before its commitment is recorded.
 **Handoff** is memory passed to the next holder while it remains alive.
 **Teardown** is the destruction of a result or unfinished query state.
-The next experiment separates these moments. It holds the result, drops it,
-drops the input, then drops the query context and runtime. The observer stays alive.
+The [Stage 1 report](teardown-result.md) separates these moments.
+All 39 scheduled attempts ran once. None was refused, killed or retried.
+Three controls passed. There were 24 teardown tests, six cancellations,
+and six tests around one buffer-capacity boundary.
 
-Source predicts that one extra group at a vector capacity boundary doubles
-the Int64 result buffers. The prediction is 16,777,216 bytes at 1,048,576 groups
-and 33,554,432 bytes at 1,048,577 groups. This has not been measured in Stage 1 yet.
-Source does not predict how quickly libc returns physical pages to the kernel.
-The measurement will use a fixed observation window and say when it is too short.
+The result was held, then dropped.
+The input was dropped next.
+The query context and runtime were dropped last.
+The observer stayed alive to read the counters.
+That last reading is not a reading after the process died.
 
-Four tiny correctness checks passed with memory sampling disabled.
-They are not evidence for the large-run predictions.
+**Unregistration** means the last shared reservation handle has gone.
+The pinned interface reports it, and the diagnostic records it.
+It does not mean that every related buffer has gone.
+At cancellation, allocator growth above baseline was 419500288 bytes for
+integer COUNT and 922882240 bytes for varying strings.
+Each value appeared in three runs at both shrink and unregistration.
+Each has a 196608-byte error bound.
+The query reservation was already zero.
+These are whole-process changes, not exact aggregate-only counts.
 
-Stage 1 initially stopped before the large runs. The wrapper cannot see every
-free call. DataFusion turns a nonzero free into a shrink callback. Freeing an
-already-empty reservation makes no callback at all. The wrapper also cannot
-tell free, shrink, resize and drop apart from the pool effect alone.
-The user then accepted recording every pool-changing effect. The instrument
-and its records are called **pool-effect readings**. A nonzero free appears as
-shrink. A zero-byte free is not observable. The callback cannot identify its
-caller. These three limits also belong in every datasheet using the readings.
+Source explains the ordering.
+The aggregate's reservation field is destroyed before its state field.
+The state still owns buffers during the release callbacks.
+Normal completion differs. It hands buffers to the result.
+The result can keep them after the aggregate's reservation reaches zero.
+The experiment names completion or cancellation as its intended path.
+The callback does not supply that attribution.
+No error-path cleanup test ran in this series.
 
-The interface reports registration and unregistration. Both are recorded.
-**Unregistration** means the last shared reservation handle has gone. It does
-not prove that every related buffer has gone. Each run names the release path
-it deliberately triggers: completion or cancellation. An error is reported
-separately. That label comes from the experiment, not from the callback.
+A buffer's **capacity** includes spare allocated space.
+All 33 completed results matched their predicted buffer capacities directly.
+At 1048576 integer groups the result kept 16777216 bytes.
+At 1048577 groups it kept 33554432 bytes.
+Both values repeated three times. One extra group doubled the buffer capacity.
+It did not double the logical result or establish a doubling of physical charge.
+
+The net allocator fall after dropping a result was close to its buffer capacity.
+Its error interval crossed the predicted minimum.
+Those lower-bound tests remain undecided.
+This does not contradict the separate direct capacity measurements.
+
+Linux did not always report the same fall.
+Freeing requested bytes and returning physical pages are different events.
+Some windows ended without meeting the fixed settlement rule.
+That means the window did not decide when charge settled.
+It does not mean pages will never be returned.
+Source did not predict physical release amounts or timing.
+The report preserves each attempt, interval and observation window.
 
 ## What cannot be concluded
 

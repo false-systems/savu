@@ -9,7 +9,7 @@ not be repeated. This program ends at the human gate after Stage 4.
 
 | Stage | Status | Commits / frozen hashes | Verdict | Open problems |
 |---|---|---|---|---|
-| 1: decision points, teardown, cancellation, capacity | All 39 attempts complete; closing report in preparation | Freeze `ee9ddecdabb9aab438225040a90ddad0be43e9e4`; controls `adcffa6`; Int64 `fc515d5`; fixed strings `06e852f`; varying strings `9a0c1ce`; cancellation `1b7263e`; hashes below | Controls 3/3 passed; direct output capacities 33/33 supported; cancellation triggers 6/6 matched | Finish report and read-only evidence verification; no more runs |
+| 1: decision points, teardown, cancellation, capacity | Closed | Freeze `ee9ddecdabb9aab438225040a90ddad0be43e9e4`; controls `adcffa6`; Int64 `fc515d5`; fixed strings `06e852f`; varying strings `9a0c1ce`; cancellation `1b7263e`; capacity `2698b67`; hashes below | Controls 3/3 passed; direct output capacities 33/33 supported; cancellation triggers 6/6 matched; net result/cancel drop lower bounds undecided; input lower bounds supported | Absolute allocator residuals and physical settlement remain unknown; no more Stage 1 runs |
 | 2: datasheets and procedure | Not started | None | Not attempted | Depends on Stage 1 closure; include three visibility limits in datasheets and visibility check in procedure v2 |
 | 3: new abstract model and present guard | Not started | None | Not attempted | Depends on Stage 2 closure; existing Lean files stay unchanged |
 | 4: replay and design note | Not started | None | Not attempted | Depends on Stage 3 closure; ends at human decision |
@@ -197,6 +197,24 @@ channel or replacement occurred. All 13 frozen hashes still match.
 Never re-execute an existing attempt directory, including a partial one;
 its presence is an attempt record even if a later summary is missing.
 Existing raw files are not scratch output.
+
+## Stop rules (still in force)
+
+## Stage 1 closure
+
+All 39 committed analyses were reproduced byte-for-byte by the unchanged
+read-only checker. The 13 frozen files still match. SHA256SUMS records the
+raw evidence, preparation, checker and analyses; every entry verified.
+No measurement was repeated during this validation. The complete per-run
+and per-drop report is docs/teardown-result.md. Plain-language findings are
+in docs/gap-explained.md. No prediction was contradicted. Source cannot
+predict all-process after-drop counts or physical page-return timing.
+
+Procedure change: establish event visibility before freezing. Preserve the
+three accepted boundary limits in all datasheets. Registration and
+unregistration are visible but do not establish destruction of all buffers.
+Stage 2 is clear to start. No further Stage 1 attempt is authorized by its
+completed schedule.
 
 ## Stop rules (still in force)
 
