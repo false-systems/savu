@@ -2,6 +2,15 @@
   "schema": "sykli-contract.v1",
   "tasks": [
     {
+      "name": "count-sum-analysis",
+      "run": "cargo fmt --manifest-path docs/evidence/count-sum/analysis/Cargo.toml --check && cargo clippy --locked --offline --manifest-path docs/evidence/count-sum/analysis/Cargo.toml --all-targets -- -D warnings && cargo test --locked --offline --manifest-path docs/evidence/count-sum/analysis/Cargo.toml",
+      "inputs": ["rust-toolchain.toml", "docs/evidence/count-sum/analysis/Cargo.toml", "docs/evidence/count-sum/analysis/Cargo.lock", "docs/evidence/count-sum/analysis/main.rs"],
+      "env": {
+        "CARGO_BUILD_BUILD_DIR": "${worktree_cache}/count-sum-build",
+        "CARGO_TARGET_DIR": "${worktree_cache}/count-sum-target"
+      }
+    },
+    {
       "name": "scale-analysis",
       "run": "cargo fmt --manifest-path docs/evidence/scale/Cargo.toml --check && cargo clippy --locked --offline --manifest-path docs/evidence/scale/Cargo.toml --all-targets -- -D warnings && cargo test --locked --offline --manifest-path docs/evidence/scale/Cargo.toml",
       "inputs": [

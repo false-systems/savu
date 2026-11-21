@@ -1,0 +1,32 @@
+Sat Nov 21 03:13:08 UTC 2026
+Linux 6.8.0-149-generic aarch64 GNU/Linux
+rustc 1.97.1 (8bab26f4f 2026-07-14)
+debug_assertions
+panic="unwind"
+target_abi=""
+target_arch="aarch64"
+target_endian="little"
+target_env="gnu"
+target_family="unix"
+target_feature="neon"
+target_has_atomic="128"
+target_has_atomic="16"
+target_has_atomic="32"
+target_has_atomic="64"
+target_has_atomic="8"
+target_has_atomic="ptr"
+target_has_atomic_primitive_alignment="128"
+target_has_atomic_primitive_alignment="16"
+target_has_atomic_primitive_alignment="32"
+target_has_atomic_primitive_alignment="64"
+target_has_atomic_primitive_alignment="8"
+target_has_atomic_primitive_alignment="ptr"
+target_os="linux"
+target_pointer_width="64"
+target_vendor="unknown"
+unix
+MemAvailable:    5568772 kB
+SwapTotal:             0 kB
+ce84077806e3a598b3edf0ca9e973fa7892cdd1c55ba2bedd7a9758b91430d94  /tmp/savu-flight-1795094497/target/debug/deps/memory_gap-446d8a73f6efa1ce
+f7320093c32b102c15683279acf85483f1bf6df519490e0b10b3477a66db8123  /tmp/savu-count-sum-08598ee/crates/savu/examples/admission_boundary.rs
+88f163f7aef96395b33d5958eaeec363eb92df19d541a8dde3ce3440bddb8218  /tmp/savu-count-sum-08598ee/Cargo.lock

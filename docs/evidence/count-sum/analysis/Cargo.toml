@@ -1,0 +1,10 @@
+[package]
+name = "count-sum-analysis"
+version = "0.0.0"
+edition = "2024"
+[workspace]
+[[bin]]
+name = "count-sum-analysis"
+path = "main.rs"
+[dependencies]
+serde_json = "=1.0.154"

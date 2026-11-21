@@ -44,6 +44,7 @@ static ALLOCATOR: savu::CountingAllocator = savu::CountingAllocator::new(std::al
 struct ObservedPool {
     inner: Arc<dyn MemoryPool>,
     calls: AtomicUsize,
+    peak_reserved: AtomicUsize,
 }
 impl fmt::Display for ObservedPool {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
@@ -66,6 +67,8 @@ impl MemoryPool for ObservedPool {
             r.consumer().name()
         );
         self.inner.grow(r, n);
+        self.peak_reserved
+            .fetch_max(self.inner.reserved(), Ordering::SeqCst);
     }
     fn shrink(&self, r: &MemoryReservation, n: usize) {
         self.inner.shrink(r, n);
@@ -78,7 +81,10 @@ impl MemoryPool for ObservedPool {
                 r.consumer().name()
             );
         }
-        self.inner.try_grow(r, n)
+        self.inner.try_grow(r, n)?;
+        self.peak_reserved
+            .fetch_max(self.inner.reserved(), Ordering::SeqCst);
+        Ok(())
     }
     fn reserved(&self) -> usize {
         self.inner.reserved()
@@ -208,6 +214,41 @@ impl ProbeLimits {
     }
 }
 
+fn count_sum_enabled(value: Option<&str>) -> Result<bool, &'static str> {
+    match value {
+        None => Ok(false),
+        Some("count-sum") => Ok(true),
+        Some(_) => Err("SAVU_PROBE_QUERY must be unset or count-sum"),
+    }
+}
+
+fn validate_sums(batch: &RecordBatch) -> Result<(), Box<dyn Error>> {
+    if batch.num_columns() != 3 {
+        return Err("COUNT plus SUM result must have three columns".into());
+    }
+    let column = |index| {
+        batch
+            .column(index)
+            .as_any()
+            .downcast_ref::<Int64Array>()
+            .ok_or("COUNT plus SUM result must use Int64 columns")
+    };
+    for ((key, count), sum) in column(0)?
+        .iter()
+        .zip(column(1)?.iter())
+        .zip(column(2)?.iter())
+    {
+        let expected = key
+            .ok_or("null key")?
+            .checked_mul(count.ok_or("null count")?)
+            .ok_or("expected sum overflow")?;
+        if sum != Some(expected) {
+            return Err("incorrect grouped sum".into());
+        }
+    }
+    Ok(())
+}
+
 fn run(
     rows: usize,
     batch_rows: usize,
@@ -215,6 +256,15 @@ fn run(
     owned_groups: Option<usize>,
     temporary_files: bool,
 ) -> Result<(), Box<dyn Error>> {
+    let query_profile = match std::env::var("SAVU_PROBE_QUERY") {
+        Ok(value) => Some(value),
+        Err(std::env::VarError::NotPresent) => None,
+        Err(error) => return Err(error.into()),
+    };
+    let count_sum = count_sum_enabled(query_profile.as_deref())?;
+    if count_sum && (owned_groups.is_none() || temporary_files) {
+        return Err("COUNT plus SUM requires owned-no-spill mode".into());
+    }
     let profile = match std::env::var("SAVU_PROBE_LIMITS") {
         Ok(value) => Some(value),
         Err(std::env::VarError::NotPresent) => None,
@@ -247,6 +297,7 @@ fn run(
             guard.clone(),
         )),
         calls: AtomicUsize::new(0),
+        peak_reserved: AtomicUsize::new(0),
     });
     let pool: Arc<dyn MemoryPool> = observed.clone();
     let schema = Arc::new(Schema::new(vec![Field::new("key", DataType::Int64, false)]));
@@ -304,6 +355,7 @@ fn run(
     configuration["cgroup_limit_bytes"] = limits.cgroup_bytes.into();
     configuration["pool_limit_bytes"] = limits.pool_bytes.into();
     configuration["guard_margin_bytes"] = limits.guard_margin_bytes.into();
+    configuration["query_shape"] = if count_sum { "count-sum" } else { "count" }.into();
     let runtime = probe_runtime(Arc::clone(&pool), temporary_files)?;
     let actual_temporary_files = runtime.disk_manager.tmp_files_enabled();
     if actual_temporary_files != temporary_files {
@@ -317,7 +369,10 @@ fn run(
             .with_batch_size(execution_batch_rows),
         runtime,
     );
-    ctx.register_table("input", Arc::new(MemTable::try_new(schema, vec![batches])?))?;
+    ctx.register_table(
+        if count_sum { "t" } else { "input" },
+        Arc::new(MemTable::try_new(schema, vec![batches])?),
+    )?;
     let status = guard.status()?;
     eprintln!(
         "before-query rows={rows} batch_rows={batch_rows} kernel={} pending={} available={}",
@@ -345,7 +400,11 @@ fn run(
     };
     let result = rt.block_on(async {
         let frame = ctx
-            .sql("SELECT key, COUNT(*) AS n FROM input GROUP BY key")
+            .sql(if count_sum {
+                "SELECT key, COUNT(*), SUM(key) FROM t GROUP BY key"
+            } else {
+                "SELECT key, COUNT(*) AS n FROM input GROUP BY key"
+            })
             .await?;
         let plan = frame.create_physical_plan().await?;
         eprintln!(
@@ -357,6 +416,12 @@ fn run(
     if let Some(sampler) = sampler {
         sampler.finish()?;
     }
+    eprintln!(
+        "{}",
+        serde_json::json!({"kind":"reservation_peak",
+        "bytes":observed.peak_reserved.load(Ordering::SeqCst),
+        "coverage":"successful growth callbacks from fixture construction through query completion"})
+    );
     eprintln!(
         "after-query growth_calls={} logical_reserved={}",
         observed.calls.load(Ordering::SeqCst),
@@ -394,6 +459,9 @@ fn run(
                             return Err("incorrect grouped result".into());
                         }
                         seen[key] = true;
+                    }
+                    if count_sum {
+                        validate_sums(batch)?;
                     }
                 }
                 if seen.iter().any(|seen| !seen) {
@@ -509,6 +577,47 @@ pub(crate) fn main() -> ExitCode {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn reservation_peak_includes_released_commitments_not_refused_requests() {
+        use super::*;
+        let observed = Arc::new(ObservedPool {
+            inner: Arc::new(GreedyMemoryPool::new(64)),
+            calls: AtomicUsize::new(0),
+            peak_reserved: AtomicUsize::new(0),
+        });
+        let pool: Arc<dyn MemoryPool> = observed.clone();
+        let reservation = MemoryConsumer::new("peak-test").register(&pool);
+        reservation.try_grow(40).unwrap();
+        reservation.shrink(30);
+        reservation.try_grow(20).unwrap();
+        assert!(reservation.try_grow(100).is_err());
+        assert_eq!(observed.peak_reserved.load(Ordering::SeqCst), 40);
+        assert_eq!(observed.reserved(), 30);
+    }
+
+    #[test]
+    fn sum_validation_rejects_wrong_and_null_results() {
+        use super::*;
+        use datafusion::arrow::array::ArrayRef;
+        let make = |sums: Vec<Option<i64>>| {
+            RecordBatch::try_from_iter([
+                ("key", Arc::new(Int64Array::from(vec![0, 1, 2])) as ArrayRef),
+                (
+                    "count",
+                    Arc::new(Int64Array::from(vec![3, 2, 2])) as ArrayRef,
+                ),
+                ("sum", Arc::new(Int64Array::from(sums)) as ArrayRef),
+            ])
+            .unwrap()
+        };
+        assert!(validate_sums(&make(vec![Some(0), Some(2), Some(4)])).is_ok());
+        assert!(validate_sums(&make(vec![Some(0), Some(2), Some(5)])).is_err());
+        assert!(validate_sums(&make(vec![Some(0), None, Some(4)])).is_err());
+        assert!(!count_sum_enabled(None).unwrap());
+        assert!(count_sum_enabled(Some("count-sum")).unwrap());
+        assert!(count_sum_enabled(Some("typo")).is_err());
+    }
+
     #[test]
     fn scale_profile_preserves_exact_cgroup_and_zero_swap_requirements() {
         use super::*;
