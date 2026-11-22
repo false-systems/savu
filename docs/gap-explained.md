@@ -1112,7 +1112,7 @@ Neither is a continuous measurement. Each run has its own table in the report.
 Refused and cancelled traces are labelled partial. The input uncertainty was
 not fixed by changing its allowance or repeating a run.
 
-## Public workload plans: coverage is not counted yet
+## Public workload plans: what the four sheets cover
 
 A physical plan lists the operators the engine would use to answer a query.
 EXPLAIN asks for that plan without running the query. The new study recorded
@@ -1124,8 +1124,40 @@ types and whether a value may be missing. Statistics describe the data, such
 as its row count. Those statistics were unknown, not zero. Real data could
 change the selected plans. No memory was measured.
 
-The sorting rules were saved before planning. The plan files are now saved.
-The coverage counts and the list of missing datasheets are not finished.
-The repository's required validation would execute small test queries.
-That exceeds this session's plans-only permission, so the study stopped.
-The [coverage report](coverage-map.md) records the evidence and resume point.
+The sorting rules were saved before planning. The plan files stayed unchanged
+during classification. A datasheet describes one operator shape under stated
+conditions. A whole query is covered only when every operator that keeps state
+has a matching sheet. None of these 130 plans meets that test.
+
+There are 44 plans in group C. They need a new kind of sheet, such as sorting
+or a buffered filter. There are 86 in group D. They also lack a needed bound,
+such as the number of bytes in retained strings. Group D does not mean that
+prediction is impossible. It names information missing before execution.
+No plan is A, the covered group, or B, the group missing only hash-aggregate
+shapes. All plans have some other blocker or a group-D condition.
+
+A hash aggregate keeps a table of groups. A non-grouped aggregate computes one
+summary over all rows and uses different code. The existing sheets cover the
+first kind, not the second. A filter also keeps small batches while combining
+them. It is not always a pass-through operation. Repartitioning sends rows to
+different processing streams and can keep rows in queues. The default setting
+adds such operators to many plans. Spilling writes retained data to temporary
+files. Source inspection shows which operators can do that. No spill was run.
+
+Not every string is unbounded. One query filters nation names to FRANCE or
+GERMANY. Another filters ship modes to MAIL or SHIP. Those retained values have
+known length limits. Other string columns have no such limit in the recorded
+schema or query. The analysis keeps that distinction.
+
+Six individual new sheets would each cover one ClickBench query at one
+partition. Five describe non-grouped aggregates. One describes a buffered
+filter over an Int64 column. Other candidates would leave additional blockers.
+For example, a COUNT sheet alone covers q0. Queries q1 and q20 also need a
+buffered-filter sheet. Counting all three as a gain from COUNT alone would be
+wrong. This is a count of coverage gaps, not a recommendation to build sheets.
+
+The gate permission was clarified on 2026-11-22. Existing small test queries
+may run unchanged. The 65 workload queries remain forbidden to execute.
+No memory figure from a gate test is part of this study. The
+[coverage report](coverage-map.md) contains per-query decisions, source-backed
+spill capabilities, counts and all remaining requirements for each candidate.

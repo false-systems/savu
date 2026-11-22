@@ -65,6 +65,47 @@ Coverage classification, spill inventory, counts and priority list remain
 unfinished. Resume from those steps after the gate decision. Keep all 130
 recorded plans; do not repeat closed stages or edit the frozen rules.
 
+### Coverage map: gate decision, 2026-11-22
+
+The user authorized the existing repository gate. The query-execution ban
+applies to the 65 workload queries. None may execute, and no memory may be
+measured for this study. Existing gate tests may run unchanged: no test is
+added, removed, changed or skipped; no test may run a workload query; no
+memory figure from a gate test is recorded or used. A gate failure stops the
+stage without a fix or retry. The sorting rules remain frozen and unchanged.
+
+Resume from the saved plans: complete the retention/spill inventory, sorting,
+counts and candidate priorities. No plans or earlier attempts are regenerated.
+
+### Coverage map: analysis complete, gate next
+
+The read-only report applies the frozen rules to all 130 saved plan units.
+Totals are A=0, B=0, C=44, D=86. ClickBench one/default counts C=19/16 and
+D=24/27; derived-from-TPC-H one/default counts C=8/1 and D=14/21. All groups
+sum to 43 or 22 queries per setting. The complete per-node spill inventory,
+typed combinations and query decisions are in docs/coverage-map.md and the
+separate coverage-index.json. The original plan files and rules are unchanged.
+
+The 680 narrowly typed candidate shapes are ordered by whole-query immediate
+gain. Six each cover one ClickBench query at one partition: buffered Int64
+filter, and five non-grouped aggregate shapes. All other immediate gains are
+zero. Candidate details preserve every affected query and its other required
+sheets and bounds. S050+S523 is an explicit two-sheet bundle for q0/q1/q20;
+its three-query coverage is not credited to the COUNT sheet alone.
+
+Judgments are recorded, not hidden: filter output rather than input is buffered;
+hash join's build state is retained while current probe batches remain outside
+the scoped map; finite literal filters and bounded substring lengths propagate
+value-width constraints. Default temporary-file support differs from the four
+sheets even when no spill executes. D means missing bounds, not impossibility.
+
+The offline Rust reporter adds no gate test and changes no existing test. Its
+binary has test=false; the existing gate commands remain unchanged. Its source
+is declared as an additional build input. No new workload plan or measurement
+is made. A single gate execution follows the report commit. Its outcome will
+be recorded in the PR and working-copy handover. On failure, stop without a
+fix or retry. No gate memory figure is retained as study evidence.
+
 ## Stage 1 preparation
 
 - Four permitted tiny correctness/plan checks passed: 48 rows, 19 groups,
