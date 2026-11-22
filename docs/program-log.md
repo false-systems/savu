@@ -597,8 +597,11 @@ schedule: experiments/input-consumer/src/bin/check.rs and schedule.rs. The text
 schedule has 33 attempts: three controls, then five cases with three unified
 and three split attempts each. Frozen file/source hashes are in
 docs/evidence/input-consumer/preparation/frozen-sha256.txt. Native binary hashes,
-versions and capacity are in native-preflight.txt. The freeze commit hash is
-recorded immediately after push, before launching the schedule.
+versions and capacity are in native-preflight.txt. The freeze commit is
+8938270376a81b81af380d308f8ff75ffd4c6593. Its push was confirmed against
+PR #11's remote head before launching the schedule. All 22 entries verified.
+Manifest SHA-256: 802976a94e21440b9a1c9d8371762dd50caa5ca3c1bd44618ac40251c956609d.
+No sampled run preceded that push. Next: the one schedule, controls first.
 
 Gate d78781b: 15 tasks, 265 inputs; run
 30d4f1f5e680948ebdfd50f7c1dfbf5460e79e64e49c2d0ea8ca1b745cd386be,
