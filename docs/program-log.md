@@ -20,6 +20,19 @@ series, with a separate approval gate for host result-ownership changes.
 
 ## Stage 1 preparation
 
+## Public workload coverage: preparation
+
+Authorized as a plans-only side study after Stage 6. Start:
+2f403d11eaa4c4da7e256621190c7d8f91ed9512, inherited from PR #11.
+Branch: docs/public-workload-coverage. A new draft PR is being opened against
+experimental-input-consumer so this study does not repeat the earlier changes.
+The program log, four datasheets and all frozen evidence are inherited, not copied.
+No earlier stage or attempt is reopened. No plan has been read or generated for
+this study. Next: freeze the sorting rules, commit and push, then EXPLAIN only.
+No memory runs, query execution, tuning or admission changes are authorized.
+
+### Stage 1 preparation record
+
 - Four permitted tiny correctness/plan checks passed: 48 rows, 19 groups,
   measurement disabled. No sampled or predicted-size query has run.
   No predictions are frozen yet.
