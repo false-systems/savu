@@ -463,9 +463,15 @@ Before controls, clean verifier run
 passed all 14 gate tasks and verified 236 declared inputs against 3a2fe16.
 Native tests passed 13 library, three checker, one sampler and eight compile-fail
 checks. Source/API/drop-order/admission fault controls are preserved in preparation.
-The result commit must receive final exact-commit verification before completion.
+Result commit b371bd3 passed all 14 tasks and exact-commit verification with
+236 declared inputs. Run:
+ace71171726f8e63b87a4c30bcd87e50127418b2e3c5a3f3c258906b122f7fd2.
+The result receipt is retained in .sykli/program/experimental/result-gate.json
+in the active worktree. The final documentation-close commit is also checked;
+its exact-head receipt is in the clean verifier's .sykli/receipt.json and its
+identity is recorded in the final handover and PR description.
 
-**Stage 5 steps a–e are complete, subject to that final gate. Stop here.**
+**Stage 5 steps a–e are complete. Stop here.**
 The isolated unpublished package is not a release dependency. The default guard,
 adapter, existing Lean files and host remain unchanged. Deferred/open: host
 integration, contractual s, continuous/physical safety, hidden sub-resolution

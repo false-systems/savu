@@ -203,8 +203,11 @@ four profiles with 48 rows and 19 groups, without sampling.
 
 Before controls, all 14 repository gate tasks passed and verified against
 3a2fe16, with 236 declared inputs. Native binaries were rebuilt and their hashes
-recorded before freeze. The final report commit receives the same exact-commit
-gate. Gate receipts remain local under .sykli; the program log identifies the run.
+recorded before freeze. Result commit b371bd3 also passed all 14 tasks and
+exact-commit verification, run
+ace71171726f8e63b87a4c30bcd87e50127418b2e3c5a3f3c258906b122f7fd2.
+The final documentation-close commit receives the same gate. Receipts remain
+local under .sykli; the program log and final handover identify them.
 
 ## What is still unknown
 
