@@ -114,6 +114,23 @@ A 5 ms sampler can miss events. Counter bounds are retained, not averaged away.
 Stage 1 pool-effect readings add synchronous boundary evidence but not atomic
 pool/allocator/kernel snapshots or allocator-internal realloc visibility.
 
+## Input payload clarification from Stage 6
+
+For varying Utf8 COUNT at G=16000000, N=16000000 and T=ceil(N/8192)=1954.
+**Derived named-buffer bytes:** original 447999968; all owned copies 448007780;
+their construction overlap 896007748. At G=16000000, values occupy 383999964 bytes per full input. Original i32
+offsets occupy 64000004 bytes; copied offsets occupy 64007816 bytes.
+No validity buffer is constructed. Copy capacity equality is checked by verify_owned.
+The original stays alive until all copies are built and checked. It is then
+dropped; copies remain alive through aggregation. These numbers exclude metadata
+and are not total input-consumer charges. **Unknown:** a complete metadata bound
+and input-specific fixed part. No new measurements support these additions.
+
+Sources at a813df4: experiments/retained-query/src/lib.rs, workload 510–588,
+637–640; crates/savu/examples/support/string_keys.rs, original 61–75,
+owned_batches 91–118 and verify_owned 121–173. The full arithmetic and the
+retained-construction-peak stop are in [the input derivation](../input-consumer-derivation.md).
+
 ## Not covered
 
 Other versions, targets, nullable/filtered/distinct aggregates, wider or multiple

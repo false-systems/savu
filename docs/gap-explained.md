@@ -1023,3 +1023,38 @@ The experiment is a separate, unpublished package. Present behavior stays
 unchanged. The host is unchanged. Memory allocated by a caller's output sink
 is outside the lease. No protection claim follows from these passing tests.
 The authorized work stops after this report.
+
+## Separate input accounting: stopped before coding
+
+Draft PR #11 starts a new stage. The first variant has not changed.
+An **input consumer** would own the input bytes in the ledger, separately from
+the aggregate. The aggregate is the operation that groups rows and computes counts.
+Its memory factor has no derivation for the input. The new proposal removes
+that factor from input bytes. It is not presented as an optimization.
+
+The source revealed a difficulty. The constructor builds one original input,
+then makes all the independent batches. Both copies are alive together.
+For the large varying-string case, their data buffers total 896007748 bytes.
+This number is derived. It does not include all metadata.
+
+A **retained peak** is the largest grant kept until the consumer holds nothing.
+Freeing the original does not empty the input consumer. Its copied batches remain.
+So the input charge cannot fall under the existing model.
+The aggregate then needs a separate charge of 3334485068 bytes.
+With the existing margin, the total is at least 4297601680 bytes.
+That is 2634384 bytes above 4 GiB, before extra metadata.
+
+This lower bound is larger than the first variant's charge plus margin.
+Lowering a shared ledger limit cannot make the old variant refuse while this
+new variant completes with the same construction and retained-peak rule.
+The [derivation](input-consumer-derivation.md) records the arithmetic and source.
+No constructor, model rule or ownership boundary was changed to avoid the result.
+
+A **cooperative consumer** obtains coverage before holding bytes without it.
+The current bulk input factories run after grants. Schema and registration
+metadata can exist earlier. The full input therefore has no established
+zero-step guarantee. Its complete allowance remains unknown.
+
+No new variant or measurement was run. The stage stopped before implementation
+and before freezing a schedule. A decision about the retained construction
+peak is needed. Previous measurements and their costs remain on record.

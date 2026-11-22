@@ -16,7 +16,7 @@ series, with a separate approval gate for host result-ownership changes.
 | 3: new abstract model and present guard | Closed after authorized re-cover continuation | Negative result c4d28c6 preserved; choices d35cfe0; proofs/report 175a448 | Re-cover guarantees proved; forward refused, reverse rise two; guard disagreements and invalid retirement checked; 12-task exact-input gate passed | Real consumer bounds, physical readings and runtime refinement remain conditional/unknown |
 | 4: replay and design note | Closed with explicit partial replay coverage; human gate reached | Replay method/checker ed21266; results and note 879e78c | 208 traces inventoried, 39 complete pool-effect streams; both numerical ledger benchmarks pass all recorded requests; factor-only s=0 fails whole-process coverage in 39/39 | 169 traces lack complete usable calls; no call-time kernel observation for guard replay; no justified s; stop before implementation |
 | 5: bounded opt-in first version and frozen tests | Closed | Source 68aa461; freeze 92c13fb; results b371bd3; verified head a813df4 | Three controls and 15 experimental attempts supported; no retries or above-charge pool effects | Measured s, physical/continuous safety and host integration remain open; no repeat attempts |
-| 6: separate input consumer | Source-only preparation | PR #11, experimental-input-consumer; starts at a813df4; log bootstrap 3d8a258 | No new code or runs | Input inventory, grant ordering, model fit and event visibility must pass before coding |
+| 6: separate input consumer | Blocked before coding or freeze | PR #11, experimental-input-consumer; starts at a813df4; bootstrap 3d8a258; provenance f12ef56 | Source lower bound contradicts the requested lower-limit admission split; all runs not attempted | Retained input construction peak needs a decision; full input metadata/step and identity mapping remain unverified |
 
 ## Stage 1 preparation
 
@@ -507,11 +507,46 @@ classify grant-before-allocation coverage; check the existing multi-consumer
 Lean transitions; verify consumer identity at every observable pool effect.
 Stop and record any missing hypothesis, observation or required decision.
 
+### Stage 6 source-only stop
+
+The existing constructor holds the entire original and all owned copies at once.
+Their varying-Utf8 16M payload is 447999968+448007780=896007748 bytes.
+Factor-1 coverage requires input peak plus fixed part to cover at least that
+overlap. The unchanged Lean model retains this charge until all input holdings
+are zero. Copied input remains alive when the aggregate reaches its final grant.
+The aggregate-only charge is ceil(143*1677845664/72)+2097152=3334485068.
+With the existing 67108864 margin, total charge is at least 4297601680:
+2634384 above 4 GiB, before extra metadata. This is 4131929 above the old
+variant's 4293469751 total-with-margin. No lowered shared limit produces the
+requested old-refuses/new-completes result under these conditions.
+
+This is derived arithmetic, not a new measured refusal or a new Lean theorem.
+The model supports two consumers, but does not reduce a live input consumer's
+retained peak when only the original buffer is destroyed. No new transition,
+constructor, attribution change or input fixed part was silently selected.
+The stage stops for a decision about the retained construction peak.
+
+Documents: input-consumer-derivation.md, input-consumer-prediction.md and
+input-consumer-result.md. Prediction status: **not frozen**. No new checker,
+schedule, source-hash freeze, attempt directory or measurement. Predictions
+a–f are not attempted; b's requested separation is source-incompatible under
+the unchanged construction. Full input cooperation is unverified: payload
+factories are grant-first, but schema/registration overhead can precede grants.
+No complete numerical input step is established.
+
+Preliminary visibility finding: the first variant's combined records omit
+consumer identity; the existing Stage 1 pool-effect wrapper exposes it.
+No two-account mapping or sampler synchronization has been validated. No
+missing identity is reconstructed. All frozen files and earlier costs stay
+unchanged. Required repository gates may run existing unmeasured unit fixtures;
+they do not execute the blocked Stage 6 experiment or repeat any attempt folder.
+
 ## Current stop rules
 
 Stop the whole program on a failed control, a false stated proof obligation,
 a missing material decision, or a blocked stage. Record the evidence and stop
 reason here. Do not replace a failed attempt or edit frozen files. The latest
 bounded first-version scope and Savu-only ownership design are authorized;
-later concurrency, re-cover, second-consumer and outside-review work is
-not authorized. Nothing is merged, deployed or posted upstream.
+concurrency, re-cover, consumer types beyond the input and outside review are
+not authorized. Stage 6 has explicit input-consumer authorization but is blocked
+above. Nothing in this continuation is merged, published, deployed or posted upstream.

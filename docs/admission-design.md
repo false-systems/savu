@@ -1,8 +1,39 @@
 # Admission design at the human gate
 
-Status: proposed, abstractly proved under explicit hypotheses, and compared
-with existing traces. **Not implemented. Not an OOM protection claim.**
-Nothing changes the current default. Stages 5–8 are not authorized.
+This note began at the Stage 4 human gate. The first retain-only variant is now
+implemented in an isolated experiment; present admission remains unchanged.
+Stage 6 considers separate input accounting and has stopped before coding.
+**No OOM protection claim.** The historical proposal below is preserved.
+
+## Separate input consumer: source-only blocked proposal
+
+The requested new rule uses two consumers in one ledger. Input has factor 1 and
+an explicitly justified fixed part. The aggregate query keeps its datasheet
+factor and measured 2097152-byte fixed part. Each registration checks the ledger.
+Both keep their peaks until empty retirement. Input never moves into the query.
+
+Reason for the change: the aggregate factor has no derivation for input bytes.
+Removing that application is a correction to the accounting boundary, not a
+claimed optimization. The first variant remains available and unchanged.
+
+The [source audit](input-consumer-derivation.md) found a preimplementation block.
+Original and copied input coexist at 896007748 named payload bytes for varying
+Utf8 at 16M groups. A factor-1 input consumer must retain at least that charge.
+At the aggregate's final reservation, its separate charge is 3334485068.
+Adding the existing margin requires at least 4297601680 bytes, 2634384 above
+4 GiB. Extra input metadata is excluded from this lower bound, not treated as zero.
+
+This exceeds the first variant's total-with-margin by 4131929 bytes. A lowered
+shared limit cannot give the requested first-refuses/second-completes outcome
+without another choice about construction or retained-peak semantics.
+No such choice is selected. The existing Lean model has no live-peak reduction.
+No model, code, first-variant behavior or margin was changed to make it fit.
+
+The first variant's recorded costs remain: 48.38% above sampled maximum H for
+varying 16M, and 125.57%–126.27% across the individual capacity-boundary runs.
+Earlier near-37% COUNT+SUM and other comparisons keep their original baselines.
+The second variant has no sampled cost because no run occurred.
+See [the stop report](input-consumer-result.md); predictions are not frozen.
 
 ## The proposed rule
 
