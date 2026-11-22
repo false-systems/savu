@@ -1111,3 +1111,21 @@ saw about 2.295 GB of process growth. Ordinary samples saw about 2.848 GB.
 Neither is a continuous measurement. Each run has its own table in the report.
 Refused and cancelled traces are labelled partial. The input uncertainty was
 not fixed by changing its allowance or repeating a run.
+
+## Public workload plans: coverage is not counted yet
+
+A physical plan lists the operators the engine would use to answer a query.
+EXPLAIN asks for that plan without running the query. The new study recorded
+65 public queries twice. It used one target partition, then the default of 12.
+A partition is one stream of rows that can be processed separately.
+
+The tables had the correct schemas but no data files. A schema lists column
+types and whether a value may be missing. Statistics describe the data, such
+as its row count. Those statistics were unknown, not zero. Real data could
+change the selected plans. No memory was measured.
+
+The sorting rules were saved before planning. The plan files are now saved.
+The coverage counts and the list of missing datasheets are not finished.
+The repository's required validation would execute small test queries.
+That exceeds this session's plans-only permission, so the study stopped.
+The [coverage report](coverage-map.md) records the evidence and resume point.

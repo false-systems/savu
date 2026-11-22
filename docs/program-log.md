@@ -34,6 +34,37 @@ before any workload plan is read. Its SHA-256 and commit are recorded after
 the push. Query execution, memory experiments and earlier attempts remain out
 of scope. Stage 6 stays closed.
 
+Rules freeze pushed before any plan: 931cf7767e4a447064dc0fc4c846c8289a1828c3.
+Rules SHA-256: be06fe5d075d512dce670f35e40f68f2a2944263a881a33d35ac36d718edea0f.
+Pinned engine: DataFusion 55.2.0. Upstream tag resolves to source commit
+500744d5c25499055e3b2ca46b022bc425989203. Benchmark query provenance and
+schema-only planning are the next checks. No plan has run at this entry.
+
+### Coverage map: blocked after plan recording
+
+All 65 queries now have two EXPLAIN records: 43 ClickBench and 22 derived
+from TPC-H, target_partitions=1 and default=12. No workload execution or
+memory measurement occurred. Schemas, unknown statistics, SQL configuration
+and source revision are recorded. The rules freeze remains unchanged.
+
+A recorder splitter failed on a semicolon in q27's comment. The pinned SQL
+parser replaced it. The regression failed under deliberate restoration of
+the bug and passed after restoration of the fix. The first 27 files were
+preserved byte-for-byte; recording resumed without replacing them. All three
+pure recorder checks passed, with fault failures recorded. No prior program
+stage or measurement attempt was repeated.
+
+Block: the read-only Sykli plan reports no cached retained-query pass. Its
+required test executes tiny queries. The current task forbids any query
+execution. The gate has not run; no task was disabled. A decision is needed
+before continuing. The frozen rules explicitly require stopping in this case.
+The new pure helper gate is declared and re-locked, not substituted for the
+repository gate. Details and saved validation evidence: docs/coverage-map.md.
+
+Coverage classification, spill inventory, counts and priority list remain
+unfinished. Resume from those steps after the gate decision. Keep all 130
+recorded plans; do not repeat closed stages or edit the frozen rules.
+
 ## Stage 1 preparation
 
 - Four permitted tiny correctness/plan checks passed: 48 rows, 19 groups,

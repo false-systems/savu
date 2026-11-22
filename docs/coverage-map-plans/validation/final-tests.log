@@ -1,0 +1,11 @@
+   Compiling savu-coverage-map v0.0.0 (/private/tmp/savu-coverage-map-1795094497/tools/coverage-map)
+    Finished `test` profile [unoptimized] target(s) in 0.92s
+     Running unittests src/main.rs (/Users/yair/.cargo-target/debug/deps/savu_coverage_map-9d0dda10beb0ba25)
+
+running 3 tests
+test tests::unknown_statistics_are_not_empty_statistics ... ok
+test tests::scan_execution_is_forbidden ... ok
+test tests::sql_comments_and_literals_do_not_split_statements ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+

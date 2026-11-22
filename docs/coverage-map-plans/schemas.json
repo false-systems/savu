@@ -1,0 +1,852 @@
+{
+  "derived_from_tpch": {
+    "customer": [
+      {
+        "name": "c_custkey",
+        "nullable": false,
+        "type": "Int64"
+      },
+      {
+        "name": "c_name",
+        "nullable": false,
+        "type": "Utf8"
+      },
+      {
+        "name": "c_address",
+        "nullable": false,
+        "type": "Utf8"
+      },
+      {
+        "name": "c_nationkey",
+        "nullable": false,
+        "type": "Int64"
+      },
+      {
+        "name": "c_phone",
+        "nullable": false,
+        "type": "Utf8"
+      },
+      {
+        "name": "c_acctbal",
+        "nullable": false,
+        "type": "Decimal128(15, 2)"
+      },
+      {
+        "name": "c_mktsegment",
+        "nullable": false,
+        "type": "Utf8"
+      },
+      {
+        "name": "c_comment",
+        "nullable": false,
+        "type": "Utf8"
+      }
+    ],
+    "lineitem": [
+      {
+        "name": "l_orderkey",
+        "nullable": false,
+        "type": "Int64"
+      },
+      {
+        "name": "l_partkey",
+        "nullable": false,
+        "type": "Int64"
+      },
+      {
+        "name": "l_suppkey",
+        "nullable": false,
+        "type": "Int64"
+      },
+      {
+        "name": "l_linenumber",
+        "nullable": false,
+        "type": "Int32"
+      },
+      {
+        "name": "l_quantity",
+        "nullable": false,
+        "type": "Decimal128(15, 2)"
+      },
+      {
+        "name": "l_extendedprice",
+        "nullable": false,
+        "type": "Decimal128(15, 2)"
+      },
+      {
+        "name": "l_discount",
+        "nullable": false,
+        "type": "Decimal128(15, 2)"
+      },
+      {
+        "name": "l_tax",
+        "nullable": false,
+        "type": "Decimal128(15, 2)"
+      },
+      {
+        "name": "l_returnflag",
+        "nullable": false,
+        "type": "Utf8"
+      },
+      {
+        "name": "l_linestatus",
+        "nullable": false,
+        "type": "Utf8"
+      },
+      {
+        "name": "l_shipdate",
+        "nullable": false,
+        "type": "Date32"
+      },
+      {
+        "name": "l_commitdate",
+        "nullable": false,
+        "type": "Date32"
+      },
+      {
+        "name": "l_receiptdate",
+        "nullable": false,
+        "type": "Date32"
+      },
+      {
+        "name": "l_shipinstruct",
+        "nullable": false,
+        "type": "Utf8"
+      },
+      {
+        "name": "l_shipmode",
+        "nullable": false,
+        "type": "Utf8"
+      },
+      {
+        "name": "l_comment",
+        "nullable": false,
+        "type": "Utf8"
+      }
+    ],
+    "nation": [
+      {
+        "name": "n_nationkey",
+        "nullable": false,
+        "type": "Int64"
+      },
+      {
+        "name": "n_name",
+        "nullable": false,
+        "type": "Utf8"
+      },
+      {
+        "name": "n_regionkey",
+        "nullable": false,
+        "type": "Int64"
+      },
+      {
+        "name": "n_comment",
+        "nullable": false,
+        "type": "Utf8"
+      }
+    ],
+    "orders": [
+      {
+        "name": "o_orderkey",
+        "nullable": false,
+        "type": "Int64"
+      },
+      {
+        "name": "o_custkey",
+        "nullable": false,
+        "type": "Int64"
+      },
+      {
+        "name": "o_orderstatus",
+        "nullable": false,
+        "type": "Utf8"
+      },
+      {
+        "name": "o_totalprice",
+        "nullable": false,
+        "type": "Decimal128(15, 2)"
+      },
+      {
+        "name": "o_orderdate",
+        "nullable": false,
+        "type": "Date32"
+      },
+      {
+        "name": "o_orderpriority",
+        "nullable": false,
+        "type": "Utf8"
+      },
+      {
+        "name": "o_clerk",
+        "nullable": false,
+        "type": "Utf8"
+      },
+      {
+        "name": "o_shippriority",
+        "nullable": false,
+        "type": "Int32"
+      },
+      {
+        "name": "o_comment",
+        "nullable": false,
+        "type": "Utf8"
+      }
+    ],
+    "part": [
+      {
+        "name": "p_partkey",
+        "nullable": false,
+        "type": "Int64"
+      },
+      {
+        "name": "p_name",
+        "nullable": false,
+        "type": "Utf8"
+      },
+      {
+        "name": "p_mfgr",
+        "nullable": false,
+        "type": "Utf8"
+      },
+      {
+        "name": "p_brand",
+        "nullable": false,
+        "type": "Utf8"
+      },
+      {
+        "name": "p_type",
+        "nullable": false,
+        "type": "Utf8"
+      },
+      {
+        "name": "p_size",
+        "nullable": false,
+        "type": "Int32"
+      },
+      {
+        "name": "p_container",
+        "nullable": false,
+        "type": "Utf8"
+      },
+      {
+        "name": "p_retailprice",
+        "nullable": false,
+        "type": "Decimal128(15, 2)"
+      },
+      {
+        "name": "p_comment",
+        "nullable": false,
+        "type": "Utf8"
+      }
+    ],
+    "partsupp": [
+      {
+        "name": "ps_partkey",
+        "nullable": false,
+        "type": "Int64"
+      },
+      {
+        "name": "ps_suppkey",
+        "nullable": false,
+        "type": "Int64"
+      },
+      {
+        "name": "ps_availqty",
+        "nullable": false,
+        "type": "Int32"
+      },
+      {
+        "name": "ps_supplycost",
+        "nullable": false,
+        "type": "Decimal128(15, 2)"
+      },
+      {
+        "name": "ps_comment",
+        "nullable": false,
+        "type": "Utf8"
+      }
+    ],
+    "region": [
+      {
+        "name": "r_regionkey",
+        "nullable": false,
+        "type": "Int64"
+      },
+      {
+        "name": "r_name",
+        "nullable": false,
+        "type": "Utf8"
+      },
+      {
+        "name": "r_comment",
+        "nullable": false,
+        "type": "Utf8"
+      }
+    ],
+    "supplier": [
+      {
+        "name": "s_suppkey",
+        "nullable": false,
+        "type": "Int64"
+      },
+      {
+        "name": "s_name",
+        "nullable": false,
+        "type": "Utf8"
+      },
+      {
+        "name": "s_address",
+        "nullable": false,
+        "type": "Utf8"
+      },
+      {
+        "name": "s_nationkey",
+        "nullable": false,
+        "type": "Int64"
+      },
+      {
+        "name": "s_phone",
+        "nullable": false,
+        "type": "Utf8"
+      },
+      {
+        "name": "s_acctbal",
+        "nullable": false,
+        "type": "Decimal128(15, 2)"
+      },
+      {
+        "name": "s_comment",
+        "nullable": false,
+        "type": "Utf8"
+      }
+    ]
+  },
+  "hits_raw": [
+    {
+      "name": "WatchID",
+      "nullable": false,
+      "type": "Int64"
+    },
+    {
+      "name": "JavaEnable",
+      "nullable": false,
+      "type": "Int16"
+    },
+    {
+      "name": "Title",
+      "nullable": false,
+      "type": "Utf8View"
+    },
+    {
+      "name": "GoodEvent",
+      "nullable": false,
+      "type": "Int16"
+    },
+    {
+      "name": "EventTime",
+      "nullable": false,
+      "type": "Int64"
+    },
+    {
+      "name": "EventDate",
+      "nullable": false,
+      "type": "UInt16"
+    },
+    {
+      "name": "CounterID",
+      "nullable": false,
+      "type": "Int32"
+    },
+    {
+      "name": "ClientIP",
+      "nullable": false,
+      "type": "Int32"
+    },
+    {
+      "name": "RegionID",
+      "nullable": false,
+      "type": "Int32"
+    },
+    {
+      "name": "UserID",
+      "nullable": false,
+      "type": "Int64"
+    },
+    {
+      "name": "CounterClass",
+      "nullable": false,
+      "type": "Int16"
+    },
+    {
+      "name": "OS",
+      "nullable": false,
+      "type": "Int16"
+    },
+    {
+      "name": "UserAgent",
+      "nullable": false,
+      "type": "Int16"
+    },
+    {
+      "name": "URL",
+      "nullable": false,
+      "type": "Utf8View"
+    },
+    {
+      "name": "Referer",
+      "nullable": false,
+      "type": "Utf8View"
+    },
+    {
+      "name": "IsRefresh",
+      "nullable": false,
+      "type": "Int16"
+    },
+    {
+      "name": "RefererCategoryID",
+      "nullable": false,
+      "type": "Int16"
+    },
+    {
+      "name": "RefererRegionID",
+      "nullable": false,
+      "type": "Int32"
+    },
+    {
+      "name": "URLCategoryID",
+      "nullable": false,
+      "type": "Int16"
+    },
+    {
+      "name": "URLRegionID",
+      "nullable": false,
+      "type": "Int32"
+    },
+    {
+      "name": "ResolutionWidth",
+      "nullable": false,
+      "type": "Int16"
+    },
+    {
+      "name": "ResolutionHeight",
+      "nullable": false,
+      "type": "Int16"
+    },
+    {
+      "name": "ResolutionDepth",
+      "nullable": false,
+      "type": "Int16"
+    },
+    {
+      "name": "FlashMajor",
+      "nullable": false,
+      "type": "Int16"
+    },
+    {
+      "name": "FlashMinor",
+      "nullable": false,
+      "type": "Int16"
+    },
+    {
+      "name": "FlashMinor2",
+      "nullable": false,
+      "type": "Utf8View"
+    },
+    {
+      "name": "NetMajor",
+      "nullable": false,
+      "type": "Int16"
+    },
+    {
+      "name": "NetMinor",
+      "nullable": false,
+      "type": "Int16"
+    },
+    {
+      "name": "UserAgentMajor",
+      "nullable": false,
+      "type": "Int16"
+    },
+    {
+      "name": "UserAgentMinor",
+      "nullable": false,
+      "type": "Utf8View"
+    },
+    {
+      "name": "CookieEnable",
+      "nullable": false,
+      "type": "Int16"
+    },
+    {
+      "name": "JavascriptEnable",
+      "nullable": false,
+      "type": "Int16"
+    },
+    {
+      "name": "IsMobile",
+      "nullable": false,
+      "type": "Int16"
+    },
+    {
+      "name": "MobilePhone",
+      "nullable": false,
+      "type": "Int16"
+    },
+    {
+      "name": "MobilePhoneModel",
+      "nullable": false,
+      "type": "Utf8View"
+    },
+    {
+      "name": "Params",
+      "nullable": false,
+      "type": "Utf8View"
+    },
+    {
+      "name": "IPNetworkID",
+      "nullable": false,
+      "type": "Int32"
+    },
+    {
+      "name": "TraficSourceID",
+      "nullable": false,
+      "type": "Int16"
+    },
+    {
+      "name": "SearchEngineID",
+      "nullable": false,
+      "type": "Int16"
+    },
+    {
+      "name": "SearchPhrase",
+      "nullable": false,
+      "type": "Utf8View"
+    },
+    {
+      "name": "AdvEngineID",
+      "nullable": false,
+      "type": "Int16"
+    },
+    {
+      "name": "IsArtifical",
+      "nullable": false,
+      "type": "Int16"
+    },
+    {
+      "name": "WindowClientWidth",
+      "nullable": false,
+      "type": "Int16"
+    },
+    {
+      "name": "WindowClientHeight",
+      "nullable": false,
+      "type": "Int16"
+    },
+    {
+      "name": "ClientTimeZone",
+      "nullable": false,
+      "type": "Int16"
+    },
+    {
+      "name": "ClientEventTime",
+      "nullable": false,
+      "type": "Int64"
+    },
+    {
+      "name": "SilverlightVersion1",
+      "nullable": false,
+      "type": "Int16"
+    },
+    {
+      "name": "SilverlightVersion2",
+      "nullable": false,
+      "type": "Int16"
+    },
+    {
+      "name": "SilverlightVersion3",
+      "nullable": false,
+      "type": "Int32"
+    },
+    {
+      "name": "SilverlightVersion4",
+      "nullable": false,
+      "type": "Int16"
+    },
+    {
+      "name": "PageCharset",
+      "nullable": false,
+      "type": "Utf8View"
+    },
+    {
+      "name": "CodeVersion",
+      "nullable": false,
+      "type": "Int32"
+    },
+    {
+      "name": "IsLink",
+      "nullable": false,
+      "type": "Int16"
+    },
+    {
+      "name": "IsDownload",
+      "nullable": false,
+      "type": "Int16"
+    },
+    {
+      "name": "IsNotBounce",
+      "nullable": false,
+      "type": "Int16"
+    },
+    {
+      "name": "FUniqID",
+      "nullable": false,
+      "type": "Int64"
+    },
+    {
+      "name": "OriginalURL",
+      "nullable": false,
+      "type": "Utf8View"
+    },
+    {
+      "name": "HID",
+      "nullable": false,
+      "type": "Int32"
+    },
+    {
+      "name": "IsOldCounter",
+      "nullable": false,
+      "type": "Int16"
+    },
+    {
+      "name": "IsEvent",
+      "nullable": false,
+      "type": "Int16"
+    },
+    {
+      "name": "IsParameter",
+      "nullable": false,
+      "type": "Int16"
+    },
+    {
+      "name": "DontCountHits",
+      "nullable": false,
+      "type": "Int16"
+    },
+    {
+      "name": "WithHash",
+      "nullable": false,
+      "type": "Int16"
+    },
+    {
+      "name": "HitColor",
+      "nullable": false,
+      "type": "Utf8View"
+    },
+    {
+      "name": "LocalEventTime",
+      "nullable": false,
+      "type": "Int64"
+    },
+    {
+      "name": "Age",
+      "nullable": false,
+      "type": "Int16"
+    },
+    {
+      "name": "Sex",
+      "nullable": false,
+      "type": "Int16"
+    },
+    {
+      "name": "Income",
+      "nullable": false,
+      "type": "Int16"
+    },
+    {
+      "name": "Interests",
+      "nullable": false,
+      "type": "Int16"
+    },
+    {
+      "name": "Robotness",
+      "nullable": false,
+      "type": "Int16"
+    },
+    {
+      "name": "RemoteIP",
+      "nullable": false,
+      "type": "Int32"
+    },
+    {
+      "name": "WindowName",
+      "nullable": false,
+      "type": "Int32"
+    },
+    {
+      "name": "OpenerName",
+      "nullable": false,
+      "type": "Int32"
+    },
+    {
+      "name": "HistoryLength",
+      "nullable": false,
+      "type": "Int16"
+    },
+    {
+      "name": "BrowserLanguage",
+      "nullable": false,
+      "type": "Utf8View"
+    },
+    {
+      "name": "BrowserCountry",
+      "nullable": false,
+      "type": "Utf8View"
+    },
+    {
+      "name": "SocialNetwork",
+      "nullable": false,
+      "type": "Utf8View"
+    },
+    {
+      "name": "SocialAction",
+      "nullable": false,
+      "type": "Utf8View"
+    },
+    {
+      "name": "HTTPError",
+      "nullable": false,
+      "type": "Int16"
+    },
+    {
+      "name": "SendTiming",
+      "nullable": false,
+      "type": "Int32"
+    },
+    {
+      "name": "DNSTiming",
+      "nullable": false,
+      "type": "Int32"
+    },
+    {
+      "name": "ConnectTiming",
+      "nullable": false,
+      "type": "Int32"
+    },
+    {
+      "name": "ResponseStartTiming",
+      "nullable": false,
+      "type": "Int32"
+    },
+    {
+      "name": "ResponseEndTiming",
+      "nullable": false,
+      "type": "Int32"
+    },
+    {
+      "name": "FetchTiming",
+      "nullable": false,
+      "type": "Int32"
+    },
+    {
+      "name": "SocialSourceNetworkID",
+      "nullable": false,
+      "type": "Int16"
+    },
+    {
+      "name": "SocialSourcePage",
+      "nullable": false,
+      "type": "Utf8View"
+    },
+    {
+      "name": "ParamPrice",
+      "nullable": false,
+      "type": "Int64"
+    },
+    {
+      "name": "ParamOrderID",
+      "nullable": false,
+      "type": "Utf8View"
+    },
+    {
+      "name": "ParamCurrency",
+      "nullable": false,
+      "type": "Utf8View"
+    },
+    {
+      "name": "ParamCurrencyID",
+      "nullable": false,
+      "type": "Int16"
+    },
+    {
+      "name": "OpenstatServiceName",
+      "nullable": false,
+      "type": "Utf8View"
+    },
+    {
+      "name": "OpenstatCampaignID",
+      "nullable": false,
+      "type": "Utf8View"
+    },
+    {
+      "name": "OpenstatAdID",
+      "nullable": false,
+      "type": "Utf8View"
+    },
+    {
+      "name": "OpenstatSourceID",
+      "nullable": false,
+      "type": "Utf8View"
+    },
+    {
+      "name": "UTMSource",
+      "nullable": false,
+      "type": "Utf8View"
+    },
+    {
+      "name": "UTMMedium",
+      "nullable": false,
+      "type": "Utf8View"
+    },
+    {
+      "name": "UTMCampaign",
+      "nullable": false,
+      "type": "Utf8View"
+    },
+    {
+      "name": "UTMContent",
+      "nullable": false,
+      "type": "Utf8View"
+    },
+    {
+      "name": "UTMTerm",
+      "nullable": false,
+      "type": "Utf8View"
+    },
+    {
+      "name": "FromTag",
+      "nullable": false,
+      "type": "Utf8View"
+    },
+    {
+      "name": "HasGCLID",
+      "nullable": false,
+      "type": "Int16"
+    },
+    {
+      "name": "RefererHash",
+      "nullable": false,
+      "type": "Int64"
+    },
+    {
+      "name": "URLHash",
+      "nullable": false,
+      "type": "Int64"
+    },
+    {
+      "name": "CLID",
+      "nullable": false,
+      "type": "Int32"
+    }
+  ]
+}

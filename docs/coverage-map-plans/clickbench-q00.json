@@ -1,0 +1,1445 @@
+{
+  "datafusion": "55.2.0",
+  "plans": [
+    {
+      "effective_options": [
+        {
+          "key": "datafusion.catalog.create_default_catalog_and_schema",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.catalog.default_catalog",
+          "value": "datafusion"
+        },
+        {
+          "key": "datafusion.catalog.default_schema",
+          "value": "public"
+        },
+        {
+          "key": "datafusion.catalog.information_schema",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.catalog.location",
+          "value": null
+        },
+        {
+          "key": "datafusion.catalog.format",
+          "value": null
+        },
+        {
+          "key": "datafusion.catalog.has_header",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.catalog.newlines_in_values",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.execution.batch_size",
+          "value": "8192"
+        },
+        {
+          "key": "datafusion.execution.perfect_hash_join_small_build_threshold",
+          "value": "1024"
+        },
+        {
+          "key": "datafusion.execution.perfect_hash_join_min_key_density",
+          "value": "0.15"
+        },
+        {
+          "key": "datafusion.execution.coalesce_batches",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.collect_statistics",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.target_partitions",
+          "value": "1"
+        },
+        {
+          "key": "datafusion.execution.time_zone",
+          "value": null
+        },
+        {
+          "key": "datafusion.execution.parquet.enable_page_index",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.parquet.pruning",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.parquet.skip_metadata",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.parquet.metadata_size_hint",
+          "value": "524288"
+        },
+        {
+          "key": "datafusion.execution.parquet.pushdown_filters",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.execution.parquet.reorder_filters",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.execution.parquet.force_filter_selections",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.execution.parquet.schema_force_view_types",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.parquet.binary_as_string",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.parquet.coerce_int96",
+          "value": null
+        },
+        {
+          "key": "datafusion.execution.parquet.coerce_int96_tz",
+          "value": null
+        },
+        {
+          "key": "datafusion.execution.parquet.bloom_filter_on_read",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.parquet.max_predicate_cache_size",
+          "value": null
+        },
+        {
+          "key": "datafusion.execution.parquet.max_in_list_size",
+          "value": "20"
+        },
+        {
+          "key": "datafusion.execution.parquet.data_pagesize_limit",
+          "value": "1048576"
+        },
+        {
+          "key": "datafusion.execution.parquet.write_batch_size",
+          "value": "1024"
+        },
+        {
+          "key": "datafusion.execution.parquet.writer_version",
+          "value": "1.0"
+        },
+        {
+          "key": "datafusion.execution.parquet.skip_arrow_metadata",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.execution.parquet.compression",
+          "value": "zstd(3)"
+        },
+        {
+          "key": "datafusion.execution.parquet.dictionary_enabled",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.parquet.dictionary_page_size_limit",
+          "value": "1048576"
+        },
+        {
+          "key": "datafusion.execution.parquet.statistics_enabled",
+          "value": "page"
+        },
+        {
+          "key": "datafusion.execution.parquet.max_row_group_size",
+          "value": "1048576"
+        },
+        {
+          "key": "datafusion.execution.parquet.max_row_group_bytes",
+          "value": null
+        },
+        {
+          "key": "datafusion.execution.parquet.created_by",
+          "value": "datafusion version 55.2.0"
+        },
+        {
+          "key": "datafusion.execution.parquet.column_index_truncate_length",
+          "value": "64"
+        },
+        {
+          "key": "datafusion.execution.parquet.statistics_truncate_length",
+          "value": "64"
+        },
+        {
+          "key": "datafusion.execution.parquet.data_page_row_count_limit",
+          "value": "20000"
+        },
+        {
+          "key": "datafusion.execution.parquet.encoding",
+          "value": null
+        },
+        {
+          "key": "datafusion.execution.parquet.bloom_filter_on_write",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.execution.parquet.bloom_filter_fpp",
+          "value": null
+        },
+        {
+          "key": "datafusion.execution.parquet.bloom_filter_ndv",
+          "value": null
+        },
+        {
+          "key": "datafusion.execution.parquet.allow_single_file_parallelism",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.parquet.maximum_parallel_row_group_writers",
+          "value": "1"
+        },
+        {
+          "key": "datafusion.execution.parquet.maximum_buffered_record_batches_per_stream",
+          "value": "2"
+        },
+        {
+          "key": "datafusion.execution.parquet.content_defined_chunking.enabled",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.execution.parquet.content_defined_chunking.min_chunk_size",
+          "value": "262144"
+        },
+        {
+          "key": "datafusion.execution.parquet.content_defined_chunking.max_chunk_size",
+          "value": "1048576"
+        },
+        {
+          "key": "datafusion.execution.parquet.content_defined_chunking.norm_level",
+          "value": "0"
+        },
+        {
+          "key": "datafusion.execution.planning_concurrency",
+          "value": "12"
+        },
+        {
+          "key": "datafusion.execution.skip_physical_aggregate_schema_check",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.execution.enable_migration_aggregate",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.spill_compression",
+          "value": "uncompressed"
+        },
+        {
+          "key": "datafusion.execution.sort_spill_reservation_bytes",
+          "value": "10485760"
+        },
+        {
+          "key": "datafusion.execution.sort_in_place_threshold_bytes",
+          "value": "1048576"
+        },
+        {
+          "key": "datafusion.execution.sort_pushdown_buffer_capacity",
+          "value": "1073741824"
+        },
+        {
+          "key": "datafusion.execution.max_spill_file_size_bytes",
+          "value": "134217728"
+        },
+        {
+          "key": "datafusion.execution.meta_fetch_concurrency",
+          "value": "32"
+        },
+        {
+          "key": "datafusion.execution.minimum_parallel_output_files",
+          "value": "4"
+        },
+        {
+          "key": "datafusion.execution.soft_max_rows_per_output_file",
+          "value": "50000000"
+        },
+        {
+          "key": "datafusion.execution.max_buffered_batches_per_output_file",
+          "value": "2"
+        },
+        {
+          "key": "datafusion.execution.listing_table_ignore_subdirectory",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.listing_table_factory_infer_partitions",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.enable_recursive_ctes",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.split_file_groups_by_statistics",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.execution.keep_partition_by_columns",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.execution.enable_file_stream_work_stealing",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.skip_partial_aggregation_probe_ratio_threshold",
+          "value": "0.8"
+        },
+        {
+          "key": "datafusion.execution.skip_partial_aggregation_probe_rows_threshold",
+          "value": "100000"
+        },
+        {
+          "key": "datafusion.execution.use_row_number_estimates_to_optimize_partitioning",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.execution.enforce_batch_size_in_joins",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.execution.objectstore_writer_buffer_size",
+          "value": "10485760"
+        },
+        {
+          "key": "datafusion.execution.enable_ansi_mode",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.execution.hash_join_buffering_capacity",
+          "value": "0"
+        },
+        {
+          "key": "datafusion.optimizer.enable_distinct_aggregation_soft_limit",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.enable_round_robin_repartition",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.enable_topk_aggregation",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.enable_window_limits",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.enable_window_topn",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.optimizer.enable_topk_repartition",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.enable_topk_dynamic_filter_pushdown",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.enable_physical_uncorrelated_scalar_subquery",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.enable_join_dynamic_filter_pushdown",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.enable_aggregate_dynamic_filter_pushdown",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.enable_dynamic_filter_pushdown",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.filter_null_join_keys",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.optimizer.repartition_aggregations",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.repartition_file_min_size",
+          "value": "1048576"
+        },
+        {
+          "key": "datafusion.optimizer.repartition_joins",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.allow_symmetric_joins_without_pruning",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.repartition_file_scans",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.preserve_file_partitions",
+          "value": "0"
+        },
+        {
+          "key": "datafusion.optimizer.repartition_windows",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.repartition_sorts",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.subset_repartition_threshold",
+          "value": "4"
+        },
+        {
+          "key": "datafusion.optimizer.prefer_existing_sort",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.optimizer.skip_failed_rules",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.optimizer.max_passes",
+          "value": "3"
+        },
+        {
+          "key": "datafusion.optimizer.top_down_join_key_reordering",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.join_reordering",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.use_statistics_registry",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.optimizer.prefer_hash_join",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.enable_piecewise_merge_join",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.optimizer.hash_join_single_partition_threshold",
+          "value": "1048576"
+        },
+        {
+          "key": "datafusion.optimizer.hash_join_single_partition_threshold_rows",
+          "value": "131072"
+        },
+        {
+          "key": "datafusion.optimizer.hash_join_inlist_pushdown_max_size",
+          "value": "131072"
+        },
+        {
+          "key": "datafusion.optimizer.hash_join_inlist_pushdown_max_distinct_values",
+          "value": "150"
+        },
+        {
+          "key": "datafusion.optimizer.default_filter_selectivity",
+          "value": "20"
+        },
+        {
+          "key": "datafusion.optimizer.prefer_existing_union",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.optimizer.expand_views_at_output",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.optimizer.enable_sort_pushdown",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.enable_leaf_expression_pushdown",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.enable_unions_to_filter",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.explain.logical_plan_only",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.explain.physical_plan_only",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.explain.show_statistics",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.explain.show_sizes",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.explain.show_schema",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.explain.format",
+          "value": "indent"
+        },
+        {
+          "key": "datafusion.explain.tree_maximum_render_width",
+          "value": "240"
+        },
+        {
+          "key": "datafusion.explain.analyze_level",
+          "value": "dev"
+        },
+        {
+          "key": "datafusion.explain.analyze_categories",
+          "value": "all"
+        },
+        {
+          "key": "datafusion.sql_parser.parse_float_as_decimal",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.sql_parser.enable_ident_normalization",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.sql_parser.enable_options_value_normalization",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.sql_parser.dialect",
+          "value": "generic"
+        },
+        {
+          "key": "datafusion.sql_parser.support_varchar_with_length",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.sql_parser.map_string_types_to_utf8view",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.sql_parser.collect_spans",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.sql_parser.recursion_limit",
+          "value": "50"
+        },
+        {
+          "key": "datafusion.sql_parser.default_null_ordering",
+          "value": "nulls_max"
+        },
+        {
+          "key": "datafusion.sql_parser.enable_subquery_sort_elimination",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.format.safe",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.format.null",
+          "value": ""
+        },
+        {
+          "key": "datafusion.format.date_format",
+          "value": "%Y-%m-%d"
+        },
+        {
+          "key": "datafusion.format.datetime_format",
+          "value": "%Y-%m-%dT%H:%M:%S%.f"
+        },
+        {
+          "key": "datafusion.format.timestamp_format",
+          "value": "%Y-%m-%dT%H:%M:%S%.f"
+        },
+        {
+          "key": "datafusion.format.timestamp_tz_format",
+          "value": null
+        },
+        {
+          "key": "datafusion.format.time_format",
+          "value": "%H:%M:%S%.f"
+        },
+        {
+          "key": "datafusion.format.duration_format",
+          "value": "pretty"
+        },
+        {
+          "key": "datafusion.format.types_info",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.spark.map_key_dedup_policy",
+          "value": "EXCEPTION"
+        }
+      ],
+      "setting": "one",
+      "statements": [
+        {
+          "operators": [
+            {
+              "display": "ProjectionExec: expr=[count(Int64(1))@0 as count(*)]\n",
+              "input_fields": [
+                [
+                  {
+                    "name": "count(Int64(1))",
+                    "nullable": false,
+                    "type": "Int64"
+                  }
+                ]
+              ],
+              "operator": "ProjectionExec",
+              "output_fields": [
+                {
+                  "name": "count(*)",
+                  "nullable": false,
+                  "type": "Int64"
+                }
+              ],
+              "partitioning": "UnknownPartitioning(1)",
+              "partitions": 1,
+              "path": "0"
+            },
+            {
+              "aggregate": {
+                "filters": [
+                  null
+                ],
+                "functions": [
+                  {
+                    "arguments": [
+                      {
+                        "expression": "1",
+                        "nullable": false,
+                        "type": "Int64"
+                      }
+                    ],
+                    "distinct": false,
+                    "function": "count",
+                    "name": "count(Int64(1))"
+                  }
+                ],
+                "keys": [],
+                "mode": "Single"
+              },
+              "display": "AggregateExec: mode=Single, gby=[], aggr=[count(Int64(1))]\n",
+              "input_fields": [
+                []
+              ],
+              "operator": "AggregateExec",
+              "output_fields": [
+                {
+                  "name": "count(Int64(1))",
+                  "nullable": false,
+                  "type": "Int64"
+                }
+              ],
+              "partitioning": "UnknownPartitioning(1)",
+              "partitions": 1,
+              "path": "0.0"
+            },
+            {
+              "display": "CooperativeExec\n",
+              "input_fields": [
+                []
+              ],
+              "operator": "CooperativeExec",
+              "output_fields": [],
+              "partitioning": "UnknownPartitioning(1)",
+              "partitions": 1,
+              "path": "0.0.0"
+            },
+            {
+              "display": "SchemaOnlyScan: table=hits_raw, statistics=unknown, execution=disabled\n",
+              "input_fields": [],
+              "operator": "SchemaOnlyScan",
+              "output_fields": [],
+              "partitioning": "UnknownPartitioning(1)",
+              "partitions": 1,
+              "path": "0.0.0.0"
+            }
+          ],
+          "physical_plan": "ProjectionExec: expr=[count(Int64(1))@0 as count(*)]\n  AggregateExec: mode=Single, gby=[], aggr=[count(Int64(1))]\n    CooperativeExec\n      SchemaOnlyScan: table=hits_raw, statistics=unknown, execution=disabled\n",
+          "sql": "-- Must set for ClickBench hits_partitioned dataset. See https://github.com/apache/datafusion/issues/16591\n\n-- set datafusion.execution.parquet.binary_as_string = true\nSELECT COUNT(*) FROM hits"
+        }
+      ],
+      "target_partitions": 1
+    },
+    {
+      "effective_options": [
+        {
+          "key": "datafusion.catalog.create_default_catalog_and_schema",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.catalog.default_catalog",
+          "value": "datafusion"
+        },
+        {
+          "key": "datafusion.catalog.default_schema",
+          "value": "public"
+        },
+        {
+          "key": "datafusion.catalog.information_schema",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.catalog.location",
+          "value": null
+        },
+        {
+          "key": "datafusion.catalog.format",
+          "value": null
+        },
+        {
+          "key": "datafusion.catalog.has_header",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.catalog.newlines_in_values",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.execution.batch_size",
+          "value": "8192"
+        },
+        {
+          "key": "datafusion.execution.perfect_hash_join_small_build_threshold",
+          "value": "1024"
+        },
+        {
+          "key": "datafusion.execution.perfect_hash_join_min_key_density",
+          "value": "0.15"
+        },
+        {
+          "key": "datafusion.execution.coalesce_batches",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.collect_statistics",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.target_partitions",
+          "value": "12"
+        },
+        {
+          "key": "datafusion.execution.time_zone",
+          "value": null
+        },
+        {
+          "key": "datafusion.execution.parquet.enable_page_index",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.parquet.pruning",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.parquet.skip_metadata",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.parquet.metadata_size_hint",
+          "value": "524288"
+        },
+        {
+          "key": "datafusion.execution.parquet.pushdown_filters",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.execution.parquet.reorder_filters",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.execution.parquet.force_filter_selections",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.execution.parquet.schema_force_view_types",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.parquet.binary_as_string",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.parquet.coerce_int96",
+          "value": null
+        },
+        {
+          "key": "datafusion.execution.parquet.coerce_int96_tz",
+          "value": null
+        },
+        {
+          "key": "datafusion.execution.parquet.bloom_filter_on_read",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.parquet.max_predicate_cache_size",
+          "value": null
+        },
+        {
+          "key": "datafusion.execution.parquet.max_in_list_size",
+          "value": "20"
+        },
+        {
+          "key": "datafusion.execution.parquet.data_pagesize_limit",
+          "value": "1048576"
+        },
+        {
+          "key": "datafusion.execution.parquet.write_batch_size",
+          "value": "1024"
+        },
+        {
+          "key": "datafusion.execution.parquet.writer_version",
+          "value": "1.0"
+        },
+        {
+          "key": "datafusion.execution.parquet.skip_arrow_metadata",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.execution.parquet.compression",
+          "value": "zstd(3)"
+        },
+        {
+          "key": "datafusion.execution.parquet.dictionary_enabled",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.parquet.dictionary_page_size_limit",
+          "value": "1048576"
+        },
+        {
+          "key": "datafusion.execution.parquet.statistics_enabled",
+          "value": "page"
+        },
+        {
+          "key": "datafusion.execution.parquet.max_row_group_size",
+          "value": "1048576"
+        },
+        {
+          "key": "datafusion.execution.parquet.max_row_group_bytes",
+          "value": null
+        },
+        {
+          "key": "datafusion.execution.parquet.created_by",
+          "value": "datafusion version 55.2.0"
+        },
+        {
+          "key": "datafusion.execution.parquet.column_index_truncate_length",
+          "value": "64"
+        },
+        {
+          "key": "datafusion.execution.parquet.statistics_truncate_length",
+          "value": "64"
+        },
+        {
+          "key": "datafusion.execution.parquet.data_page_row_count_limit",
+          "value": "20000"
+        },
+        {
+          "key": "datafusion.execution.parquet.encoding",
+          "value": null
+        },
+        {
+          "key": "datafusion.execution.parquet.bloom_filter_on_write",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.execution.parquet.bloom_filter_fpp",
+          "value": null
+        },
+        {
+          "key": "datafusion.execution.parquet.bloom_filter_ndv",
+          "value": null
+        },
+        {
+          "key": "datafusion.execution.parquet.allow_single_file_parallelism",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.parquet.maximum_parallel_row_group_writers",
+          "value": "1"
+        },
+        {
+          "key": "datafusion.execution.parquet.maximum_buffered_record_batches_per_stream",
+          "value": "2"
+        },
+        {
+          "key": "datafusion.execution.parquet.content_defined_chunking.enabled",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.execution.parquet.content_defined_chunking.min_chunk_size",
+          "value": "262144"
+        },
+        {
+          "key": "datafusion.execution.parquet.content_defined_chunking.max_chunk_size",
+          "value": "1048576"
+        },
+        {
+          "key": "datafusion.execution.parquet.content_defined_chunking.norm_level",
+          "value": "0"
+        },
+        {
+          "key": "datafusion.execution.planning_concurrency",
+          "value": "12"
+        },
+        {
+          "key": "datafusion.execution.skip_physical_aggregate_schema_check",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.execution.enable_migration_aggregate",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.spill_compression",
+          "value": "uncompressed"
+        },
+        {
+          "key": "datafusion.execution.sort_spill_reservation_bytes",
+          "value": "10485760"
+        },
+        {
+          "key": "datafusion.execution.sort_in_place_threshold_bytes",
+          "value": "1048576"
+        },
+        {
+          "key": "datafusion.execution.sort_pushdown_buffer_capacity",
+          "value": "1073741824"
+        },
+        {
+          "key": "datafusion.execution.max_spill_file_size_bytes",
+          "value": "134217728"
+        },
+        {
+          "key": "datafusion.execution.meta_fetch_concurrency",
+          "value": "32"
+        },
+        {
+          "key": "datafusion.execution.minimum_parallel_output_files",
+          "value": "4"
+        },
+        {
+          "key": "datafusion.execution.soft_max_rows_per_output_file",
+          "value": "50000000"
+        },
+        {
+          "key": "datafusion.execution.max_buffered_batches_per_output_file",
+          "value": "2"
+        },
+        {
+          "key": "datafusion.execution.listing_table_ignore_subdirectory",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.listing_table_factory_infer_partitions",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.enable_recursive_ctes",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.split_file_groups_by_statistics",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.execution.keep_partition_by_columns",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.execution.enable_file_stream_work_stealing",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.skip_partial_aggregation_probe_ratio_threshold",
+          "value": "0.8"
+        },
+        {
+          "key": "datafusion.execution.skip_partial_aggregation_probe_rows_threshold",
+          "value": "100000"
+        },
+        {
+          "key": "datafusion.execution.use_row_number_estimates_to_optimize_partitioning",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.execution.enforce_batch_size_in_joins",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.execution.objectstore_writer_buffer_size",
+          "value": "10485760"
+        },
+        {
+          "key": "datafusion.execution.enable_ansi_mode",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.execution.hash_join_buffering_capacity",
+          "value": "0"
+        },
+        {
+          "key": "datafusion.optimizer.enable_distinct_aggregation_soft_limit",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.enable_round_robin_repartition",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.enable_topk_aggregation",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.enable_window_limits",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.enable_window_topn",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.optimizer.enable_topk_repartition",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.enable_topk_dynamic_filter_pushdown",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.enable_physical_uncorrelated_scalar_subquery",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.enable_join_dynamic_filter_pushdown",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.enable_aggregate_dynamic_filter_pushdown",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.enable_dynamic_filter_pushdown",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.filter_null_join_keys",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.optimizer.repartition_aggregations",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.repartition_file_min_size",
+          "value": "1048576"
+        },
+        {
+          "key": "datafusion.optimizer.repartition_joins",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.allow_symmetric_joins_without_pruning",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.repartition_file_scans",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.preserve_file_partitions",
+          "value": "0"
+        },
+        {
+          "key": "datafusion.optimizer.repartition_windows",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.repartition_sorts",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.subset_repartition_threshold",
+          "value": "4"
+        },
+        {
+          "key": "datafusion.optimizer.prefer_existing_sort",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.optimizer.skip_failed_rules",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.optimizer.max_passes",
+          "value": "3"
+        },
+        {
+          "key": "datafusion.optimizer.top_down_join_key_reordering",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.join_reordering",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.use_statistics_registry",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.optimizer.prefer_hash_join",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.enable_piecewise_merge_join",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.optimizer.hash_join_single_partition_threshold",
+          "value": "1048576"
+        },
+        {
+          "key": "datafusion.optimizer.hash_join_single_partition_threshold_rows",
+          "value": "131072"
+        },
+        {
+          "key": "datafusion.optimizer.hash_join_inlist_pushdown_max_size",
+          "value": "131072"
+        },
+        {
+          "key": "datafusion.optimizer.hash_join_inlist_pushdown_max_distinct_values",
+          "value": "150"
+        },
+        {
+          "key": "datafusion.optimizer.default_filter_selectivity",
+          "value": "20"
+        },
+        {
+          "key": "datafusion.optimizer.prefer_existing_union",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.optimizer.expand_views_at_output",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.optimizer.enable_sort_pushdown",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.enable_leaf_expression_pushdown",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.enable_unions_to_filter",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.explain.logical_plan_only",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.explain.physical_plan_only",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.explain.show_statistics",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.explain.show_sizes",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.explain.show_schema",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.explain.format",
+          "value": "indent"
+        },
+        {
+          "key": "datafusion.explain.tree_maximum_render_width",
+          "value": "240"
+        },
+        {
+          "key": "datafusion.explain.analyze_level",
+          "value": "dev"
+        },
+        {
+          "key": "datafusion.explain.analyze_categories",
+          "value": "all"
+        },
+        {
+          "key": "datafusion.sql_parser.parse_float_as_decimal",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.sql_parser.enable_ident_normalization",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.sql_parser.enable_options_value_normalization",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.sql_parser.dialect",
+          "value": "generic"
+        },
+        {
+          "key": "datafusion.sql_parser.support_varchar_with_length",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.sql_parser.map_string_types_to_utf8view",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.sql_parser.collect_spans",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.sql_parser.recursion_limit",
+          "value": "50"
+        },
+        {
+          "key": "datafusion.sql_parser.default_null_ordering",
+          "value": "nulls_max"
+        },
+        {
+          "key": "datafusion.sql_parser.enable_subquery_sort_elimination",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.format.safe",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.format.null",
+          "value": ""
+        },
+        {
+          "key": "datafusion.format.date_format",
+          "value": "%Y-%m-%d"
+        },
+        {
+          "key": "datafusion.format.datetime_format",
+          "value": "%Y-%m-%dT%H:%M:%S%.f"
+        },
+        {
+          "key": "datafusion.format.timestamp_format",
+          "value": "%Y-%m-%dT%H:%M:%S%.f"
+        },
+        {
+          "key": "datafusion.format.timestamp_tz_format",
+          "value": null
+        },
+        {
+          "key": "datafusion.format.time_format",
+          "value": "%H:%M:%S%.f"
+        },
+        {
+          "key": "datafusion.format.duration_format",
+          "value": "pretty"
+        },
+        {
+          "key": "datafusion.format.types_info",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.spark.map_key_dedup_policy",
+          "value": "EXCEPTION"
+        }
+      ],
+      "setting": "default",
+      "statements": [
+        {
+          "operators": [
+            {
+              "display": "ProjectionExec: expr=[count(Int64(1))@0 as count(*)]\n",
+              "input_fields": [
+                [
+                  {
+                    "name": "count(Int64(1))",
+                    "nullable": false,
+                    "type": "Int64"
+                  }
+                ]
+              ],
+              "operator": "ProjectionExec",
+              "output_fields": [
+                {
+                  "name": "count(*)",
+                  "nullable": false,
+                  "type": "Int64"
+                }
+              ],
+              "partitioning": "UnknownPartitioning(1)",
+              "partitions": 1,
+              "path": "0"
+            },
+            {
+              "aggregate": {
+                "filters": [
+                  null
+                ],
+                "functions": [
+                  {
+                    "arguments": [
+                      {
+                        "expression": "1",
+                        "nullable": false,
+                        "type": "Int64"
+                      }
+                    ],
+                    "distinct": false,
+                    "function": "count",
+                    "name": "count(Int64(1))"
+                  }
+                ],
+                "keys": [],
+                "mode": "Final"
+              },
+              "display": "AggregateExec: mode=Final, gby=[], aggr=[count(Int64(1))]\n",
+              "input_fields": [
+                [
+                  {
+                    "name": "count(Int64(1))[count]",
+                    "nullable": false,
+                    "type": "Int64"
+                  }
+                ]
+              ],
+              "operator": "AggregateExec",
+              "output_fields": [
+                {
+                  "name": "count(Int64(1))",
+                  "nullable": false,
+                  "type": "Int64"
+                }
+              ],
+              "partitioning": "UnknownPartitioning(1)",
+              "partitions": 1,
+              "path": "0.0"
+            },
+            {
+              "display": "CoalescePartitionsExec\n",
+              "input_fields": [
+                [
+                  {
+                    "name": "count(Int64(1))[count]",
+                    "nullable": false,
+                    "type": "Int64"
+                  }
+                ]
+              ],
+              "operator": "CoalescePartitionsExec",
+              "output_fields": [
+                {
+                  "name": "count(Int64(1))[count]",
+                  "nullable": false,
+                  "type": "Int64"
+                }
+              ],
+              "partitioning": "UnknownPartitioning(1)",
+              "partitions": 1,
+              "path": "0.0.0"
+            },
+            {
+              "aggregate": {
+                "filters": [
+                  null
+                ],
+                "functions": [
+                  {
+                    "arguments": [
+                      {
+                        "expression": "1",
+                        "nullable": false,
+                        "type": "Int64"
+                      }
+                    ],
+                    "distinct": false,
+                    "function": "count",
+                    "name": "count(Int64(1))"
+                  }
+                ],
+                "keys": [],
+                "mode": "Partial"
+              },
+              "display": "AggregateExec: mode=Partial, gby=[], aggr=[count(Int64(1))]\n",
+              "input_fields": [
+                []
+              ],
+              "operator": "AggregateExec",
+              "output_fields": [
+                {
+                  "name": "count(Int64(1))[count]",
+                  "nullable": false,
+                  "type": "Int64"
+                }
+              ],
+              "partitioning": "RoundRobinBatch(12)",
+              "partitions": 12,
+              "path": "0.0.0.0"
+            },
+            {
+              "display": "RepartitionExec: partitioning=RoundRobinBatch(12), input_partitions=1\n",
+              "input_fields": [
+                []
+              ],
+              "operator": "RepartitionExec",
+              "output_fields": [],
+              "partitioning": "RoundRobinBatch(12)",
+              "partitions": 12,
+              "path": "0.0.0.0.0"
+            },
+            {
+              "display": "SchemaOnlyScan: table=hits_raw, statistics=unknown, execution=disabled\n",
+              "input_fields": [],
+              "operator": "SchemaOnlyScan",
+              "output_fields": [],
+              "partitioning": "UnknownPartitioning(1)",
+              "partitions": 1,
+              "path": "0.0.0.0.0.0"
+            }
+          ],
+          "physical_plan": "ProjectionExec: expr=[count(Int64(1))@0 as count(*)]\n  AggregateExec: mode=Final, gby=[], aggr=[count(Int64(1))]\n    CoalescePartitionsExec\n      AggregateExec: mode=Partial, gby=[], aggr=[count(Int64(1))]\n        RepartitionExec: partitioning=RoundRobinBatch(12), input_partitions=1\n          SchemaOnlyScan: table=hits_raw, statistics=unknown, execution=disabled\n",
+          "sql": "-- Must set for ClickBench hits_partitioned dataset. See https://github.com/apache/datafusion/issues/16591\n\n-- set datafusion.execution.parquet.binary_as_string = true\nSELECT COUNT(*) FROM hits"
+        }
+      ],
+      "target_partitions": 12
+    }
+  ],
+  "query": 0,
+  "scan_partitions": 1,
+  "source_commit": "500744d5c25499055e3b2ca46b022bc425989203",
+  "source_file": "benchmarks/queries/clickbench/queries/q0.sql",
+  "source_sql": "-- Must set for ClickBench hits_partitioned dataset. See https://github.com/apache/datafusion/issues/16591\n\n-- set datafusion.execution.parquet.binary_as_string = true\nSELECT COUNT(*) FROM hits;\n",
+  "statistics": "unknown; schema-only non-executable source",
+  "workload": "clickbench"
+}
