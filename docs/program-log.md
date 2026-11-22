@@ -15,7 +15,8 @@ series, with a separate approval gate for host result-ownership changes.
 | 2: datasheets and procedure | Closed | b318656; Stage 1 closure c47a0e6 | Four conditional sheets; historical evidence counts reconciled; no new measurements | No source bound for all residuals or physical charge; sheets are not yet contractual |
 | 3: new abstract model and present guard | Closed after authorized re-cover continuation | Negative result c4d28c6 preserved; choices d35cfe0; proofs/report 175a448 | Re-cover guarantees proved; forward refused, reverse rise two; guard disagreements and invalid retirement checked; 12-task exact-input gate passed | Real consumer bounds, physical readings and runtime refinement remain conditional/unknown |
 | 4: replay and design note | Closed with explicit partial replay coverage; human gate reached | Replay method/checker ed21266; results and note 879e78c | 208 traces inventoried, 39 complete pool-effect streams; both numerical ledger benchmarks pass all recorded requests; factor-only s=0 fails whole-process coverage in 39/39 | 169 traces lack complete usable calls; no call-time kernel observation for guard replay; no justified s; stop before implementation |
-| 5: bounded opt-in first version and frozen tests | Point-6 approved; implementation preparation before freeze | Plan 47f24a4; implementation in this continuation | Tiny unsampled tests and API/drop-order/refusal fault checks; no scheduled measurement yet | Native verification, frozen predictions/checker and one scheduled series remain; host integration deferred |
+| 5: bounded opt-in first version and frozen tests | Closed | Source 68aa461; freeze 92c13fb; results b371bd3; verified head a813df4 | Three controls and 15 experimental attempts supported; no retries or above-charge pool effects | Measured s, physical/continuous safety and host integration remain open; no repeat attempts |
+| 6: separate input consumer | Source-only preparation | Starts at a813df4 on experimental-input-consumer; new draft PR number pending creation | No new code or runs | Input inventory, grant ordering, model fit and event visibility must pass before coding |
 
 ## Stage 1 preparation
 
@@ -479,6 +480,35 @@ allocations and large new-mode tests for the other two shapes. No concurrency,
 re-cover, second consumer or outside review starts under this authorization.
 
 ## Stop rules (still in force)
+
+## Stage 6 authorization and branch provenance
+
+The user authorized a second experimental variant with input and aggregate-query
+consumers in one ledger. Input has factor 1. The query keeps its datasheet factor
+and measured 2097152-byte fixed part. Retain only, one query, four closed shapes,
+input byte bound and no fallback. The first variant and default admission stay
+unchanged. No host, existing Lean, pressure adapter or engine edits are allowed.
+
+Starting commit: a813df4fff3fcbd1a30840e1b6e1995cc86e87cc, the current head of
+PR #10's feat/flight-control branch. GitHub reports PR #10 already merged; it is
+not changed by this continuation. New branch: experimental-input-consumer.
+The new draft targets the same base name, feat/pressure-proof, currently at
+86142e1e4d947c6b4ba2160719ab4eee52c20fd2. Its assigned number will be recorded
+after creation. This initial log commit supplies the continuation's first diff.
+Nothing in this new continuation is merged, published or deployed.
+
+The program log was read before preparation. The Stage 5 freeze commit
+92c13fb1812168bee4bff6cb61feaaf41111cc3a is an ancestor. All nine Stage 5 manifest
+entries and all 13 Stage 1 frozen entries verified in the new worktree. Evidence
+was inherited by Git ancestry, not copied or recreated. Closed stages and old
+attempt directories remain untouched. No Stage 6 freeze or measured attempt exists.
+
+Before coding: derive the input's buffers/capacities and overlapping lifetimes;
+classify grant-before-allocation coverage; check the existing multi-consumer
+Lean transitions; verify consumer identity at every observable pool effect.
+Stop and record any missing hypothesis, observation or required decision.
+
+## Current stop rules
 
 Stop the whole program on a failed control, a false stated proof obligation,
 a missing material decision, or a blocked stage. Record the evidence and stop
