@@ -26,6 +26,7 @@ datafusion-common = { version = "55.2", default-features = false }
 
 [dev-dependencies]
 serde_json = "1"
+futures = "=0.3.34"
 # Execute a real SQL workload against the shared admission pool in tests.
 datafusion = { version = "=55.2.0", default-features = false, features = ["sql"] }
 tokio = { version = "1", features = ["rt-multi-thread"] }
@@ -37,4 +38,9 @@ tikv-jemallocator = "0.7"
 name = "jemalloc"
 required-features = ["jemalloc"]
 # One process, no test-harness threads allocating during the measurements.
+harness = false
+
+[[test]]
+name = "memory_gap"
+required-features = ["linux"]
 harness = false

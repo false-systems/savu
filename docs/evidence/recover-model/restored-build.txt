@@ -1,0 +1,3 @@
+✔ [3/9] Built ReCoverContract.Model (468ms)
+✔ [4/9] Built ReCoverContract.Facts (467ms)
+Build completed successfully (9 jobs).

@@ -1,0 +1,26 @@
+Running as unit: savu-string-73f0ef0-a-g1000000-r3.service; invocation ID: 8f311a9e7b6a4c9bbeee1beeb5d8705b
+try-grow call=0 consumer=audit-input bytes=321048580
+try-grow call=1 consumer=audit-owned-input bytes=321056392
+{"batches_checked":1954,"buffer_capacity_equals_logical_buffer_bytes":true,"buffers_per_batch":2,"copied_values_equal":true,"disjoint_from_original":true,"distinct_groups":1000000,"key_type":"Utf8","kind":"ownership_proof","one_buffer_owner_before_registration":true,"original_array_dropped":true,"original_buffer_owners_before_drop":1,"pairwise_disjoint":true,"pool_reserved_after_original_drop":321056392,"rows_checked":16000000,"total_input_offset_bytes":64007816,"total_input_value_bytes":256000000}
+{"cgroup_limit_bytes":4294967296,"distinct_groups":1000000,"execution_batch_rows":16000000,"filler_byte":"x","group_number_base":0,"guard_margin_bytes":67108864,"input_batches":1954,"key_case":"string-fixed","key_type":"Utf8","kind":"batch_configuration","largest_input_batch_backing_buffer_bytes":163844,"largest_input_batch_rows":8192,"largest_input_batch_value_bytes":131072,"owned_buffers":true,"pool_limit_bytes":3221225472,"query_shape":"count","rows":16000000,"temporary_files_enabled":false}
+before-query rows=16000000 batch_rows=8192 kernel=328056832 pending=321056392 available=3578745208
+physical-key-type=Utf8; source-selected GroupValuesBytes<i32> (group_values/mod.rs:180-182)
+ProjectionExec: expr=[key@0 as key, count(Int64(1))@1 as count(*)]
+  AggregateExec: mode=Single, gby=[key@0 as key], aggr=[count(Int64(1))]
+    DataSourceExec: partitions=1, partition_sizes=[1954]
+
+try-grow call=2 consumer=SingleHashAggregateStream[0] bytes=844960
+try-grow call=3 consumer=SingleHashAggregateStream[0] bytes=720896
+try-grow call=4 consumer=SingleHashAggregateStream[0] bytes=393216
+try-grow call=5 consumer=SingleHashAggregateStream[0] bytes=1048576
+try-grow call=6 consumer=SingleHashAggregateStream[0] bytes=786432
+try-grow call=7 consumer=SingleHashAggregateStream[0] bytes=2097152
+{"bytes":642104972,"coverage":"successful growth callbacks from fixture construction through query completion","kind":"reservation_peak"}
+after-query growth_calls=19 logical_reserved=321056392
+completed rows=16000000
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 21.568s
+CPU time consumed: 21.733s
+Memory peak: 360.0K
+Memory swap peak: 0B

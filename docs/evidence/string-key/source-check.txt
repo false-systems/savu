@@ -1,0 +1,34 @@
+Before preregistration and before any sampled string query:
+
+19 dependency files in source-files.sha256 were compared byte for byte against
+their matching cached .crate archive members; every comparison exited 0.
+Linux source hashes match the host source manifest byte for byte.
+Rust 1.97.1 Vec growth, slice extension and output buffer conversion were read
+directly; no capacity pattern from earlier query observations was reused.
+
+Integer source arithmetic runs no SQL and links no DataFusion. It enumerates
+specified source capacity transitions and asserts that each scheduled case's
+last map event exceeds every vector-growth upper debt and retained output.
+Numbers and event ranges were calculated before the two permitted tiny checks.
+The later-added sampling-alternative rows use the preceding table event from
+the same source formulas, not any tiny-query memory values.
+
+The diagnostic layout premise for GroupValuesBytes<i32> is 160 bytes, inferred
+from its source fields and checked by a unit test on both Mac and Linux.
+Each native fixture test passes: zero-based decimal/filler identity, byte sums,
+owned/disjoint buffers, wrong-value rejection and shared-buffer rejection.
+The established expected-to-OOM test remains named and ignored, not deleted or
+reported as a pass. Native diagnostic result: 11 passed, 1 known-failure ignored.
+
+Exactly two pre-push SQL executions used the new key shape: tiny-a and tiny-b,
+48 rows, 19 groups, batch size 8, with SAVU_SAMPLE_MEMORY explicitly unset.
+Both passed full result checks and printed plain Utf8, one Single aggregate
+and one source partition. Their stdout contains no memory_sample records.
+Their incidental pool/OS log values were not used to choose numerical predictions.
+
+New checker tests preserve exact-R rejection, interval overlap as undecided,
+and disjoint intervals as contradicted, including non-degenerate ranges.
+No old ratio, residual point value or output bytes-per-group value enters it.
+Only the unchanged selector's witness/baseline/measurement properties are reused;
+its old ratio verdict is not consumed. The old Int64 control R is supplied by
+the task; no Int64 container prediction is used for control acceptance.

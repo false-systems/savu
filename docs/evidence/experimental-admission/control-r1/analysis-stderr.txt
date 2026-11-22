@@ -1,0 +1,2 @@
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.08s
+     Running `/Users/yair/.cargo-target/debug/program-stage1-analysis /private/tmp/savu-flight-control-1795094497/docs/evidence/experimental-admission/control-r1 control`

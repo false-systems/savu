@@ -1,0 +1,2 @@
+✔ [3/6] Built PeakContractV2.Counterexample (362ms)
+Build completed successfully (6 jobs).

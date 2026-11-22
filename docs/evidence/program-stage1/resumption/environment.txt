@@ -1,0 +1,33 @@
+Sat Nov 21 12:31:30 UTC 2026
+Linux lima-linux-dev 6.8.0-149-generic #149-Ubuntu SMP PREEMPT_DYNAMIC Fri Oct 23 13:37:55 UTC 2026 aarch64 aarch64 aarch64 GNU/Linux
+rustc 1.97.1 (8bab26f4f 2026-07-14)
+MemTotal:        6053276 kB
+MemAvailable:    5610936 kB
+SwapTotal:             0 kB
+4096
+ldd (Ubuntu GLIBC 2.39-0ubuntu8.12) 2.39
+glibc.malloc.trim_threshold: 0x0 (min: 0x0, max: 0xffffffffffffffff)
+glibc.malloc.perturb: 0 (min: 0, max: 255)
+glibc.malloc.hugetlb: 0x0 (min: 0x0, max: 0xffffffffffffffff)
+glibc.malloc.mxfast: 0x0 (min: 0x0, max: 0xffffffffffffffff)
+glibc.malloc.top_pad: 0x20000 (min: 0x0, max: 0xffffffffffffffff)
+glibc.malloc.mmap_max: 0 (min: 0, max: 2147483647)
+glibc.malloc.tcache_unsorted_limit: 0x0 (min: 0x0, max: 0xffffffffffffffff)
+glibc.malloc.arena_max: 0x0 (min: 0x1, max: 0xffffffffffffffff)
+glibc.malloc.mmap_threshold: 0x0 (min: 0x0, max: 0xffffffffffffffff)
+glibc.malloc.tcache_count: 0x0 (min: 0x0, max: 0xffffffffffffffff)
+glibc.malloc.arena_test: 0x0 (min: 0x1, max: 0xffffffffffffffff)
+glibc.malloc.tcache_max: 0x0 (min: 0x0, max: 0xffffffffffffffff)
+glibc.malloc.check: 0 (min: 0, max: 3)
+system.slice memory.max and memory.current
+max
+180891648
+root memory controller files (root has no parent limit)
+/sys/fs/cgroup/memory.numa_stat
+/sys/fs/cgroup/memory.pressure
+/sys/fs/cgroup/memory.reclaim
+/sys/fs/cgroup/memory.stat
+/sys/fs/cgroup/memory.zswap.writeback
+90243ccf2e4565f1a8e2452bf48ee7b6e70697e68507cd60df817886a5c3da6c  /tmp/savu-flight-1795094497/target/debug/examples/program_probe
+a95641b4bcede834134fa7156f93dfbe2c0ff9d34035a467ba7d47fa1af232b1  /tmp/savu-program-stage1-1795094497/crates/savu/examples/program_probe.rs
+cc9355aece7b9dd30e6faa1cbd5d4cf0d68d95853517de33570c4b00c1b0dfc6  /tmp/savu-program-stage1-1795094497/crates/savu/examples/support/pool_effect_readings.rs

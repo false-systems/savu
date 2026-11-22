@@ -1,0 +1,25 @@
+   Compiling savu-retained-query v0.0.0 (/private/tmp/savu-flight-control-1795094497/experiments/retained-query)
+    Finished `test` profile [unoptimized] target(s) in 2.06s
+   Doc-tests savu_retained_query
+
+running 8 tests
+test src/lib.rs - Execution (line 160) - compile fail ... ok
+test src/lib.rs - ResultHandle (line 244) - compile fail ... ok
+test src/lib.rs - ResultHandle (line 250) - compile fail ... ok
+test src/lib.rs - Failure (line 199) - compile fail ... ok
+test src/lib.rs - ResultHandle (line 241) - compile fail ... ok
+test src/lib.rs - ResultHandle (line 247) - compile fail ... ok
+test src/lib.rs - Execution (line 157) - compile fail ... ok
+test src/lib.rs - ResultHandle (line 238) - compile fail ... FAILED
+
+failures:
+
+---- src/lib.rs - ResultHandle (line 238) stdout ----
+Test compiled successfully, but it's marked `compile_fail`.
+
+failures:
+    src/lib.rs - ResultHandle (line 238)
+
+test result: FAILED. 7 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.30s
+
+error: doctest failed, to rerun pass `--doc`

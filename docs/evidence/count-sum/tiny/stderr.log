@@ -1,0 +1,19 @@
+Running as unit: savu-count-sum-tiny-08598ee.service
+try-grow call=0 consumer=audit-input bytes=1048832
+try-grow call=1 consumer=audit-owned-input bytes=1048832
+{"batches_checked":4,"buffer_capacity_equals_value_bytes":true,"copied_values_equal":true,"disjoint_from_original":true,"distinct_groups":7,"kind":"ownership_proof","one_buffer_owner_before_registration":true,"original_array_dropped":true,"original_buffer_owners_before_drop":1,"pairwise_disjoint":true,"pool_reserved_after_original_drop":1048832,"rows_checked":32,"total_input_value_bytes":256}
+{"cgroup_limit_bytes":4294967296,"distinct_groups":7,"execution_batch_rows":32,"guard_margin_bytes":67108864,"input_batches":4,"kind":"batch_configuration","largest_input_batch_backing_buffer_bytes":64,"largest_input_batch_rows":8,"largest_input_batch_value_bytes":64,"owned_buffers":true,"pool_limit_bytes":3221225472,"query_shape":"count-sum","rows":32,"temporary_files_enabled":false}
+before-query rows=32 batch_rows=8 kernel=3833856 pending=1048832 available=4222975744
+ProjectionExec: expr=[key@0 as key, count(Int64(1))@1 as count(*), sum(t.key)@2 as sum(t.key)]
+  AggregateExec: mode=Single, gby=[key@0 as key], aggr=[count(Int64(1)), sum(t.key)]
+    DataSourceExec: partitions=1, partition_sizes=[4]
+
+try-grow call=2 consumer=SingleHashAggregateStream[0] bytes=4784
+after-query growth_calls=3 logical_reserved=1048832
+completed rows=32
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 26ms
+CPU time consumed: 26ms
+Memory peak: 3.4M
+Memory swap peak: 0B

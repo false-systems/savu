@@ -1,0 +1,488 @@
+# Savu admission-design program log
+
+Start: draft PR #10, `6c29b301d23997558d14fb433578a561045e8ccb`.
+The remote branch head was checked before work. No prior program log existed.
+Existing reports are the authority for historical numbers. Closed stages must
+not be repeated. The original program ended at the human gate after Stage 4.
+The user subsequently authorized a bounded opt-in implementation and test
+series, with a separate approval gate for host result-ownership changes.
+
+## Stage status
+
+| Stage | Status | Commits / frozen hashes | Verdict | Open problems |
+|---|---|---|---|---|
+| 1: decision points, teardown, cancellation, capacity | Closed | Freeze `ee9ddecdabb9aab438225040a90ddad0be43e9e4`; controls `adcffa6`; Int64 `fc515d5`; fixed strings `06e852f`; varying strings `9a0c1ce`; cancellation `1b7263e`; capacity `2698b67`; hashes below | Controls 3/3 passed; direct output capacities 33/33 supported; cancellation triggers 6/6 matched; net result/cancel drop lower bounds undecided; input lower bounds supported | Absolute allocator residuals and physical settlement remain unknown; no more Stage 1 runs |
+| 2: datasheets and procedure | Closed | b318656; Stage 1 closure c47a0e6 | Four conditional sheets; historical evidence counts reconciled; no new measurements | No source bound for all residuals or physical charge; sheets are not yet contractual |
+| 3: new abstract model and present guard | Closed after authorized re-cover continuation | Negative result c4d28c6 preserved; choices d35cfe0; proofs/report 175a448 | Re-cover guarantees proved; forward refused, reverse rise two; guard disagreements and invalid retirement checked; 12-task exact-input gate passed | Real consumer bounds, physical readings and runtime refinement remain conditional/unknown |
+| 4: replay and design note | Closed with explicit partial replay coverage; human gate reached | Replay method/checker ed21266; results and note 879e78c | 208 traces inventoried, 39 complete pool-effect streams; both numerical ledger benchmarks pass all recorded requests; factor-only s=0 fails whole-process coverage in 39/39 | 169 traces lack complete usable calls; no call-time kernel observation for guard replay; no justified s; stop before implementation |
+| 5: bounded opt-in first version and frozen tests | Point-6 approved; implementation preparation before freeze | Plan 47f24a4; implementation in this continuation | Tiny unsampled tests and API/drop-order/refusal fault checks; no scheduled measurement yet | Native verification, frozen predictions/checker and one scheduled series remain; host integration deferred |
+
+## Stage 1 preparation
+
+- Four permitted tiny correctness/plan checks passed: 48 rows, 19 groups,
+  measurement disabled. No sampled or predicted-size query has run.
+  No predictions are frozen yet.
+- A separate diagnostic is planned. Historical frozen harnesses, derivations
+  and checkers stay unchanged. Library admission, the pressure adapter and
+  existing Lean files are outside the mutation scope.
+- Source boundary: DataFusion 55.2.0 `MemoryPool` exposes `grow`, `try_grow`
+  and `shrink`. A nonzero `MemoryReservation::free` calls `shrink`; a zero-byte
+  free makes no pool call. The callback cannot identify whether its caller
+  was `free`, resize, explicit shrink or drop. Records must label the actual
+  pool effect, not invent that caller.
+- A synchronous read of the existing counting allocator still has an
+  unsettled-byte bound. Decision-point readings do not make that uncertainty
+  vanish and are not atomic snapshots of pool, allocator and kernel charge.
+- The proposed trace buffer is preallocated. Logging must not allocate or
+  change the delegated result inside a pool callback. A parity test must state
+  exactly what admission equivalence it exercises; no universal absence of
+  physical observer effects is assumed.
+- The existing pressure-guard rule must be included in the capacity check.
+  Physical footprint fitting the cgroup and reservation fitting the inner
+  pool were insufficient for the previous B16M attempts.
+
+### Preparation validation
+
+- Diagnostic lives in a new example binary, `program_probe`. Historical
+  harnesses remain unchanged. `decision_trace` is diagnostic-only support.
+- Eight diagnostic unit tests passed. The parity test failed under a deliberate
+  one-byte delegation fault and passed after restoration. The initial sandbox
+  build-lock failure was not a test execution; it was resolved through normal
+  tool approval for the shared Cargo target.
+- Three read-only checker tests passed, including rejection of missing values,
+  duplicate baselines, broken event order and incorrect pool effects.
+- Native Linux build and all four tiny checks passed. The repository's ten-task
+  gate passed. No memory-series attempt is hidden inside that gate.
+- Derivation: docs/teardown-derivation.md. Predictions and 39-attempt schedule:
+  docs/teardown-prediction.md. Checker: docs/evidence/program-stage1/analyze.rs.
+- Source cannot predict absolute process allocator counts after each drop.
+  Named buffer sizes are separate exact predictions. Counter intervals and
+  unknown metadata remain explicit. Physical settlement is a finite-window
+  observation, not a promise that no later change occurs.
+- Nonzero free effects are observable as shrink. Zero free and the caller's
+  method identity are not visible at the MemoryPool boundary. This limitation
+  blocks the literal instrumentation requirement. It must not be silently
+  replaced with a pool-effect-only requirement.
+
+## Historical stop: Stage 1a observation boundary (resolved below)
+
+The source check establishes a mismatch with the requested instrument contract.
+DataFusion 55.2.0 `memory_pool/mod.rs`, MemoryPool 188–228, has no free method.
+MemoryReservation::free 393–398 calls pool.shrink only when the released size
+is nonzero. A zero free has no observable pool event. Explicit shrink,
+smaller resize and drop can produce the same callback as a nonzero free.
+
+The current diagnostic records every actual pool effect, with synchronous
+allocator readings. It cannot record every free invocation or identify its
+caller. The user prohibited patching DataFusion. Accepting this narrower
+observation contract needs a decision not supplied by the program prompt.
+The source limitation had been noted during preparation, but preparation
+continued before it was recognized as a stop condition. No experimental
+control or large query ran during that preparation.
+
+**Decision needed:** accept pool-effect records, with nonzero free labelled
+shrink and zero free explicitly unobserved; or retain the literal every-call
+requirement and specify an authorized instrumentation boundary that exposes it.
+No alternative boundary was implemented. No DataFusion code was patched.
+
+The derivation, schedule and checker are **unfrozen preparation**, not an
+approved preregistration. No frozen file hashes exist for this stage.
+The 39-attempt schedule is not authorized to start under this unresolved
+interpretation. Stages 2–4 remain unstarted. The Stage 4 human gate was not reached.
+See docs/teardown-result.md for the stop report. Resume from this blocked stage,
+not from Stage 2. Do not rerun the already completed tiny checks without reason.
+
+## Resumption decision
+
+The user explicitly accepted pool-effect coverage. This resolves the prior
+Stage 1a stop; the historical stop above is retained as history, not current
+status. No sampled or predicted-size query preceded this decision.
+
+- Rename the instrument and records to pool-effect readings.
+- Record grow, shrink, refused requests, registration and unregistration.
+  The pinned interface exposes both lifetime callbacks. Each record includes
+  the allocator count and its uncertainty bound at that instant.
+- Nonzero free is reported as shrink. Zero-byte free is **not observable**,
+  never inferred. Callback caller identity is **not observable**.
+- Attribute completion, error or cancellation from experiment design/outcome,
+  not from the callback. Carry all three limits into the Stage 1 report and
+  every datasheet using these records.
+- Keep “verify event visibility before freezing” in the Stage 2 procedure.
+- No instrumentation inside DataFusion. No existing production or Lean edits.
+
+### Resumption validation before freeze
+
+- Nine diagnostic unit tests passed on both native Linux and the Mac. The new
+  lifecycle test observes register/unregister, waits for the final split handle,
+  and checks that a zero free produces no reading.
+- Three read-only checker tests passed. Complete runs must have matching
+  registration/unregistration coverage and the intended release-path label.
+- The four earlier tiny SQL checks were not repeated. No sampled query has run.
+- Fresh capacity and allocator environment: evidence/program-stage1/resumption/.
+  Native example SHA-256:
+  `90243ccf2e4565f1a8e2452bf48ee7b6e70697e68507cd60df817886a5c3da6c`.
+
+## Stage 1 preregistration
+
+Derivation, predictions, checker and diagnostic were frozen and pushed in
+`ee9ddecdabb9aab438225040a90ddad0be43e9e4`, before any sampled query.
+The manifest `docs/evidence/program-stage1/frozen-files.sha256` records all
+13 frozen inputs. All hashes were checked after the push.
+
+| Frozen artifact | SHA-256 |
+|---|---|
+| docs/teardown-derivation.md | ed71a7d263fb0cbda91ced8de92d6f032227266eba8040e489e55416ba5182fd |
+| docs/teardown-prediction.md | 1c55a75b89e73db409384d942a1d6a78e25dc2d63a3b072be45cf6ee81b69bd6 |
+| docs/evidence/program-stage1/analyze.rs | 8c9d7c11e1f94cdd7d6551e121ea563b35b0ea2451b7db80ba72b24416099389 |
+
+The native binary hash is in the resumption validation above. Its two changed
+source hashes match the frozen manifest. There are no retries, replacements or
+changes to selection after this freeze. The first failed control stops the
+program, including the remaining control attempts.
+
+## Stage 1 controls
+
+Control attempts 1, 2 and 3 completed once each. The frozen checker passed each:
+exact full Int64 reservation sequence, the 31,522,816-byte pre-growth value,
+one Single aggregate, 16,777,216-byte result buffers, required phase readings
+and register/unregister coverage. Intended and observed path: completion.
+Raw evidence and analysis are in `evidence/program-stage1/control-r{1,2,3}/`.
+All process and checker exit codes were zero. No replacement attempt ran.
+
+The ten-task gate passed on the frozen code. A verification during concurrent
+documentation preparation found a tree mismatch, not a failed test. A new
+input-matched cached receipt verified the stable preregistration checkout.
+
+## Stage 1 Int64 teardown progress
+
+All twelve scheduled teardown attempts for COUNT and COUNT+SUM completed:
+1M and 8M groups, three attempts for each shape/size. Frozen checker exit zero
+for each. Output buffer capacities matched all twelve exact predictions.
+No refusal, kill, timeout or replacement. Paths: completion in every attempt.
+Raw evidence is in `evidence/program-stage1/teardown-{count,sum}-g*-r*/`.
+
+Net allocator result-drop readings repeat per configuration. Their lower-bound
+comparison with the named payload is **undecided** because the counter interval
+crosses the predicted component, despite the exact Arrow capacity match.
+Input-payload lower bounds are supported. Cgroup fall and finite-window
+settlement vary. No cgroup point prediction was made.
+
+Fixed Utf8 subsequently completed all six scheduled attempts. Its exact output
+capacities matched: 29,360,128 bytes at 1M and 234,881,024 at 8M, three times
+each. Result-drop lower bounds remain undecided within counter uncertainty;
+input-payload lower bounds are supported. Cgroup falls and settlement vary.
+No refusal, kill, timeout, missing channel or replacement occurred.
+
+Varying Utf8 also completed all six scheduled attempts. Exact output capacities
+matched: 46,137,344 bytes at 1M and 369,098,752 at 8M, three times each.
+All 24 teardown result-drop net lower bounds are undecided under counter
+uncertainty. All 24 input-payload net lower bounds are supported. The direct
+capacity checks are separate exact observations. All 13 frozen hashes still
+match. No refusal, kill, timeout, missing channel or replacement occurred.
+
+All six cancellation attempts then completed at their exact frozen triggers.
+Each retained one Single aggregate; its input node was StreamingTableExec as
+declared. COUNT trigger R=369164288; varying-string trigger R=838984864.
+At aggregate shrink and unregister, query R was zero. Whole-process H was
+419500288 for COUNT and 922882240 for varying strings, in each of three runs.
+The respective ±196608 intervals contain the source-derived named state
+419495944 and 922877960. Attribution is cancellation by experiment design.
+Unregistration did not establish buffer destruction. Net whole-process drop
+lower-bound tests remain undecided; input-payload lower bounds are supported.
+No refusal, kill, timeout, missing channel or replacement occurred.
+
+All six capacity-boundary attempts completed. Three at G=1048576 retained
+16777216 bytes of output buffers. Three at G=1048577 retained 33554432.
+All exact predictions and reservation sequences matched. Result-drop net
+lower bounds remain undecided; input-payload lower bounds are supported.
+The 39-attempt schedule is finished. No refusal, kill, timeout, missing
+channel or replacement occurred. All 13 frozen hashes still match.
+Never re-execute an existing attempt directory, including a partial one;
+its presence is an attempt record even if a later summary is missing.
+Existing raw files are not scratch output.
+
+## Stage 1 closure
+
+All 39 committed analyses were reproduced byte-for-byte by the unchanged
+read-only checker. The 13 frozen files still match. SHA256SUMS records the
+raw evidence, preparation, checker and analyses; every entry verified.
+No measurement was repeated during this validation. The complete per-run
+and per-drop report is docs/teardown-result.md. Plain-language findings are
+in docs/gap-explained.md. No prediction was contradicted. Source cannot
+predict all-process after-drop counts or physical page-return timing.
+
+Procedure change: establish event visibility before freezing. Preserve the
+three accepted boundary limits in all datasheets. Registration and
+unregistration are visible but do not establish destruction of all buffers.
+Stage 2 is clear to start. No further Stage 1 attempt is authorized by its
+completed schedule.
+
+## Stage 2 closure
+
+Four standalone datasheets record source conditions, formulas, kinds, evidence,
+birth/handoff/teardown coverage and all three accepted pool-effect limitations.
+Procedure v2 includes event visibility before freeze, governor-aware capacity,
+judgment alternatives, stopping rules and the prior per-shape record as an
+appendix. No new runs. Historical completed supported predictions total 54:
+COUNT 21, COUNT+SUM 12, fixed Utf8 12, varying Utf8 nine. The three B16M
+refused prefixes remain full-run undecided. The initial COUNT ratio test and
+smaller limits are distinguished from the later residual test and raised limits.
+
+Stage 1 exact-commit gate: ten tasks passed; 187 declared inputs verified
+against c47a0e644939 in the clean verification worktree. Frozen artifacts and
+raw evidence remain unchanged. Stage 2 is documentation only. Source quantities
+and empirical tolerances remain distinct; no datasheet is promoted into an
+all-times whole-process bound. Stage 3 may use explicitly assumed valid
+datasheets, not claim those assumptions were established by measurements.
+
+## Stage 3 stop: transferred bytes do not transfer equal coverage
+
+No measurement ran. Choices were recorded and pushed in 935b0e1 before proof.
+New namespace PeakContractV2 and directory peak-contract-spec leave all old
+Lean files unchanged. The first model fragment checks the literal
+byte-preserving transfer branch with fixed positive integer factors.
+
+Lean proves this concrete counterexample: L=1, M=s=0; register A(k=1) and
+B(k=2); grant A P=1; A holds one byte; atomically move that byte and P=1 to B
+and retire empty A. Ledger charge becomes two, violating authorization.
+B can then hold two bytes within its envelope, violating conditional safety.
+Every forward trace state satisfies the envelope. The reverse factor order,
+with L=2 and A holding two bytes against P=1, immediately breaks the receiver's
+envelope when that P and memory move to B(k=1).
+
+The source and proofs build on Lean 4.35.0 / Std, with no dependencies and an
+empty-axiom-dependency audit over the entire namespace. A deliberately false
+expected charge failed; restoration passed. The new gate task includes every
+Lean input. No weakened transfer theorem or new compatibility rule was added.
+See docs/contract-model-v2-report.md for interpretation, exact claims and traces.
+
+This triggers the program's false-obligation stop rule. Do not continue to
+the general rational model, guard comparison, replay, design note or later
+implementation. The required decision is what commitment/coverage transfers
+between consumers with different fixed factors. Keeping sender commitments
+until destruction is a different allowed branch, not proof of this branch.
+Stages 1 and 2 are closed and must not be rerun. The Stage 4 gate was not reached.
+
+Final proof validation: the eleven-task gate passed at c4d28c6e6fd6.
+Exact-commit verification checked 195 declared inputs in the clean verification
+worktree. The new peak-contract-check task executed; ten unchanged tasks reused
+input-matched passes. Receipt and verification are committed under
+docs/evidence/program-stage3/gate-c4d28c6*. No new query experiment was run.
+
+## Stage 3 resumption and closure: re-cover, no moved commitment
+
+The user supplied the missing decision: retain attribution or re-cover at the
+receiver's own terms, with an atomic final-ledger check and empty-giver retirement.
+This resolves the historical stop above. The old model and traces are unchanged.
+Choices for rational factors and rounded charge were pushed in d35cfe0 before proof.
+
+New recover-contract-spec proves rounded-charge authorization, exact-envelope
+conditional safety, re-cover/retain envelope preservation, minimal receiver peak,
+same-state detection, exact retirement charge, holdings conservation and peak
+monotonicity. The forward example is refused; reverse is granted with rise two.
+Retirement-on-unregistration breaks the ownership envelope before a subsequent
+grant can make true charge exceed the limit. Zero holdings remains a hypothesis.
+
+The current guard model follows saturating observed room minus margin minus
+outstanding promises. It proves the positive-request budget and a sufficient
+coverage bridge for scaled safety. Concrete traces show a safe ledger grant
+that the guard refuses and a guard grant that fails scaled future coverage.
+Zero/infallible bypass and sequential inner-pool rollback are explicit.
+These requested counterexamples do not refute the new re-cover invariant.
+
+Std-only Lean build passes with declared standard foundations and no proof
+placeholders or new axioms. The dependency audit was not widened after detecting
+Classical.choice in convenience proofs; constructive proofs replaced them.
+Removing the candidate-ledger check made the authorization proof fail;
+byte-identical restoration passed. No query measurement or production edit.
+Stage 4 may now use existing traces, retaining unknowns instead of reconstructing
+unrecorded events or observations. The next stop is the human gate.
+
+## Stage 3 validation receipt
+
+The twelve-task gate passed on 175a448fac5b. Exact-commit verification checked
+206 declared inputs in the clean verification checkout. The receipt and its
+verification text are in docs/evidence/recover-model/gate-175a448.*.
+No existing Lean file or production source changed. The new rounding model
+allows only the declared standard foundations propext and Quot.sound; it
+does not add axioms or accept Classical.choice. Prior audits stay unchanged.
+
+## Stage 4 closure and human gate
+
+Replay interpretation and Rust analyzer were committed and pushed in ed21266
+before analysis. No new query run occurred. Source inputs are that commit's
+canonical trace blobs and three unchanged raw archives. Results are in
+docs/evidence/program-replay/results.json; every attempt is listed in
+docs/replay-result.md. Source commit and excluded non-measurement logs are
+recorded. The analyzer exited 4, with its warning preserved: coverage is partial.
+One damaged group-count trace remains malformed, not silently repaired.
+
+There are 208 measured attempts, including 39 complete pool-effect streams.
+Both ledger comparisons accept all requests in those 39 recorded paths.
+Thirty-three paths complete; six are deliberate cancellations, not evidence
+of counterfactual completion. Numerical replay of the present guard is unknown
+without its call-time kernel observation. Older prefix-only logs are not a
+complete decision stream. These limits are reported as the Stage 4 task permits.
+
+All 39 instrumented traces exceed factor-only s=0 charge beyond counter bounds
+at some point. Maximum point excess: 1434412 bytes before first query growth
+in varying Utf8 8M r3, with summed counter bound 196608. This is whole-process
+growth H, not isolated aggregate memory. It refutes a factor-only all-times
+H bound, not the conditional proof or the earlier tolerance at a different
+witness. No residual constant is selected. The capacity-boundary cost reaches
+99.4597% over recorded H maximum; it is retained without tuning.
+
+The proposed rule, adapter requirements, unchanged default, measured costs,
+unknowns and later refutation tests are in docs/admission-design.md.
+The plain-language update is in docs/gap-explained.md. No new datasheet claim
+or enforcement design was silently substituted for missing evidence.
+
+Validation: four replay unit tests pass; formatting and Clippy pass. A deliberate
+one-byte allowance fault made two tests fail, then byte-identical restoration
+passed. The first fault-test invocation was blocked by the shared Cargo cache
+sandbox; it ran normally after tool approval. This was not a measurement retry.
+The renderer only turns existing JSON into tables. The required gate now also
+covers its source. Existing frozen experiment artifacts remain unchanged.
+
+Procedure change: separate complete decision coverage from periodic samples,
+peak overcharge from all-times coverage, and a numerical s=0 benchmark from
+a justified contract. Do not infer retirement or kernel observations.
+No next stage is authorized. **Stop at the human gate.** A human must decide
+whether to authorize a separate opt-in prototype and the next frozen tests.
+
+Closure validation: all 13 gate tasks passed at 879e78cc34ef. The replay task
+executed; 12 unchanged tasks reused input-matched passes. Exact-commit
+verification checked all 211 declared inputs. The receipt and verification are
+saved under docs/evidence/program-replay/gate-879e78c.*. All 13 Stage 1 frozen
+artifact hashes still match. No production or existing Lean diff from 27d09b9.
+The factor-only H finding does not establish an excess over charge plus M;
+assigning residual process bytes between query slack and background is unresolved.
+
+## Stage 5 authorization and retirement-design stop
+
+The user authorized a separate opt-in experimental mode, with the present
+behavior unchanged by default. Exactly four datasheet shapes, one query at a
+time, rounded factor times kept peak plus explicit measured s, retain only,
+zero-held retirement and pre-engine input byte validation. A fixed experiment
+schedule must be frozen and pushed before measuring. No re-cover, concurrency
+feature, second consumer or outside review is authorized.
+
+Step a is written in docs/experimental-admission-plan.md and
+docs/experimental-retirement-design.md. The proposed s is 2097152 bytes:
+the recorded startup excess 1434412 plus counter bound 196608 gives 1631020;
+rounding up to MiB is explicitly a judgment, not a source bound. It remains
+separate from M. Input grants belong to the one query; the freeze must not
+silently reuse a post-input baseline as if input were a second consumer.
+
+The host result interface was inspected read-only. It exposes cloneable Arrow
+owners and has response buffers that can outlive the original result. A plain
+wrapper around a borrowed RecordBatch cannot enforce retirement: clones escape.
+Arrow's custom buffer owner could address that alternative but requires unsafe
+construction. No unsafe-code safeguard was relaxed. No host code was changed.
+Private host source references remain in the local handover, not public docs.
+
+Proposed safe design: opaque execution/result owners share one query lease.
+No raw Arrow owner escapes. Owned state is destroyed before the final lease
+retires. Cancellation, error and retained output keep that same lease. This
+changes the host-facing result ownership contract, so the user's explicit
+point-6 approval condition applies. A Savu-only closed runner could test the
+design while deferring host integration, but that boundary is stated for
+approval, not silently substituted for compatibility with the existing API.
+
+**Stopped before step b.** No implementation, frozen predictions, sampled
+controls, measured attempts, retries or new runtime dependencies. Existing
+Stage 1–4 results and frozen artifacts are unchanged. The requested decision
+is whether to approve this opaque ownership contract for a Savu-only first
+implementation with host integration deferred, or revise the design.
+
+## Stage 5 point-6 decision and implementation preparation
+
+The user approved opaque execution/result handles in Savu only. A shared query
+lease must cover completion, cancellation and error until every owner is gone.
+No public handle may expose a cloneable Arrow owner. Sink allocations belong to
+the caller and are not covered. The approved s is 2097152 bytes, separate from M.
+Custom Arrow owners and copy-out with re-cover are documented deferred alternatives.
+
+The isolated unpublished experiments/retained-query package leaves the released
+library, pressure adapter, existing Lean files and all frozen harnesses unchanged.
+It uses existing dependency versions, not a new release dependency. Its closed
+fixture runner accepts only the four named profiles/settings and checks the
+physical path. The original default has no new execution path or option enabled.
+
+Policy tests cover integer rounding, overflow, refusal rollback, monotone peak,
+two requests racing for one grant, registration exclusion and retained lifetime.
+Opaque results validate every key/count/sum and write only to a supplied sink.
+Eight compile-fail checks prevent raw batch/schema/private-field/inner access.
+Adding a batch getter made a compile-fail test fail; moving the result lease
+before its batches made the retirement test fail; a one-byte allowance fault
+made the refusal test fail. All faults were restored byte-for-byte.
+
+Retirement requires zero current reservation and zero live watched input/result
+array owners. It reads the allocator before removing the old charge. Cancelled
+and error owners keep the lease; unregister does not retire. Named buffers and
+administrative residual memory are distinguished in the retirement design.
+No sampled or predicted-size query has run in this preparation. Only 48-row,
+19-group correctness fixtures have executed, with measurement disabled.
+
+## Stage 5 freeze and completed schedule
+
+Stage 5 freeze: 92c13fb1812168bee4bff6cb61feaaf41111cc3a was committed and
+pushed before any sampled control or experimental attempt. Implementation is
+68aa461; 3a2fe16 corrects gate input declarations without changing implementation.
+Prediction SHA-256: 8f3a4fbfca6dc2113fec32b5fbf48f94f5d845b6c16a38c10af3760b7cd4644d.
+Checker SHA-256: 89c30f1cf2d4f52615bdcc8a2f679a0628f958a5b98a8a3a9ca473d98bc118b7.
+Schedule SHA-256: e544744db9fc2a828a876cb060ce4f02a8f93a500456bb5fe592a77111d7ba2c.
+The full manifest and rebuilt native binary hashes are committed under
+docs/evidence/experimental-admission/preparation/. Frozen files must not change.
+The scheduled attempts are three present-guard controls followed by three each
+of varying strings 16M, oversized input refusal, both capacity boundaries and
+COUNT cancellation at 8M. No measured attempt had started when this entry was
+written. Native tests and tiny unmeasured fixtures passed. A preliminary archive
+used the previous commit after a commit command failed; its build stopped with
+an absent manifest before any query. That preparation error is recorded, not
+counted as a measurement or control. The gate also caught undeclared task inputs;
+the declarations were fixed before running the complete gate.
+
+The schedule completed all 18 attempts once. Three present-guard controls passed.
+All 15 experimental verdicts are supported: nine correct completions, three
+pre-engine byte refusals and three deliberate cancellations. No retries, tuning,
+kills, timeouts, unexpected refusals or above-charge pool-effect readings.
+Every exact predicted peak grant, charge and completed output capacity matched.
+Every retirement recorded zero current reservation and live watched arrays.
+All retirement counter intervals are inside the frozen ±2097152-byte range.
+No frozen file changed; the manifest check passed after the runs.
+
+Raw stdout/stderr, process exit, checker exit and per-attempt analysis are under
+docs/evidence/experimental-admission/. The per-run report is
+docs/experimental-admission-result.md. This includes partial-path labels for
+refusal/cancellation and the cost of keeping the input-inclusive peak.
+No contradicted prediction required a post-mortem. No s or factor was tuned.
+
+Before controls, clean verifier run
+4a33673d645aa6cabf7c5ddf4c6d79f57790e090a9474186d7e59071511f5563
+passed all 14 gate tasks and verified 236 declared inputs against 3a2fe16.
+Native tests passed 13 library, three checker, one sampler and eight compile-fail
+checks. Source/API/drop-order/admission fault controls are preserved in preparation.
+Result commit b371bd3 passed all 14 tasks and exact-commit verification with
+236 declared inputs. Run:
+ace71171726f8e63b87a4c30bcd87e50127418b2e3c5a3f3c258906b122f7fd2.
+The result receipt is retained in .sykli/program/experimental/result-gate.json
+in the active worktree. The final documentation-close commit is also checked;
+its exact-head receipt is in the clean verifier's .sykli/receipt.json and its
+identity is recorded in the final handover and PR description.
+
+**Stage 5 steps a–e are complete. Stop here.**
+The isolated unpublished package is not a release dependency. The default guard,
+adapter, existing Lean files and host remain unchanged. Deferred/open: host
+integration, contractual s, continuous/physical safety, hidden sub-resolution
+allocations and large new-mode tests for the other two shapes. No concurrency,
+re-cover, second consumer or outside review starts under this authorization.
+
+## Stop rules (still in force)
+
+Stop the whole program on a failed control, a false stated proof obligation,
+a missing material decision, or a blocked stage. Record the evidence and stop
+reason here. Do not replace a failed attempt or edit frozen files. The latest
+bounded first-version scope and Savu-only ownership design are authorized;
+later concurrency, re-cover, second-consumer and outside-review work is
+not authorized. Nothing is merged, deployed or posted upstream.

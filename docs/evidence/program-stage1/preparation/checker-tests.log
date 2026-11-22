@@ -1,0 +1,17 @@
+     Locking 11 packages to latest Rust 1.97.1 compatible versions
+   Compiling zmij v1.0.23
+   Compiling serde_core v1.0.229
+   Compiling serde_json v1.0.154
+   Compiling memchr v2.8.3
+   Compiling itoa v1.0.19
+   Compiling program-stage1-analysis v0.0.0 (/private/tmp/savu-flight-control-1795094497/docs/evidence/program-stage1)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.14s
+     Running unittests analyze.rs (/Users/yair/.cargo-target/debug/deps/program_stage1_analysis-c661e585cf76232b)
+
+running 3 tests
+test tests::checker_rejects_broken_pool_effect_and_order ... ok
+test tests::missing_and_duplicate_readings_are_not_zero ... ok
+test tests::source_integer_sequence_has_known_growth_and_capacity_boundary ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

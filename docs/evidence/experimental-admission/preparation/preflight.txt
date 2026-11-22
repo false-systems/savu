@@ -1,0 +1,8 @@
+Sat Nov 21 23:45:11 UTC 2026
+Linux lima-linux-dev 6.8.0-149-generic #149-Ubuntu SMP PREEMPT_DYNAMIC Fri Oct 23 13:37:55 UTC 2026 aarch64 aarch64 aarch64 GNU/Linux
+rustc 1.97.1 (8bab26f4f 2026-07-14)
+               total        used        free      shared  buff/cache   available
+Mem:      6198554624   414507008  2317344768     1257472  3675660288  5784047616
+Swap:              0           0           0
+b984b2fc405526dcbe94303b52cedd475729a9ced14a157f89ddb73e38c8fe31  /tmp/savu-flight-1795094497/target/debug/savu-retained-query
+90243ccf2e4565f1a8e2452bf48ee7b6e70697e68507cd60df817886a5c3da6c  /tmp/savu-flight-1795094497/target/debug/examples/program_probe
