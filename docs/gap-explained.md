@@ -1024,7 +1024,7 @@ unchanged. The host is unchanged. Memory allocated by a caller's output sink
 is outside the lease. No protection claim follows from these passing tests.
 The authorized work stops after this report.
 
-## Separate input accounting: stopped before coding
+## Separate input accounting: initial stop, then authorized continuation
 
 Draft PR #11 starts a new stage. The first variant has not changed.
 An **input consumer** would own the input bytes in the ledger, separately from
@@ -1055,6 +1055,23 @@ The current bulk input factories run after grants. Schema and registration
 metadata can exist earlier. The full input therefore has no established
 zero-step guarantee. Its complete allowance remains unknown.
 
-No new variant or measurement was run. The stage stopped before implementation
-and before freezing a schedule. A decision about the retained construction
-peak is needed. Previous measurements and their costs remain on record.
+The initial stage stopped before implementation and before freezing a schedule.
+The user then kept the rule and allowed prediction b to include refusals.
+The negative arithmetic remains on record. It was not tuned away.
+
+The new experiment has two ledger entries. One covers input. The other covers
+the aggregate and its result. A ledger entry is a recorded charge against the
+limit. A peak is the largest grant, kept until retirement. The input factor is
+one. Its fixed allowance is 196608 bytes, a measured candidate. The query keeps
+its original factor and its separate 2 MiB allowance. Neither is the margin.
+
+Opaque handles hide the memory owners from callers. Cloning a handle keeps its
+lease alive. A lease keeps the charges recorded. Input retires first, then query,
+only after the shared execution and all handles are gone. Pool unregistration
+alone does not retire them. Weak tracking references are also cleared before
+the readings, because they can keep small ownership headers allocated.
+
+Tiny correctness, ownership and deliberate-fault checks have run without memory
+sampling. Large measurements have not started. The input is not claimed to have
+a zero step. A step is the extra memory allowed beyond its grant. A reading
+above its own charge before query registration will refute this candidate.

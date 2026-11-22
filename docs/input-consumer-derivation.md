@@ -203,6 +203,41 @@ margin. Retirement requires zero holdings; watched-array checks are an executabl
 ownership check, not a proof of all heap holdings. No new model transition or
 unconditional safety hypothesis is asserted.
 
+## Extended input container inventory
+
+This inventory distinguishes requested storage from libc's private bookkeeping.
+It uses the pinned 64-bit target. Let T=1954, A=sizeof(the Arrow array type),
+F=sizeof(Field), and Z=sizeof(Schema). The sizeof terms are compiler layout
+parameters, not numbers borrowed from a prior process trace. The original and
+copy payload formulas above are unchanged.
+
+| Container | Capacity / requested bytes | Lifetime and source |
+|---|---|---|
+| Original numeric values | N i64 = 8N bytes | Trusted-length range/map collection; moved, not copied, into PrimitiveArray. arrow-array 59.3.2 primitive_array.rs, def_numeric_from_vec 1534–1542; arrow-buffer mutable.rs, From<Vec>, 879–897 |
+| Original string values and offsets | V u8 and N+1 i32 | Explicit with_capacity; filled without growth. string_keys.rs, Case::original 61–75 |
+| Copy numeric values | Each batch's row count i64 | Slice to_vec copies once. retained-query/lib.rs, workload 571–578 |
+| Copy string values and offsets | Each value slice length u8; rows+1 i32 | Slice copy and trusted-length offset iterator. string_keys.rs, owned_batches 96–116; capacity equality checked at 145–151 |
+| Null buffers | Zero | Both constructors pass None. primitive_array.rs 1538–1541; string_keys.rs 109–113 |
+| Arrow payload owner | One Arc<Bytes> per data buffer; 56 requested bytes on this layout | Bytes has pointer, length, three-word Deallocation; Arc adds two counters. arrow-buffer bytes.rs 53–66; alloc/mod.rs 36–43, 64–68; immutable.rs 71–85, from_vec 128–132; Rust alloc/sync.rs ArcInner and Arc::new |
+| Array object | A+16 per array | One Arc::new per original/batch; no copied payload on Arc clone. retained-query/lib.rs workload 532–540, 571–578; string_keys.rs 109–113 |
+| RecordBatch columns | One fat Arc pointer = 16 bytes per original/batch | The vec literal owns one column. RecordBatch stores that vector, schema reference and row count. arrow-array record_batch.rs 223–232 |
+| Outer owned-batch vector | 2048 RecordBatch slots; sizeof(RecordBatch)=40, hence 81920 bytes | Result collection has a zero lower size hint. It starts at four slots and doubles. Rust 1.97.1 core/iter/adapters/mod.rs GenericShunt 170–186; alloc/vec/spec_from_iter_nested.rs 14–45; alloc/raw_vec/mod.rs grow_amortized 502–532. A moving final realloc may transiently retain the previous 40960 bytes. |
+| String copy validation ranges | 2T pairs of usize = 62528 bytes | Exists after all copies exist, then drops before the copy factory returns. string_keys.rs verify_owned 134–173. sort_unstable does not allocate heap scratch. |
+| Schema and field | Schema Arc: Z+16; one Field Arc: F+16; Fields Arc slice: 24; field name: 3 bytes | Shared, not duplicated per batch. Empty metadata maps have no entries. arrow-schema schema.rs new/new_with_metadata 214–240; fields.rs FromIterator/From<Vec> 267–287; field.rs Field::new. The temporary Vec<Field> owns F bytes during conversion. |
+| Reservation registration | Two original/copy SharedRegistration Arc owners and consumer-name strings | MemoryConsumer::register allocates its Arc after the register callback but before try_grow. memory_pool/mod.rs 341–350, SharedRegistration 358–365. These are before-payload-grant metadata, not zero. |
+| Provider batch clone | T RecordBatch headers and T one-column vectors, shared arrays/schema | Built after query registration. It does not duplicate input payload or move its attribution. retained-query/lib.rs workload 601–621; RecordBatch Clone at record_batch.rs 223. |
+| Weak-owner watcher | Fat weak pointers, plus retained Arc headers while weak refs exist | Administrative lifetime tracking, not a second payload copy. New lease must clear the watcher storage before retirement readings, after all strong counts are zero. |
+
+The sum of stable array/payload-owner/column metadata per batch is A+88 for
+Int64 and A+144 for Utf8. These expressions include one or two Bytes owners.
+They do not turn A, F or Z into a portable ABI guarantee. Exact whole-process
+allocator counts still cannot be derived by adding this table: execution and
+diagnostic objects, error strings, allocator counter settlement and runtime
+administration remain. Transient realloc storage is a range, not an exact
+simultaneous peak. The fixed part and the existing grant padding remain measured
+candidates for the excluded growth. The experimental test is consequently
+conditional; this inventory does not establish a contractual input bound.
+
 ## Historical status before resumption
 
 No implementation, new model, new-variant fixture execution, new unit checks, frozen

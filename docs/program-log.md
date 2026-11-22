@@ -16,7 +16,7 @@ series, with a separate approval gate for host result-ownership changes.
 | 3: new abstract model and present guard | Closed after authorized re-cover continuation | Negative result c4d28c6 preserved; choices d35cfe0; proofs/report 175a448 | Re-cover guarantees proved; forward refused, reverse rise two; guard disagreements and invalid retirement checked; 12-task exact-input gate passed | Real consumer bounds, physical readings and runtime refinement remain conditional/unknown |
 | 4: replay and design note | Closed with explicit partial replay coverage; human gate reached | Replay method/checker ed21266; results and note 879e78c | 208 traces inventoried, 39 complete pool-effect streams; both numerical ledger benchmarks pass all recorded requests; factor-only s=0 fails whole-process coverage in 39/39 | 169 traces lack complete usable calls; no call-time kernel observation for guard replay; no justified s; stop before implementation |
 | 5: bounded opt-in first version and frozen tests | Closed | Source 68aa461; freeze 92c13fb; results b371bd3; verified head a813df4 | Three controls and 15 experimental attempts supported; no retries or above-charge pool effects | Measured s, physical/continuous safety and host integration remain open; no repeat attempts |
-| 6: separate input consumer | Resumed: source preparation | PR #11, experimental-input-consumer; starts at a813df4; bootstrap 3d8a258; provenance f12ef56; negative derivation 97da88a; verification 6957beb | User retained the rule and revised b to allow the derived refusals; no new measurements | Full input inventory/allowance, identity mapping, tests and frozen schedule remain |
+| 6: separate input consumer | Implementation and pre-freeze validation | PR #11, experimental-input-consumer; starts at a813df4; negative derivation 97da88a; resumption feade9b | User retained the rule and revised b to allow derived refusals. 22 library tests and 12 compile-fail checks passed; no new measurements | Native validation, exact-input gate, final checker/schedule freeze and prospective runs remain |
 
 ## Stage 1 preparation
 
@@ -560,6 +560,34 @@ authorize shrinking a live peak, changing input construction, re-cover or
 re-attributing input memory. Prediction b no longer requires an admission split.
 Resume from the remaining source and visibility checks, then implementation,
 validation and a new frozen schedule. No closed stage or existing attempt repeats.
+
+### Stage 6 implementation preparation
+
+An isolated unpublished package, experiments/input-consumer, implements the
+two-account comparison. Original admission, pressure adapter, host, Lean files
+and experiments/retained-query are unchanged. Its unified diagnostic mode is
+checked against the original policy source over all four factors and three
+limits. This is tested decision parity, not proof of identical observer overhead.
+
+Input s=196608 is a measured startup candidate. It is separate from query
+s=2097152 and margin=67108864. Both accounts retain peaks until the shared
+opaque session ends. Input retires before query. Weak watchers are cleared
+before readings because they otherwise retain allocation headers.
+
+The new policy records consumer IDs and explicit roles. The identity test checks
+registration, successful growth, refusal, shrink and unregistration. Unsupported
+infallible growth is recorded then rejected. A zero-byte free stays unobservable.
+Tests cover summed registration, two consumers racing for one grant, retained
+peaks, original-rule parity, inner refusal, lifetime and input-owner escape.
+All fixtures use 48 rows / 19 groups or smaller, with measurement disabled.
+
+Deliberate faults failed their assertions. Two initial fault-runner checks
+stopped because a second cleanup panic prevented the usual FAILED summary.
+Their assertion failures and abort logs remain in preparation/faults and
+preparation/faults-authorization. The identity test now releases its diagnostic
+mutex before asserting. Remaining faults and four input API escape mutations
+failed normally; restored tests passed. These are unit checks, not retries of
+any measured attempt. No sampled run or control has started.
 
 Stop the whole program on a failed control, a false stated proof obligation,
 a missing material decision, or a blocked stage. Record the evidence and stop

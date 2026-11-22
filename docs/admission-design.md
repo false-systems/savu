@@ -2,10 +2,40 @@
 
 This note began at the Stage 4 human gate. The first retain-only variant is now
 implemented in an isolated experiment; present admission remains unchanged.
-Stage 6 considers separate input accounting and has stopped before coding.
+Stage 6 now implements separate input accounting for a prospective comparison.
 **No OOM protection claim.** The historical proposal below is preserved.
 
-## Separate input consumer: source-only blocked proposal
+## Separate input consumer: current implementation preparation
+
+The user resolved the initial block by allowing the derived refusals in
+prediction b. The construction and retain-only rule did not change.
+The historical source-only finding below remains on record.
+
+The isolated experiments/input-consumer package has a unified comparison mode
+and a split mode. The original experiments/retained-query package is untouched.
+The comparison checks its unified decisions against that original policy source.
+Observation overhead is different and is not claimed identical.
+
+The split ledger charges input as Pinput+196608 and query as
+ceil(n*Pquery/d)+2097152. The first fixed part is a measured startup candidate,
+not derived storage. Both parts are separate from the 67108864-byte margin.
+Input grants remain the original and copied payload grants, including their
+existing 1 MiB padding each. Input peak includes their overlap and never shrinks.
+Query peak excludes input. Registration of each checks the total ledger.
+
+One opaque session lease covers execution, owned input, failure, cancellation
+and result handles. No public handle exposes Arrow owners. Input stays input
+attributed; it is not moved to query. Both charges may conservatively remain
+after input destruction. After watched owners and reservations are gone, the
+watchers are cleared, input retires, then query retires. Each retirement reads
+the allocator before removing that account's charge. Unregistration does not
+retire either account. No host integration or early input retirement is added.
+
+The earlier first-variant cost figures remain unchanged. New per-run comparisons
+are not available before the frozen series. This removes an underived factor
+from input; it is not presented as an optimization or a protection guarantee.
+
+### Historical source-only block, resolved by the user's revised prediction b
 
 The requested new rule uses two consumers in one ledger. Input has factor 1 and
 an explicitly justified fixed part. The aggregate query keeps its datasheet

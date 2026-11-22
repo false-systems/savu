@@ -1,0 +1,30 @@
+
+running 1 test
+test policy::tests::exact_ceiling_vectors_and_overflow ... FAILED
+
+failures:
+
+---- policy::tests::exact_ceiling_vectors_and_overflow stdout ----
+
+thread 'policy::tests::exact_ceiling_vectors_and_overflow' (7913999) panicked at src/policy.rs:568:13:
+assertion `left == right` failed
+  left: Some(2097154)
+ right: Some(2097155)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    policy::tests::exact_ceiling_vectors_and_overflow
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 21 filtered out; finished in 0.02s
+
+
+   Compiling savu-input-consumer v0.0.0 (/private/tmp/savu-input-consumer-1795094497/experiments/input-consumer)
+warning: linker stderr: ld: __eh_frame section too large (max 16MB) to encode dwarf unwind offsets in compact unwind table, performance of exception handling might be affected
+  |
+  = note: `#[warn(linker_messages)]` on by default
+
+warning: `savu-input-consumer` (lib test) generated 1 warning
+    Finished `test` profile [unoptimized] target(s) in 2.92s
+     Running unittests src/lib.rs (/Users/yair/.cargo-target/debug/deps/savu_input_consumer-db2a8eb016a29c82)
+error: test failed, to rerun pass `--lib`
