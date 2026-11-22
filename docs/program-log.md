@@ -16,7 +16,7 @@ series, with a separate approval gate for host result-ownership changes.
 | 3: new abstract model and present guard | Closed after authorized re-cover continuation | Negative result c4d28c6 preserved; choices d35cfe0; proofs/report 175a448 | Re-cover guarantees proved; forward refused, reverse rise two; guard disagreements and invalid retirement checked; 12-task exact-input gate passed | Real consumer bounds, physical readings and runtime refinement remain conditional/unknown |
 | 4: replay and design note | Closed with explicit partial replay coverage; human gate reached | Replay method/checker ed21266; results and note 879e78c | 208 traces inventoried, 39 complete pool-effect streams; both numerical ledger benchmarks pass all recorded requests; factor-only s=0 fails whole-process coverage in 39/39 | 169 traces lack complete usable calls; no call-time kernel observation for guard replay; no justified s; stop before implementation |
 | 5: bounded opt-in first version and frozen tests | Closed | Source 68aa461; freeze 92c13fb; results b371bd3; verified head a813df4 | Three controls and 15 experimental attempts supported; no retries or above-charge pool effects | Measured s, physical/continuous safety and host integration remain open; no repeat attempts |
-| 6: separate input consumer | Blocked before coding or freeze | PR #11, experimental-input-consumer; starts at a813df4; bootstrap 3d8a258; provenance f12ef56 | Source lower bound contradicts the requested lower-limit admission split; all runs not attempted | Retained input construction peak needs a decision; full input metadata/step and identity mapping remain unverified |
+| 6: separate input consumer | Blocked before coding or freeze | PR #11, experimental-input-consumer; starts at a813df4; bootstrap 3d8a258; provenance f12ef56; stop report 97da88a | Source lower bound contradicts the requested lower-limit admission split; all runs not attempted | Retained input construction peak needs a decision; full input metadata/step and identity mapping remain unverified |
 
 ## Stage 1 preparation
 
@@ -540,6 +540,15 @@ No two-account mapping or sampler synchronization has been validated. No
 missing identity is reconstructed. All frozen files and earlier costs stay
 unchanged. Required repository gates may run existing unmeasured unit fixtures;
 they do not execute the blocked Stage 6 experiment or repeat any attempt folder.
+
+Validation: stop-report commit 97da88af62963e10f21002793d00821c1d80fdf6
+passed the 14-task repository gate and exact-commit verification of 236 inputs.
+Run e4f3a944e12e67dc517fbf9a069064969d26397a3807f8d81ef399974263f565.
+The changed program log caused existing retained-query tests to execute; other
+tasks reused input-matched passes. No new test or measured experiment was added.
+The receipt is retained locally at .sykli/input-consumer/stop-gate.json in the
+new worktree. Both frozen manifests still match. The final documentation head
+also receives exact-commit verification, recorded in the handover and draft PR.
 
 ## Current stop rules
 

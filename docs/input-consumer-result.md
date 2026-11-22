@@ -61,6 +61,9 @@ or evidence of an optimization.
 Repository gates validate the documentation commit using the existing task
 inputs. They may execute existing unmeasured unit fixtures. Such a gate is not
 a new-variant test, measured control or repetition of an experiment directory.
+At stop-report commit 97da88a, all 14 gate tasks passed and 236 declared inputs
+verified against that exact commit. The first variant's existing eight
+compile-fail checks still passed. No two-consumer implementation check is claimed.
 
 ## Blocked
 
