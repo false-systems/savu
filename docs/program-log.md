@@ -16,7 +16,7 @@ series, with a separate approval gate for host result-ownership changes.
 | 3: new abstract model and present guard | Closed after authorized re-cover continuation | Negative result c4d28c6 preserved; choices d35cfe0; proofs/report 175a448 | Re-cover guarantees proved; forward refused, reverse rise two; guard disagreements and invalid retirement checked; 12-task exact-input gate passed | Real consumer bounds, physical readings and runtime refinement remain conditional/unknown |
 | 4: replay and design note | Closed with explicit partial replay coverage; human gate reached | Replay method/checker ed21266; results and note 879e78c | 208 traces inventoried, 39 complete pool-effect streams; both numerical ledger benchmarks pass all recorded requests; factor-only s=0 fails whole-process coverage in 39/39 | 169 traces lack complete usable calls; no call-time kernel observation for guard replay; no justified s; stop before implementation |
 | 5: bounded opt-in first version and frozen tests | Closed | Source 68aa461; freeze 92c13fb; results b371bd3; verified head a813df4 | Three controls and 15 experimental attempts supported; no retries or above-charge pool effects | Measured s, physical/continuous safety and host integration remain open; no repeat attempts |
-| 6: separate input consumer | Source-only preparation | Starts at a813df4 on experimental-input-consumer; new draft PR number pending creation | No new code or runs | Input inventory, grant ordering, model fit and event visibility must pass before coding |
+| 6: separate input consumer | Source-only preparation | PR #11, experimental-input-consumer; starts at a813df4; log bootstrap 3d8a258 | No new code or runs | Input inventory, grant ordering, model fit and event visibility must pass before coding |
 
 ## Stage 1 preparation
 
@@ -479,8 +479,6 @@ integration, contractual s, continuous/physical safety, hidden sub-resolution
 allocations and large new-mode tests for the other two shapes. No concurrency,
 re-cover, second consumer or outside review starts under this authorization.
 
-## Stop rules (still in force)
-
 ## Stage 6 authorization and branch provenance
 
 The user authorized a second experimental variant with input and aggregate-query
@@ -493,8 +491,9 @@ Starting commit: a813df4fff3fcbd1a30840e1b6e1995cc86e87cc, the current head of
 PR #10's feat/flight-control branch. GitHub reports PR #10 already merged; it is
 not changed by this continuation. New branch: experimental-input-consumer.
 The new draft targets the same base name, feat/pressure-proof, currently at
-86142e1e4d947c6b4ba2160719ab4eee52c20fd2. Its assigned number will be recorded
-after creation. This initial log commit supplies the continuation's first diff.
+86142e1e4d947c6b4ba2160719ab4eee52c20fd2. GitHub assigned draft PR #11:
+https://github.com/false-systems/savu/pull/11. Bootstrap commit 3d8a258 supplied
+the continuation's first diff before creation; no number was assumed.
 Nothing in this new continuation is merged, published or deployed.
 
 The program log was read before preparation. The Stage 5 freeze commit
