@@ -16,7 +16,7 @@ series, with a separate approval gate for host result-ownership changes.
 | 3: new abstract model and present guard | Closed after authorized re-cover continuation | Negative result c4d28c6 preserved; choices d35cfe0; proofs/report 175a448 | Re-cover guarantees proved; forward refused, reverse rise two; guard disagreements and invalid retirement checked; 12-task exact-input gate passed | Real consumer bounds, physical readings and runtime refinement remain conditional/unknown |
 | 4: replay and design note | Closed with explicit partial replay coverage; human gate reached | Replay method/checker ed21266; results and note 879e78c | 208 traces inventoried, 39 complete pool-effect streams; both numerical ledger benchmarks pass all recorded requests; factor-only s=0 fails whole-process coverage in 39/39 | 169 traces lack complete usable calls; no call-time kernel observation for guard replay; no justified s; stop before implementation |
 | 5: bounded opt-in first version and frozen tests | Closed | Source 68aa461; freeze 92c13fb; results b371bd3; verified head a813df4 | Three controls and 15 experimental attempts supported; no retries or above-charge pool effects | Measured s, physical/continuous safety and host integration remain open; no repeat attempts |
-| 6: separate input consumer | Implementation and pre-freeze validation | PR #11, experimental-input-consumer; starts at a813df4; negative derivation 97da88a; resumption feade9b | User retained the rule and revised b to allow derived refusals. 22 library tests and 12 compile-fail checks passed; no new measurements | Native validation, exact-input gate, final checker/schedule freeze and prospective runs remain |
+| 6: separate input consumer | Freeze prepared; no sampled attempts yet | PR #11, experimental-input-consumer; starts at a813df4; negative 97da88a; resumption feade9b; implementation acac35e; gate d78781b | Native 22 library / 3 checker / 12 compile-fail tests and exact-commit 15-task gate passed | Commit/push freeze, record its hash, then execute the 33-attempt schedule once |
 
 ## Stage 1 preparation
 
@@ -588,6 +588,29 @@ preparation/faults-authorization. The identity test now releases its diagnostic
 mutex before asserting. Remaining faults and four input API escape mutations
 failed normally; restored tests passed. These are unit checks, not retries of
 any measured attempt. No sampled run or control has started.
+
+### Stage 6 prospective freeze
+
+Derivation: docs/input-consumer-derivation.md. Predictions:
+docs/input-consumer-prediction.md and preparation/predictions.json. Checker and
+schedule: experiments/input-consumer/src/bin/check.rs and schedule.rs. The text
+schedule has 33 attempts: three controls, then five cases with three unified
+and three split attempts each. Frozen file/source hashes are in
+docs/evidence/input-consumer/preparation/frozen-sha256.txt. Native binary hashes,
+versions and capacity are in native-preflight.txt. The freeze commit hash is
+recorded immediately after push, before launching the schedule.
+
+Gate d78781b: 15 tasks, 265 inputs; run
+30d4f1f5e680948ebdfd50f7c1dfbf5460e79e64e49c2d0ea8ca1b745cd386be,
+verified against that commit. Native binaries were rebuilt from acac35e; the
+subsequent change only fixed gate input declarations. Native 22 library,
+three checker and 12 compile-fail checks passed. Free memory was 5765308416
+bytes, total 6198554624, no swap. No sampled query preceded this freeze.
+
+The original nine Stage 5 frozen file hashes still match. No admission library,
+adapter, existing experiment or Lean file changed. Metadata inventory was
+extended during implementation preparation, not completed entirely before
+coding as requested. This procedural shortcoming is disclosed in the derivation.
 
 Stop the whole program on a failed control, a false stated proof obligation,
 a missing material decision, or a blocked stage. Record the evidence and stop

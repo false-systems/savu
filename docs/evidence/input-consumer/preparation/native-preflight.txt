@@ -1,0 +1,15 @@
+aarch64
+rustc 1.97.1 (8bab26f4f 2026-07-14)
+cargo 1.97.1 (c980f4866 2026-06-30)
+               total        used        free      shared  buff/cache   available
+Mem:      6198554624   433246208  2241806336     1273856  3732295680  5765308416
+Swap:              0           0           0
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda1        38G   21G   18G  54% /
+ldd (Ubuntu GLIBC 2.39-0ubuntu8.12) 2.39
+ea36e0713a9d606c16e16ad3564df7396a64144c46d23190383176c1265a56fe  /tmp/savu-flight-1795094497/target/debug/savu-input-consumer
+2c0b2346cdcbe6fb3a4e2d4ce26e9dd2333c04be4e8932df8b5cb1ec41216402  /tmp/savu-flight-1795094497/target/debug/examples/program_probe
+291266911b30f0123345d3e28b68359a9d186c4804c92f0e31e1315dc75c3d1b  experiments/input-consumer/src/lib.rs
+5419147910df4e095ca865fa22ca73a13c1431eb442140ee8e7b747143454b9a  experiments/input-consumer/src/policy.rs
+04949b0baad1fd08b40a6e87f16e1c508e1dbf36bcb85cf37cf51cc18d539413  experiments/input-consumer/src/main.rs
+f48a1147be4b64fa4ace013495de660eef21a3d6549fc8bc1857951b8696eb09  experiments/input-consumer/Cargo.lock

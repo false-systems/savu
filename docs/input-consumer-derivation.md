@@ -1,6 +1,9 @@
-# Input-consumer derivation: blocked before implementation
+# Input-consumer derivation: retained construction and two accounts
 
-Status: source-only, partial inventory. Not a frozen experiment.
+Status: prospective derivation, frozen with the prediction/checker before runs.
+The initial source-only stop below is historical. The user removed the requested
+admission split, not the retained-peak rule. Whole-process residuals still have
+no source-derived bound.
 PR #11, branch experimental-input-consumer, starts at a813df4.
 The first variant, frozen evidence and existing Lean files are unchanged.
 
@@ -19,8 +22,8 @@ The following references are to the inherited source at a813df4.
 | A | crates/savu/src/admission.rs, admit, 90–130; Admitted, 19–32 | Registration precedes try_grow. The factory is invoked after a successful grant. The value drops before its reservation. |
 | S | crates/savu/examples/support/string_keys.rs, Case::key/value_bytes/original, 33–75; owned_batches, 91–118 | Plain Utf8 uses value bytes and i32 offsets, no null buffer. Copies get independent buffers. |
 | V | Same, verify_owned, 121–173 | Copy capacities must equal logical byte lengths. A temporary ranges vector has capacity 2 times the number of batches. |
-| L | recover-contract-spec/RecoverContract/Model.lean, Account/Policy/charge/Step, 5–34, 45–85 | Per-consumer factors and fixed parts; checked registration and grant; no ordinary peak reduction; retirement requires held=0. |
-| R | recover-contract-spec/RecoverContract/Arithmetic.lean, Terms/capacity/rounded, 36–44 | Factor 1 gives both capacity and charge P+s. |
+| L | recover-contract-spec/ReCoverContract/Model.lean, Account/Policy/charge/Step, 5–34, 45–85 | Per-consumer factors and fixed parts; checked registration and grant; no ordinary peak reduction; retirement requires held=0. |
+| R | recover-contract-spec/ReCoverContract/Arithmetic.lean, Terms/capacity/rounded, 36–44 | Factor 1 gives both capacity and charge P+s. |
 | D | docs/datasheets/utf8-varying-count.md, source index and arithmetic, 39–67 | Pinned DataFusion 55.2.0, Arrow 59.3.2, Rust 1.97.1 source arithmetic: Rmax=100b+124064; factor=143/72. |
 
 The engine sites behind D are physical-plan aggregates/aggregate_hash_table/
@@ -131,7 +134,7 @@ for ledger capacity while this retained-peak second variant completes the same
 unchanged construction/path. Prediction (b)'s required split is incompatible
 with these conditions. At the stipulated 4 GiB, even the lower bound refuses.
 
-**Stop:** a decision is needed about the retained input construction peak.
+**Historical stop:** a decision was needed about the retained input construction peak.
 Changing construction, lifetime semantics, ownership attribution or the model
 to obtain the desired split would be a further choice, not a proved consequence
 of removing the aggregate factor. No such change has been made or selected.
@@ -237,6 +240,22 @@ administration remain. Transient realloc storage is a range, not an exact
 simultaneous peak. The fixed part and the existing grant padding remain measured
 candidates for the excluded growth. The experimental test is consequently
 conditional; this inventory does not establish a contractual input bound.
+
+## Preparation outcome before freeze
+
+Implementation: acac35e. Gate-input correction: d78781b. Native Linux passed
+22 library tests, three checker tests and 12 compile-fail checks. The exact-commit
+15-task gate passed at d78781b, run
+30d4f1f5e680948ebdfd50f7c1dfbf5460e79e64e49c2d0ea8ca1b745cd386be.
+Deliberate-fault evidence is in docs/evidence/input-consumer/preparation.
+All query fixtures were tiny and unmeasured. No sampled run preceded the freeze.
+This tests the implemented boundary, not continuous safety or all envelopes.
+
+The inventory was extended during implementation preparation. The initial
+pre-coding audit covered payloads and grant ordering but not every metadata
+container. That sequencing falls short of the requested complete inventory
+before coding. No prediction was frozen and no sampled run occurred during it.
+Remaining unknown totals are labelled rather than replaced by zero.
 
 ## Historical status before resumption
 
