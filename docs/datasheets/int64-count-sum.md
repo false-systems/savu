@@ -121,8 +121,21 @@ their construction overlap 256000000. SUM does not change the input. The origina
 buffer. No offset or validity buffer is constructed.
 The original stays alive until all copies are built and checked. It is then
 dropped; copies remain alive through aggregation. These numbers exclude metadata
-and are not total input-consumer charges. **Unknown:** a complete metadata bound
-and input-specific fixed part. No new measurements support these additions.
+and are not total input-consumer charges. **Unknown:** a contractual metadata
+bound. Stage 6 selects input s=196608 as a **measured startup candidate**.
+The retained construction grant is **derived** as 258097152 bytes, including the
+unchanged 1 MiB padding on each original/copy grant. Factor-one charge is
+**derived conditional arithmetic**: 258293760 bytes with that candidate.
+This is not a measured payload total or a contractual all-times bound.
+Per-run coverage, including refusals and cancellation, belongs in the Stage 6
+result report. No completed-run result is inferred from a partial trace.
+
+Stage 6 did not run this shape at large size; only tiny correctness was checked.
+Measured nominal input coverage passed for count and varying strings. Their
+262144-byte combined counter bound exceeds the 196608-byte startup candidate.
+Error-bounded input coverage is **unknown / undecided**, not derived or proved.
+See [the per-run result](../input-consumer-result.md). These readings cannot
+establish a contractual input step for this sheet.
 
 Sources at a813df4: experiments/retained-query/src/lib.rs, workload 510–588,
 637–640; crates/savu/examples/support/string_keys.rs, original 61–75,

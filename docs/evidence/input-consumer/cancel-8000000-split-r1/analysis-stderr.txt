@@ -1,0 +1,2 @@
+    Finished `dev` profile [unoptimized] target(s) in 0.09s
+     Running `/Users/yair/.cargo-target/debug/check /private/tmp/savu-input-consumer-1795094497/docs/evidence/input-consumer/cancel-8000000-split-r1/stdout.log`

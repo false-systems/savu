@@ -1,0 +1,2 @@
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.01s
+     Running `/Users/yair/.cargo-target/debug/program-stage1-analysis /private/tmp/savu-input-consumer-1795094497/docs/evidence/input-consumer/control-r2 control`

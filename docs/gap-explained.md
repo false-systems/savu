@@ -1071,7 +1071,43 @@ only after the shared execution and all handles are gone. Pool unregistration
 alone does not retire them. Weak tracking references are also cleared before
 the readings, because they can keep small ownership headers allocated.
 
-Tiny correctness, ownership and deliberate-fault checks have run without memory
-sampling. Large measurements have not started. The input is not claimed to have
-a zero step. A step is the extra memory allowed beyond its grant. A reading
-above its own charge before query registration will refute this candidate.
+Tiny correctness, ownership and deliberate-fault checks ran without memory
+sampling. The later large attempts follow a committed, pushed schedule.
+The input is not claimed to have a zero step. A step is the extra memory
+allowed beyond its grant. A reading above its own charge before query
+registration would refute this candidate.
+
+The new results are in [the input-consumer report](input-consumer-result.md).
+The varying-string query completes under the combined rule at a 4 GiB limit.
+It refuses under the split rule, as predicted. The input still keeps the peak
+from building the original and all its copies. Splitting the entries does not
+erase that peak. At a lower 3 GiB ledger limit, both rules refuse.
+These refusals are partial traces. They do not show a completed query.
+
+The numeric capacity test now affects the query charge. Adding one group,
+from 1048576 to 1048577, raises that charge by 37469116 bytes under the split
+rule. The combined rule charges the same amount for both sizes. The earlier
+cost figures remain on record. This corrects what the factor applies to.
+It is not a claim that splitting always saves room.
+
+There is an important measurement limit. The allocator counter can lag behind
+allocations on each thread. Its error bound is the allowed lag. Subtracting
+two readings adds their bounds. The new baseline is read after the sampling
+thread starts. The summed bound is 262144 bytes. The input's extra fixed
+allowance is only 196608 bytes. Nominal readings fit, but this uncertainty
+prevents a claim that startup memory definitely fits. The input needs a
+positive step. A contractual size for that step is still unknown.
+
+The schedule finished with three passing controls. The experiments produced
+15 completed queries, nine expected refusals and six cancellations. No nominal
+reading exceeded the live charge. There were 45 retirement readings. Every
+counter interval fit the frozen 2 MiB window around the baseline. Split input
+retired before query. Cancellation kept both charges through unregistration
+and through the last cancelled handle. This supports the tested lifetime rule.
+It does not prove that no small allocation survives retirement.
+
+The sampler still matters. In the completed varying-string runs, pool callbacks
+saw about 2.295 GB of process growth. Ordinary samples saw about 2.848 GB.
+Neither is a continuous measurement. Each run has its own table in the report.
+Refused and cancelled traces are labelled partial. The input uncertainty was
+not fixed by changing its allowance or repeating a run.

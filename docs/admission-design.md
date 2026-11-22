@@ -1,11 +1,11 @@
-# Admission design at the human gate
+# Admission design and experimental evidence
 
 This note began at the Stage 4 human gate. The first retain-only variant is now
 implemented in an isolated experiment; present admission remains unchanged.
-Stage 6 now implements separate input accounting for a prospective comparison.
+Stage 6 implements and tests separate input accounting against frozen predictions.
 **No OOM protection claim.** The historical proposal below is preserved.
 
-## Separate input consumer: current implementation preparation
+## Separate input consumer: implementation and comparison
 
 The user resolved the initial block by allowing the derived refusals in
 prediction b. The construction and retain-only rule did not change.
@@ -31,9 +31,29 @@ watchers are cleared, input retires, then query retires. Each retirement reads
 the allocator before removing that account's charge. Unregistration does not
 retire either account. No host integration or early input retirement is added.
 
-The earlier first-variant cost figures remain unchanged. New per-run comparisons
-are not available before the frozen series. This removes an underived factor
-from input; it is not presented as an optimization or a protection guarantee.
+The [Stage 6 result](input-consumer-result.md) reports each attempt separately.
+At 4 GiB, the unified varying-string runs complete at charge 4226360887 bytes.
+Split refuses the derived 469762048-byte request. Its attained charge is
+3299786953 bytes, not a completion charge. A full split path would need
+4232786576 plus margin, exceeding 4 GiB by 4928144 bytes. The retained input
+construction peak explains this outcome. The constructor was not changed.
+
+At a 3 GiB ledger limit, both variants refuse 268435456 bytes. Their attained
+charges are 2760218622 and 2766644312 respectively. The cgroup remains 4 GiB.
+At the numeric capacity boundary, unified charges 578514125 in both cases.
+Split charges 363577344 and 401046460. Its query charge alone rises by
+37469116 bytes. These are tested ledger values, not physical-memory bounds.
+
+The earlier first-variant cost figures remain unchanged. The per-run tables
+compare each charge with its sampled whole-process allocator growth. Refused
+and cancelled prefixes do not establish completed-query costs. Removing the
+underived input factor is not presented as an optimization or a protection
+guarantee. Retained overlap can make the full split ledger larger, not smaller.
+
+The input fixed part remains a candidate. Its nominal startup readings fit.
+The new baseline and reading counter bounds sum to 262144 bytes, larger than
+the 196608-byte fixed part. Error-bounded startup coverage is therefore
+undecided. No fixed part, margin or frozen checker was tuned after observation.
 
 ### Historical source-only block, resolved by the user's revised prediction b
 
@@ -62,8 +82,9 @@ No model, code, first-variant behavior or margin was changed to make it fit.
 The first variant's recorded costs remain: 48.38% above sampled maximum H for
 varying 16M, and 125.57%–126.27% across the individual capacity-boundary runs.
 Earlier near-37% COUNT+SUM and other comparisons keep their original baselines.
-The second variant has no sampled cost because no run occurred.
-See [the stop report](input-consumer-result.md); predictions are not frozen.
+At that historical stop, the second variant had no sampled cost and its
+predictions were not frozen. The authorized continuation and actual comparisons
+are now in [the result report](input-consumer-result.md).
 
 ## The proposed rule
 

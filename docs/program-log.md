@@ -16,7 +16,7 @@ series, with a separate approval gate for host result-ownership changes.
 | 3: new abstract model and present guard | Closed after authorized re-cover continuation | Negative result c4d28c6 preserved; choices d35cfe0; proofs/report 175a448 | Re-cover guarantees proved; forward refused, reverse rise two; guard disagreements and invalid retirement checked; 12-task exact-input gate passed | Real consumer bounds, physical readings and runtime refinement remain conditional/unknown |
 | 4: replay and design note | Closed with explicit partial replay coverage; human gate reached | Replay method/checker ed21266; results and note 879e78c | 208 traces inventoried, 39 complete pool-effect streams; both numerical ledger benchmarks pass all recorded requests; factor-only s=0 fails whole-process coverage in 39/39 | 169 traces lack complete usable calls; no call-time kernel observation for guard replay; no justified s; stop before implementation |
 | 5: bounded opt-in first version and frozen tests | Closed | Source 68aa461; freeze 92c13fb; results b371bd3; verified head a813df4 | Three controls and 15 experimental attempts supported; no retries or above-charge pool effects | Measured s, physical/continuous safety and host integration remain open; no repeat attempts |
-| 6: separate input consumer | Freeze prepared; no sampled attempts yet | PR #11, experimental-input-consumer; starts at a813df4; negative 97da88a; resumption feade9b; implementation acac35e; gate d78781b | Native 22 library / 3 checker / 12 compile-fail tests and exact-commit 15-task gate passed | Commit/push freeze, record its hash, then execute the 33-attempt schedule once |
+| 6: separate input consumer | Closed; authorized schedule complete | PR #11, experimental-input-consumer; starts a813df4; negative 97da88a; resumption feade9b; implementation acac35e; gate d78781b; freeze 8938270; pre-run log 6289cf5; results in this closure | Three controls passed; 30 frozen checker verdicts supported: 15 completions, nine refusals, six cancellations; 45 retirement intervals supported | Input nominal coverage passes, but error-bounded coverage is undecided; no contractual input step; host integration and further stages remain unauthorized |
 
 ## Stage 1 preparation
 
@@ -615,10 +615,59 @@ adapter, existing experiment or Lean file changed. Metadata inventory was
 extended during implementation preparation, not completed entirely before
 coding as requested. This procedural shortcoming is disclosed in the derivation.
 
+### Stage 6 results and closure
+
+The one 33-attempt schedule finished. Every attempt has its own directory under
+docs/evidence/input-consumer. schedule-complete.txt records completion. No retry,
+replacement or tuning occurred. All three present-guard controls passed, including
+R=31522816 and the exact reservation sequence. All 30 experimental checker exits
+were zero. Fifteen queries completed, nine refused at their predicted request,
+and six cancelled at the frozen reservation trigger. Refusal and cancellation
+observations are partial, not completed-query peaks.
+
+At 4 GiB, unified varying-16M completes with charge 4226360887. Split refuses
+469762048 at charge 3299786953. At a 3 GiB ledger limit, both refuse 268435456;
+attained charges are 2760218622 and 2766644312. This supports the user's revised
+prediction b, not the initially impossible admission separation.
+
+Unified capacity charges stay 578514125. Split query charges are 105283584 and
+142752700, a difference of 37469116. Total split charges are 363577344 and
+401046460. The capacity predictions and result-buffer capacities matched all
+12 attempts. Cancellation charges and clone retention matched all six attempts.
+All 45 retirement intervals fit [-2097152,+2097152]; input retires before query
+in split. No nominal live reading exceeds its total charge.
+
+Prediction e needs a qualification. Every split input-only nominal reading fits.
+The new baseline already includes the sampler thread: baseline and later bounds
+are both 131072, summing to 262144. Input s remains the frozen 196608 candidate.
+Worst input nominal excess is -196608; worst upper excess is +65536 in each split
+run. Thus nominal coverage is supported, but error-bounded coverage is undecided.
+The frozen checker rejects nominal excess; it does not prove this stronger bound.
+The report retains that distinction. No candidate, tolerance or frozen file changed.
+
+The result report has 33 per-run tables. It includes both pool-effect and sampled
+extrema, individual charges, unregistrations, retirement bounds and partial-path
+cost comparisons. The ordinary sampler again sees more than pool callbacks.
+The four datasheets change only their input sections. Earlier 37%–126% cost
+observations remain on record. This removes an underived multiplier; it is not
+presented as an optimization. Present admission, adapter, first variant, host,
+DataFusion and existing Lean files remain unchanged.
+
+Closure checks: 22 current frozen entries, nine Stage 5 entries and 13 Stage 1
+entries still match. The implementation gate at d78781b passed all 15 tasks.
+Git's whitespace diagnostic flags the original plan-printing stderr logs for
+their terminal blank line. Raw evidence is preserved byte-for-byte; handwritten
+document diffs pass that check. No gate, checker or evidence file was weakened.
+The final closure commit receives an exact-commit gate before the final report;
+its receipt is kept by Sykli and identified in the working-copy handover.
+Open problems: contractual fixed parts, continuous/physical safety, stronger
+input coverage, complete ownership proof and host integration. No next stage
+starts. No evidence was averaged, replaced or silently treated as complete.
+
 Stop the whole program on a failed control, a false stated proof obligation,
 a missing material decision, or a blocked stage. Record the evidence and stop
 reason here. Do not replace a failed attempt or edit frozen files. The latest
 bounded first-version scope and Savu-only ownership design are authorized;
 concurrency, re-cover, consumer types beyond the input and outside review are
-not authorized. Stage 6 has explicit input-consumer authorization but is blocked
-above. Nothing in this continuation is merged, published, deployed or posted upstream.
+not authorized. Stage 6 is closed with the uncertainty stated above. Nothing in
+this continuation is merged, published, deployed or posted upstream.
