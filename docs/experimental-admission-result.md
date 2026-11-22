@@ -17,7 +17,7 @@ All hashes in [the manifest](evidence/experimental-admission/preparation/frozen-
 still match after the schedule. Frozen files were not edited.
 
 The experiment is an isolated, unpublished package. Present admission and the
-pressure adapter are unchanged. Ahti and existing Lean files are unchanged.
+pressure adapter are unchanged. The host and existing Lean files are unchanged.
 This is experimental cooperative admission, not an OOM shield.
 
 ## Conditions and coverage
