@@ -16,7 +16,7 @@ series, with a separate approval gate for host result-ownership changes.
 | 3: new abstract model and present guard | Closed after authorized re-cover continuation | Negative result c4d28c6 preserved; choices d35cfe0; proofs/report 175a448 | Re-cover guarantees proved; forward refused, reverse rise two; guard disagreements and invalid retirement checked; 12-task exact-input gate passed | Real consumer bounds, physical readings and runtime refinement remain conditional/unknown |
 | 4: replay and design note | Closed with explicit partial replay coverage; human gate reached | Replay method/checker ed21266; results and note 879e78c | 208 traces inventoried, 39 complete pool-effect streams; both numerical ledger benchmarks pass all recorded requests; factor-only s=0 fails whole-process coverage in 39/39 | 169 traces lack complete usable calls; no call-time kernel observation for guard replay; no justified s; stop before implementation |
 | 5: bounded opt-in first version and frozen tests | Closed | Source 68aa461; freeze 92c13fb; results b371bd3; verified head a813df4 | Three controls and 15 experimental attempts supported; no retries or above-charge pool effects | Measured s, physical/continuous safety and host integration remain open; no repeat attempts |
-| 6: separate input consumer | Blocked before coding or freeze | PR #11, experimental-input-consumer; starts at a813df4; bootstrap 3d8a258; provenance f12ef56; stop report 97da88a | Source lower bound contradicts the requested lower-limit admission split; all runs not attempted | Retained input construction peak needs a decision; full input metadata/step and identity mapping remain unverified |
+| 6: separate input consumer | Resumed: source preparation | PR #11, experimental-input-consumer; starts at a813df4; bootstrap 3d8a258; provenance f12ef56; negative derivation 97da88a; verification 6957beb | User retained the rule and revised b to allow the derived refusals; no new measurements | Full input inventory/allowance, identity mapping, tests and frozen schedule remain |
 
 ## Stage 1 preparation
 
@@ -551,6 +551,15 @@ new worktree. Both frozen manifests still match. The final documentation head
 also receives exact-commit verification, recorded in the handover and draft PR.
 
 ## Current stop rules
+
+### Stage 6 resumption decision
+
+The user selected: "Keep the rule; revise prediction (b) to allow the derived
+refusals." The historical negative derivation above remains intact. It does not
+authorize shrinking a live peak, changing input construction, re-cover or
+re-attributing input memory. Prediction b no longer requires an admission split.
+Resume from the remaining source and visibility checks, then implementation,
+validation and a new frozen schedule. No closed stage or existing attempt repeats.
 
 Stop the whole program on a failed control, a false stated proof obligation,
 a missing material decision, or a blocked stage. Record the evidence and stop

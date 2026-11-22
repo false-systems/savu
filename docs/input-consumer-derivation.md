@@ -152,7 +152,58 @@ the first variant and synchronizing both charges with sampler readings has not
 been implemented or verified. The stage stopped at the capacity/model conflict.
 No missing identity was inferred from event order, and no frozen instrument changed.
 
-## Status
+## Resumption decision and implementation boundary
+
+The user retained the rule and revised prediction b to permit derived refusals.
+The incompatibility above remains a negative result. It no longer blocks the
+comparison. Original construction, padded grants and retained peaks stay intact.
+
+Before implementation, the ownership choice is conservative retain-only. One
+opaque session lease keeps both accounts alive through execution, failure,
+cancellation and all result clones. Input stays attributed to the input account.
+Both accounts may outlive the physical input. After all watched array owners and
+reservations are gone, the input account retires first, then the query account.
+Neither pool unregistration nor completion alone retires either account.
+The alternative is earlier input retirement through separate owner tracking;
+that additional mechanism is not selected for this first two-account comparison.
+
+The new package is unpublished and separate from experiments/retained-query.
+The old implementation remains unchanged. A comparison mode reproduces its
+single-account decisions, checked against the original policy source by tests.
+The comparison permits the explicitly frozen lower ledger limit; that is a
+diagnostic configuration, not a change to the original public runner's profile.
+
+For the split mode, registration creates the input account before schema or
+payload construction. Query registration occurs after the original is dropped,
+before runtime, provider or plan construction. Each reservation callback carries
+the engine consumer ID plus an explicit input/query role. MemoryPool exposes
+consumer arguments on registration/unregistration and reservation.consumer() on
+growth/shrink (DataFusion 55.2.0 memory_pool/mod.rs, MemoryPool, 188–228).
+The identity-capable Stage 1 wrapper demonstrates the available boundary.
+The new wrapper must test this mapping before a freeze. Zero-byte free remains
+not observable; callback method attribution remains unavailable; allocator and
+kernel readings are not one atomic observation.
+
+The proposed input fixed part is 196608 bytes, **a measured candidate**, not a
+source-derived bound. The historical varying-16M-r1 trace has allocator 0 at
+baseline and before the first payload grant, with counter bounds 65536 and
+131072 respectively (experimental-admission/varying-16000000-r1/stdout.log,
+records Baseline, QueryRegister, Register and first TryGrow). Their sum is
+196608. This candidate covers a startup interval, not an established universal
+metadata bound. The existing 1 MiB padding on each payload grant is retained,
+not reclassified as derived storage. Query s remains separately 2097152 bytes.
+Any clearly above-charge input-only reading refutes this candidate. An interval
+crossing the boundary is undecided. This is a positive-step input hypothesis,
+not a claim that all input allocations are cooperative.
+
+The model mapping uses two fresh accounts (ReCoverContract/Model.lean, Step,
+72–85). A reservation increase grants only max(new current − old peak, 0).
+Shrink retains the peak. Registration checks the summed rounded charges and
+margin. Retirement requires zero holdings; watched-array checks are an executable
+ownership check, not a proof of all heap holdings. No new model transition or
+unconditional safety hypothesis is asserted.
+
+## Historical status before resumption
 
 No implementation, new model, new-variant fixture execution, new unit checks, frozen
 prediction/checker/schedule, controls or measurements. Input totals beyond the
