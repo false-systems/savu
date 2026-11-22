@@ -18,20 +18,23 @@ series, with a separate approval gate for host result-ownership changes.
 | 5: bounded opt-in first version and frozen tests | Closed | Source 68aa461; freeze 92c13fb; results b371bd3; verified head a813df4 | Three controls and 15 experimental attempts supported; no retries or above-charge pool effects | Measured s, physical/continuous safety and host integration remain open; no repeat attempts |
 | 6: separate input consumer | Closed; authorized schedule complete | PR #11, experimental-input-consumer; starts a813df4; negative 97da88a; resumption feade9b; implementation acac35e; gate d78781b; freeze 8938270; pre-run log 6289cf5; results in this closure | Three controls passed; 30 frozen checker verdicts supported: 15 completions, nine refusals, six cancellations; 45 retirement intervals supported | Input nominal coverage passes, but error-bounded coverage is undecided; no contractual input step; host integration and further stages remain unauthorized |
 
-## Stage 1 preparation
-
 ## Public workload coverage: preparation
 
 Authorized as a plans-only side study after Stage 6. Start:
 2f403d11eaa4c4da7e256621190c7d8f91ed9512, inherited from PR #11.
-Branch: docs/public-workload-coverage. A new draft PR is being opened against
+Branch: docs/public-workload-coverage. Draft PR #12 is opened against
 experimental-input-consumer so this study does not repeat the earlier changes.
 The program log, four datasheets and all frozen evidence are inherited, not copied.
 No earlier stage or attempt is reopened. No plan has been read or generated for
 this study. Next: freeze the sorting rules, commit and push, then EXPLAIN only.
 No memory runs, query execution, tuning or admission changes are authorized.
 
-### Stage 1 preparation record
+Sorting rules: docs/coverage-map-rules.md. The next commit freezes this file
+before any workload plan is read. Its SHA-256 and commit are recorded after
+the push. Query execution, memory experiments and earlier attempts remain out
+of scope. Stage 6 stays closed.
+
+## Stage 1 preparation
 
 - Four permitted tiny correctness/plan checks passed: 48 rows, 19 groups,
   measurement disabled. No sampled or predicted-size query has run.
