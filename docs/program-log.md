@@ -31,7 +31,8 @@ the relevant step. Kill and refusal traces are partial.
 Present admission, pressure adapter, host, existing experimental packages,
 existing Lean files and DataFusion stay unchanged. No new unsafe code.
 No public-workload query runs. Nothing is merged, published or deployed.
-Current status: ready to freeze; no sampled query has run.
+Current status: closed after the one frozen schedule. All 38 measured attempts
+completed. Closure and limits are recorded below. No next round is started.
 
 ### Boundary round 1: preflight and freeze preparation
 
@@ -78,6 +79,51 @@ Pre-launch available memory: 5606024 KiB; no swap. Audited Single stream,
 AVG and multi-key source hashes also match the Linux build cache.
 The next action is the one frozen schedule, controls first. No sampled
 attempt has started at this entry. A failed control stops immediately.
+
+### Boundary round 1: results and closure
+
+The one 38-attempt schedule finished without replacement. Both anchor controls
+passed first, including the exact reservation sequence, primary interval,
+largest query reservation and held capacity. All 36 changed-shape attempts
+then completed. Each of S1–S6 has three observations at each of 1000000 and
+2000000 groups. All 38 frozen primary verdicts are supported. All 38 peak-query
+reservation checks and all 38 held-buffer checks match exactly. All process
+and checker exits are zero. Every spill count is zero. There is no refusal,
+kill, retry, tuning, contradiction or contradiction post-mortem.
+
+Raw evidence and each independent checker result are under
+docs/evidence/boundary-round-1/. schedule-complete.txt closes the schedule.
+No existing attempt directory may be reused. All twelve frozen hashes still
+match. No frozen source, prediction or checker changed after 7234e18.
+The pre-run log and Linux source verification were pushed at 8c28a53.
+
+docs/boundary-round-1-result.md reports both primary and secondary quantities
+per attempt, including full pool peaks, sampled and pool-effect H, cgroup
+readings and handoff. At every result-held marker the aggregate's R is zero
+while the predicted result buffers remain alive. Whole-process X at the
+primary witnesses ranges from 313343 to 441698 bytes. Its error intervals fit
+the unchanged measured tolerance; no old 200000-byte residual was predicted.
+No measurement is averaged away or presented as a continuous peak.
+
+docs/boundary-map.md records six held axes, with six runs each. S6's frozen
+multi-key substitution matched all six attempts. The single steps and S6 are
+consistent with the branch-specific additive inventory. A universal b,n-only
+formula remains unjustified. Collision lists and scratch allocations prevent
+removing the explicitly unproved collision-free condition for S4/S6.
+
+Open problems: a source bound on residual process growth; collision-dependent
+multi-key storage; unsampled transient maxima; physical charge and retention;
+different capacities, input orders, null patterns, modes and partitions.
+No existing datasheet or admission profile is extended. Present admission,
+pressure adapter, host, experimental packages, existing Lean and DataFusion
+are unchanged. No new unsafe code or dependency was added. No public workload
+query ran. Nothing is merged, published, deployed or posted upstream.
+
+Validation before measurements: the 16-task gate at 7234e18 and its exact-commit
+verification passed, along with the native build, eight tiny checks and the
+recorded pure-test fault controls. The final documentation/evidence commit
+receives its own exact-commit gate; its receipt is identified in the handover.
+The requested round ends here. No later stage is authorized or started.
 
 ## Earlier stage status
 
