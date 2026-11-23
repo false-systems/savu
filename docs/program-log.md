@@ -7,7 +7,33 @@ not be repeated. The original program ended at the human gate after Stage 4.
 The user subsequently authorized a bounded opt-in implementation and test
 series, with a separate approval gate for host result-ownership changes.
 
-## Stage status
+## Boundary round 1: preparation, 2026-11-23
+
+Authorized source-first continuation from PR #12 at
+6367810b98b9ad1a0ecfaeb49bf06de02e934493.
+Branch: research/boundary-round-1. A new draft PR is stacked on
+docs/public-workload-coverage. The assigned number is recorded after creation.
+
+The coverage study is closed. Its single gate passed all 16 tasks and
+exact-commit verification at that head. Run:
+dc0b7788be06eb41537e5187fe18641e7d99f56493746091dced42d40e277505.
+Its historical gate-next entry below predates that result. No closed stage,
+raw plan or earlier measurement attempt is repeated.
+
+This round derives S1–S6 from pinned DataFusion 55.2.0 before measurement.
+Only tiny unsampled correctness/event-visibility runs may precede the freeze.
+The derivation, predictions, checker and schedule must be committed and pushed
+before controls or sampled runs. Controls run once at each selected group
+count; any control failure stops the round. Shape contradictions remain as
+results, with separate post-hoc explanations. Spill observations are outside
+the relevant step. Kill and refusal traces are partial.
+
+Present admission, pressure adapter, host, existing experimental packages,
+existing Lean files and DataFusion stay unchanged. No new unsafe code.
+No public-workload query runs. Nothing is merged, published or deployed.
+Current status: source preparation; no synthetic query or measurement has run.
+
+## Earlier stage status
 
 | Stage | Status | Commits / frozen hashes | Verdict | Open problems |
 |---|---|---|---|---|
