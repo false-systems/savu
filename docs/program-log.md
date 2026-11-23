@@ -11,8 +11,8 @@ series, with a separate approval gate for host result-ownership changes.
 
 Authorized source-first continuation from PR #12 at
 6367810b98b9ad1a0ecfaeb49bf06de02e934493.
-Branch: research/boundary-round-1. A new draft PR is stacked on
-docs/public-workload-coverage. The assigned number is recorded after creation.
+Branch: research/boundary-round-1. Draft PR #13 is stacked on
+docs/public-workload-coverage. Preparation commit: cd7f27b.
 
 The coverage study is closed. Its single gate passed all 16 tasks and
 exact-commit verification at that head. Run:
@@ -31,7 +31,37 @@ the relevant step. Kill and refusal traces are partial.
 Present admission, pressure adapter, host, existing experimental packages,
 existing Lean files and DataFusion stay unchanged. No new unsafe code.
 No public-workload query runs. Nothing is merged, published or deployed.
-Current status: source preparation; no synthetic query or measurement has run.
+Current status: ready to freeze; no sampled query has run.
+
+### Boundary round 1: preflight and freeze preparation
+
+Two sizes selected from earlier predictions: 1000000 and 2000000 groups.
+Eight tiny Linux checks passed, 48 rows/19 groups, measurement disabled:
+anchor, S1–S6 and nullable declaration without actual nulls. Each plan has
+one Single aggregate, one partition and no repartition. Each aggregate's
+registration, growth, shrink and unregistration is visible. Zero-byte free
+and caller identity remain unobservable. No engine instrumentation was added.
+
+The source derivation distinguishes primitive and multi-column key storage.
+Multi-column scratch/collision state prevents an unconditional b,n-only
+formula. S4/S6 retain a conditional collision-free forecast and that explicit
+edge. S6's numbers are substituted from its source inventory, not from S4 runs.
+Source uncertainty and the historical measured residual tolerance stay separate.
+
+The native Linux build passed. New pure checks: five diagnostic/support tests
+and four checker tests passed. Removing count validation and reversing the
+primary R comparison each made its targeted test fail. Both files were
+restored byte-for-byte and all nine tests passed again. New examples passed
+Clippy with warnings denied. The gate includes the new compiling inputs and
+pure tests; no existing test was removed or weakened.
+
+Freeze manifest: docs/evidence/boundary-round-1/freeze.sha256 (12 entries).
+Derivation SHA-256: 9dfb24f8adac930011d0b426b293e3369d493775a1da9c0e64ac4eada52bc7b0.
+Predictions SHA-256: 9b0a93de6a2948f998293774b9c690b6575a0a80d7d69f8850500ae2224580e4.
+Checker SHA-256: c66f443725f90adf3e96d8eb8db905b5c952ae87a15fe6b481b7896869029a93.
+The next commit freezes these files before the 38-attempt schedule. Record its
+pushed hash and gate result before starting the two controls. No attempt
+directory exists outside preflight. No earlier attempt is repeated.
 
 ## Earlier stage status
 

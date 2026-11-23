@@ -1,0 +1,14 @@
+/sys/fs/cgroup/system.slice
+max
+200921088
+/sys/fs/cgroup/user.slice
+max
+3471564800
+/sys/fs/cgroup/user.slice/user-501.slice
+max
+3471319040
+/sys/fs/cgroup/user.slice/user-501.slice/session-4.scope
+max
+3466285056
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda1        38G   22G   16G  59% /
