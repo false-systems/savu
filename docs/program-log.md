@@ -63,6 +63,22 @@ The next commit freezes these files before the 38-attempt schedule. Record its
 pushed hash and gate result before starting the two controls. No attempt
 directory exists outside preflight. No earlier attempt is repeated.
 
+### Boundary round 1: freeze pushed; controls next
+
+Freeze commit pushed: 7234e1845dd4dbd36b912a58ac52558a53b03517.
+All 12 frozen hashes still match. Gate run
+50eca430f2faa8e0fc6411ffb8bd4aa247ca78701728e5c0cbfb93d40ba42f31
+passed all 16 tasks and verified against that exact commit. No gate memory
+figure is used as boundary evidence. Existing gate warnings about undeclared
+possible dynamic reads and large macOS unwind sections remain visible.
+
+Linux source/lock hashes match the freeze. Binary SHA-256:
+961848f8cf010f763fea79dd7256e8342da3ee0f5408cd713621bb7ceb62163b.
+Pre-launch available memory: 5606024 KiB; no swap. Audited Single stream,
+AVG and multi-key source hashes also match the Linux build cache.
+The next action is the one frozen schedule, controls first. No sampled
+attempt has started at this entry. A failed control stops immediately.
+
 ## Earlier stage status
 
 | Stage | Status | Commits / frozen hashes | Verdict | Open problems |
