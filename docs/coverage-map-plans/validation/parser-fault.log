@@ -1,0 +1,24 @@
+   Compiling savu-coverage-map v0.0.0 (/private/tmp/savu-coverage-map-1795094497/tools/coverage-map)
+    Finished `test` profile [unoptimized] target(s) in 0.84s
+     Running unittests src/main.rs (/Users/yair/.cargo-target/debug/deps/savu_coverage_map-9d0dda10beb0ba25)
+
+running 1 test
+test tests::sql_comments_and_literals_do_not_split_statements ... FAILED
+
+failures:
+
+---- tests::sql_comments_and_literals_do_not_split_statements stdout ----
+
+thread 'tests::sql_comments_and_literals_do_not_split_statements' (8963118) panicked at src/main.rs:405:9:
+assertion `left == right` failed
+  left: 4
+ right: 2
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    tests::sql_comments_and_literals_do_not_split_statements
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--bin savu-coverage-map`

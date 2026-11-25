@@ -1,8 +1,90 @@
-# Admission design at the human gate
+# Admission design and experimental evidence
 
-Status: proposed, abstractly proved under explicit hypotheses, and compared
-with existing traces. **Not implemented. Not an OOM protection claim.**
-Nothing changes the current default. Stages 5–8 are not authorized.
+This note began at the Stage 4 human gate. The first retain-only variant is now
+implemented in an isolated experiment; present admission remains unchanged.
+Stage 6 implements and tests separate input accounting against frozen predictions.
+**No OOM protection claim.** The historical proposal below is preserved.
+
+## Separate input consumer: implementation and comparison
+
+The user resolved the initial block by allowing the derived refusals in
+prediction b. The construction and retain-only rule did not change.
+The historical source-only finding below remains on record.
+
+The isolated experiments/input-consumer package has a unified comparison mode
+and a split mode. The original experiments/retained-query package is untouched.
+The comparison checks its unified decisions against that original policy source.
+Observation overhead is different and is not claimed identical.
+
+The split ledger charges input as Pinput+196608 and query as
+ceil(n*Pquery/d)+2097152. The first fixed part is a measured startup candidate,
+not derived storage. Both parts are separate from the 67108864-byte margin.
+Input grants remain the original and copied payload grants, including their
+existing 1 MiB padding each. Input peak includes their overlap and never shrinks.
+Query peak excludes input. Registration of each checks the total ledger.
+
+One opaque session lease covers execution, owned input, failure, cancellation
+and result handles. No public handle exposes Arrow owners. Input stays input
+attributed; it is not moved to query. Both charges may conservatively remain
+after input destruction. After watched owners and reservations are gone, the
+watchers are cleared, input retires, then query retires. Each retirement reads
+the allocator before removing that account's charge. Unregistration does not
+retire either account. No host integration or early input retirement is added.
+
+The [Stage 6 result](input-consumer-result.md) reports each attempt separately.
+At 4 GiB, the unified varying-string runs complete at charge 4226360887 bytes.
+Split refuses the derived 469762048-byte request. Its attained charge is
+3299786953 bytes, not a completion charge. A full split path would need
+4232786576 plus margin, exceeding 4 GiB by 4928144 bytes. The retained input
+construction peak explains this outcome. The constructor was not changed.
+
+At a 3 GiB ledger limit, both variants refuse 268435456 bytes. Their attained
+charges are 2760218622 and 2766644312 respectively. The cgroup remains 4 GiB.
+At the numeric capacity boundary, unified charges 578514125 in both cases.
+Split charges 363577344 and 401046460. Its query charge alone rises by
+37469116 bytes. These are tested ledger values, not physical-memory bounds.
+
+The earlier first-variant cost figures remain unchanged. The per-run tables
+compare each charge with its sampled whole-process allocator growth. Refused
+and cancelled prefixes do not establish completed-query costs. Removing the
+underived input factor is not presented as an optimization or a protection
+guarantee. Retained overlap can make the full split ledger larger, not smaller.
+
+The input fixed part remains a candidate. Its nominal startup readings fit.
+The new baseline and reading counter bounds sum to 262144 bytes, larger than
+the 196608-byte fixed part. Error-bounded startup coverage is therefore
+undecided. No fixed part, margin or frozen checker was tuned after observation.
+
+### Historical source-only block, resolved by the user's revised prediction b
+
+The requested new rule uses two consumers in one ledger. Input has factor 1 and
+an explicitly justified fixed part. The aggregate query keeps its datasheet
+factor and measured 2097152-byte fixed part. Each registration checks the ledger.
+Both keep their peaks until empty retirement. Input never moves into the query.
+
+Reason for the change: the aggregate factor has no derivation for input bytes.
+Removing that application is a correction to the accounting boundary, not a
+claimed optimization. The first variant remains available and unchanged.
+
+The [source audit](input-consumer-derivation.md) found a preimplementation block.
+Original and copied input coexist at 896007748 named payload bytes for varying
+Utf8 at 16M groups. A factor-1 input consumer must retain at least that charge.
+At the aggregate's final reservation, its separate charge is 3334485068.
+Adding the existing margin requires at least 4297601680 bytes, 2634384 above
+4 GiB. Extra input metadata is excluded from this lower bound, not treated as zero.
+
+This exceeds the first variant's total-with-margin by 4131929 bytes. A lowered
+shared limit cannot give the requested first-refuses/second-completes outcome
+without another choice about construction or retained-peak semantics.
+No such choice is selected. The existing Lean model has no live-peak reduction.
+No model, code, first-variant behavior or margin was changed to make it fit.
+
+The first variant's recorded costs remain: 48.38% above sampled maximum H for
+varying 16M, and 125.57%–126.27% across the individual capacity-boundary runs.
+Earlier near-37% COUNT+SUM and other comparisons keep their original baselines.
+At that historical stop, the second variant had no sampled cost and its
+predictions were not frozen. The authorized continuation and actual comparisons
+are now in [the result report](input-consumer-result.md).
 
 ## The proposed rule
 

@@ -1023,3 +1023,196 @@ The experiment is a separate, unpublished package. Present behavior stays
 unchanged. The host is unchanged. Memory allocated by a caller's output sink
 is outside the lease. No protection claim follows from these passing tests.
 The authorized work stops after this report.
+
+## Separate input accounting: initial stop, then authorized continuation
+
+Draft PR #11 starts a new stage. The first variant has not changed.
+An **input consumer** would own the input bytes in the ledger, separately from
+the aggregate. The aggregate is the operation that groups rows and computes counts.
+Its memory factor has no derivation for the input. The new proposal removes
+that factor from input bytes. It is not presented as an optimization.
+
+The source revealed a difficulty. The constructor builds one original input,
+then makes all the independent batches. Both copies are alive together.
+For the large varying-string case, their data buffers total 896007748 bytes.
+This number is derived. It does not include all metadata.
+
+A **retained peak** is the largest grant kept until the consumer holds nothing.
+Freeing the original does not empty the input consumer. Its copied batches remain.
+So the input charge cannot fall under the existing model.
+The aggregate then needs a separate charge of 3334485068 bytes.
+With the existing margin, the total is at least 4297601680 bytes.
+That is 2634384 bytes above 4 GiB, before extra metadata.
+
+This lower bound is larger than the first variant's charge plus margin.
+Lowering a shared ledger limit cannot make the old variant refuse while this
+new variant completes with the same construction and retained-peak rule.
+The [derivation](input-consumer-derivation.md) records the arithmetic and source.
+No constructor, model rule or ownership boundary was changed to avoid the result.
+
+A **cooperative consumer** obtains coverage before holding bytes without it.
+The current bulk input factories run after grants. Schema and registration
+metadata can exist earlier. The full input therefore has no established
+zero-step guarantee. Its complete allowance remains unknown.
+
+The initial stage stopped before implementation and before freezing a schedule.
+The user then kept the rule and allowed prediction b to include refusals.
+The negative arithmetic remains on record. It was not tuned away.
+
+The new experiment has two ledger entries. One covers input. The other covers
+the aggregate and its result. A ledger entry is a recorded charge against the
+limit. A peak is the largest grant, kept until retirement. The input factor is
+one. Its fixed allowance is 196608 bytes, a measured candidate. The query keeps
+its original factor and its separate 2 MiB allowance. Neither is the margin.
+
+Opaque handles hide the memory owners from callers. Cloning a handle keeps its
+lease alive. A lease keeps the charges recorded. Input retires first, then query,
+only after the shared execution and all handles are gone. Pool unregistration
+alone does not retire them. Weak tracking references are also cleared before
+the readings, because they can keep small ownership headers allocated.
+
+Tiny correctness, ownership and deliberate-fault checks ran without memory
+sampling. The later large attempts follow a committed, pushed schedule.
+The input is not claimed to have a zero step. A step is the extra memory
+allowed beyond its grant. A reading above its own charge before query
+registration would refute this candidate.
+
+The new results are in [the input-consumer report](input-consumer-result.md).
+The varying-string query completes under the combined rule at a 4 GiB limit.
+It refuses under the split rule, as predicted. The input still keeps the peak
+from building the original and all its copies. Splitting the entries does not
+erase that peak. At a lower 3 GiB ledger limit, both rules refuse.
+These refusals are partial traces. They do not show a completed query.
+
+The numeric capacity test now affects the query charge. Adding one group,
+from 1048576 to 1048577, raises that charge by 37469116 bytes under the split
+rule. The combined rule charges the same amount for both sizes. The earlier
+cost figures remain on record. This corrects what the factor applies to.
+It is not a claim that splitting always saves room.
+
+There is an important measurement limit. The allocator counter can lag behind
+allocations on each thread. Its error bound is the allowed lag. Subtracting
+two readings adds their bounds. The new baseline is read after the sampling
+thread starts. The summed bound is 262144 bytes. The input's extra fixed
+allowance is only 196608 bytes. Nominal readings fit, but this uncertainty
+prevents a claim that startup memory definitely fits. The input needs a
+positive step. A contractual size for that step is still unknown.
+
+The schedule finished with three passing controls. The experiments produced
+15 completed queries, nine expected refusals and six cancellations. No nominal
+reading exceeded the live charge. There were 45 retirement readings. Every
+counter interval fit the frozen 2 MiB window around the baseline. Split input
+retired before query. Cancellation kept both charges through unregistration
+and through the last cancelled handle. This supports the tested lifetime rule.
+It does not prove that no small allocation survives retirement.
+
+The sampler still matters. In the completed varying-string runs, pool callbacks
+saw about 2.295 GB of process growth. Ordinary samples saw about 2.848 GB.
+Neither is a continuous measurement. Each run has its own table in the report.
+Refused and cancelled traces are labelled partial. The input uncertainty was
+not fixed by changing its allowance or repeating a run.
+
+## Public workload plans: what the four sheets cover
+
+A physical plan lists the operators the engine would use to answer a query.
+EXPLAIN asks for that plan without running the query. The new study recorded
+65 public queries twice. It used one target partition, then the default of 12.
+A partition is one stream of rows that can be processed separately.
+
+The tables had the correct schemas but no data files. A schema lists column
+types and whether a value may be missing. Statistics describe the data, such
+as its row count. Those statistics were unknown, not zero. Real data could
+change the selected plans. No memory was measured.
+
+The sorting rules were saved before planning. The plan files stayed unchanged
+during classification. A datasheet describes one operator shape under stated
+conditions. A whole query is covered only when every operator that keeps state
+has a matching sheet. None of these 130 plans meets that test.
+
+There are 44 plans in group C. They need a new kind of sheet, such as sorting
+or a buffered filter. There are 86 in group D. They also lack a needed bound,
+such as the number of bytes in retained strings. Group D does not mean that
+prediction is impossible. It names information missing before execution.
+No plan is A, the covered group, or B, the group missing only hash-aggregate
+shapes. All plans have some other blocker or a group-D condition.
+
+A hash aggregate keeps a table of groups. A non-grouped aggregate computes one
+summary over all rows and uses different code. The existing sheets cover the
+first kind, not the second. A filter also keeps small batches while combining
+them. It is not always a pass-through operation. Repartitioning sends rows to
+different processing streams and can keep rows in queues. The default setting
+adds such operators to many plans. Spilling writes retained data to temporary
+files. Source inspection shows which operators can do that. No spill was run.
+
+Not every string is unbounded. One query filters nation names to FRANCE or
+GERMANY. Another filters ship modes to MAIL or SHIP. Those retained values have
+known length limits. Other string columns have no such limit in the recorded
+schema or query. The analysis keeps that distinction.
+
+Six individual new sheets would each cover one ClickBench query at one
+partition. Five describe non-grouped aggregates. One describes a buffered
+filter over an Int64 column. Other candidates would leave additional blockers.
+For example, a COUNT sheet alone covers q0. Queries q1 and q20 also need a
+buffered-filter sheet. Counting all three as a gain from COUNT alone would be
+wrong. This is a count of coverage gaps, not a recommendation to build sheets.
+
+The gate permission was clarified on 2026-11-22. Existing small test queries
+may run unchanged. The 65 workload queries remain forbidden to execute.
+No memory figure from a gate test is part of this study. The
+[coverage report](coverage-map.md) contains per-query decisions, source-backed
+spill capabilities, counts and all remaining requirements for each candidate.
+
+## Boundary round 1: changing one part at a time
+
+A hash aggregate keeps a table of groups and a summary for each group.
+A bucket is a slot in that table. Capacity counts the slots an allocation can
+hold, not only the rows currently in use. This distinction matters when the
+table or a vector grows.
+
+The round used synthetic data. It did not run the public workload queries.
+Two familiar group counts were chosen: one million and two million. Predictions,
+the checker and the run order were saved and pushed before memory was sampled.
+Two control runs checked the original Int64-key COUNT shape first.
+Then each changed shape ran three times at each size. All 38 attempts passed
+their frozen checks. No attempt was repeated or replaced.
+
+Enabling temporary files added a reservation allowance. A reservation is the
+number of bytes reported to the memory pool. The pool is the engine's shared
+account. No actual spill happened in these runs. A spill writes state to disk.
+The result therefore covers the presence of spill support, not its use.
+
+A null key is a missing key value. It did not change the tested table-growth
+arithmetic. It added a validity bitmap to the result. That bitmap marks which
+keys are missing. Changing the key from Int64 to Int32 reduced key-buffer bytes.
+It did not reduce the size of a hash-table entry.
+
+Two keys selected different storage code. That code keeps extra row hashes
+and work buffers. Its reported table size also uses a different counter.
+The source formula accounted for those differences. All six attempts matched.
+Hash collisions remain a limit. A collision means different keys have the same
+hash value. The code can allocate lists for them. These runs did not prove
+that such lists can always be ignored.
+
+AVG, the average, keeps a count and a sum for each group. Its size report also
+includes two vector headers. Its result keeps one of its state allocations.
+Those details were predicted from source and matched in six attempts.
+The final mixed-key case combined COUNT, SUM and AVG. Its numbers were derived
+before any of the changed shapes ran. All six combined attempts matched too.
+
+The evidence supports adding the named buffer terms within the selected storage
+path. It does not support one formula for every fixed-width aggregate. The
+whole process still has other allocations. Its measured growth above the named
+containers was about 313000 to 442000 bytes at the selected samples. Every
+counter interval fit the old measured tolerance. That tolerance is still not
+a source guarantee.
+
+Handoff is the moment a result leaves the aggregate but its memory stays alive.
+Every result-held reading had zero aggregate reservation and live result
+buffers. Their capacities matched the predictions. The sampler also saw more
+growth than the pool callbacks did. A callback runs when the pool changes;
+it cannot see every allocation between those changes. Neither method proves
+that no shorter peak was missed.
+
+The [boundary map](boundary-map.md) states the limits. The
+[result report](boundary-round-1-result.md) gives every run separately.
+No existing datasheet or admission mode was extended by this round.

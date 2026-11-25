@@ -1,0 +1,17 @@
+[package]
+name = "savu-input-consumer"
+version = "0.0.0"
+edition = "2024"
+publish = false
+[workspace]
+[dependencies]
+savu = { path = "../../crates/savu", features = ["linux"] }
+datafusion = { version = "=55.2.0", default-features = false, features = ["sql"] }
+datafusion-execution = "=55.2.0"
+futures = "=0.3.34"
+tokio = { version = "=1.54.1", features = ["rt-multi-thread"] }
+serde_json = "=1.0.154"
+[profile.dev]
+debug = 0
+[profile.test]
+debug = 0

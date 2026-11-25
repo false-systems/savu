@@ -1,0 +1,2508 @@
+{
+  "datafusion": "55.2.0",
+  "plans": [
+    {
+      "effective_options": [
+        {
+          "key": "datafusion.catalog.create_default_catalog_and_schema",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.catalog.default_catalog",
+          "value": "datafusion"
+        },
+        {
+          "key": "datafusion.catalog.default_schema",
+          "value": "public"
+        },
+        {
+          "key": "datafusion.catalog.information_schema",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.catalog.location",
+          "value": null
+        },
+        {
+          "key": "datafusion.catalog.format",
+          "value": null
+        },
+        {
+          "key": "datafusion.catalog.has_header",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.catalog.newlines_in_values",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.execution.batch_size",
+          "value": "8192"
+        },
+        {
+          "key": "datafusion.execution.perfect_hash_join_small_build_threshold",
+          "value": "1024"
+        },
+        {
+          "key": "datafusion.execution.perfect_hash_join_min_key_density",
+          "value": "0.15"
+        },
+        {
+          "key": "datafusion.execution.coalesce_batches",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.collect_statistics",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.target_partitions",
+          "value": "1"
+        },
+        {
+          "key": "datafusion.execution.time_zone",
+          "value": null
+        },
+        {
+          "key": "datafusion.execution.parquet.enable_page_index",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.parquet.pruning",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.parquet.skip_metadata",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.parquet.metadata_size_hint",
+          "value": "524288"
+        },
+        {
+          "key": "datafusion.execution.parquet.pushdown_filters",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.execution.parquet.reorder_filters",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.execution.parquet.force_filter_selections",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.execution.parquet.schema_force_view_types",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.parquet.binary_as_string",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.parquet.coerce_int96",
+          "value": null
+        },
+        {
+          "key": "datafusion.execution.parquet.coerce_int96_tz",
+          "value": null
+        },
+        {
+          "key": "datafusion.execution.parquet.bloom_filter_on_read",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.parquet.max_predicate_cache_size",
+          "value": null
+        },
+        {
+          "key": "datafusion.execution.parquet.max_in_list_size",
+          "value": "20"
+        },
+        {
+          "key": "datafusion.execution.parquet.data_pagesize_limit",
+          "value": "1048576"
+        },
+        {
+          "key": "datafusion.execution.parquet.write_batch_size",
+          "value": "1024"
+        },
+        {
+          "key": "datafusion.execution.parquet.writer_version",
+          "value": "1.0"
+        },
+        {
+          "key": "datafusion.execution.parquet.skip_arrow_metadata",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.execution.parquet.compression",
+          "value": "zstd(3)"
+        },
+        {
+          "key": "datafusion.execution.parquet.dictionary_enabled",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.parquet.dictionary_page_size_limit",
+          "value": "1048576"
+        },
+        {
+          "key": "datafusion.execution.parquet.statistics_enabled",
+          "value": "page"
+        },
+        {
+          "key": "datafusion.execution.parquet.max_row_group_size",
+          "value": "1048576"
+        },
+        {
+          "key": "datafusion.execution.parquet.max_row_group_bytes",
+          "value": null
+        },
+        {
+          "key": "datafusion.execution.parquet.created_by",
+          "value": "datafusion version 55.2.0"
+        },
+        {
+          "key": "datafusion.execution.parquet.column_index_truncate_length",
+          "value": "64"
+        },
+        {
+          "key": "datafusion.execution.parquet.statistics_truncate_length",
+          "value": "64"
+        },
+        {
+          "key": "datafusion.execution.parquet.data_page_row_count_limit",
+          "value": "20000"
+        },
+        {
+          "key": "datafusion.execution.parquet.encoding",
+          "value": null
+        },
+        {
+          "key": "datafusion.execution.parquet.bloom_filter_on_write",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.execution.parquet.bloom_filter_fpp",
+          "value": null
+        },
+        {
+          "key": "datafusion.execution.parquet.bloom_filter_ndv",
+          "value": null
+        },
+        {
+          "key": "datafusion.execution.parquet.allow_single_file_parallelism",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.parquet.maximum_parallel_row_group_writers",
+          "value": "1"
+        },
+        {
+          "key": "datafusion.execution.parquet.maximum_buffered_record_batches_per_stream",
+          "value": "2"
+        },
+        {
+          "key": "datafusion.execution.parquet.content_defined_chunking.enabled",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.execution.parquet.content_defined_chunking.min_chunk_size",
+          "value": "262144"
+        },
+        {
+          "key": "datafusion.execution.parquet.content_defined_chunking.max_chunk_size",
+          "value": "1048576"
+        },
+        {
+          "key": "datafusion.execution.parquet.content_defined_chunking.norm_level",
+          "value": "0"
+        },
+        {
+          "key": "datafusion.execution.planning_concurrency",
+          "value": "12"
+        },
+        {
+          "key": "datafusion.execution.skip_physical_aggregate_schema_check",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.execution.enable_migration_aggregate",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.spill_compression",
+          "value": "uncompressed"
+        },
+        {
+          "key": "datafusion.execution.sort_spill_reservation_bytes",
+          "value": "10485760"
+        },
+        {
+          "key": "datafusion.execution.sort_in_place_threshold_bytes",
+          "value": "1048576"
+        },
+        {
+          "key": "datafusion.execution.sort_pushdown_buffer_capacity",
+          "value": "1073741824"
+        },
+        {
+          "key": "datafusion.execution.max_spill_file_size_bytes",
+          "value": "134217728"
+        },
+        {
+          "key": "datafusion.execution.meta_fetch_concurrency",
+          "value": "32"
+        },
+        {
+          "key": "datafusion.execution.minimum_parallel_output_files",
+          "value": "4"
+        },
+        {
+          "key": "datafusion.execution.soft_max_rows_per_output_file",
+          "value": "50000000"
+        },
+        {
+          "key": "datafusion.execution.max_buffered_batches_per_output_file",
+          "value": "2"
+        },
+        {
+          "key": "datafusion.execution.listing_table_ignore_subdirectory",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.listing_table_factory_infer_partitions",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.enable_recursive_ctes",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.split_file_groups_by_statistics",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.execution.keep_partition_by_columns",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.execution.enable_file_stream_work_stealing",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.skip_partial_aggregation_probe_ratio_threshold",
+          "value": "0.8"
+        },
+        {
+          "key": "datafusion.execution.skip_partial_aggregation_probe_rows_threshold",
+          "value": "100000"
+        },
+        {
+          "key": "datafusion.execution.use_row_number_estimates_to_optimize_partitioning",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.execution.enforce_batch_size_in_joins",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.execution.objectstore_writer_buffer_size",
+          "value": "10485760"
+        },
+        {
+          "key": "datafusion.execution.enable_ansi_mode",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.execution.hash_join_buffering_capacity",
+          "value": "0"
+        },
+        {
+          "key": "datafusion.optimizer.enable_distinct_aggregation_soft_limit",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.enable_round_robin_repartition",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.enable_topk_aggregation",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.enable_window_limits",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.enable_window_topn",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.optimizer.enable_topk_repartition",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.enable_topk_dynamic_filter_pushdown",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.enable_physical_uncorrelated_scalar_subquery",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.enable_join_dynamic_filter_pushdown",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.enable_aggregate_dynamic_filter_pushdown",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.enable_dynamic_filter_pushdown",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.filter_null_join_keys",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.optimizer.repartition_aggregations",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.repartition_file_min_size",
+          "value": "1048576"
+        },
+        {
+          "key": "datafusion.optimizer.repartition_joins",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.allow_symmetric_joins_without_pruning",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.repartition_file_scans",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.preserve_file_partitions",
+          "value": "0"
+        },
+        {
+          "key": "datafusion.optimizer.repartition_windows",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.repartition_sorts",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.subset_repartition_threshold",
+          "value": "4"
+        },
+        {
+          "key": "datafusion.optimizer.prefer_existing_sort",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.optimizer.skip_failed_rules",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.optimizer.max_passes",
+          "value": "3"
+        },
+        {
+          "key": "datafusion.optimizer.top_down_join_key_reordering",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.join_reordering",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.use_statistics_registry",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.optimizer.prefer_hash_join",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.enable_piecewise_merge_join",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.optimizer.hash_join_single_partition_threshold",
+          "value": "1048576"
+        },
+        {
+          "key": "datafusion.optimizer.hash_join_single_partition_threshold_rows",
+          "value": "131072"
+        },
+        {
+          "key": "datafusion.optimizer.hash_join_inlist_pushdown_max_size",
+          "value": "131072"
+        },
+        {
+          "key": "datafusion.optimizer.hash_join_inlist_pushdown_max_distinct_values",
+          "value": "150"
+        },
+        {
+          "key": "datafusion.optimizer.default_filter_selectivity",
+          "value": "20"
+        },
+        {
+          "key": "datafusion.optimizer.prefer_existing_union",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.optimizer.expand_views_at_output",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.optimizer.enable_sort_pushdown",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.enable_leaf_expression_pushdown",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.enable_unions_to_filter",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.explain.logical_plan_only",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.explain.physical_plan_only",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.explain.show_statistics",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.explain.show_sizes",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.explain.show_schema",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.explain.format",
+          "value": "indent"
+        },
+        {
+          "key": "datafusion.explain.tree_maximum_render_width",
+          "value": "240"
+        },
+        {
+          "key": "datafusion.explain.analyze_level",
+          "value": "dev"
+        },
+        {
+          "key": "datafusion.explain.analyze_categories",
+          "value": "all"
+        },
+        {
+          "key": "datafusion.sql_parser.parse_float_as_decimal",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.sql_parser.enable_ident_normalization",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.sql_parser.enable_options_value_normalization",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.sql_parser.dialect",
+          "value": "generic"
+        },
+        {
+          "key": "datafusion.sql_parser.support_varchar_with_length",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.sql_parser.map_string_types_to_utf8view",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.sql_parser.collect_spans",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.sql_parser.recursion_limit",
+          "value": "50"
+        },
+        {
+          "key": "datafusion.sql_parser.default_null_ordering",
+          "value": "nulls_max"
+        },
+        {
+          "key": "datafusion.sql_parser.enable_subquery_sort_elimination",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.format.safe",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.format.null",
+          "value": ""
+        },
+        {
+          "key": "datafusion.format.date_format",
+          "value": "%Y-%m-%d"
+        },
+        {
+          "key": "datafusion.format.datetime_format",
+          "value": "%Y-%m-%dT%H:%M:%S%.f"
+        },
+        {
+          "key": "datafusion.format.timestamp_format",
+          "value": "%Y-%m-%dT%H:%M:%S%.f"
+        },
+        {
+          "key": "datafusion.format.timestamp_tz_format",
+          "value": null
+        },
+        {
+          "key": "datafusion.format.time_format",
+          "value": "%H:%M:%S%.f"
+        },
+        {
+          "key": "datafusion.format.duration_format",
+          "value": "pretty"
+        },
+        {
+          "key": "datafusion.format.types_info",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.spark.map_key_dedup_policy",
+          "value": "EXCEPTION"
+        }
+      ],
+      "setting": "one",
+      "statements": [
+        {
+          "operators": [
+            {
+              "display": "ProjectionExec: expr=[sum(hits.ResolutionWidth)@0 as sum(hits.ResolutionWidth), sum(hits.ResolutionWidth)@0 + count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(1)), sum(hits.ResolutionWidth)@0 + 2 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(2)), sum(hits.ResolutionWidth)@0 + 3 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(3)), sum(hits.ResolutionWidth)@0 + 4 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(4)), sum(hits.ResolutionWidth)@0 + 5 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(5)), sum(hits.ResolutionWidth)@0 + 6 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(6)), sum(hits.ResolutionWidth)@0 + 7 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(7)), sum(hits.ResolutionWidth)@0 + 8 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(8)), sum(hits.ResolutionWidth)@0 + 9 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(9)), sum(hits.ResolutionWidth)@0 + 10 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(10)), sum(hits.ResolutionWidth)@0 + 11 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(11)), sum(hits.ResolutionWidth)@0 + 12 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(12)), sum(hits.ResolutionWidth)@0 + 13 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(13)), sum(hits.ResolutionWidth)@0 + 14 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(14)), sum(hits.ResolutionWidth)@0 + 15 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(15)), sum(hits.ResolutionWidth)@0 + 16 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(16)), sum(hits.ResolutionWidth)@0 + 17 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(17)), sum(hits.ResolutionWidth)@0 + 18 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(18)), sum(hits.ResolutionWidth)@0 + 19 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(19)), sum(hits.ResolutionWidth)@0 + 20 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(20)), sum(hits.ResolutionWidth)@0 + 21 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(21)), sum(hits.ResolutionWidth)@0 + 22 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(22)), sum(hits.ResolutionWidth)@0 + 23 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(23)), sum(hits.ResolutionWidth)@0 + 24 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(24)), sum(hits.ResolutionWidth)@0 + 25 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(25)), sum(hits.ResolutionWidth)@0 + 26 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(26)), sum(hits.ResolutionWidth)@0 + 27 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(27)), sum(hits.ResolutionWidth)@0 + 28 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(28)), sum(hits.ResolutionWidth)@0 + 29 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(29)), sum(hits.ResolutionWidth)@0 + 30 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(30)), sum(hits.ResolutionWidth)@0 + 31 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(31)), sum(hits.ResolutionWidth)@0 + 32 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(32)), sum(hits.ResolutionWidth)@0 + 33 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(33)), sum(hits.ResolutionWidth)@0 + 34 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(34)), sum(hits.ResolutionWidth)@0 + 35 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(35)), sum(hits.ResolutionWidth)@0 + 36 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(36)), sum(hits.ResolutionWidth)@0 + 37 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(37)), sum(hits.ResolutionWidth)@0 + 38 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(38)), sum(hits.ResolutionWidth)@0 + 39 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(39)), sum(hits.ResolutionWidth)@0 + 40 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(40)), sum(hits.ResolutionWidth)@0 + 41 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(41)), sum(hits.ResolutionWidth)@0 + 42 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(42)), sum(hits.ResolutionWidth)@0 + 43 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(43)), sum(hits.ResolutionWidth)@0 + 44 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(44)), sum(hits.ResolutionWidth)@0 + 45 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(45)), sum(hits.ResolutionWidth)@0 + 46 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(46)), sum(hits.ResolutionWidth)@0 + 47 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(47)), sum(hits.ResolutionWidth)@0 + 48 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(48)), sum(hits.ResolutionWidth)@0 + 49 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(49)), sum(hits.ResolutionWidth)@0 + 50 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(50)), sum(hits.ResolutionWidth)@0 + 51 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(51)), sum(hits.ResolutionWidth)@0 + 52 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(52)), sum(hits.ResolutionWidth)@0 + 53 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(53)), sum(hits.ResolutionWidth)@0 + 54 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(54)), sum(hits.ResolutionWidth)@0 + 55 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(55)), sum(hits.ResolutionWidth)@0 + 56 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(56)), sum(hits.ResolutionWidth)@0 + 57 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(57)), sum(hits.ResolutionWidth)@0 + 58 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(58)), sum(hits.ResolutionWidth)@0 + 59 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(59)), sum(hits.ResolutionWidth)@0 + 60 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(60)), sum(hits.ResolutionWidth)@0 + 61 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(61)), sum(hits.ResolutionWidth)@0 + 62 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(62)), sum(hits.ResolutionWidth)@0 + 63 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(63)), sum(hits.ResolutionWidth)@0 + 64 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(64)), sum(hits.ResolutionWidth)@0 + 65 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(65)), sum(hits.ResolutionWidth)@0 + 66 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(66)), sum(hits.ResolutionWidth)@0 + 67 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(67)), sum(hits.ResolutionWidth)@0 + 68 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(68)), sum(hits.ResolutionWidth)@0 + 69 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(69)), sum(hits.ResolutionWidth)@0 + 70 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(70)), sum(hits.ResolutionWidth)@0 + 71 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(71)), sum(hits.ResolutionWidth)@0 + 72 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(72)), sum(hits.ResolutionWidth)@0 + 73 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(73)), sum(hits.ResolutionWidth)@0 + 74 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(74)), sum(hits.ResolutionWidth)@0 + 75 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(75)), sum(hits.ResolutionWidth)@0 + 76 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(76)), sum(hits.ResolutionWidth)@0 + 77 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(77)), sum(hits.ResolutionWidth)@0 + 78 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(78)), sum(hits.ResolutionWidth)@0 + 79 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(79)), sum(hits.ResolutionWidth)@0 + 80 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(80)), sum(hits.ResolutionWidth)@0 + 81 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(81)), sum(hits.ResolutionWidth)@0 + 82 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(82)), sum(hits.ResolutionWidth)@0 + 83 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(83)), sum(hits.ResolutionWidth)@0 + 84 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(84)), sum(hits.ResolutionWidth)@0 + 85 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(85)), sum(hits.ResolutionWidth)@0 + 86 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(86)), sum(hits.ResolutionWidth)@0 + 87 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(87)), sum(hits.ResolutionWidth)@0 + 88 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(88)), sum(hits.ResolutionWidth)@0 + 89 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(89))]\n",
+              "input_fields": [
+                [
+                  {
+                    "name": "sum(hits.ResolutionWidth)",
+                    "nullable": true,
+                    "type": "Int64"
+                  },
+                  {
+                    "name": "count(hits.ResolutionWidth)",
+                    "nullable": false,
+                    "type": "Int64"
+                  }
+                ]
+              ],
+              "operator": "ProjectionExec",
+              "output_fields": [
+                {
+                  "name": "sum(hits.ResolutionWidth)",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(1))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(2))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(3))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(4))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(5))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(6))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(7))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(8))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(9))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(10))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(11))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(12))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(13))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(14))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(15))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(16))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(17))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(18))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(19))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(20))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(21))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(22))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(23))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(24))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(25))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(26))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(27))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(28))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(29))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(30))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(31))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(32))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(33))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(34))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(35))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(36))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(37))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(38))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(39))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(40))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(41))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(42))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(43))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(44))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(45))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(46))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(47))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(48))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(49))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(50))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(51))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(52))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(53))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(54))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(55))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(56))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(57))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(58))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(59))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(60))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(61))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(62))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(63))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(64))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(65))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(66))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(67))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(68))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(69))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(70))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(71))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(72))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(73))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(74))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(75))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(76))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(77))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(78))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(79))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(80))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(81))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(82))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(83))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(84))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(85))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(86))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(87))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(88))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(89))",
+                  "nullable": true,
+                  "type": "Int64"
+                }
+              ],
+              "partitioning": "UnknownPartitioning(1)",
+              "partitions": 1,
+              "path": "0"
+            },
+            {
+              "aggregate": {
+                "filters": [
+                  null,
+                  null
+                ],
+                "functions": [
+                  {
+                    "arguments": [
+                      {
+                        "expression": "__common_expr_2@0",
+                        "nullable": false,
+                        "type": "Int64"
+                      }
+                    ],
+                    "distinct": false,
+                    "function": "sum",
+                    "name": "sum(hits.ResolutionWidth)"
+                  },
+                  {
+                    "arguments": [
+                      {
+                        "expression": "__common_expr_2@0",
+                        "nullable": false,
+                        "type": "Int64"
+                      }
+                    ],
+                    "distinct": false,
+                    "function": "count",
+                    "name": "count(hits.ResolutionWidth)"
+                  }
+                ],
+                "keys": [],
+                "mode": "Single"
+              },
+              "display": "AggregateExec: mode=Single, gby=[], aggr=[sum(hits.ResolutionWidth), count(hits.ResolutionWidth)]\n",
+              "input_fields": [
+                [
+                  {
+                    "name": "__common_expr_2",
+                    "nullable": false,
+                    "type": "Int64"
+                  }
+                ]
+              ],
+              "operator": "AggregateExec",
+              "output_fields": [
+                {
+                  "name": "sum(hits.ResolutionWidth)",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "count(hits.ResolutionWidth)",
+                  "nullable": false,
+                  "type": "Int64"
+                }
+              ],
+              "partitioning": "UnknownPartitioning(1)",
+              "partitions": 1,
+              "path": "0.0"
+            },
+            {
+              "display": "ProjectionExec: expr=[CAST(ResolutionWidth@0 AS Int64) as __common_expr_2]\n",
+              "input_fields": [
+                [
+                  {
+                    "name": "ResolutionWidth",
+                    "nullable": false,
+                    "type": "Int16"
+                  }
+                ]
+              ],
+              "operator": "ProjectionExec",
+              "output_fields": [
+                {
+                  "name": "__common_expr_2",
+                  "nullable": false,
+                  "type": "Int64"
+                }
+              ],
+              "partitioning": "UnknownPartitioning(1)",
+              "partitions": 1,
+              "path": "0.0.0"
+            },
+            {
+              "display": "CooperativeExec\n",
+              "input_fields": [
+                [
+                  {
+                    "name": "ResolutionWidth",
+                    "nullable": false,
+                    "type": "Int16"
+                  }
+                ]
+              ],
+              "operator": "CooperativeExec",
+              "output_fields": [
+                {
+                  "name": "ResolutionWidth",
+                  "nullable": false,
+                  "type": "Int16"
+                }
+              ],
+              "partitioning": "UnknownPartitioning(1)",
+              "partitions": 1,
+              "path": "0.0.0.0"
+            },
+            {
+              "display": "SchemaOnlyScan: table=hits_raw, statistics=unknown, execution=disabled\n",
+              "input_fields": [],
+              "operator": "SchemaOnlyScan",
+              "output_fields": [
+                {
+                  "name": "ResolutionWidth",
+                  "nullable": false,
+                  "type": "Int16"
+                }
+              ],
+              "partitioning": "UnknownPartitioning(1)",
+              "partitions": 1,
+              "path": "0.0.0.0.0"
+            }
+          ],
+          "physical_plan": "ProjectionExec: expr=[sum(hits.ResolutionWidth)@0 as sum(hits.ResolutionWidth), sum(hits.ResolutionWidth)@0 + count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(1)), sum(hits.ResolutionWidth)@0 + 2 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(2)), sum(hits.ResolutionWidth)@0 + 3 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(3)), sum(hits.ResolutionWidth)@0 + 4 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(4)), sum(hits.ResolutionWidth)@0 + 5 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(5)), sum(hits.ResolutionWidth)@0 + 6 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(6)), sum(hits.ResolutionWidth)@0 + 7 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(7)), sum(hits.ResolutionWidth)@0 + 8 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(8)), sum(hits.ResolutionWidth)@0 + 9 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(9)), sum(hits.ResolutionWidth)@0 + 10 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(10)), sum(hits.ResolutionWidth)@0 + 11 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(11)), sum(hits.ResolutionWidth)@0 + 12 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(12)), sum(hits.ResolutionWidth)@0 + 13 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(13)), sum(hits.ResolutionWidth)@0 + 14 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(14)), sum(hits.ResolutionWidth)@0 + 15 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(15)), sum(hits.ResolutionWidth)@0 + 16 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(16)), sum(hits.ResolutionWidth)@0 + 17 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(17)), sum(hits.ResolutionWidth)@0 + 18 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(18)), sum(hits.ResolutionWidth)@0 + 19 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(19)), sum(hits.ResolutionWidth)@0 + 20 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(20)), sum(hits.ResolutionWidth)@0 + 21 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(21)), sum(hits.ResolutionWidth)@0 + 22 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(22)), sum(hits.ResolutionWidth)@0 + 23 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(23)), sum(hits.ResolutionWidth)@0 + 24 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(24)), sum(hits.ResolutionWidth)@0 + 25 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(25)), sum(hits.ResolutionWidth)@0 + 26 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(26)), sum(hits.ResolutionWidth)@0 + 27 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(27)), sum(hits.ResolutionWidth)@0 + 28 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(28)), sum(hits.ResolutionWidth)@0 + 29 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(29)), sum(hits.ResolutionWidth)@0 + 30 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(30)), sum(hits.ResolutionWidth)@0 + 31 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(31)), sum(hits.ResolutionWidth)@0 + 32 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(32)), sum(hits.ResolutionWidth)@0 + 33 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(33)), sum(hits.ResolutionWidth)@0 + 34 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(34)), sum(hits.ResolutionWidth)@0 + 35 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(35)), sum(hits.ResolutionWidth)@0 + 36 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(36)), sum(hits.ResolutionWidth)@0 + 37 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(37)), sum(hits.ResolutionWidth)@0 + 38 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(38)), sum(hits.ResolutionWidth)@0 + 39 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(39)), sum(hits.ResolutionWidth)@0 + 40 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(40)), sum(hits.ResolutionWidth)@0 + 41 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(41)), sum(hits.ResolutionWidth)@0 + 42 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(42)), sum(hits.ResolutionWidth)@0 + 43 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(43)), sum(hits.ResolutionWidth)@0 + 44 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(44)), sum(hits.ResolutionWidth)@0 + 45 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(45)), sum(hits.ResolutionWidth)@0 + 46 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(46)), sum(hits.ResolutionWidth)@0 + 47 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(47)), sum(hits.ResolutionWidth)@0 + 48 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(48)), sum(hits.ResolutionWidth)@0 + 49 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(49)), sum(hits.ResolutionWidth)@0 + 50 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(50)), sum(hits.ResolutionWidth)@0 + 51 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(51)), sum(hits.ResolutionWidth)@0 + 52 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(52)), sum(hits.ResolutionWidth)@0 + 53 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(53)), sum(hits.ResolutionWidth)@0 + 54 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(54)), sum(hits.ResolutionWidth)@0 + 55 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(55)), sum(hits.ResolutionWidth)@0 + 56 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(56)), sum(hits.ResolutionWidth)@0 + 57 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(57)), sum(hits.ResolutionWidth)@0 + 58 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(58)), sum(hits.ResolutionWidth)@0 + 59 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(59)), sum(hits.ResolutionWidth)@0 + 60 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(60)), sum(hits.ResolutionWidth)@0 + 61 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(61)), sum(hits.ResolutionWidth)@0 + 62 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(62)), sum(hits.ResolutionWidth)@0 + 63 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(63)), sum(hits.ResolutionWidth)@0 + 64 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(64)), sum(hits.ResolutionWidth)@0 + 65 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(65)), sum(hits.ResolutionWidth)@0 + 66 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(66)), sum(hits.ResolutionWidth)@0 + 67 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(67)), sum(hits.ResolutionWidth)@0 + 68 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(68)), sum(hits.ResolutionWidth)@0 + 69 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(69)), sum(hits.ResolutionWidth)@0 + 70 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(70)), sum(hits.ResolutionWidth)@0 + 71 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(71)), sum(hits.ResolutionWidth)@0 + 72 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(72)), sum(hits.ResolutionWidth)@0 + 73 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(73)), sum(hits.ResolutionWidth)@0 + 74 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(74)), sum(hits.ResolutionWidth)@0 + 75 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(75)), sum(hits.ResolutionWidth)@0 + 76 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(76)), sum(hits.ResolutionWidth)@0 + 77 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(77)), sum(hits.ResolutionWidth)@0 + 78 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(78)), sum(hits.ResolutionWidth)@0 + 79 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(79)), sum(hits.ResolutionWidth)@0 + 80 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(80)), sum(hits.ResolutionWidth)@0 + 81 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(81)), sum(hits.ResolutionWidth)@0 + 82 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(82)), sum(hits.ResolutionWidth)@0 + 83 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(83)), sum(hits.ResolutionWidth)@0 + 84 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(84)), sum(hits.ResolutionWidth)@0 + 85 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(85)), sum(hits.ResolutionWidth)@0 + 86 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(86)), sum(hits.ResolutionWidth)@0 + 87 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(87)), sum(hits.ResolutionWidth)@0 + 88 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(88)), sum(hits.ResolutionWidth)@0 + 89 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(89))]\n  AggregateExec: mode=Single, gby=[], aggr=[sum(hits.ResolutionWidth), count(hits.ResolutionWidth)]\n    ProjectionExec: expr=[CAST(ResolutionWidth@0 AS Int64) as __common_expr_2]\n      CooperativeExec\n        SchemaOnlyScan: table=hits_raw, statistics=unknown, execution=disabled\n",
+          "sql": "SELECT SUM(\"ResolutionWidth\"), SUM(\"ResolutionWidth\" + 1), SUM(\"ResolutionWidth\" + 2), SUM(\"ResolutionWidth\" + 3), SUM(\"ResolutionWidth\" + 4), SUM(\"ResolutionWidth\" + 5), SUM(\"ResolutionWidth\" + 6), SUM(\"ResolutionWidth\" + 7), SUM(\"ResolutionWidth\" + 8), SUM(\"ResolutionWidth\" + 9), SUM(\"ResolutionWidth\" + 10), SUM(\"ResolutionWidth\" + 11), SUM(\"ResolutionWidth\" + 12), SUM(\"ResolutionWidth\" + 13), SUM(\"ResolutionWidth\" + 14), SUM(\"ResolutionWidth\" + 15), SUM(\"ResolutionWidth\" + 16), SUM(\"ResolutionWidth\" + 17), SUM(\"ResolutionWidth\" + 18), SUM(\"ResolutionWidth\" + 19), SUM(\"ResolutionWidth\" + 20), SUM(\"ResolutionWidth\" + 21), SUM(\"ResolutionWidth\" + 22), SUM(\"ResolutionWidth\" + 23), SUM(\"ResolutionWidth\" + 24), SUM(\"ResolutionWidth\" + 25), SUM(\"ResolutionWidth\" + 26), SUM(\"ResolutionWidth\" + 27), SUM(\"ResolutionWidth\" + 28), SUM(\"ResolutionWidth\" + 29), SUM(\"ResolutionWidth\" + 30), SUM(\"ResolutionWidth\" + 31), SUM(\"ResolutionWidth\" + 32), SUM(\"ResolutionWidth\" + 33), SUM(\"ResolutionWidth\" + 34), SUM(\"ResolutionWidth\" + 35), SUM(\"ResolutionWidth\" + 36), SUM(\"ResolutionWidth\" + 37), SUM(\"ResolutionWidth\" + 38), SUM(\"ResolutionWidth\" + 39), SUM(\"ResolutionWidth\" + 40), SUM(\"ResolutionWidth\" + 41), SUM(\"ResolutionWidth\" + 42), SUM(\"ResolutionWidth\" + 43), SUM(\"ResolutionWidth\" + 44), SUM(\"ResolutionWidth\" + 45), SUM(\"ResolutionWidth\" + 46), SUM(\"ResolutionWidth\" + 47), SUM(\"ResolutionWidth\" + 48), SUM(\"ResolutionWidth\" + 49), SUM(\"ResolutionWidth\" + 50), SUM(\"ResolutionWidth\" + 51), SUM(\"ResolutionWidth\" + 52), SUM(\"ResolutionWidth\" + 53), SUM(\"ResolutionWidth\" + 54), SUM(\"ResolutionWidth\" + 55), SUM(\"ResolutionWidth\" + 56), SUM(\"ResolutionWidth\" + 57), SUM(\"ResolutionWidth\" + 58), SUM(\"ResolutionWidth\" + 59), SUM(\"ResolutionWidth\" + 60), SUM(\"ResolutionWidth\" + 61), SUM(\"ResolutionWidth\" + 62), SUM(\"ResolutionWidth\" + 63), SUM(\"ResolutionWidth\" + 64), SUM(\"ResolutionWidth\" + 65), SUM(\"ResolutionWidth\" + 66), SUM(\"ResolutionWidth\" + 67), SUM(\"ResolutionWidth\" + 68), SUM(\"ResolutionWidth\" + 69), SUM(\"ResolutionWidth\" + 70), SUM(\"ResolutionWidth\" + 71), SUM(\"ResolutionWidth\" + 72), SUM(\"ResolutionWidth\" + 73), SUM(\"ResolutionWidth\" + 74), SUM(\"ResolutionWidth\" + 75), SUM(\"ResolutionWidth\" + 76), SUM(\"ResolutionWidth\" + 77), SUM(\"ResolutionWidth\" + 78), SUM(\"ResolutionWidth\" + 79), SUM(\"ResolutionWidth\" + 80), SUM(\"ResolutionWidth\" + 81), SUM(\"ResolutionWidth\" + 82), SUM(\"ResolutionWidth\" + 83), SUM(\"ResolutionWidth\" + 84), SUM(\"ResolutionWidth\" + 85), SUM(\"ResolutionWidth\" + 86), SUM(\"ResolutionWidth\" + 87), SUM(\"ResolutionWidth\" + 88), SUM(\"ResolutionWidth\" + 89) FROM hits"
+        }
+      ],
+      "target_partitions": 1
+    },
+    {
+      "effective_options": [
+        {
+          "key": "datafusion.catalog.create_default_catalog_and_schema",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.catalog.default_catalog",
+          "value": "datafusion"
+        },
+        {
+          "key": "datafusion.catalog.default_schema",
+          "value": "public"
+        },
+        {
+          "key": "datafusion.catalog.information_schema",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.catalog.location",
+          "value": null
+        },
+        {
+          "key": "datafusion.catalog.format",
+          "value": null
+        },
+        {
+          "key": "datafusion.catalog.has_header",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.catalog.newlines_in_values",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.execution.batch_size",
+          "value": "8192"
+        },
+        {
+          "key": "datafusion.execution.perfect_hash_join_small_build_threshold",
+          "value": "1024"
+        },
+        {
+          "key": "datafusion.execution.perfect_hash_join_min_key_density",
+          "value": "0.15"
+        },
+        {
+          "key": "datafusion.execution.coalesce_batches",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.collect_statistics",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.target_partitions",
+          "value": "12"
+        },
+        {
+          "key": "datafusion.execution.time_zone",
+          "value": null
+        },
+        {
+          "key": "datafusion.execution.parquet.enable_page_index",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.parquet.pruning",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.parquet.skip_metadata",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.parquet.metadata_size_hint",
+          "value": "524288"
+        },
+        {
+          "key": "datafusion.execution.parquet.pushdown_filters",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.execution.parquet.reorder_filters",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.execution.parquet.force_filter_selections",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.execution.parquet.schema_force_view_types",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.parquet.binary_as_string",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.parquet.coerce_int96",
+          "value": null
+        },
+        {
+          "key": "datafusion.execution.parquet.coerce_int96_tz",
+          "value": null
+        },
+        {
+          "key": "datafusion.execution.parquet.bloom_filter_on_read",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.parquet.max_predicate_cache_size",
+          "value": null
+        },
+        {
+          "key": "datafusion.execution.parquet.max_in_list_size",
+          "value": "20"
+        },
+        {
+          "key": "datafusion.execution.parquet.data_pagesize_limit",
+          "value": "1048576"
+        },
+        {
+          "key": "datafusion.execution.parquet.write_batch_size",
+          "value": "1024"
+        },
+        {
+          "key": "datafusion.execution.parquet.writer_version",
+          "value": "1.0"
+        },
+        {
+          "key": "datafusion.execution.parquet.skip_arrow_metadata",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.execution.parquet.compression",
+          "value": "zstd(3)"
+        },
+        {
+          "key": "datafusion.execution.parquet.dictionary_enabled",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.parquet.dictionary_page_size_limit",
+          "value": "1048576"
+        },
+        {
+          "key": "datafusion.execution.parquet.statistics_enabled",
+          "value": "page"
+        },
+        {
+          "key": "datafusion.execution.parquet.max_row_group_size",
+          "value": "1048576"
+        },
+        {
+          "key": "datafusion.execution.parquet.max_row_group_bytes",
+          "value": null
+        },
+        {
+          "key": "datafusion.execution.parquet.created_by",
+          "value": "datafusion version 55.2.0"
+        },
+        {
+          "key": "datafusion.execution.parquet.column_index_truncate_length",
+          "value": "64"
+        },
+        {
+          "key": "datafusion.execution.parquet.statistics_truncate_length",
+          "value": "64"
+        },
+        {
+          "key": "datafusion.execution.parquet.data_page_row_count_limit",
+          "value": "20000"
+        },
+        {
+          "key": "datafusion.execution.parquet.encoding",
+          "value": null
+        },
+        {
+          "key": "datafusion.execution.parquet.bloom_filter_on_write",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.execution.parquet.bloom_filter_fpp",
+          "value": null
+        },
+        {
+          "key": "datafusion.execution.parquet.bloom_filter_ndv",
+          "value": null
+        },
+        {
+          "key": "datafusion.execution.parquet.allow_single_file_parallelism",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.parquet.maximum_parallel_row_group_writers",
+          "value": "1"
+        },
+        {
+          "key": "datafusion.execution.parquet.maximum_buffered_record_batches_per_stream",
+          "value": "2"
+        },
+        {
+          "key": "datafusion.execution.parquet.content_defined_chunking.enabled",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.execution.parquet.content_defined_chunking.min_chunk_size",
+          "value": "262144"
+        },
+        {
+          "key": "datafusion.execution.parquet.content_defined_chunking.max_chunk_size",
+          "value": "1048576"
+        },
+        {
+          "key": "datafusion.execution.parquet.content_defined_chunking.norm_level",
+          "value": "0"
+        },
+        {
+          "key": "datafusion.execution.planning_concurrency",
+          "value": "12"
+        },
+        {
+          "key": "datafusion.execution.skip_physical_aggregate_schema_check",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.execution.enable_migration_aggregate",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.spill_compression",
+          "value": "uncompressed"
+        },
+        {
+          "key": "datafusion.execution.sort_spill_reservation_bytes",
+          "value": "10485760"
+        },
+        {
+          "key": "datafusion.execution.sort_in_place_threshold_bytes",
+          "value": "1048576"
+        },
+        {
+          "key": "datafusion.execution.sort_pushdown_buffer_capacity",
+          "value": "1073741824"
+        },
+        {
+          "key": "datafusion.execution.max_spill_file_size_bytes",
+          "value": "134217728"
+        },
+        {
+          "key": "datafusion.execution.meta_fetch_concurrency",
+          "value": "32"
+        },
+        {
+          "key": "datafusion.execution.minimum_parallel_output_files",
+          "value": "4"
+        },
+        {
+          "key": "datafusion.execution.soft_max_rows_per_output_file",
+          "value": "50000000"
+        },
+        {
+          "key": "datafusion.execution.max_buffered_batches_per_output_file",
+          "value": "2"
+        },
+        {
+          "key": "datafusion.execution.listing_table_ignore_subdirectory",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.listing_table_factory_infer_partitions",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.enable_recursive_ctes",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.split_file_groups_by_statistics",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.execution.keep_partition_by_columns",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.execution.enable_file_stream_work_stealing",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.skip_partial_aggregation_probe_ratio_threshold",
+          "value": "0.8"
+        },
+        {
+          "key": "datafusion.execution.skip_partial_aggregation_probe_rows_threshold",
+          "value": "100000"
+        },
+        {
+          "key": "datafusion.execution.use_row_number_estimates_to_optimize_partitioning",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.execution.enforce_batch_size_in_joins",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.execution.objectstore_writer_buffer_size",
+          "value": "10485760"
+        },
+        {
+          "key": "datafusion.execution.enable_ansi_mode",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.execution.hash_join_buffering_capacity",
+          "value": "0"
+        },
+        {
+          "key": "datafusion.optimizer.enable_distinct_aggregation_soft_limit",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.enable_round_robin_repartition",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.enable_topk_aggregation",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.enable_window_limits",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.enable_window_topn",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.optimizer.enable_topk_repartition",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.enable_topk_dynamic_filter_pushdown",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.enable_physical_uncorrelated_scalar_subquery",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.enable_join_dynamic_filter_pushdown",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.enable_aggregate_dynamic_filter_pushdown",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.enable_dynamic_filter_pushdown",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.filter_null_join_keys",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.optimizer.repartition_aggregations",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.repartition_file_min_size",
+          "value": "1048576"
+        },
+        {
+          "key": "datafusion.optimizer.repartition_joins",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.allow_symmetric_joins_without_pruning",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.repartition_file_scans",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.preserve_file_partitions",
+          "value": "0"
+        },
+        {
+          "key": "datafusion.optimizer.repartition_windows",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.repartition_sorts",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.subset_repartition_threshold",
+          "value": "4"
+        },
+        {
+          "key": "datafusion.optimizer.prefer_existing_sort",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.optimizer.skip_failed_rules",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.optimizer.max_passes",
+          "value": "3"
+        },
+        {
+          "key": "datafusion.optimizer.top_down_join_key_reordering",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.join_reordering",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.use_statistics_registry",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.optimizer.prefer_hash_join",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.enable_piecewise_merge_join",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.optimizer.hash_join_single_partition_threshold",
+          "value": "1048576"
+        },
+        {
+          "key": "datafusion.optimizer.hash_join_single_partition_threshold_rows",
+          "value": "131072"
+        },
+        {
+          "key": "datafusion.optimizer.hash_join_inlist_pushdown_max_size",
+          "value": "131072"
+        },
+        {
+          "key": "datafusion.optimizer.hash_join_inlist_pushdown_max_distinct_values",
+          "value": "150"
+        },
+        {
+          "key": "datafusion.optimizer.default_filter_selectivity",
+          "value": "20"
+        },
+        {
+          "key": "datafusion.optimizer.prefer_existing_union",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.optimizer.expand_views_at_output",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.optimizer.enable_sort_pushdown",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.enable_leaf_expression_pushdown",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.enable_unions_to_filter",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.explain.logical_plan_only",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.explain.physical_plan_only",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.explain.show_statistics",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.explain.show_sizes",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.explain.show_schema",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.explain.format",
+          "value": "indent"
+        },
+        {
+          "key": "datafusion.explain.tree_maximum_render_width",
+          "value": "240"
+        },
+        {
+          "key": "datafusion.explain.analyze_level",
+          "value": "dev"
+        },
+        {
+          "key": "datafusion.explain.analyze_categories",
+          "value": "all"
+        },
+        {
+          "key": "datafusion.sql_parser.parse_float_as_decimal",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.sql_parser.enable_ident_normalization",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.sql_parser.enable_options_value_normalization",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.sql_parser.dialect",
+          "value": "generic"
+        },
+        {
+          "key": "datafusion.sql_parser.support_varchar_with_length",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.sql_parser.map_string_types_to_utf8view",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.sql_parser.collect_spans",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.sql_parser.recursion_limit",
+          "value": "50"
+        },
+        {
+          "key": "datafusion.sql_parser.default_null_ordering",
+          "value": "nulls_max"
+        },
+        {
+          "key": "datafusion.sql_parser.enable_subquery_sort_elimination",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.format.safe",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.format.null",
+          "value": ""
+        },
+        {
+          "key": "datafusion.format.date_format",
+          "value": "%Y-%m-%d"
+        },
+        {
+          "key": "datafusion.format.datetime_format",
+          "value": "%Y-%m-%dT%H:%M:%S%.f"
+        },
+        {
+          "key": "datafusion.format.timestamp_format",
+          "value": "%Y-%m-%dT%H:%M:%S%.f"
+        },
+        {
+          "key": "datafusion.format.timestamp_tz_format",
+          "value": null
+        },
+        {
+          "key": "datafusion.format.time_format",
+          "value": "%H:%M:%S%.f"
+        },
+        {
+          "key": "datafusion.format.duration_format",
+          "value": "pretty"
+        },
+        {
+          "key": "datafusion.format.types_info",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.spark.map_key_dedup_policy",
+          "value": "EXCEPTION"
+        }
+      ],
+      "setting": "default",
+      "statements": [
+        {
+          "operators": [
+            {
+              "display": "ProjectionExec: expr=[sum(hits.ResolutionWidth)@0 as sum(hits.ResolutionWidth), sum(hits.ResolutionWidth)@0 + count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(1)), sum(hits.ResolutionWidth)@0 + 2 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(2)), sum(hits.ResolutionWidth)@0 + 3 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(3)), sum(hits.ResolutionWidth)@0 + 4 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(4)), sum(hits.ResolutionWidth)@0 + 5 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(5)), sum(hits.ResolutionWidth)@0 + 6 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(6)), sum(hits.ResolutionWidth)@0 + 7 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(7)), sum(hits.ResolutionWidth)@0 + 8 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(8)), sum(hits.ResolutionWidth)@0 + 9 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(9)), sum(hits.ResolutionWidth)@0 + 10 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(10)), sum(hits.ResolutionWidth)@0 + 11 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(11)), sum(hits.ResolutionWidth)@0 + 12 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(12)), sum(hits.ResolutionWidth)@0 + 13 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(13)), sum(hits.ResolutionWidth)@0 + 14 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(14)), sum(hits.ResolutionWidth)@0 + 15 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(15)), sum(hits.ResolutionWidth)@0 + 16 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(16)), sum(hits.ResolutionWidth)@0 + 17 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(17)), sum(hits.ResolutionWidth)@0 + 18 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(18)), sum(hits.ResolutionWidth)@0 + 19 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(19)), sum(hits.ResolutionWidth)@0 + 20 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(20)), sum(hits.ResolutionWidth)@0 + 21 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(21)), sum(hits.ResolutionWidth)@0 + 22 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(22)), sum(hits.ResolutionWidth)@0 + 23 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(23)), sum(hits.ResolutionWidth)@0 + 24 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(24)), sum(hits.ResolutionWidth)@0 + 25 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(25)), sum(hits.ResolutionWidth)@0 + 26 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(26)), sum(hits.ResolutionWidth)@0 + 27 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(27)), sum(hits.ResolutionWidth)@0 + 28 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(28)), sum(hits.ResolutionWidth)@0 + 29 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(29)), sum(hits.ResolutionWidth)@0 + 30 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(30)), sum(hits.ResolutionWidth)@0 + 31 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(31)), sum(hits.ResolutionWidth)@0 + 32 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(32)), sum(hits.ResolutionWidth)@0 + 33 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(33)), sum(hits.ResolutionWidth)@0 + 34 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(34)), sum(hits.ResolutionWidth)@0 + 35 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(35)), sum(hits.ResolutionWidth)@0 + 36 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(36)), sum(hits.ResolutionWidth)@0 + 37 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(37)), sum(hits.ResolutionWidth)@0 + 38 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(38)), sum(hits.ResolutionWidth)@0 + 39 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(39)), sum(hits.ResolutionWidth)@0 + 40 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(40)), sum(hits.ResolutionWidth)@0 + 41 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(41)), sum(hits.ResolutionWidth)@0 + 42 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(42)), sum(hits.ResolutionWidth)@0 + 43 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(43)), sum(hits.ResolutionWidth)@0 + 44 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(44)), sum(hits.ResolutionWidth)@0 + 45 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(45)), sum(hits.ResolutionWidth)@0 + 46 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(46)), sum(hits.ResolutionWidth)@0 + 47 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(47)), sum(hits.ResolutionWidth)@0 + 48 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(48)), sum(hits.ResolutionWidth)@0 + 49 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(49)), sum(hits.ResolutionWidth)@0 + 50 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(50)), sum(hits.ResolutionWidth)@0 + 51 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(51)), sum(hits.ResolutionWidth)@0 + 52 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(52)), sum(hits.ResolutionWidth)@0 + 53 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(53)), sum(hits.ResolutionWidth)@0 + 54 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(54)), sum(hits.ResolutionWidth)@0 + 55 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(55)), sum(hits.ResolutionWidth)@0 + 56 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(56)), sum(hits.ResolutionWidth)@0 + 57 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(57)), sum(hits.ResolutionWidth)@0 + 58 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(58)), sum(hits.ResolutionWidth)@0 + 59 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(59)), sum(hits.ResolutionWidth)@0 + 60 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(60)), sum(hits.ResolutionWidth)@0 + 61 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(61)), sum(hits.ResolutionWidth)@0 + 62 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(62)), sum(hits.ResolutionWidth)@0 + 63 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(63)), sum(hits.ResolutionWidth)@0 + 64 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(64)), sum(hits.ResolutionWidth)@0 + 65 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(65)), sum(hits.ResolutionWidth)@0 + 66 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(66)), sum(hits.ResolutionWidth)@0 + 67 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(67)), sum(hits.ResolutionWidth)@0 + 68 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(68)), sum(hits.ResolutionWidth)@0 + 69 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(69)), sum(hits.ResolutionWidth)@0 + 70 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(70)), sum(hits.ResolutionWidth)@0 + 71 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(71)), sum(hits.ResolutionWidth)@0 + 72 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(72)), sum(hits.ResolutionWidth)@0 + 73 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(73)), sum(hits.ResolutionWidth)@0 + 74 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(74)), sum(hits.ResolutionWidth)@0 + 75 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(75)), sum(hits.ResolutionWidth)@0 + 76 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(76)), sum(hits.ResolutionWidth)@0 + 77 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(77)), sum(hits.ResolutionWidth)@0 + 78 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(78)), sum(hits.ResolutionWidth)@0 + 79 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(79)), sum(hits.ResolutionWidth)@0 + 80 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(80)), sum(hits.ResolutionWidth)@0 + 81 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(81)), sum(hits.ResolutionWidth)@0 + 82 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(82)), sum(hits.ResolutionWidth)@0 + 83 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(83)), sum(hits.ResolutionWidth)@0 + 84 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(84)), sum(hits.ResolutionWidth)@0 + 85 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(85)), sum(hits.ResolutionWidth)@0 + 86 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(86)), sum(hits.ResolutionWidth)@0 + 87 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(87)), sum(hits.ResolutionWidth)@0 + 88 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(88)), sum(hits.ResolutionWidth)@0 + 89 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(89))]\n",
+              "input_fields": [
+                [
+                  {
+                    "name": "sum(hits.ResolutionWidth)",
+                    "nullable": true,
+                    "type": "Int64"
+                  },
+                  {
+                    "name": "count(hits.ResolutionWidth)",
+                    "nullable": false,
+                    "type": "Int64"
+                  }
+                ]
+              ],
+              "operator": "ProjectionExec",
+              "output_fields": [
+                {
+                  "name": "sum(hits.ResolutionWidth)",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(1))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(2))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(3))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(4))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(5))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(6))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(7))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(8))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(9))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(10))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(11))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(12))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(13))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(14))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(15))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(16))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(17))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(18))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(19))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(20))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(21))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(22))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(23))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(24))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(25))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(26))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(27))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(28))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(29))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(30))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(31))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(32))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(33))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(34))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(35))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(36))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(37))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(38))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(39))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(40))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(41))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(42))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(43))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(44))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(45))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(46))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(47))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(48))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(49))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(50))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(51))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(52))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(53))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(54))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(55))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(56))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(57))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(58))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(59))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(60))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(61))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(62))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(63))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(64))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(65))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(66))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(67))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(68))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(69))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(70))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(71))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(72))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(73))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(74))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(75))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(76))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(77))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(78))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(79))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(80))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(81))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(82))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(83))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(84))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(85))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(86))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(87))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(88))",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "sum(hits.ResolutionWidth + Int64(89))",
+                  "nullable": true,
+                  "type": "Int64"
+                }
+              ],
+              "partitioning": "UnknownPartitioning(1)",
+              "partitions": 1,
+              "path": "0"
+            },
+            {
+              "aggregate": {
+                "filters": [
+                  null,
+                  null
+                ],
+                "functions": [
+                  {
+                    "arguments": [
+                      {
+                        "expression": "__common_expr_2@0",
+                        "nullable": false,
+                        "type": "Int64"
+                      }
+                    ],
+                    "distinct": false,
+                    "function": "sum",
+                    "name": "sum(hits.ResolutionWidth)"
+                  },
+                  {
+                    "arguments": [
+                      {
+                        "expression": "__common_expr_2@0",
+                        "nullable": false,
+                        "type": "Int64"
+                      }
+                    ],
+                    "distinct": false,
+                    "function": "count",
+                    "name": "count(hits.ResolutionWidth)"
+                  }
+                ],
+                "keys": [],
+                "mode": "Final"
+              },
+              "display": "AggregateExec: mode=Final, gby=[], aggr=[sum(hits.ResolutionWidth), count(hits.ResolutionWidth)]\n",
+              "input_fields": [
+                [
+                  {
+                    "name": "sum(hits.ResolutionWidth)[sum]",
+                    "nullable": true,
+                    "type": "Int64"
+                  },
+                  {
+                    "name": "count(hits.ResolutionWidth)[count]",
+                    "nullable": false,
+                    "type": "Int64"
+                  }
+                ]
+              ],
+              "operator": "AggregateExec",
+              "output_fields": [
+                {
+                  "name": "sum(hits.ResolutionWidth)",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "count(hits.ResolutionWidth)",
+                  "nullable": false,
+                  "type": "Int64"
+                }
+              ],
+              "partitioning": "UnknownPartitioning(1)",
+              "partitions": 1,
+              "path": "0.0"
+            },
+            {
+              "display": "CoalescePartitionsExec\n",
+              "input_fields": [
+                [
+                  {
+                    "name": "sum(hits.ResolutionWidth)[sum]",
+                    "nullable": true,
+                    "type": "Int64"
+                  },
+                  {
+                    "name": "count(hits.ResolutionWidth)[count]",
+                    "nullable": false,
+                    "type": "Int64"
+                  }
+                ]
+              ],
+              "operator": "CoalescePartitionsExec",
+              "output_fields": [
+                {
+                  "name": "sum(hits.ResolutionWidth)[sum]",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "count(hits.ResolutionWidth)[count]",
+                  "nullable": false,
+                  "type": "Int64"
+                }
+              ],
+              "partitioning": "UnknownPartitioning(1)",
+              "partitions": 1,
+              "path": "0.0.0"
+            },
+            {
+              "aggregate": {
+                "filters": [
+                  null,
+                  null
+                ],
+                "functions": [
+                  {
+                    "arguments": [
+                      {
+                        "expression": "__common_expr_2@0",
+                        "nullable": false,
+                        "type": "Int64"
+                      }
+                    ],
+                    "distinct": false,
+                    "function": "sum",
+                    "name": "sum(hits.ResolutionWidth)"
+                  },
+                  {
+                    "arguments": [
+                      {
+                        "expression": "__common_expr_2@0",
+                        "nullable": false,
+                        "type": "Int64"
+                      }
+                    ],
+                    "distinct": false,
+                    "function": "count",
+                    "name": "count(hits.ResolutionWidth)"
+                  }
+                ],
+                "keys": [],
+                "mode": "Partial"
+              },
+              "display": "AggregateExec: mode=Partial, gby=[], aggr=[sum(hits.ResolutionWidth), count(hits.ResolutionWidth)]\n",
+              "input_fields": [
+                [
+                  {
+                    "name": "__common_expr_2",
+                    "nullable": false,
+                    "type": "Int64"
+                  }
+                ]
+              ],
+              "operator": "AggregateExec",
+              "output_fields": [
+                {
+                  "name": "sum(hits.ResolutionWidth)[sum]",
+                  "nullable": true,
+                  "type": "Int64"
+                },
+                {
+                  "name": "count(hits.ResolutionWidth)[count]",
+                  "nullable": false,
+                  "type": "Int64"
+                }
+              ],
+              "partitioning": "RoundRobinBatch(12)",
+              "partitions": 12,
+              "path": "0.0.0.0"
+            },
+            {
+              "display": "ProjectionExec: expr=[CAST(ResolutionWidth@0 AS Int64) as __common_expr_2]\n",
+              "input_fields": [
+                [
+                  {
+                    "name": "ResolutionWidth",
+                    "nullable": false,
+                    "type": "Int16"
+                  }
+                ]
+              ],
+              "operator": "ProjectionExec",
+              "output_fields": [
+                {
+                  "name": "__common_expr_2",
+                  "nullable": false,
+                  "type": "Int64"
+                }
+              ],
+              "partitioning": "RoundRobinBatch(12)",
+              "partitions": 12,
+              "path": "0.0.0.0.0"
+            },
+            {
+              "display": "RepartitionExec: partitioning=RoundRobinBatch(12), input_partitions=1\n",
+              "input_fields": [
+                [
+                  {
+                    "name": "ResolutionWidth",
+                    "nullable": false,
+                    "type": "Int16"
+                  }
+                ]
+              ],
+              "operator": "RepartitionExec",
+              "output_fields": [
+                {
+                  "name": "ResolutionWidth",
+                  "nullable": false,
+                  "type": "Int16"
+                }
+              ],
+              "partitioning": "RoundRobinBatch(12)",
+              "partitions": 12,
+              "path": "0.0.0.0.0.0"
+            },
+            {
+              "display": "SchemaOnlyScan: table=hits_raw, statistics=unknown, execution=disabled\n",
+              "input_fields": [],
+              "operator": "SchemaOnlyScan",
+              "output_fields": [
+                {
+                  "name": "ResolutionWidth",
+                  "nullable": false,
+                  "type": "Int16"
+                }
+              ],
+              "partitioning": "UnknownPartitioning(1)",
+              "partitions": 1,
+              "path": "0.0.0.0.0.0.0"
+            }
+          ],
+          "physical_plan": "ProjectionExec: expr=[sum(hits.ResolutionWidth)@0 as sum(hits.ResolutionWidth), sum(hits.ResolutionWidth)@0 + count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(1)), sum(hits.ResolutionWidth)@0 + 2 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(2)), sum(hits.ResolutionWidth)@0 + 3 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(3)), sum(hits.ResolutionWidth)@0 + 4 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(4)), sum(hits.ResolutionWidth)@0 + 5 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(5)), sum(hits.ResolutionWidth)@0 + 6 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(6)), sum(hits.ResolutionWidth)@0 + 7 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(7)), sum(hits.ResolutionWidth)@0 + 8 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(8)), sum(hits.ResolutionWidth)@0 + 9 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(9)), sum(hits.ResolutionWidth)@0 + 10 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(10)), sum(hits.ResolutionWidth)@0 + 11 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(11)), sum(hits.ResolutionWidth)@0 + 12 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(12)), sum(hits.ResolutionWidth)@0 + 13 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(13)), sum(hits.ResolutionWidth)@0 + 14 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(14)), sum(hits.ResolutionWidth)@0 + 15 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(15)), sum(hits.ResolutionWidth)@0 + 16 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(16)), sum(hits.ResolutionWidth)@0 + 17 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(17)), sum(hits.ResolutionWidth)@0 + 18 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(18)), sum(hits.ResolutionWidth)@0 + 19 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(19)), sum(hits.ResolutionWidth)@0 + 20 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(20)), sum(hits.ResolutionWidth)@0 + 21 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(21)), sum(hits.ResolutionWidth)@0 + 22 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(22)), sum(hits.ResolutionWidth)@0 + 23 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(23)), sum(hits.ResolutionWidth)@0 + 24 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(24)), sum(hits.ResolutionWidth)@0 + 25 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(25)), sum(hits.ResolutionWidth)@0 + 26 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(26)), sum(hits.ResolutionWidth)@0 + 27 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(27)), sum(hits.ResolutionWidth)@0 + 28 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(28)), sum(hits.ResolutionWidth)@0 + 29 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(29)), sum(hits.ResolutionWidth)@0 + 30 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(30)), sum(hits.ResolutionWidth)@0 + 31 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(31)), sum(hits.ResolutionWidth)@0 + 32 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(32)), sum(hits.ResolutionWidth)@0 + 33 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(33)), sum(hits.ResolutionWidth)@0 + 34 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(34)), sum(hits.ResolutionWidth)@0 + 35 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(35)), sum(hits.ResolutionWidth)@0 + 36 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(36)), sum(hits.ResolutionWidth)@0 + 37 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(37)), sum(hits.ResolutionWidth)@0 + 38 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(38)), sum(hits.ResolutionWidth)@0 + 39 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(39)), sum(hits.ResolutionWidth)@0 + 40 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(40)), sum(hits.ResolutionWidth)@0 + 41 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(41)), sum(hits.ResolutionWidth)@0 + 42 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(42)), sum(hits.ResolutionWidth)@0 + 43 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(43)), sum(hits.ResolutionWidth)@0 + 44 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(44)), sum(hits.ResolutionWidth)@0 + 45 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(45)), sum(hits.ResolutionWidth)@0 + 46 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(46)), sum(hits.ResolutionWidth)@0 + 47 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(47)), sum(hits.ResolutionWidth)@0 + 48 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(48)), sum(hits.ResolutionWidth)@0 + 49 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(49)), sum(hits.ResolutionWidth)@0 + 50 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(50)), sum(hits.ResolutionWidth)@0 + 51 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(51)), sum(hits.ResolutionWidth)@0 + 52 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(52)), sum(hits.ResolutionWidth)@0 + 53 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(53)), sum(hits.ResolutionWidth)@0 + 54 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(54)), sum(hits.ResolutionWidth)@0 + 55 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(55)), sum(hits.ResolutionWidth)@0 + 56 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(56)), sum(hits.ResolutionWidth)@0 + 57 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(57)), sum(hits.ResolutionWidth)@0 + 58 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(58)), sum(hits.ResolutionWidth)@0 + 59 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(59)), sum(hits.ResolutionWidth)@0 + 60 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(60)), sum(hits.ResolutionWidth)@0 + 61 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(61)), sum(hits.ResolutionWidth)@0 + 62 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(62)), sum(hits.ResolutionWidth)@0 + 63 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(63)), sum(hits.ResolutionWidth)@0 + 64 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(64)), sum(hits.ResolutionWidth)@0 + 65 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(65)), sum(hits.ResolutionWidth)@0 + 66 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(66)), sum(hits.ResolutionWidth)@0 + 67 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(67)), sum(hits.ResolutionWidth)@0 + 68 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(68)), sum(hits.ResolutionWidth)@0 + 69 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(69)), sum(hits.ResolutionWidth)@0 + 70 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(70)), sum(hits.ResolutionWidth)@0 + 71 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(71)), sum(hits.ResolutionWidth)@0 + 72 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(72)), sum(hits.ResolutionWidth)@0 + 73 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(73)), sum(hits.ResolutionWidth)@0 + 74 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(74)), sum(hits.ResolutionWidth)@0 + 75 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(75)), sum(hits.ResolutionWidth)@0 + 76 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(76)), sum(hits.ResolutionWidth)@0 + 77 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(77)), sum(hits.ResolutionWidth)@0 + 78 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(78)), sum(hits.ResolutionWidth)@0 + 79 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(79)), sum(hits.ResolutionWidth)@0 + 80 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(80)), sum(hits.ResolutionWidth)@0 + 81 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(81)), sum(hits.ResolutionWidth)@0 + 82 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(82)), sum(hits.ResolutionWidth)@0 + 83 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(83)), sum(hits.ResolutionWidth)@0 + 84 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(84)), sum(hits.ResolutionWidth)@0 + 85 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(85)), sum(hits.ResolutionWidth)@0 + 86 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(86)), sum(hits.ResolutionWidth)@0 + 87 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(87)), sum(hits.ResolutionWidth)@0 + 88 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(88)), sum(hits.ResolutionWidth)@0 + 89 * count(hits.ResolutionWidth)@1 as sum(hits.ResolutionWidth + Int64(89))]\n  AggregateExec: mode=Final, gby=[], aggr=[sum(hits.ResolutionWidth), count(hits.ResolutionWidth)]\n    CoalescePartitionsExec\n      AggregateExec: mode=Partial, gby=[], aggr=[sum(hits.ResolutionWidth), count(hits.ResolutionWidth)]\n        ProjectionExec: expr=[CAST(ResolutionWidth@0 AS Int64) as __common_expr_2]\n          RepartitionExec: partitioning=RoundRobinBatch(12), input_partitions=1\n            SchemaOnlyScan: table=hits_raw, statistics=unknown, execution=disabled\n",
+          "sql": "SELECT SUM(\"ResolutionWidth\"), SUM(\"ResolutionWidth\" + 1), SUM(\"ResolutionWidth\" + 2), SUM(\"ResolutionWidth\" + 3), SUM(\"ResolutionWidth\" + 4), SUM(\"ResolutionWidth\" + 5), SUM(\"ResolutionWidth\" + 6), SUM(\"ResolutionWidth\" + 7), SUM(\"ResolutionWidth\" + 8), SUM(\"ResolutionWidth\" + 9), SUM(\"ResolutionWidth\" + 10), SUM(\"ResolutionWidth\" + 11), SUM(\"ResolutionWidth\" + 12), SUM(\"ResolutionWidth\" + 13), SUM(\"ResolutionWidth\" + 14), SUM(\"ResolutionWidth\" + 15), SUM(\"ResolutionWidth\" + 16), SUM(\"ResolutionWidth\" + 17), SUM(\"ResolutionWidth\" + 18), SUM(\"ResolutionWidth\" + 19), SUM(\"ResolutionWidth\" + 20), SUM(\"ResolutionWidth\" + 21), SUM(\"ResolutionWidth\" + 22), SUM(\"ResolutionWidth\" + 23), SUM(\"ResolutionWidth\" + 24), SUM(\"ResolutionWidth\" + 25), SUM(\"ResolutionWidth\" + 26), SUM(\"ResolutionWidth\" + 27), SUM(\"ResolutionWidth\" + 28), SUM(\"ResolutionWidth\" + 29), SUM(\"ResolutionWidth\" + 30), SUM(\"ResolutionWidth\" + 31), SUM(\"ResolutionWidth\" + 32), SUM(\"ResolutionWidth\" + 33), SUM(\"ResolutionWidth\" + 34), SUM(\"ResolutionWidth\" + 35), SUM(\"ResolutionWidth\" + 36), SUM(\"ResolutionWidth\" + 37), SUM(\"ResolutionWidth\" + 38), SUM(\"ResolutionWidth\" + 39), SUM(\"ResolutionWidth\" + 40), SUM(\"ResolutionWidth\" + 41), SUM(\"ResolutionWidth\" + 42), SUM(\"ResolutionWidth\" + 43), SUM(\"ResolutionWidth\" + 44), SUM(\"ResolutionWidth\" + 45), SUM(\"ResolutionWidth\" + 46), SUM(\"ResolutionWidth\" + 47), SUM(\"ResolutionWidth\" + 48), SUM(\"ResolutionWidth\" + 49), SUM(\"ResolutionWidth\" + 50), SUM(\"ResolutionWidth\" + 51), SUM(\"ResolutionWidth\" + 52), SUM(\"ResolutionWidth\" + 53), SUM(\"ResolutionWidth\" + 54), SUM(\"ResolutionWidth\" + 55), SUM(\"ResolutionWidth\" + 56), SUM(\"ResolutionWidth\" + 57), SUM(\"ResolutionWidth\" + 58), SUM(\"ResolutionWidth\" + 59), SUM(\"ResolutionWidth\" + 60), SUM(\"ResolutionWidth\" + 61), SUM(\"ResolutionWidth\" + 62), SUM(\"ResolutionWidth\" + 63), SUM(\"ResolutionWidth\" + 64), SUM(\"ResolutionWidth\" + 65), SUM(\"ResolutionWidth\" + 66), SUM(\"ResolutionWidth\" + 67), SUM(\"ResolutionWidth\" + 68), SUM(\"ResolutionWidth\" + 69), SUM(\"ResolutionWidth\" + 70), SUM(\"ResolutionWidth\" + 71), SUM(\"ResolutionWidth\" + 72), SUM(\"ResolutionWidth\" + 73), SUM(\"ResolutionWidth\" + 74), SUM(\"ResolutionWidth\" + 75), SUM(\"ResolutionWidth\" + 76), SUM(\"ResolutionWidth\" + 77), SUM(\"ResolutionWidth\" + 78), SUM(\"ResolutionWidth\" + 79), SUM(\"ResolutionWidth\" + 80), SUM(\"ResolutionWidth\" + 81), SUM(\"ResolutionWidth\" + 82), SUM(\"ResolutionWidth\" + 83), SUM(\"ResolutionWidth\" + 84), SUM(\"ResolutionWidth\" + 85), SUM(\"ResolutionWidth\" + 86), SUM(\"ResolutionWidth\" + 87), SUM(\"ResolutionWidth\" + 88), SUM(\"ResolutionWidth\" + 89) FROM hits"
+        }
+      ],
+      "target_partitions": 12
+    }
+  ],
+  "query": 29,
+  "scan_partitions": 1,
+  "source_commit": "500744d5c25499055e3b2ca46b022bc425989203",
+  "source_file": "benchmarks/queries/clickbench/queries/q29.sql",
+  "source_sql": "-- Must set for ClickBench hits_partitioned dataset. See https://github.com/apache/datafusion/issues/16591\n-- set datafusion.execution.parquet.binary_as_string = true\n\nSELECT SUM(\"ResolutionWidth\"), SUM(\"ResolutionWidth\" + 1), SUM(\"ResolutionWidth\" + 2), SUM(\"ResolutionWidth\" + 3), SUM(\"ResolutionWidth\" + 4), SUM(\"ResolutionWidth\" + 5), SUM(\"ResolutionWidth\" + 6), SUM(\"ResolutionWidth\" + 7), SUM(\"ResolutionWidth\" + 8), SUM(\"ResolutionWidth\" + 9), SUM(\"ResolutionWidth\" + 10), SUM(\"ResolutionWidth\" + 11), SUM(\"ResolutionWidth\" + 12), SUM(\"ResolutionWidth\" + 13), SUM(\"ResolutionWidth\" + 14), SUM(\"ResolutionWidth\" + 15), SUM(\"ResolutionWidth\" + 16), SUM(\"ResolutionWidth\" + 17), SUM(\"ResolutionWidth\" + 18), SUM(\"ResolutionWidth\" + 19), SUM(\"ResolutionWidth\" + 20), SUM(\"ResolutionWidth\" + 21), SUM(\"ResolutionWidth\" + 22), SUM(\"ResolutionWidth\" + 23), SUM(\"ResolutionWidth\" + 24), SUM(\"ResolutionWidth\" + 25), SUM(\"ResolutionWidth\" + 26), SUM(\"ResolutionWidth\" + 27), SUM(\"ResolutionWidth\" + 28), SUM(\"ResolutionWidth\" + 29), SUM(\"ResolutionWidth\" + 30), SUM(\"ResolutionWidth\" + 31), SUM(\"ResolutionWidth\" + 32), SUM(\"ResolutionWidth\" + 33), SUM(\"ResolutionWidth\" + 34), SUM(\"ResolutionWidth\" + 35), SUM(\"ResolutionWidth\" + 36), SUM(\"ResolutionWidth\" + 37), SUM(\"ResolutionWidth\" + 38), SUM(\"ResolutionWidth\" + 39), SUM(\"ResolutionWidth\" + 40), SUM(\"ResolutionWidth\" + 41), SUM(\"ResolutionWidth\" + 42), SUM(\"ResolutionWidth\" + 43), SUM(\"ResolutionWidth\" + 44), SUM(\"ResolutionWidth\" + 45), SUM(\"ResolutionWidth\" + 46), SUM(\"ResolutionWidth\" + 47), SUM(\"ResolutionWidth\" + 48), SUM(\"ResolutionWidth\" + 49), SUM(\"ResolutionWidth\" + 50), SUM(\"ResolutionWidth\" + 51), SUM(\"ResolutionWidth\" + 52), SUM(\"ResolutionWidth\" + 53), SUM(\"ResolutionWidth\" + 54), SUM(\"ResolutionWidth\" + 55), SUM(\"ResolutionWidth\" + 56), SUM(\"ResolutionWidth\" + 57), SUM(\"ResolutionWidth\" + 58), SUM(\"ResolutionWidth\" + 59), SUM(\"ResolutionWidth\" + 60), SUM(\"ResolutionWidth\" + 61), SUM(\"ResolutionWidth\" + 62), SUM(\"ResolutionWidth\" + 63), SUM(\"ResolutionWidth\" + 64), SUM(\"ResolutionWidth\" + 65), SUM(\"ResolutionWidth\" + 66), SUM(\"ResolutionWidth\" + 67), SUM(\"ResolutionWidth\" + 68), SUM(\"ResolutionWidth\" + 69), SUM(\"ResolutionWidth\" + 70), SUM(\"ResolutionWidth\" + 71), SUM(\"ResolutionWidth\" + 72), SUM(\"ResolutionWidth\" + 73), SUM(\"ResolutionWidth\" + 74), SUM(\"ResolutionWidth\" + 75), SUM(\"ResolutionWidth\" + 76), SUM(\"ResolutionWidth\" + 77), SUM(\"ResolutionWidth\" + 78), SUM(\"ResolutionWidth\" + 79), SUM(\"ResolutionWidth\" + 80), SUM(\"ResolutionWidth\" + 81), SUM(\"ResolutionWidth\" + 82), SUM(\"ResolutionWidth\" + 83), SUM(\"ResolutionWidth\" + 84), SUM(\"ResolutionWidth\" + 85), SUM(\"ResolutionWidth\" + 86), SUM(\"ResolutionWidth\" + 87), SUM(\"ResolutionWidth\" + 88), SUM(\"ResolutionWidth\" + 89) FROM hits;\n",
+  "statistics": "unknown; schema-only non-executable source",
+  "workload": "clickbench"
+}

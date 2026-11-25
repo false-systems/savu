@@ -1,0 +1,76 @@
+starting control-1000000-r1
+finished control-1000000-r1: process Some(0), checker Some(0)
+starting control-2000000-r1
+finished control-2000000-r1: process Some(0), checker Some(0)
+starting s1-1000000-r1
+finished s1-1000000-r1: process Some(0), checker Some(0)
+starting s1-1000000-r2
+finished s1-1000000-r2: process Some(0), checker Some(0)
+starting s1-1000000-r3
+finished s1-1000000-r3: process Some(0), checker Some(0)
+starting s1-2000000-r1
+finished s1-2000000-r1: process Some(0), checker Some(0)
+starting s1-2000000-r2
+finished s1-2000000-r2: process Some(0), checker Some(0)
+starting s1-2000000-r3
+finished s1-2000000-r3: process Some(0), checker Some(0)
+starting s2-1000000-r1
+finished s2-1000000-r1: process Some(0), checker Some(0)
+starting s2-1000000-r2
+finished s2-1000000-r2: process Some(0), checker Some(0)
+starting s2-1000000-r3
+finished s2-1000000-r3: process Some(0), checker Some(0)
+starting s2-2000000-r1
+finished s2-2000000-r1: process Some(0), checker Some(0)
+starting s2-2000000-r2
+finished s2-2000000-r2: process Some(0), checker Some(0)
+starting s2-2000000-r3
+finished s2-2000000-r3: process Some(0), checker Some(0)
+starting s3-1000000-r1
+finished s3-1000000-r1: process Some(0), checker Some(0)
+starting s3-1000000-r2
+finished s3-1000000-r2: process Some(0), checker Some(0)
+starting s3-1000000-r3
+finished s3-1000000-r3: process Some(0), checker Some(0)
+starting s3-2000000-r1
+finished s3-2000000-r1: process Some(0), checker Some(0)
+starting s3-2000000-r2
+finished s3-2000000-r2: process Some(0), checker Some(0)
+starting s3-2000000-r3
+finished s3-2000000-r3: process Some(0), checker Some(0)
+starting s4-1000000-r1
+finished s4-1000000-r1: process Some(0), checker Some(0)
+starting s4-1000000-r2
+finished s4-1000000-r2: process Some(0), checker Some(0)
+starting s4-1000000-r3
+finished s4-1000000-r3: process Some(0), checker Some(0)
+starting s4-2000000-r1
+finished s4-2000000-r1: process Some(0), checker Some(0)
+starting s4-2000000-r2
+finished s4-2000000-r2: process Some(0), checker Some(0)
+starting s4-2000000-r3
+finished s4-2000000-r3: process Some(0), checker Some(0)
+starting s5-1000000-r1
+finished s5-1000000-r1: process Some(0), checker Some(0)
+starting s5-1000000-r2
+finished s5-1000000-r2: process Some(0), checker Some(0)
+starting s5-1000000-r3
+finished s5-1000000-r3: process Some(0), checker Some(0)
+starting s5-2000000-r1
+finished s5-2000000-r1: process Some(0), checker Some(0)
+starting s5-2000000-r2
+finished s5-2000000-r2: process Some(0), checker Some(0)
+starting s5-2000000-r3
+finished s5-2000000-r3: process Some(0), checker Some(0)
+starting s6-1000000-r1
+finished s6-1000000-r1: process Some(0), checker Some(0)
+starting s6-1000000-r2
+finished s6-1000000-r2: process Some(0), checker Some(0)
+starting s6-1000000-r3
+finished s6-1000000-r3: process Some(0), checker Some(0)
+starting s6-2000000-r1
+finished s6-2000000-r1: process Some(0), checker Some(0)
+starting s6-2000000-r2
+finished s6-2000000-r2: process Some(0), checker Some(0)
+starting s6-2000000-r3
+finished s6-2000000-r3: process Some(0), checker Some(0)

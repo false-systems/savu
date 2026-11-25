@@ -1,0 +1,3019 @@
+{
+  "datafusion": "55.2.0",
+  "plans": [
+    {
+      "effective_options": [
+        {
+          "key": "datafusion.catalog.create_default_catalog_and_schema",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.catalog.default_catalog",
+          "value": "datafusion"
+        },
+        {
+          "key": "datafusion.catalog.default_schema",
+          "value": "public"
+        },
+        {
+          "key": "datafusion.catalog.information_schema",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.catalog.location",
+          "value": null
+        },
+        {
+          "key": "datafusion.catalog.format",
+          "value": null
+        },
+        {
+          "key": "datafusion.catalog.has_header",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.catalog.newlines_in_values",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.execution.batch_size",
+          "value": "8192"
+        },
+        {
+          "key": "datafusion.execution.perfect_hash_join_small_build_threshold",
+          "value": "1024"
+        },
+        {
+          "key": "datafusion.execution.perfect_hash_join_min_key_density",
+          "value": "0.15"
+        },
+        {
+          "key": "datafusion.execution.coalesce_batches",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.collect_statistics",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.target_partitions",
+          "value": "1"
+        },
+        {
+          "key": "datafusion.execution.time_zone",
+          "value": null
+        },
+        {
+          "key": "datafusion.execution.parquet.enable_page_index",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.parquet.pruning",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.parquet.skip_metadata",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.parquet.metadata_size_hint",
+          "value": "524288"
+        },
+        {
+          "key": "datafusion.execution.parquet.pushdown_filters",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.execution.parquet.reorder_filters",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.execution.parquet.force_filter_selections",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.execution.parquet.schema_force_view_types",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.parquet.binary_as_string",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.execution.parquet.coerce_int96",
+          "value": null
+        },
+        {
+          "key": "datafusion.execution.parquet.coerce_int96_tz",
+          "value": null
+        },
+        {
+          "key": "datafusion.execution.parquet.bloom_filter_on_read",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.parquet.max_predicate_cache_size",
+          "value": null
+        },
+        {
+          "key": "datafusion.execution.parquet.max_in_list_size",
+          "value": "20"
+        },
+        {
+          "key": "datafusion.execution.parquet.data_pagesize_limit",
+          "value": "1048576"
+        },
+        {
+          "key": "datafusion.execution.parquet.write_batch_size",
+          "value": "1024"
+        },
+        {
+          "key": "datafusion.execution.parquet.writer_version",
+          "value": "1.0"
+        },
+        {
+          "key": "datafusion.execution.parquet.skip_arrow_metadata",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.execution.parquet.compression",
+          "value": "zstd(3)"
+        },
+        {
+          "key": "datafusion.execution.parquet.dictionary_enabled",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.parquet.dictionary_page_size_limit",
+          "value": "1048576"
+        },
+        {
+          "key": "datafusion.execution.parquet.statistics_enabled",
+          "value": "page"
+        },
+        {
+          "key": "datafusion.execution.parquet.max_row_group_size",
+          "value": "1048576"
+        },
+        {
+          "key": "datafusion.execution.parquet.max_row_group_bytes",
+          "value": null
+        },
+        {
+          "key": "datafusion.execution.parquet.created_by",
+          "value": "datafusion version 55.2.0"
+        },
+        {
+          "key": "datafusion.execution.parquet.column_index_truncate_length",
+          "value": "64"
+        },
+        {
+          "key": "datafusion.execution.parquet.statistics_truncate_length",
+          "value": "64"
+        },
+        {
+          "key": "datafusion.execution.parquet.data_page_row_count_limit",
+          "value": "20000"
+        },
+        {
+          "key": "datafusion.execution.parquet.encoding",
+          "value": null
+        },
+        {
+          "key": "datafusion.execution.parquet.bloom_filter_on_write",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.execution.parquet.bloom_filter_fpp",
+          "value": null
+        },
+        {
+          "key": "datafusion.execution.parquet.bloom_filter_ndv",
+          "value": null
+        },
+        {
+          "key": "datafusion.execution.parquet.allow_single_file_parallelism",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.parquet.maximum_parallel_row_group_writers",
+          "value": "1"
+        },
+        {
+          "key": "datafusion.execution.parquet.maximum_buffered_record_batches_per_stream",
+          "value": "2"
+        },
+        {
+          "key": "datafusion.execution.parquet.content_defined_chunking.enabled",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.execution.parquet.content_defined_chunking.min_chunk_size",
+          "value": "262144"
+        },
+        {
+          "key": "datafusion.execution.parquet.content_defined_chunking.max_chunk_size",
+          "value": "1048576"
+        },
+        {
+          "key": "datafusion.execution.parquet.content_defined_chunking.norm_level",
+          "value": "0"
+        },
+        {
+          "key": "datafusion.execution.planning_concurrency",
+          "value": "12"
+        },
+        {
+          "key": "datafusion.execution.skip_physical_aggregate_schema_check",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.execution.enable_migration_aggregate",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.spill_compression",
+          "value": "uncompressed"
+        },
+        {
+          "key": "datafusion.execution.sort_spill_reservation_bytes",
+          "value": "10485760"
+        },
+        {
+          "key": "datafusion.execution.sort_in_place_threshold_bytes",
+          "value": "1048576"
+        },
+        {
+          "key": "datafusion.execution.sort_pushdown_buffer_capacity",
+          "value": "1073741824"
+        },
+        {
+          "key": "datafusion.execution.max_spill_file_size_bytes",
+          "value": "134217728"
+        },
+        {
+          "key": "datafusion.execution.meta_fetch_concurrency",
+          "value": "32"
+        },
+        {
+          "key": "datafusion.execution.minimum_parallel_output_files",
+          "value": "4"
+        },
+        {
+          "key": "datafusion.execution.soft_max_rows_per_output_file",
+          "value": "50000000"
+        },
+        {
+          "key": "datafusion.execution.max_buffered_batches_per_output_file",
+          "value": "2"
+        },
+        {
+          "key": "datafusion.execution.listing_table_ignore_subdirectory",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.listing_table_factory_infer_partitions",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.enable_recursive_ctes",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.split_file_groups_by_statistics",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.execution.keep_partition_by_columns",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.execution.enable_file_stream_work_stealing",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.skip_partial_aggregation_probe_ratio_threshold",
+          "value": "0.8"
+        },
+        {
+          "key": "datafusion.execution.skip_partial_aggregation_probe_rows_threshold",
+          "value": "100000"
+        },
+        {
+          "key": "datafusion.execution.use_row_number_estimates_to_optimize_partitioning",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.execution.enforce_batch_size_in_joins",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.execution.objectstore_writer_buffer_size",
+          "value": "10485760"
+        },
+        {
+          "key": "datafusion.execution.enable_ansi_mode",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.execution.hash_join_buffering_capacity",
+          "value": "0"
+        },
+        {
+          "key": "datafusion.optimizer.enable_distinct_aggregation_soft_limit",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.enable_round_robin_repartition",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.enable_topk_aggregation",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.enable_window_limits",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.enable_window_topn",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.optimizer.enable_topk_repartition",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.enable_topk_dynamic_filter_pushdown",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.enable_physical_uncorrelated_scalar_subquery",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.enable_join_dynamic_filter_pushdown",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.enable_aggregate_dynamic_filter_pushdown",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.enable_dynamic_filter_pushdown",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.filter_null_join_keys",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.optimizer.repartition_aggregations",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.repartition_file_min_size",
+          "value": "1048576"
+        },
+        {
+          "key": "datafusion.optimizer.repartition_joins",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.allow_symmetric_joins_without_pruning",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.repartition_file_scans",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.preserve_file_partitions",
+          "value": "0"
+        },
+        {
+          "key": "datafusion.optimizer.repartition_windows",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.repartition_sorts",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.subset_repartition_threshold",
+          "value": "4"
+        },
+        {
+          "key": "datafusion.optimizer.prefer_existing_sort",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.optimizer.skip_failed_rules",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.optimizer.max_passes",
+          "value": "3"
+        },
+        {
+          "key": "datafusion.optimizer.top_down_join_key_reordering",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.join_reordering",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.use_statistics_registry",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.optimizer.prefer_hash_join",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.enable_piecewise_merge_join",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.optimizer.hash_join_single_partition_threshold",
+          "value": "1048576"
+        },
+        {
+          "key": "datafusion.optimizer.hash_join_single_partition_threshold_rows",
+          "value": "131072"
+        },
+        {
+          "key": "datafusion.optimizer.hash_join_inlist_pushdown_max_size",
+          "value": "131072"
+        },
+        {
+          "key": "datafusion.optimizer.hash_join_inlist_pushdown_max_distinct_values",
+          "value": "150"
+        },
+        {
+          "key": "datafusion.optimizer.default_filter_selectivity",
+          "value": "20"
+        },
+        {
+          "key": "datafusion.optimizer.prefer_existing_union",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.optimizer.expand_views_at_output",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.optimizer.enable_sort_pushdown",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.enable_leaf_expression_pushdown",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.enable_unions_to_filter",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.explain.logical_plan_only",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.explain.physical_plan_only",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.explain.show_statistics",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.explain.show_sizes",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.explain.show_schema",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.explain.format",
+          "value": "indent"
+        },
+        {
+          "key": "datafusion.explain.tree_maximum_render_width",
+          "value": "240"
+        },
+        {
+          "key": "datafusion.explain.analyze_level",
+          "value": "dev"
+        },
+        {
+          "key": "datafusion.explain.analyze_categories",
+          "value": "all"
+        },
+        {
+          "key": "datafusion.sql_parser.parse_float_as_decimal",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.sql_parser.enable_ident_normalization",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.sql_parser.enable_options_value_normalization",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.sql_parser.dialect",
+          "value": "generic"
+        },
+        {
+          "key": "datafusion.sql_parser.support_varchar_with_length",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.sql_parser.map_string_types_to_utf8view",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.sql_parser.collect_spans",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.sql_parser.recursion_limit",
+          "value": "50"
+        },
+        {
+          "key": "datafusion.sql_parser.default_null_ordering",
+          "value": "nulls_max"
+        },
+        {
+          "key": "datafusion.sql_parser.enable_subquery_sort_elimination",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.format.safe",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.format.null",
+          "value": ""
+        },
+        {
+          "key": "datafusion.format.date_format",
+          "value": "%Y-%m-%d"
+        },
+        {
+          "key": "datafusion.format.datetime_format",
+          "value": "%Y-%m-%dT%H:%M:%S%.f"
+        },
+        {
+          "key": "datafusion.format.timestamp_format",
+          "value": "%Y-%m-%dT%H:%M:%S%.f"
+        },
+        {
+          "key": "datafusion.format.timestamp_tz_format",
+          "value": null
+        },
+        {
+          "key": "datafusion.format.time_format",
+          "value": "%H:%M:%S%.f"
+        },
+        {
+          "key": "datafusion.format.duration_format",
+          "value": "pretty"
+        },
+        {
+          "key": "datafusion.format.types_info",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.spark.map_key_dedup_policy",
+          "value": "EXCEPTION"
+        }
+      ],
+      "setting": "one",
+      "statements": [
+        {
+          "operators": [
+            {
+              "display": "ProjectionExec: expr=[p_brand@0 as p_brand, p_type@1 as p_type, p_size@2 as p_size, count(alias1)@3 as supplier_cnt]\n",
+              "input_fields": [
+                [
+                  {
+                    "name": "p_brand",
+                    "nullable": false,
+                    "type": "Utf8"
+                  },
+                  {
+                    "name": "p_type",
+                    "nullable": false,
+                    "type": "Utf8"
+                  },
+                  {
+                    "name": "p_size",
+                    "nullable": false,
+                    "type": "Int32"
+                  },
+                  {
+                    "name": "count(alias1)",
+                    "nullable": false,
+                    "type": "Int64"
+                  }
+                ]
+              ],
+              "operator": "ProjectionExec",
+              "output_fields": [
+                {
+                  "name": "p_brand",
+                  "nullable": false,
+                  "type": "Utf8"
+                },
+                {
+                  "name": "p_type",
+                  "nullable": false,
+                  "type": "Utf8"
+                },
+                {
+                  "name": "p_size",
+                  "nullable": false,
+                  "type": "Int32"
+                },
+                {
+                  "name": "supplier_cnt",
+                  "nullable": false,
+                  "type": "Int64"
+                }
+              ],
+              "partitioning": "UnknownPartitioning(1)",
+              "partitions": 1,
+              "path": "0"
+            },
+            {
+              "display": "SortExec: expr=[count(alias1)@3 DESC, p_brand@0 ASC NULLS LAST, p_type@1 ASC NULLS LAST, p_size@2 ASC NULLS LAST], preserve_partitioning=[false]\n",
+              "input_fields": [
+                [
+                  {
+                    "name": "p_brand",
+                    "nullable": false,
+                    "type": "Utf8"
+                  },
+                  {
+                    "name": "p_type",
+                    "nullable": false,
+                    "type": "Utf8"
+                  },
+                  {
+                    "name": "p_size",
+                    "nullable": false,
+                    "type": "Int32"
+                  },
+                  {
+                    "name": "count(alias1)",
+                    "nullable": false,
+                    "type": "Int64"
+                  }
+                ]
+              ],
+              "operator": "SortExec",
+              "output_fields": [
+                {
+                  "name": "p_brand",
+                  "nullable": false,
+                  "type": "Utf8"
+                },
+                {
+                  "name": "p_type",
+                  "nullable": false,
+                  "type": "Utf8"
+                },
+                {
+                  "name": "p_size",
+                  "nullable": false,
+                  "type": "Int32"
+                },
+                {
+                  "name": "count(alias1)",
+                  "nullable": false,
+                  "type": "Int64"
+                }
+              ],
+              "partitioning": "UnknownPartitioning(1)",
+              "partitions": 1,
+              "path": "0.0",
+              "sort": {
+                "fetch": null,
+                "keys": [
+                  {
+                    "expression": "count(alias1)@3 DESC",
+                    "nullable": false,
+                    "type": "Int64"
+                  },
+                  {
+                    "expression": "p_brand@0 ASC NULLS LAST",
+                    "nullable": false,
+                    "type": "Utf8"
+                  },
+                  {
+                    "expression": "p_type@1 ASC NULLS LAST",
+                    "nullable": false,
+                    "type": "Utf8"
+                  },
+                  {
+                    "expression": "p_size@2 ASC NULLS LAST",
+                    "nullable": false,
+                    "type": "Int32"
+                  }
+                ]
+              }
+            },
+            {
+              "aggregate": {
+                "filters": [
+                  null
+                ],
+                "functions": [
+                  {
+                    "arguments": [
+                      {
+                        "expression": "alias1@3",
+                        "nullable": false,
+                        "type": "Int64"
+                      }
+                    ],
+                    "distinct": false,
+                    "function": "count",
+                    "name": "count(alias1)"
+                  }
+                ],
+                "keys": [
+                  {
+                    "alias": "p_brand",
+                    "expression": "p_brand@0",
+                    "nullable": false,
+                    "type": "Utf8"
+                  },
+                  {
+                    "alias": "p_type",
+                    "expression": "p_type@1",
+                    "nullable": false,
+                    "type": "Utf8"
+                  },
+                  {
+                    "alias": "p_size",
+                    "expression": "p_size@2",
+                    "nullable": false,
+                    "type": "Int32"
+                  }
+                ],
+                "mode": "Single"
+              },
+              "display": "AggregateExec: mode=Single, gby=[p_brand@0 as p_brand, p_type@1 as p_type, p_size@2 as p_size], aggr=[count(alias1)]\n",
+              "input_fields": [
+                [
+                  {
+                    "name": "p_brand",
+                    "nullable": false,
+                    "type": "Utf8"
+                  },
+                  {
+                    "name": "p_type",
+                    "nullable": false,
+                    "type": "Utf8"
+                  },
+                  {
+                    "name": "p_size",
+                    "nullable": false,
+                    "type": "Int32"
+                  },
+                  {
+                    "name": "alias1",
+                    "nullable": false,
+                    "type": "Int64"
+                  }
+                ]
+              ],
+              "operator": "AggregateExec",
+              "output_fields": [
+                {
+                  "name": "p_brand",
+                  "nullable": false,
+                  "type": "Utf8"
+                },
+                {
+                  "name": "p_type",
+                  "nullable": false,
+                  "type": "Utf8"
+                },
+                {
+                  "name": "p_size",
+                  "nullable": false,
+                  "type": "Int32"
+                },
+                {
+                  "name": "count(alias1)",
+                  "nullable": false,
+                  "type": "Int64"
+                }
+              ],
+              "partitioning": "UnknownPartitioning(1)",
+              "partitions": 1,
+              "path": "0.0.0"
+            },
+            {
+              "aggregate": {
+                "filters": [],
+                "functions": [],
+                "keys": [
+                  {
+                    "alias": "p_brand",
+                    "expression": "p_brand@1",
+                    "nullable": false,
+                    "type": "Utf8"
+                  },
+                  {
+                    "alias": "p_type",
+                    "expression": "p_type@2",
+                    "nullable": false,
+                    "type": "Utf8"
+                  },
+                  {
+                    "alias": "p_size",
+                    "expression": "p_size@3",
+                    "nullable": false,
+                    "type": "Int32"
+                  },
+                  {
+                    "alias": "alias1",
+                    "expression": "ps_suppkey@0",
+                    "nullable": false,
+                    "type": "Int64"
+                  }
+                ],
+                "mode": "Single"
+              },
+              "display": "AggregateExec: mode=Single, gby=[p_brand@1 as p_brand, p_type@2 as p_type, p_size@3 as p_size, ps_suppkey@0 as alias1], aggr=[]\n",
+              "input_fields": [
+                [
+                  {
+                    "name": "ps_suppkey",
+                    "nullable": false,
+                    "type": "Int64"
+                  },
+                  {
+                    "name": "p_brand",
+                    "nullable": false,
+                    "type": "Utf8"
+                  },
+                  {
+                    "name": "p_type",
+                    "nullable": false,
+                    "type": "Utf8"
+                  },
+                  {
+                    "name": "p_size",
+                    "nullable": false,
+                    "type": "Int32"
+                  }
+                ]
+              ],
+              "operator": "AggregateExec",
+              "output_fields": [
+                {
+                  "name": "p_brand",
+                  "nullable": false,
+                  "type": "Utf8"
+                },
+                {
+                  "name": "p_type",
+                  "nullable": false,
+                  "type": "Utf8"
+                },
+                {
+                  "name": "p_size",
+                  "nullable": false,
+                  "type": "Int32"
+                },
+                {
+                  "name": "alias1",
+                  "nullable": false,
+                  "type": "Int64"
+                }
+              ],
+              "partitioning": "UnknownPartitioning(1)",
+              "partitions": 1,
+              "path": "0.0.0.0"
+            },
+            {
+              "display": "HashJoinExec: mode=CollectLeft, join_type=LeftAnti, on=[(ps_suppkey@0, s_suppkey@0)]\n",
+              "input_fields": [
+                [
+                  {
+                    "name": "ps_suppkey",
+                    "nullable": false,
+                    "type": "Int64"
+                  },
+                  {
+                    "name": "p_brand",
+                    "nullable": false,
+                    "type": "Utf8"
+                  },
+                  {
+                    "name": "p_type",
+                    "nullable": false,
+                    "type": "Utf8"
+                  },
+                  {
+                    "name": "p_size",
+                    "nullable": false,
+                    "type": "Int32"
+                  }
+                ],
+                [
+                  {
+                    "name": "s_suppkey",
+                    "nullable": false,
+                    "type": "Int64"
+                  }
+                ]
+              ],
+              "join": {
+                "keys": [
+                  {
+                    "left": "ps_suppkey@0",
+                    "left_type": "Int64",
+                    "right": "s_suppkey@0",
+                    "right_type": "Int64"
+                  }
+                ],
+                "mode": "CollectLeft"
+              },
+              "operator": "HashJoinExec",
+              "output_fields": [
+                {
+                  "name": "ps_suppkey",
+                  "nullable": false,
+                  "type": "Int64"
+                },
+                {
+                  "name": "p_brand",
+                  "nullable": false,
+                  "type": "Utf8"
+                },
+                {
+                  "name": "p_type",
+                  "nullable": false,
+                  "type": "Utf8"
+                },
+                {
+                  "name": "p_size",
+                  "nullable": false,
+                  "type": "Int32"
+                }
+              ],
+              "partitioning": "UnknownPartitioning(1)",
+              "partitions": 1,
+              "path": "0.0.0.0.0"
+            },
+            {
+              "display": "HashJoinExec: mode=CollectLeft, join_type=Inner, on=[(ps_partkey@0, p_partkey@0)], projection=[ps_suppkey@1, p_brand@3, p_type@4, p_size@5]\n",
+              "input_fields": [
+                [
+                  {
+                    "name": "ps_partkey",
+                    "nullable": false,
+                    "type": "Int64"
+                  },
+                  {
+                    "name": "ps_suppkey",
+                    "nullable": false,
+                    "type": "Int64"
+                  }
+                ],
+                [
+                  {
+                    "name": "p_partkey",
+                    "nullable": false,
+                    "type": "Int64"
+                  },
+                  {
+                    "name": "p_brand",
+                    "nullable": false,
+                    "type": "Utf8"
+                  },
+                  {
+                    "name": "p_type",
+                    "nullable": false,
+                    "type": "Utf8"
+                  },
+                  {
+                    "name": "p_size",
+                    "nullable": false,
+                    "type": "Int32"
+                  }
+                ]
+              ],
+              "join": {
+                "keys": [
+                  {
+                    "left": "ps_partkey@0",
+                    "left_type": "Int64",
+                    "right": "p_partkey@0",
+                    "right_type": "Int64"
+                  }
+                ],
+                "mode": "CollectLeft"
+              },
+              "operator": "HashJoinExec",
+              "output_fields": [
+                {
+                  "name": "ps_suppkey",
+                  "nullable": false,
+                  "type": "Int64"
+                },
+                {
+                  "name": "p_brand",
+                  "nullable": false,
+                  "type": "Utf8"
+                },
+                {
+                  "name": "p_type",
+                  "nullable": false,
+                  "type": "Utf8"
+                },
+                {
+                  "name": "p_size",
+                  "nullable": false,
+                  "type": "Int32"
+                }
+              ],
+              "partitioning": "UnknownPartitioning(1)",
+              "partitions": 1,
+              "path": "0.0.0.0.0.0"
+            },
+            {
+              "display": "CooperativeExec\n",
+              "input_fields": [
+                [
+                  {
+                    "name": "ps_partkey",
+                    "nullable": false,
+                    "type": "Int64"
+                  },
+                  {
+                    "name": "ps_suppkey",
+                    "nullable": false,
+                    "type": "Int64"
+                  }
+                ]
+              ],
+              "operator": "CooperativeExec",
+              "output_fields": [
+                {
+                  "name": "ps_partkey",
+                  "nullable": false,
+                  "type": "Int64"
+                },
+                {
+                  "name": "ps_suppkey",
+                  "nullable": false,
+                  "type": "Int64"
+                }
+              ],
+              "partitioning": "UnknownPartitioning(1)",
+              "partitions": 1,
+              "path": "0.0.0.0.0.0.0"
+            },
+            {
+              "display": "SchemaOnlyScan: table=partsupp, statistics=unknown, execution=disabled\n",
+              "input_fields": [],
+              "operator": "SchemaOnlyScan",
+              "output_fields": [
+                {
+                  "name": "ps_partkey",
+                  "nullable": false,
+                  "type": "Int64"
+                },
+                {
+                  "name": "ps_suppkey",
+                  "nullable": false,
+                  "type": "Int64"
+                }
+              ],
+              "partitioning": "UnknownPartitioning(1)",
+              "partitions": 1,
+              "path": "0.0.0.0.0.0.0.0"
+            },
+            {
+              "display": "FilterExec: p_brand@1 != Brand#45 AND p_size@3 IN (SET) ([49, 14, 23, 45, 19, 3, 36, 9]) AND p_type@2 NOT LIKE MEDIUM POLISHED%\n",
+              "input_fields": [
+                [
+                  {
+                    "name": "p_partkey",
+                    "nullable": false,
+                    "type": "Int64"
+                  },
+                  {
+                    "name": "p_brand",
+                    "nullable": false,
+                    "type": "Utf8"
+                  },
+                  {
+                    "name": "p_type",
+                    "nullable": false,
+                    "type": "Utf8"
+                  },
+                  {
+                    "name": "p_size",
+                    "nullable": false,
+                    "type": "Int32"
+                  }
+                ]
+              ],
+              "operator": "FilterExec",
+              "output_fields": [
+                {
+                  "name": "p_partkey",
+                  "nullable": false,
+                  "type": "Int64"
+                },
+                {
+                  "name": "p_brand",
+                  "nullable": false,
+                  "type": "Utf8"
+                },
+                {
+                  "name": "p_type",
+                  "nullable": false,
+                  "type": "Utf8"
+                },
+                {
+                  "name": "p_size",
+                  "nullable": false,
+                  "type": "Int32"
+                }
+              ],
+              "partitioning": "UnknownPartitioning(1)",
+              "partitions": 1,
+              "path": "0.0.0.0.0.0.1"
+            },
+            {
+              "display": "CooperativeExec\n",
+              "input_fields": [
+                [
+                  {
+                    "name": "p_partkey",
+                    "nullable": false,
+                    "type": "Int64"
+                  },
+                  {
+                    "name": "p_brand",
+                    "nullable": false,
+                    "type": "Utf8"
+                  },
+                  {
+                    "name": "p_type",
+                    "nullable": false,
+                    "type": "Utf8"
+                  },
+                  {
+                    "name": "p_size",
+                    "nullable": false,
+                    "type": "Int32"
+                  }
+                ]
+              ],
+              "operator": "CooperativeExec",
+              "output_fields": [
+                {
+                  "name": "p_partkey",
+                  "nullable": false,
+                  "type": "Int64"
+                },
+                {
+                  "name": "p_brand",
+                  "nullable": false,
+                  "type": "Utf8"
+                },
+                {
+                  "name": "p_type",
+                  "nullable": false,
+                  "type": "Utf8"
+                },
+                {
+                  "name": "p_size",
+                  "nullable": false,
+                  "type": "Int32"
+                }
+              ],
+              "partitioning": "UnknownPartitioning(1)",
+              "partitions": 1,
+              "path": "0.0.0.0.0.0.1.0"
+            },
+            {
+              "display": "SchemaOnlyScan: table=part, statistics=unknown, execution=disabled\n",
+              "input_fields": [],
+              "operator": "SchemaOnlyScan",
+              "output_fields": [
+                {
+                  "name": "p_partkey",
+                  "nullable": false,
+                  "type": "Int64"
+                },
+                {
+                  "name": "p_brand",
+                  "nullable": false,
+                  "type": "Utf8"
+                },
+                {
+                  "name": "p_type",
+                  "nullable": false,
+                  "type": "Utf8"
+                },
+                {
+                  "name": "p_size",
+                  "nullable": false,
+                  "type": "Int32"
+                }
+              ],
+              "partitioning": "UnknownPartitioning(1)",
+              "partitions": 1,
+              "path": "0.0.0.0.0.0.1.0.0"
+            },
+            {
+              "display": "FilterExec: s_comment@1 LIKE %Customer%Complaints%, projection=[s_suppkey@0]\n",
+              "input_fields": [
+                [
+                  {
+                    "name": "s_suppkey",
+                    "nullable": false,
+                    "type": "Int64"
+                  },
+                  {
+                    "name": "s_comment",
+                    "nullable": false,
+                    "type": "Utf8"
+                  }
+                ]
+              ],
+              "operator": "FilterExec",
+              "output_fields": [
+                {
+                  "name": "s_suppkey",
+                  "nullable": false,
+                  "type": "Int64"
+                }
+              ],
+              "partitioning": "UnknownPartitioning(1)",
+              "partitions": 1,
+              "path": "0.0.0.0.0.1"
+            },
+            {
+              "display": "CooperativeExec\n",
+              "input_fields": [
+                [
+                  {
+                    "name": "s_suppkey",
+                    "nullable": false,
+                    "type": "Int64"
+                  },
+                  {
+                    "name": "s_comment",
+                    "nullable": false,
+                    "type": "Utf8"
+                  }
+                ]
+              ],
+              "operator": "CooperativeExec",
+              "output_fields": [
+                {
+                  "name": "s_suppkey",
+                  "nullable": false,
+                  "type": "Int64"
+                },
+                {
+                  "name": "s_comment",
+                  "nullable": false,
+                  "type": "Utf8"
+                }
+              ],
+              "partitioning": "UnknownPartitioning(1)",
+              "partitions": 1,
+              "path": "0.0.0.0.0.1.0"
+            },
+            {
+              "display": "SchemaOnlyScan: table=supplier, statistics=unknown, execution=disabled\n",
+              "input_fields": [],
+              "operator": "SchemaOnlyScan",
+              "output_fields": [
+                {
+                  "name": "s_suppkey",
+                  "nullable": false,
+                  "type": "Int64"
+                },
+                {
+                  "name": "s_comment",
+                  "nullable": false,
+                  "type": "Utf8"
+                }
+              ],
+              "partitioning": "UnknownPartitioning(1)",
+              "partitions": 1,
+              "path": "0.0.0.0.0.1.0.0"
+            }
+          ],
+          "physical_plan": "ProjectionExec: expr=[p_brand@0 as p_brand, p_type@1 as p_type, p_size@2 as p_size, count(alias1)@3 as supplier_cnt]\n  SortExec: expr=[count(alias1)@3 DESC, p_brand@0 ASC NULLS LAST, p_type@1 ASC NULLS LAST, p_size@2 ASC NULLS LAST], preserve_partitioning=[false]\n    AggregateExec: mode=Single, gby=[p_brand@0 as p_brand, p_type@1 as p_type, p_size@2 as p_size], aggr=[count(alias1)]\n      AggregateExec: mode=Single, gby=[p_brand@1 as p_brand, p_type@2 as p_type, p_size@3 as p_size, ps_suppkey@0 as alias1], aggr=[]\n        HashJoinExec: mode=CollectLeft, join_type=LeftAnti, on=[(ps_suppkey@0, s_suppkey@0)]\n          HashJoinExec: mode=CollectLeft, join_type=Inner, on=[(ps_partkey@0, p_partkey@0)], projection=[ps_suppkey@1, p_brand@3, p_type@4, p_size@5]\n            CooperativeExec\n              SchemaOnlyScan: table=partsupp, statistics=unknown, execution=disabled\n            FilterExec: p_brand@1 != Brand#45 AND p_size@3 IN (SET) ([49, 14, 23, 45, 19, 3, 36, 9]) AND p_type@2 NOT LIKE MEDIUM POLISHED%\n              CooperativeExec\n                SchemaOnlyScan: table=part, statistics=unknown, execution=disabled\n          FilterExec: s_comment@1 LIKE %Customer%Complaints%, projection=[s_suppkey@0]\n            CooperativeExec\n              SchemaOnlyScan: table=supplier, statistics=unknown, execution=disabled\n",
+          "sql": "SELECT p_brand, p_type, p_size, count(DISTINCT ps_suppkey) AS supplier_cnt FROM partsupp, part WHERE p_partkey = ps_partkey AND p_brand <> 'Brand#45' AND p_type NOT LIKE 'MEDIUM POLISHED%' AND p_size IN (49, 14, 23, 45, 19, 3, 36, 9) AND ps_suppkey NOT IN (SELECT s_suppkey FROM supplier WHERE s_comment LIKE '%Customer%Complaints%') GROUP BY p_brand, p_type, p_size ORDER BY supplier_cnt DESC, p_brand, p_type, p_size"
+        }
+      ],
+      "target_partitions": 1
+    },
+    {
+      "effective_options": [
+        {
+          "key": "datafusion.catalog.create_default_catalog_and_schema",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.catalog.default_catalog",
+          "value": "datafusion"
+        },
+        {
+          "key": "datafusion.catalog.default_schema",
+          "value": "public"
+        },
+        {
+          "key": "datafusion.catalog.information_schema",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.catalog.location",
+          "value": null
+        },
+        {
+          "key": "datafusion.catalog.format",
+          "value": null
+        },
+        {
+          "key": "datafusion.catalog.has_header",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.catalog.newlines_in_values",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.execution.batch_size",
+          "value": "8192"
+        },
+        {
+          "key": "datafusion.execution.perfect_hash_join_small_build_threshold",
+          "value": "1024"
+        },
+        {
+          "key": "datafusion.execution.perfect_hash_join_min_key_density",
+          "value": "0.15"
+        },
+        {
+          "key": "datafusion.execution.coalesce_batches",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.collect_statistics",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.target_partitions",
+          "value": "12"
+        },
+        {
+          "key": "datafusion.execution.time_zone",
+          "value": null
+        },
+        {
+          "key": "datafusion.execution.parquet.enable_page_index",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.parquet.pruning",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.parquet.skip_metadata",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.parquet.metadata_size_hint",
+          "value": "524288"
+        },
+        {
+          "key": "datafusion.execution.parquet.pushdown_filters",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.execution.parquet.reorder_filters",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.execution.parquet.force_filter_selections",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.execution.parquet.schema_force_view_types",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.parquet.binary_as_string",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.execution.parquet.coerce_int96",
+          "value": null
+        },
+        {
+          "key": "datafusion.execution.parquet.coerce_int96_tz",
+          "value": null
+        },
+        {
+          "key": "datafusion.execution.parquet.bloom_filter_on_read",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.parquet.max_predicate_cache_size",
+          "value": null
+        },
+        {
+          "key": "datafusion.execution.parquet.max_in_list_size",
+          "value": "20"
+        },
+        {
+          "key": "datafusion.execution.parquet.data_pagesize_limit",
+          "value": "1048576"
+        },
+        {
+          "key": "datafusion.execution.parquet.write_batch_size",
+          "value": "1024"
+        },
+        {
+          "key": "datafusion.execution.parquet.writer_version",
+          "value": "1.0"
+        },
+        {
+          "key": "datafusion.execution.parquet.skip_arrow_metadata",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.execution.parquet.compression",
+          "value": "zstd(3)"
+        },
+        {
+          "key": "datafusion.execution.parquet.dictionary_enabled",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.parquet.dictionary_page_size_limit",
+          "value": "1048576"
+        },
+        {
+          "key": "datafusion.execution.parquet.statistics_enabled",
+          "value": "page"
+        },
+        {
+          "key": "datafusion.execution.parquet.max_row_group_size",
+          "value": "1048576"
+        },
+        {
+          "key": "datafusion.execution.parquet.max_row_group_bytes",
+          "value": null
+        },
+        {
+          "key": "datafusion.execution.parquet.created_by",
+          "value": "datafusion version 55.2.0"
+        },
+        {
+          "key": "datafusion.execution.parquet.column_index_truncate_length",
+          "value": "64"
+        },
+        {
+          "key": "datafusion.execution.parquet.statistics_truncate_length",
+          "value": "64"
+        },
+        {
+          "key": "datafusion.execution.parquet.data_page_row_count_limit",
+          "value": "20000"
+        },
+        {
+          "key": "datafusion.execution.parquet.encoding",
+          "value": null
+        },
+        {
+          "key": "datafusion.execution.parquet.bloom_filter_on_write",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.execution.parquet.bloom_filter_fpp",
+          "value": null
+        },
+        {
+          "key": "datafusion.execution.parquet.bloom_filter_ndv",
+          "value": null
+        },
+        {
+          "key": "datafusion.execution.parquet.allow_single_file_parallelism",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.parquet.maximum_parallel_row_group_writers",
+          "value": "1"
+        },
+        {
+          "key": "datafusion.execution.parquet.maximum_buffered_record_batches_per_stream",
+          "value": "2"
+        },
+        {
+          "key": "datafusion.execution.parquet.content_defined_chunking.enabled",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.execution.parquet.content_defined_chunking.min_chunk_size",
+          "value": "262144"
+        },
+        {
+          "key": "datafusion.execution.parquet.content_defined_chunking.max_chunk_size",
+          "value": "1048576"
+        },
+        {
+          "key": "datafusion.execution.parquet.content_defined_chunking.norm_level",
+          "value": "0"
+        },
+        {
+          "key": "datafusion.execution.planning_concurrency",
+          "value": "12"
+        },
+        {
+          "key": "datafusion.execution.skip_physical_aggregate_schema_check",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.execution.enable_migration_aggregate",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.spill_compression",
+          "value": "uncompressed"
+        },
+        {
+          "key": "datafusion.execution.sort_spill_reservation_bytes",
+          "value": "10485760"
+        },
+        {
+          "key": "datafusion.execution.sort_in_place_threshold_bytes",
+          "value": "1048576"
+        },
+        {
+          "key": "datafusion.execution.sort_pushdown_buffer_capacity",
+          "value": "1073741824"
+        },
+        {
+          "key": "datafusion.execution.max_spill_file_size_bytes",
+          "value": "134217728"
+        },
+        {
+          "key": "datafusion.execution.meta_fetch_concurrency",
+          "value": "32"
+        },
+        {
+          "key": "datafusion.execution.minimum_parallel_output_files",
+          "value": "4"
+        },
+        {
+          "key": "datafusion.execution.soft_max_rows_per_output_file",
+          "value": "50000000"
+        },
+        {
+          "key": "datafusion.execution.max_buffered_batches_per_output_file",
+          "value": "2"
+        },
+        {
+          "key": "datafusion.execution.listing_table_ignore_subdirectory",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.listing_table_factory_infer_partitions",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.enable_recursive_ctes",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.split_file_groups_by_statistics",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.execution.keep_partition_by_columns",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.execution.enable_file_stream_work_stealing",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.execution.skip_partial_aggregation_probe_ratio_threshold",
+          "value": "0.8"
+        },
+        {
+          "key": "datafusion.execution.skip_partial_aggregation_probe_rows_threshold",
+          "value": "100000"
+        },
+        {
+          "key": "datafusion.execution.use_row_number_estimates_to_optimize_partitioning",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.execution.enforce_batch_size_in_joins",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.execution.objectstore_writer_buffer_size",
+          "value": "10485760"
+        },
+        {
+          "key": "datafusion.execution.enable_ansi_mode",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.execution.hash_join_buffering_capacity",
+          "value": "0"
+        },
+        {
+          "key": "datafusion.optimizer.enable_distinct_aggregation_soft_limit",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.enable_round_robin_repartition",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.enable_topk_aggregation",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.enable_window_limits",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.enable_window_topn",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.optimizer.enable_topk_repartition",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.enable_topk_dynamic_filter_pushdown",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.enable_physical_uncorrelated_scalar_subquery",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.enable_join_dynamic_filter_pushdown",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.enable_aggregate_dynamic_filter_pushdown",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.enable_dynamic_filter_pushdown",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.filter_null_join_keys",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.optimizer.repartition_aggregations",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.repartition_file_min_size",
+          "value": "1048576"
+        },
+        {
+          "key": "datafusion.optimizer.repartition_joins",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.allow_symmetric_joins_without_pruning",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.repartition_file_scans",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.preserve_file_partitions",
+          "value": "0"
+        },
+        {
+          "key": "datafusion.optimizer.repartition_windows",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.repartition_sorts",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.subset_repartition_threshold",
+          "value": "4"
+        },
+        {
+          "key": "datafusion.optimizer.prefer_existing_sort",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.optimizer.skip_failed_rules",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.optimizer.max_passes",
+          "value": "3"
+        },
+        {
+          "key": "datafusion.optimizer.top_down_join_key_reordering",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.join_reordering",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.use_statistics_registry",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.optimizer.prefer_hash_join",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.enable_piecewise_merge_join",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.optimizer.hash_join_single_partition_threshold",
+          "value": "1048576"
+        },
+        {
+          "key": "datafusion.optimizer.hash_join_single_partition_threshold_rows",
+          "value": "131072"
+        },
+        {
+          "key": "datafusion.optimizer.hash_join_inlist_pushdown_max_size",
+          "value": "131072"
+        },
+        {
+          "key": "datafusion.optimizer.hash_join_inlist_pushdown_max_distinct_values",
+          "value": "150"
+        },
+        {
+          "key": "datafusion.optimizer.default_filter_selectivity",
+          "value": "20"
+        },
+        {
+          "key": "datafusion.optimizer.prefer_existing_union",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.optimizer.expand_views_at_output",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.optimizer.enable_sort_pushdown",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.enable_leaf_expression_pushdown",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.optimizer.enable_unions_to_filter",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.explain.logical_plan_only",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.explain.physical_plan_only",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.explain.show_statistics",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.explain.show_sizes",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.explain.show_schema",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.explain.format",
+          "value": "indent"
+        },
+        {
+          "key": "datafusion.explain.tree_maximum_render_width",
+          "value": "240"
+        },
+        {
+          "key": "datafusion.explain.analyze_level",
+          "value": "dev"
+        },
+        {
+          "key": "datafusion.explain.analyze_categories",
+          "value": "all"
+        },
+        {
+          "key": "datafusion.sql_parser.parse_float_as_decimal",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.sql_parser.enable_ident_normalization",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.sql_parser.enable_options_value_normalization",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.sql_parser.dialect",
+          "value": "generic"
+        },
+        {
+          "key": "datafusion.sql_parser.support_varchar_with_length",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.sql_parser.map_string_types_to_utf8view",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.sql_parser.collect_spans",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.sql_parser.recursion_limit",
+          "value": "50"
+        },
+        {
+          "key": "datafusion.sql_parser.default_null_ordering",
+          "value": "nulls_max"
+        },
+        {
+          "key": "datafusion.sql_parser.enable_subquery_sort_elimination",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.format.safe",
+          "value": "true"
+        },
+        {
+          "key": "datafusion.format.null",
+          "value": ""
+        },
+        {
+          "key": "datafusion.format.date_format",
+          "value": "%Y-%m-%d"
+        },
+        {
+          "key": "datafusion.format.datetime_format",
+          "value": "%Y-%m-%dT%H:%M:%S%.f"
+        },
+        {
+          "key": "datafusion.format.timestamp_format",
+          "value": "%Y-%m-%dT%H:%M:%S%.f"
+        },
+        {
+          "key": "datafusion.format.timestamp_tz_format",
+          "value": null
+        },
+        {
+          "key": "datafusion.format.time_format",
+          "value": "%H:%M:%S%.f"
+        },
+        {
+          "key": "datafusion.format.duration_format",
+          "value": "pretty"
+        },
+        {
+          "key": "datafusion.format.types_info",
+          "value": "false"
+        },
+        {
+          "key": "datafusion.spark.map_key_dedup_policy",
+          "value": "EXCEPTION"
+        }
+      ],
+      "setting": "default",
+      "statements": [
+        {
+          "operators": [
+            {
+              "display": "SortPreservingMergeExec: [supplier_cnt@3 DESC, p_brand@0 ASC NULLS LAST, p_type@1 ASC NULLS LAST, p_size@2 ASC NULLS LAST]\n",
+              "input_fields": [
+                [
+                  {
+                    "name": "p_brand",
+                    "nullable": false,
+                    "type": "Utf8"
+                  },
+                  {
+                    "name": "p_type",
+                    "nullable": false,
+                    "type": "Utf8"
+                  },
+                  {
+                    "name": "p_size",
+                    "nullable": false,
+                    "type": "Int32"
+                  },
+                  {
+                    "name": "supplier_cnt",
+                    "nullable": false,
+                    "type": "Int64"
+                  }
+                ]
+              ],
+              "operator": "SortPreservingMergeExec",
+              "output_fields": [
+                {
+                  "name": "p_brand",
+                  "nullable": false,
+                  "type": "Utf8"
+                },
+                {
+                  "name": "p_type",
+                  "nullable": false,
+                  "type": "Utf8"
+                },
+                {
+                  "name": "p_size",
+                  "nullable": false,
+                  "type": "Int32"
+                },
+                {
+                  "name": "supplier_cnt",
+                  "nullable": false,
+                  "type": "Int64"
+                }
+              ],
+              "partitioning": "UnknownPartitioning(1)",
+              "partitions": 1,
+              "path": "0",
+              "sort": {
+                "fetch": null,
+                "keys": [
+                  {
+                    "expression": "supplier_cnt@3 DESC",
+                    "nullable": false,
+                    "type": "Int64"
+                  },
+                  {
+                    "expression": "p_brand@0 ASC NULLS LAST",
+                    "nullable": false,
+                    "type": "Utf8"
+                  },
+                  {
+                    "expression": "p_type@1 ASC NULLS LAST",
+                    "nullable": false,
+                    "type": "Utf8"
+                  },
+                  {
+                    "expression": "p_size@2 ASC NULLS LAST",
+                    "nullable": false,
+                    "type": "Int32"
+                  }
+                ]
+              }
+            },
+            {
+              "display": "ProjectionExec: expr=[p_brand@0 as p_brand, p_type@1 as p_type, p_size@2 as p_size, count(alias1)@3 as supplier_cnt]\n",
+              "input_fields": [
+                [
+                  {
+                    "name": "p_brand",
+                    "nullable": false,
+                    "type": "Utf8"
+                  },
+                  {
+                    "name": "p_type",
+                    "nullable": false,
+                    "type": "Utf8"
+                  },
+                  {
+                    "name": "p_size",
+                    "nullable": false,
+                    "type": "Int32"
+                  },
+                  {
+                    "name": "count(alias1)",
+                    "nullable": false,
+                    "type": "Int64"
+                  }
+                ]
+              ],
+              "operator": "ProjectionExec",
+              "output_fields": [
+                {
+                  "name": "p_brand",
+                  "nullable": false,
+                  "type": "Utf8"
+                },
+                {
+                  "name": "p_type",
+                  "nullable": false,
+                  "type": "Utf8"
+                },
+                {
+                  "name": "p_size",
+                  "nullable": false,
+                  "type": "Int32"
+                },
+                {
+                  "name": "supplier_cnt",
+                  "nullable": false,
+                  "type": "Int64"
+                }
+              ],
+              "partitioning": "Hash([Column { name: \"p_brand\", index: 0 }, Column { name: \"p_type\", index: 1 }, Column { name: \"p_size\", index: 2 }], 12)",
+              "partitions": 12,
+              "path": "0.0"
+            },
+            {
+              "display": "SortExec: expr=[count(alias1)@3 DESC, p_brand@0 ASC NULLS LAST, p_type@1 ASC NULLS LAST, p_size@2 ASC NULLS LAST], preserve_partitioning=[true]\n",
+              "input_fields": [
+                [
+                  {
+                    "name": "p_brand",
+                    "nullable": false,
+                    "type": "Utf8"
+                  },
+                  {
+                    "name": "p_type",
+                    "nullable": false,
+                    "type": "Utf8"
+                  },
+                  {
+                    "name": "p_size",
+                    "nullable": false,
+                    "type": "Int32"
+                  },
+                  {
+                    "name": "count(alias1)",
+                    "nullable": false,
+                    "type": "Int64"
+                  }
+                ]
+              ],
+              "operator": "SortExec",
+              "output_fields": [
+                {
+                  "name": "p_brand",
+                  "nullable": false,
+                  "type": "Utf8"
+                },
+                {
+                  "name": "p_type",
+                  "nullable": false,
+                  "type": "Utf8"
+                },
+                {
+                  "name": "p_size",
+                  "nullable": false,
+                  "type": "Int32"
+                },
+                {
+                  "name": "count(alias1)",
+                  "nullable": false,
+                  "type": "Int64"
+                }
+              ],
+              "partitioning": "Hash([Column { name: \"p_brand\", index: 0 }, Column { name: \"p_type\", index: 1 }, Column { name: \"p_size\", index: 2 }], 12)",
+              "partitions": 12,
+              "path": "0.0.0",
+              "sort": {
+                "fetch": null,
+                "keys": [
+                  {
+                    "expression": "count(alias1)@3 DESC",
+                    "nullable": false,
+                    "type": "Int64"
+                  },
+                  {
+                    "expression": "p_brand@0 ASC NULLS LAST",
+                    "nullable": false,
+                    "type": "Utf8"
+                  },
+                  {
+                    "expression": "p_type@1 ASC NULLS LAST",
+                    "nullable": false,
+                    "type": "Utf8"
+                  },
+                  {
+                    "expression": "p_size@2 ASC NULLS LAST",
+                    "nullable": false,
+                    "type": "Int32"
+                  }
+                ]
+              }
+            },
+            {
+              "aggregate": {
+                "filters": [
+                  null
+                ],
+                "functions": [
+                  {
+                    "arguments": [
+                      {
+                        "expression": "alias1@3",
+                        "nullable": false,
+                        "type": "Int64"
+                      }
+                    ],
+                    "distinct": false,
+                    "function": "count",
+                    "name": "count(alias1)"
+                  }
+                ],
+                "keys": [
+                  {
+                    "alias": "p_brand",
+                    "expression": "p_brand@0",
+                    "nullable": false,
+                    "type": "Utf8"
+                  },
+                  {
+                    "alias": "p_type",
+                    "expression": "p_type@1",
+                    "nullable": false,
+                    "type": "Utf8"
+                  },
+                  {
+                    "alias": "p_size",
+                    "expression": "p_size@2",
+                    "nullable": false,
+                    "type": "Int32"
+                  }
+                ],
+                "mode": "FinalPartitioned"
+              },
+              "display": "AggregateExec: mode=FinalPartitioned, gby=[p_brand@0 as p_brand, p_type@1 as p_type, p_size@2 as p_size], aggr=[count(alias1)]\n",
+              "input_fields": [
+                [
+                  {
+                    "name": "p_brand",
+                    "nullable": false,
+                    "type": "Utf8"
+                  },
+                  {
+                    "name": "p_type",
+                    "nullable": false,
+                    "type": "Utf8"
+                  },
+                  {
+                    "name": "p_size",
+                    "nullable": false,
+                    "type": "Int32"
+                  },
+                  {
+                    "name": "count(alias1)[count]",
+                    "nullable": false,
+                    "type": "Int64"
+                  }
+                ]
+              ],
+              "operator": "AggregateExec",
+              "output_fields": [
+                {
+                  "name": "p_brand",
+                  "nullable": false,
+                  "type": "Utf8"
+                },
+                {
+                  "name": "p_type",
+                  "nullable": false,
+                  "type": "Utf8"
+                },
+                {
+                  "name": "p_size",
+                  "nullable": false,
+                  "type": "Int32"
+                },
+                {
+                  "name": "count(alias1)",
+                  "nullable": false,
+                  "type": "Int64"
+                }
+              ],
+              "partitioning": "Hash([Column { name: \"p_brand\", index: 0 }, Column { name: \"p_type\", index: 1 }, Column { name: \"p_size\", index: 2 }], 12)",
+              "partitions": 12,
+              "path": "0.0.0.0"
+            },
+            {
+              "display": "RepartitionExec: partitioning=Hash([p_brand@0, p_type@1, p_size@2], 12), input_partitions=12\n",
+              "input_fields": [
+                [
+                  {
+                    "name": "p_brand",
+                    "nullable": false,
+                    "type": "Utf8"
+                  },
+                  {
+                    "name": "p_type",
+                    "nullable": false,
+                    "type": "Utf8"
+                  },
+                  {
+                    "name": "p_size",
+                    "nullable": false,
+                    "type": "Int32"
+                  },
+                  {
+                    "name": "count(alias1)[count]",
+                    "nullable": false,
+                    "type": "Int64"
+                  }
+                ]
+              ],
+              "operator": "RepartitionExec",
+              "output_fields": [
+                {
+                  "name": "p_brand",
+                  "nullable": false,
+                  "type": "Utf8"
+                },
+                {
+                  "name": "p_type",
+                  "nullable": false,
+                  "type": "Utf8"
+                },
+                {
+                  "name": "p_size",
+                  "nullable": false,
+                  "type": "Int32"
+                },
+                {
+                  "name": "count(alias1)[count]",
+                  "nullable": false,
+                  "type": "Int64"
+                }
+              ],
+              "partitioning": "Hash([Column { name: \"p_brand\", index: 0 }, Column { name: \"p_type\", index: 1 }, Column { name: \"p_size\", index: 2 }], 12)",
+              "partitions": 12,
+              "path": "0.0.0.0.0"
+            },
+            {
+              "aggregate": {
+                "filters": [
+                  null
+                ],
+                "functions": [
+                  {
+                    "arguments": [
+                      {
+                        "expression": "alias1@3",
+                        "nullable": false,
+                        "type": "Int64"
+                      }
+                    ],
+                    "distinct": false,
+                    "function": "count",
+                    "name": "count(alias1)"
+                  }
+                ],
+                "keys": [
+                  {
+                    "alias": "p_brand",
+                    "expression": "p_brand@0",
+                    "nullable": false,
+                    "type": "Utf8"
+                  },
+                  {
+                    "alias": "p_type",
+                    "expression": "p_type@1",
+                    "nullable": false,
+                    "type": "Utf8"
+                  },
+                  {
+                    "alias": "p_size",
+                    "expression": "p_size@2",
+                    "nullable": false,
+                    "type": "Int32"
+                  }
+                ],
+                "mode": "Partial"
+              },
+              "display": "AggregateExec: mode=Partial, gby=[p_brand@0 as p_brand, p_type@1 as p_type, p_size@2 as p_size], aggr=[count(alias1)]\n",
+              "input_fields": [
+                [
+                  {
+                    "name": "p_brand",
+                    "nullable": false,
+                    "type": "Utf8"
+                  },
+                  {
+                    "name": "p_type",
+                    "nullable": false,
+                    "type": "Utf8"
+                  },
+                  {
+                    "name": "p_size",
+                    "nullable": false,
+                    "type": "Int32"
+                  },
+                  {
+                    "name": "alias1",
+                    "nullable": false,
+                    "type": "Int64"
+                  }
+                ]
+              ],
+              "operator": "AggregateExec",
+              "output_fields": [
+                {
+                  "name": "p_brand",
+                  "nullable": false,
+                  "type": "Utf8"
+                },
+                {
+                  "name": "p_type",
+                  "nullable": false,
+                  "type": "Utf8"
+                },
+                {
+                  "name": "p_size",
+                  "nullable": false,
+                  "type": "Int32"
+                },
+                {
+                  "name": "count(alias1)[count]",
+                  "nullable": false,
+                  "type": "Int64"
+                }
+              ],
+              "partitioning": "Hash([UnKnownColumn { name: \"alias1@3\" }], 12)",
+              "partitions": 12,
+              "path": "0.0.0.0.0.0"
+            },
+            {
+              "aggregate": {
+                "filters": [],
+                "functions": [],
+                "keys": [
+                  {
+                    "alias": "p_brand",
+                    "expression": "p_brand@1",
+                    "nullable": false,
+                    "type": "Utf8"
+                  },
+                  {
+                    "alias": "p_type",
+                    "expression": "p_type@2",
+                    "nullable": false,
+                    "type": "Utf8"
+                  },
+                  {
+                    "alias": "p_size",
+                    "expression": "p_size@3",
+                    "nullable": false,
+                    "type": "Int32"
+                  },
+                  {
+                    "alias": "alias1",
+                    "expression": "ps_suppkey@0",
+                    "nullable": false,
+                    "type": "Int64"
+                  }
+                ],
+                "mode": "SinglePartitioned"
+              },
+              "display": "AggregateExec: mode=SinglePartitioned, gby=[p_brand@1 as p_brand, p_type@2 as p_type, p_size@3 as p_size, ps_suppkey@0 as alias1], aggr=[]\n",
+              "input_fields": [
+                [
+                  {
+                    "name": "ps_suppkey",
+                    "nullable": false,
+                    "type": "Int64"
+                  },
+                  {
+                    "name": "p_brand",
+                    "nullable": false,
+                    "type": "Utf8"
+                  },
+                  {
+                    "name": "p_type",
+                    "nullable": false,
+                    "type": "Utf8"
+                  },
+                  {
+                    "name": "p_size",
+                    "nullable": false,
+                    "type": "Int32"
+                  }
+                ]
+              ],
+              "operator": "AggregateExec",
+              "output_fields": [
+                {
+                  "name": "p_brand",
+                  "nullable": false,
+                  "type": "Utf8"
+                },
+                {
+                  "name": "p_type",
+                  "nullable": false,
+                  "type": "Utf8"
+                },
+                {
+                  "name": "p_size",
+                  "nullable": false,
+                  "type": "Int32"
+                },
+                {
+                  "name": "alias1",
+                  "nullable": false,
+                  "type": "Int64"
+                }
+              ],
+              "partitioning": "Hash([Column { name: \"alias1\", index: 3 }], 12)",
+              "partitions": 12,
+              "path": "0.0.0.0.0.0.0"
+            },
+            {
+              "display": "HashJoinExec: mode=Partitioned, join_type=LeftAnti, on=[(ps_suppkey@0, s_suppkey@0)]\n",
+              "input_fields": [
+                [
+                  {
+                    "name": "ps_suppkey",
+                    "nullable": false,
+                    "type": "Int64"
+                  },
+                  {
+                    "name": "p_brand",
+                    "nullable": false,
+                    "type": "Utf8"
+                  },
+                  {
+                    "name": "p_type",
+                    "nullable": false,
+                    "type": "Utf8"
+                  },
+                  {
+                    "name": "p_size",
+                    "nullable": false,
+                    "type": "Int32"
+                  }
+                ],
+                [
+                  {
+                    "name": "s_suppkey",
+                    "nullable": false,
+                    "type": "Int64"
+                  }
+                ]
+              ],
+              "join": {
+                "keys": [
+                  {
+                    "left": "ps_suppkey@0",
+                    "left_type": "Int64",
+                    "right": "s_suppkey@0",
+                    "right_type": "Int64"
+                  }
+                ],
+                "mode": "Partitioned"
+              },
+              "operator": "HashJoinExec",
+              "output_fields": [
+                {
+                  "name": "ps_suppkey",
+                  "nullable": false,
+                  "type": "Int64"
+                },
+                {
+                  "name": "p_brand",
+                  "nullable": false,
+                  "type": "Utf8"
+                },
+                {
+                  "name": "p_type",
+                  "nullable": false,
+                  "type": "Utf8"
+                },
+                {
+                  "name": "p_size",
+                  "nullable": false,
+                  "type": "Int32"
+                }
+              ],
+              "partitioning": "Hash([Column { name: \"ps_suppkey\", index: 0 }], 12)",
+              "partitions": 12,
+              "path": "0.0.0.0.0.0.0.0"
+            },
+            {
+              "display": "RepartitionExec: partitioning=Hash([ps_suppkey@0], 12), input_partitions=12\n",
+              "input_fields": [
+                [
+                  {
+                    "name": "ps_suppkey",
+                    "nullable": false,
+                    "type": "Int64"
+                  },
+                  {
+                    "name": "p_brand",
+                    "nullable": false,
+                    "type": "Utf8"
+                  },
+                  {
+                    "name": "p_type",
+                    "nullable": false,
+                    "type": "Utf8"
+                  },
+                  {
+                    "name": "p_size",
+                    "nullable": false,
+                    "type": "Int32"
+                  }
+                ]
+              ],
+              "operator": "RepartitionExec",
+              "output_fields": [
+                {
+                  "name": "ps_suppkey",
+                  "nullable": false,
+                  "type": "Int64"
+                },
+                {
+                  "name": "p_brand",
+                  "nullable": false,
+                  "type": "Utf8"
+                },
+                {
+                  "name": "p_type",
+                  "nullable": false,
+                  "type": "Utf8"
+                },
+                {
+                  "name": "p_size",
+                  "nullable": false,
+                  "type": "Int32"
+                }
+              ],
+              "partitioning": "Hash([Column { name: \"ps_suppkey\", index: 0 }], 12)",
+              "partitions": 12,
+              "path": "0.0.0.0.0.0.0.0.0"
+            },
+            {
+              "display": "HashJoinExec: mode=Partitioned, join_type=Inner, on=[(ps_partkey@0, p_partkey@0)], projection=[ps_suppkey@1, p_brand@3, p_type@4, p_size@5]\n",
+              "input_fields": [
+                [
+                  {
+                    "name": "ps_partkey",
+                    "nullable": false,
+                    "type": "Int64"
+                  },
+                  {
+                    "name": "ps_suppkey",
+                    "nullable": false,
+                    "type": "Int64"
+                  }
+                ],
+                [
+                  {
+                    "name": "p_partkey",
+                    "nullable": false,
+                    "type": "Int64"
+                  },
+                  {
+                    "name": "p_brand",
+                    "nullable": false,
+                    "type": "Utf8"
+                  },
+                  {
+                    "name": "p_type",
+                    "nullable": false,
+                    "type": "Utf8"
+                  },
+                  {
+                    "name": "p_size",
+                    "nullable": false,
+                    "type": "Int32"
+                  }
+                ]
+              ],
+              "join": {
+                "keys": [
+                  {
+                    "left": "ps_partkey@0",
+                    "left_type": "Int64",
+                    "right": "p_partkey@0",
+                    "right_type": "Int64"
+                  }
+                ],
+                "mode": "Partitioned"
+              },
+              "operator": "HashJoinExec",
+              "output_fields": [
+                {
+                  "name": "ps_suppkey",
+                  "nullable": false,
+                  "type": "Int64"
+                },
+                {
+                  "name": "p_brand",
+                  "nullable": false,
+                  "type": "Utf8"
+                },
+                {
+                  "name": "p_type",
+                  "nullable": false,
+                  "type": "Utf8"
+                },
+                {
+                  "name": "p_size",
+                  "nullable": false,
+                  "type": "Int32"
+                }
+              ],
+              "partitioning": "Hash([UnKnownColumn { name: \"p_partkey@2\" }], 12)",
+              "partitions": 12,
+              "path": "0.0.0.0.0.0.0.0.0.0"
+            },
+            {
+              "display": "RepartitionExec: partitioning=Hash([ps_partkey@0], 12), input_partitions=1\n",
+              "input_fields": [
+                [
+                  {
+                    "name": "ps_partkey",
+                    "nullable": false,
+                    "type": "Int64"
+                  },
+                  {
+                    "name": "ps_suppkey",
+                    "nullable": false,
+                    "type": "Int64"
+                  }
+                ]
+              ],
+              "operator": "RepartitionExec",
+              "output_fields": [
+                {
+                  "name": "ps_partkey",
+                  "nullable": false,
+                  "type": "Int64"
+                },
+                {
+                  "name": "ps_suppkey",
+                  "nullable": false,
+                  "type": "Int64"
+                }
+              ],
+              "partitioning": "Hash([Column { name: \"ps_partkey\", index: 0 }], 12)",
+              "partitions": 12,
+              "path": "0.0.0.0.0.0.0.0.0.0.0"
+            },
+            {
+              "display": "SchemaOnlyScan: table=partsupp, statistics=unknown, execution=disabled\n",
+              "input_fields": [],
+              "operator": "SchemaOnlyScan",
+              "output_fields": [
+                {
+                  "name": "ps_partkey",
+                  "nullable": false,
+                  "type": "Int64"
+                },
+                {
+                  "name": "ps_suppkey",
+                  "nullable": false,
+                  "type": "Int64"
+                }
+              ],
+              "partitioning": "UnknownPartitioning(1)",
+              "partitions": 1,
+              "path": "0.0.0.0.0.0.0.0.0.0.0.0"
+            },
+            {
+              "display": "RepartitionExec: partitioning=Hash([p_partkey@0], 12), input_partitions=12\n",
+              "input_fields": [
+                [
+                  {
+                    "name": "p_partkey",
+                    "nullable": false,
+                    "type": "Int64"
+                  },
+                  {
+                    "name": "p_brand",
+                    "nullable": false,
+                    "type": "Utf8"
+                  },
+                  {
+                    "name": "p_type",
+                    "nullable": false,
+                    "type": "Utf8"
+                  },
+                  {
+                    "name": "p_size",
+                    "nullable": false,
+                    "type": "Int32"
+                  }
+                ]
+              ],
+              "operator": "RepartitionExec",
+              "output_fields": [
+                {
+                  "name": "p_partkey",
+                  "nullable": false,
+                  "type": "Int64"
+                },
+                {
+                  "name": "p_brand",
+                  "nullable": false,
+                  "type": "Utf8"
+                },
+                {
+                  "name": "p_type",
+                  "nullable": false,
+                  "type": "Utf8"
+                },
+                {
+                  "name": "p_size",
+                  "nullable": false,
+                  "type": "Int32"
+                }
+              ],
+              "partitioning": "Hash([Column { name: \"p_partkey\", index: 0 }], 12)",
+              "partitions": 12,
+              "path": "0.0.0.0.0.0.0.0.0.0.1"
+            },
+            {
+              "display": "FilterExec: p_brand@1 != Brand#45 AND p_size@3 IN (SET) ([49, 14, 23, 45, 19, 3, 36, 9]) AND p_type@2 NOT LIKE MEDIUM POLISHED%\n",
+              "input_fields": [
+                [
+                  {
+                    "name": "p_partkey",
+                    "nullable": false,
+                    "type": "Int64"
+                  },
+                  {
+                    "name": "p_brand",
+                    "nullable": false,
+                    "type": "Utf8"
+                  },
+                  {
+                    "name": "p_type",
+                    "nullable": false,
+                    "type": "Utf8"
+                  },
+                  {
+                    "name": "p_size",
+                    "nullable": false,
+                    "type": "Int32"
+                  }
+                ]
+              ],
+              "operator": "FilterExec",
+              "output_fields": [
+                {
+                  "name": "p_partkey",
+                  "nullable": false,
+                  "type": "Int64"
+                },
+                {
+                  "name": "p_brand",
+                  "nullable": false,
+                  "type": "Utf8"
+                },
+                {
+                  "name": "p_type",
+                  "nullable": false,
+                  "type": "Utf8"
+                },
+                {
+                  "name": "p_size",
+                  "nullable": false,
+                  "type": "Int32"
+                }
+              ],
+              "partitioning": "RoundRobinBatch(12)",
+              "partitions": 12,
+              "path": "0.0.0.0.0.0.0.0.0.0.1.0"
+            },
+            {
+              "display": "RepartitionExec: partitioning=RoundRobinBatch(12), input_partitions=1\n",
+              "input_fields": [
+                [
+                  {
+                    "name": "p_partkey",
+                    "nullable": false,
+                    "type": "Int64"
+                  },
+                  {
+                    "name": "p_brand",
+                    "nullable": false,
+                    "type": "Utf8"
+                  },
+                  {
+                    "name": "p_type",
+                    "nullable": false,
+                    "type": "Utf8"
+                  },
+                  {
+                    "name": "p_size",
+                    "nullable": false,
+                    "type": "Int32"
+                  }
+                ]
+              ],
+              "operator": "RepartitionExec",
+              "output_fields": [
+                {
+                  "name": "p_partkey",
+                  "nullable": false,
+                  "type": "Int64"
+                },
+                {
+                  "name": "p_brand",
+                  "nullable": false,
+                  "type": "Utf8"
+                },
+                {
+                  "name": "p_type",
+                  "nullable": false,
+                  "type": "Utf8"
+                },
+                {
+                  "name": "p_size",
+                  "nullable": false,
+                  "type": "Int32"
+                }
+              ],
+              "partitioning": "RoundRobinBatch(12)",
+              "partitions": 12,
+              "path": "0.0.0.0.0.0.0.0.0.0.1.0.0"
+            },
+            {
+              "display": "SchemaOnlyScan: table=part, statistics=unknown, execution=disabled\n",
+              "input_fields": [],
+              "operator": "SchemaOnlyScan",
+              "output_fields": [
+                {
+                  "name": "p_partkey",
+                  "nullable": false,
+                  "type": "Int64"
+                },
+                {
+                  "name": "p_brand",
+                  "nullable": false,
+                  "type": "Utf8"
+                },
+                {
+                  "name": "p_type",
+                  "nullable": false,
+                  "type": "Utf8"
+                },
+                {
+                  "name": "p_size",
+                  "nullable": false,
+                  "type": "Int32"
+                }
+              ],
+              "partitioning": "UnknownPartitioning(1)",
+              "partitions": 1,
+              "path": "0.0.0.0.0.0.0.0.0.0.1.0.0.0"
+            },
+            {
+              "display": "RepartitionExec: partitioning=Hash([s_suppkey@0], 12), input_partitions=12\n",
+              "input_fields": [
+                [
+                  {
+                    "name": "s_suppkey",
+                    "nullable": false,
+                    "type": "Int64"
+                  }
+                ]
+              ],
+              "operator": "RepartitionExec",
+              "output_fields": [
+                {
+                  "name": "s_suppkey",
+                  "nullable": false,
+                  "type": "Int64"
+                }
+              ],
+              "partitioning": "Hash([Column { name: \"s_suppkey\", index: 0 }], 12)",
+              "partitions": 12,
+              "path": "0.0.0.0.0.0.0.0.1"
+            },
+            {
+              "display": "FilterExec: s_comment@1 LIKE %Customer%Complaints%, projection=[s_suppkey@0]\n",
+              "input_fields": [
+                [
+                  {
+                    "name": "s_suppkey",
+                    "nullable": false,
+                    "type": "Int64"
+                  },
+                  {
+                    "name": "s_comment",
+                    "nullable": false,
+                    "type": "Utf8"
+                  }
+                ]
+              ],
+              "operator": "FilterExec",
+              "output_fields": [
+                {
+                  "name": "s_suppkey",
+                  "nullable": false,
+                  "type": "Int64"
+                }
+              ],
+              "partitioning": "RoundRobinBatch(12)",
+              "partitions": 12,
+              "path": "0.0.0.0.0.0.0.0.1.0"
+            },
+            {
+              "display": "RepartitionExec: partitioning=RoundRobinBatch(12), input_partitions=1\n",
+              "input_fields": [
+                [
+                  {
+                    "name": "s_suppkey",
+                    "nullable": false,
+                    "type": "Int64"
+                  },
+                  {
+                    "name": "s_comment",
+                    "nullable": false,
+                    "type": "Utf8"
+                  }
+                ]
+              ],
+              "operator": "RepartitionExec",
+              "output_fields": [
+                {
+                  "name": "s_suppkey",
+                  "nullable": false,
+                  "type": "Int64"
+                },
+                {
+                  "name": "s_comment",
+                  "nullable": false,
+                  "type": "Utf8"
+                }
+              ],
+              "partitioning": "RoundRobinBatch(12)",
+              "partitions": 12,
+              "path": "0.0.0.0.0.0.0.0.1.0.0"
+            },
+            {
+              "display": "SchemaOnlyScan: table=supplier, statistics=unknown, execution=disabled\n",
+              "input_fields": [],
+              "operator": "SchemaOnlyScan",
+              "output_fields": [
+                {
+                  "name": "s_suppkey",
+                  "nullable": false,
+                  "type": "Int64"
+                },
+                {
+                  "name": "s_comment",
+                  "nullable": false,
+                  "type": "Utf8"
+                }
+              ],
+              "partitioning": "UnknownPartitioning(1)",
+              "partitions": 1,
+              "path": "0.0.0.0.0.0.0.0.1.0.0.0"
+            }
+          ],
+          "physical_plan": "SortPreservingMergeExec: [supplier_cnt@3 DESC, p_brand@0 ASC NULLS LAST, p_type@1 ASC NULLS LAST, p_size@2 ASC NULLS LAST]\n  ProjectionExec: expr=[p_brand@0 as p_brand, p_type@1 as p_type, p_size@2 as p_size, count(alias1)@3 as supplier_cnt]\n    SortExec: expr=[count(alias1)@3 DESC, p_brand@0 ASC NULLS LAST, p_type@1 ASC NULLS LAST, p_size@2 ASC NULLS LAST], preserve_partitioning=[true]\n      AggregateExec: mode=FinalPartitioned, gby=[p_brand@0 as p_brand, p_type@1 as p_type, p_size@2 as p_size], aggr=[count(alias1)]\n        RepartitionExec: partitioning=Hash([p_brand@0, p_type@1, p_size@2], 12), input_partitions=12\n          AggregateExec: mode=Partial, gby=[p_brand@0 as p_brand, p_type@1 as p_type, p_size@2 as p_size], aggr=[count(alias1)]\n            AggregateExec: mode=SinglePartitioned, gby=[p_brand@1 as p_brand, p_type@2 as p_type, p_size@3 as p_size, ps_suppkey@0 as alias1], aggr=[]\n              HashJoinExec: mode=Partitioned, join_type=LeftAnti, on=[(ps_suppkey@0, s_suppkey@0)]\n                RepartitionExec: partitioning=Hash([ps_suppkey@0], 12), input_partitions=12\n                  HashJoinExec: mode=Partitioned, join_type=Inner, on=[(ps_partkey@0, p_partkey@0)], projection=[ps_suppkey@1, p_brand@3, p_type@4, p_size@5]\n                    RepartitionExec: partitioning=Hash([ps_partkey@0], 12), input_partitions=1\n                      SchemaOnlyScan: table=partsupp, statistics=unknown, execution=disabled\n                    RepartitionExec: partitioning=Hash([p_partkey@0], 12), input_partitions=12\n                      FilterExec: p_brand@1 != Brand#45 AND p_size@3 IN (SET) ([49, 14, 23, 45, 19, 3, 36, 9]) AND p_type@2 NOT LIKE MEDIUM POLISHED%\n                        RepartitionExec: partitioning=RoundRobinBatch(12), input_partitions=1\n                          SchemaOnlyScan: table=part, statistics=unknown, execution=disabled\n                RepartitionExec: partitioning=Hash([s_suppkey@0], 12), input_partitions=12\n                  FilterExec: s_comment@1 LIKE %Customer%Complaints%, projection=[s_suppkey@0]\n                    RepartitionExec: partitioning=RoundRobinBatch(12), input_partitions=1\n                      SchemaOnlyScan: table=supplier, statistics=unknown, execution=disabled\n",
+          "sql": "SELECT p_brand, p_type, p_size, count(DISTINCT ps_suppkey) AS supplier_cnt FROM partsupp, part WHERE p_partkey = ps_partkey AND p_brand <> 'Brand#45' AND p_type NOT LIKE 'MEDIUM POLISHED%' AND p_size IN (49, 14, 23, 45, 19, 3, 36, 9) AND ps_suppkey NOT IN (SELECT s_suppkey FROM supplier WHERE s_comment LIKE '%Customer%Complaints%') GROUP BY p_brand, p_type, p_size ORDER BY supplier_cnt DESC, p_brand, p_type, p_size"
+        }
+      ],
+      "target_partitions": 12
+    }
+  ],
+  "query": 16,
+  "scan_partitions": 1,
+  "source_commit": "500744d5c25499055e3b2ca46b022bc425989203",
+  "source_file": "benchmarks/queries/q16.sql",
+  "source_sql": "select\n    p_brand,\n    p_type,\n    p_size,\n    count(distinct ps_suppkey) as supplier_cnt\nfrom\n    partsupp,\n    part\nwhere\n        p_partkey = ps_partkey\n  and p_brand <> 'Brand#45'\n  and p_type not like 'MEDIUM POLISHED%'\n  and p_size in (49, 14, 23, 45, 19, 3, 36, 9)\n  and ps_suppkey not in (\n    select\n        s_suppkey\n    from\n        supplier\n    where\n            s_comment like '%Customer%Complaints%'\n)\ngroup by\n    p_brand,\n    p_type,\n    p_size\norder by\n    supplier_cnt desc,\n    p_brand,\n    p_type,\n    p_size;",
+  "statistics": "unknown; schema-only non-executable source",
+  "workload": "derived-from-tpch"
+}

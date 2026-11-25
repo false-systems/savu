@@ -114,6 +114,36 @@ A 5 ms sampler can miss events. Counter bounds are retained, not averaged away.
 Stage 1 pool-effect readings add synchronous boundary evidence but not atomic
 pool/allocator/kernel snapshots or allocator-internal realloc visibility.
 
+## Input payload clarification from Stage 6
+
+For fixed Utf8 COUNT, N=16000000 and T=ceil(N/8192)=1954.
+**Derived named-buffer bytes:** original 320000004; all owned copies 320007816;
+their construction overlap 640007820. The values occupy 256000000 bytes per full input. Original i32 offsets occupy
+64000004 bytes; copied offsets occupy 64007816 bytes. No validity buffer is
+constructed. Copy capacity equality is checked by verify_owned.
+The original stays alive until all copies are built and checked. It is then
+dropped; copies remain alive through aggregation. These numbers exclude metadata
+and are not total input-consumer charges. **Unknown:** a contractual metadata
+bound. Stage 6 selects input s=196608 as a **measured startup candidate**.
+The retained construction grant is **derived** as 642104972 bytes, including the
+unchanged 1 MiB padding on each original/copy grant. Factor-one charge is
+**derived conditional arithmetic**: 642301580 bytes with that candidate.
+This is not a measured payload total or a contractual all-times bound.
+Per-run coverage, including refusals and cancellation, belongs in the Stage 6
+result report. No completed-run result is inferred from a partial trace.
+
+Stage 6 did not run this shape at large size; only tiny correctness was checked.
+Measured nominal input coverage passed for count and varying strings. Their
+262144-byte combined counter bound exceeds the 196608-byte startup candidate.
+Error-bounded input coverage is **unknown / undecided**, not derived or proved.
+See [the per-run result](../input-consumer-result.md). These readings cannot
+establish a contractual input step for this sheet.
+
+Sources at a813df4: experiments/retained-query/src/lib.rs, workload 510–588,
+637–640; crates/savu/examples/support/string_keys.rs, original 61–75,
+owned_batches 91–118 and verify_owned 121–173. The full arithmetic and the
+retained-construction-peak stop are in [the input derivation](../input-consumer-derivation.md).
+
 ## Not covered
 
 Other versions, targets, nullable/filtered/distinct aggregates, wider or multiple

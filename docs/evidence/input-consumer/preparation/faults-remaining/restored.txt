@@ -1,0 +1,80 @@
+
+running 22 tests
+test policy::tests::exact_ceiling_vectors_and_overflow ... ok
+test policy::original::tests::rounding_and_overflow ... ok
+test policy::tests::two_registrations_check_sum_and_refusal_changes_nothing ... ok
+test policy::original::tests::racing_registration ... ok
+test policy::tests::two_consumers_race_for_one_remaining_grant ... ok
+test policy::original::tests::racing_grants_and_lifetime ... ok
+test tests::cancellation_and_error_destroy_payload_before_retirement ... ok
+test policy::tests::separate_peaks_shrink_does_not_create_room_and_unregister_does_not_retire ... ok
+test policy::tests::unified_decisions_match_original_source ... ok
+test policy::original::tests::inner_refusal_preserves_peak ... ok
+test tests::unsupported_configuration_is_refused ... ok
+test policy::tests::pool_effect_identity_survives_all_callbacks ... ok
+test policy::tests::watched_owner_blocks_retirement_even_without_reservation ... ok
+test tests::slice_cannot_evade_byte_bound ... ok
+test string_keys::tests::key_cases_and_validation ... ok
+test tests::cancelled_and_failed_owners_keep_lease ... ok
+test string_keys::tests::source_derived_utf8_layout ... ok
+test tests::input_clones_retain_the_session_and_hide_the_owner ... ok
+test string_keys::tests::owned_copies_reject_sharing_and_wrong_values ... ok
+test policy::tests::inner_refusal_and_unsupported_growth_preserve_state ... ok
+test tests::tiny_cancellation_plan_uses_the_allowed_streaming_leaf ... ok
+test tests::all_four_tiny_results_and_clone_retirement ... ok
+
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+
+running 2 tests
+test tests::derived_refusals_and_capacity_boundary ... ok
+test tests::missing_data_is_not_zero ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 12 tests
+test src/lib.rs - Failure (line 199) - compile fail ... ok
+test src/lib.rs - Execution (line 160) - compile fail ... ok
+test src/lib.rs - InputHandle (line 261) - compile fail ... ok
+test src/lib.rs - ResultHandle (line 244) - compile fail ... ok
+test src/lib.rs - ResultHandle (line 250) - compile fail ... ok
+test src/lib.rs - ResultHandle (line 241) - compile fail ... ok
+test src/lib.rs - InputHandle (line 267) - compile fail ... ok
+test src/lib.rs - ResultHandle (line 238) - compile fail ... ok
+test src/lib.rs - InputHandle (line 264) - compile fail ... ok
+test src/lib.rs - InputHandle (line 270) - compile fail ... ok
+test src/lib.rs - ResultHandle (line 247) - compile fail ... ok
+test src/lib.rs - Execution (line 157) - compile fail ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.28s
+
+
+   Compiling savu-input-consumer v0.0.0 (/private/tmp/savu-input-consumer-1795094497/experiments/input-consumer)
+warning: linker stderr: ld: __eh_frame section too large (max 16MB) to encode dwarf unwind offsets in compact unwind table, performance of exception handling might be affected
+  |
+  = note: `#[warn(linker_messages)]` on by default
+
+warning: `savu-input-consumer` (lib test) generated 1 warning
+    Finished `test` profile [unoptimized] target(s) in 6.14s
+     Running unittests src/lib.rs (/Users/yair/.cargo-target/debug/deps/savu_input_consumer-db2a8eb016a29c82)
+     Running unittests src/bin/check.rs (/Users/yair/.cargo-target/debug/deps/check-c98c5adc45504282)
+     Running unittests src/bin/fault_checks.rs (/Users/yair/.cargo-target/debug/deps/fault_checks-536c833db2014abb)
+     Running unittests src/main.rs (/Users/yair/.cargo-target/debug/deps/savu_input_consumer-9df16fe5f538f553)
+     Running unittests src/bin/schedule.rs (/Users/yair/.cargo-target/debug/deps/schedule-fb8a034f26304096)
+   Doc-tests savu_input_consumer
