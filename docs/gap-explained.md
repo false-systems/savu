@@ -1161,3 +1161,58 @@ may run unchanged. The 65 workload queries remain forbidden to execute.
 No memory figure from a gate test is part of this study. The
 [coverage report](coverage-map.md) contains per-query decisions, source-backed
 spill capabilities, counts and all remaining requirements for each candidate.
+
+## Boundary round 1: changing one part at a time
+
+A hash aggregate keeps a table of groups and a summary for each group.
+A bucket is a slot in that table. Capacity counts the slots an allocation can
+hold, not only the rows currently in use. This distinction matters when the
+table or a vector grows.
+
+The round used synthetic data. It did not run the public workload queries.
+Two familiar group counts were chosen: one million and two million. Predictions,
+the checker and the run order were saved and pushed before memory was sampled.
+Two control runs checked the original Int64-key COUNT shape first.
+Then each changed shape ran three times at each size. All 38 attempts passed
+their frozen checks. No attempt was repeated or replaced.
+
+Enabling temporary files added a reservation allowance. A reservation is the
+number of bytes reported to the memory pool. The pool is the engine's shared
+account. No actual spill happened in these runs. A spill writes state to disk.
+The result therefore covers the presence of spill support, not its use.
+
+A null key is a missing key value. It did not change the tested table-growth
+arithmetic. It added a validity bitmap to the result. That bitmap marks which
+keys are missing. Changing the key from Int64 to Int32 reduced key-buffer bytes.
+It did not reduce the size of a hash-table entry.
+
+Two keys selected different storage code. That code keeps extra row hashes
+and work buffers. Its reported table size also uses a different counter.
+The source formula accounted for those differences. All six attempts matched.
+Hash collisions remain a limit. A collision means different keys have the same
+hash value. The code can allocate lists for them. These runs did not prove
+that such lists can always be ignored.
+
+AVG, the average, keeps a count and a sum for each group. Its size report also
+includes two vector headers. Its result keeps one of its state allocations.
+Those details were predicted from source and matched in six attempts.
+The final mixed-key case combined COUNT, SUM and AVG. Its numbers were derived
+before any of the changed shapes ran. All six combined attempts matched too.
+
+The evidence supports adding the named buffer terms within the selected storage
+path. It does not support one formula for every fixed-width aggregate. The
+whole process still has other allocations. Its measured growth above the named
+containers was about 313000 to 442000 bytes at the selected samples. Every
+counter interval fit the old measured tolerance. That tolerance is still not
+a source guarantee.
+
+Handoff is the moment a result leaves the aggregate but its memory stays alive.
+Every result-held reading had zero aggregate reservation and live result
+buffers. Their capacities matched the predictions. The sampler also saw more
+growth than the pool callbacks did. A callback runs when the pool changes;
+it cannot see every allocation between those changes. Neither method proves
+that no shorter peak was missed.
+
+The [boundary map](boundary-map.md) states the limits. The
+[result report](boundary-round-1-result.md) gives every run separately.
+No existing datasheet or admission mode was extended by this round.

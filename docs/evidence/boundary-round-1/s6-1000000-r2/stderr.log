@@ -1,0 +1,5 @@
+{"allocator":"CountingAllocator<System>","batch":8192,"groups":1000000,"kind":"boundary_configuration","measured":true,"original_dropped":true,"output_batch":16000000,"owned_buffers":true,"pool_effect_limits":["nonzero free is shrink","zero free not observable","caller identity not observable"],"release_path":"completion","rows":16000000,"shape":"s6","sql":"SELECT key, key2, COUNT(*), SUM(key), AVG(value) FROM t GROUP BY key, key2","target_partitions":1,"temporary_files":false}
+ProjectionExec: expr=[key@0 as key, key2@1 as key2, count(Int64(1))@2 as count(*), sum(t.key)@3 as sum(t.key), avg(t.value)@4 as avg(t.value)]
+  AggregateExec: mode=Single, gby=[key@0 as key, key2@1 as key2], aggr=[count(Int64(1)), sum(t.key), avg(t.value)]
+    DataSourceExec: partitions=1, partition_sizes=[1954]
+
