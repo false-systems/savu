@@ -201,6 +201,18 @@ No prediction was contradicted, so no contradiction post-mortem is needed.
 The source edge for multi-key collision state remains recorded in the frozen
 derivation. It is not erased by successful runs.
 
+## Reading interrupted traces
+
+The frozen checker is preserved for historical reproduction. Use
+`cargo run --example boundary_round1_check_v2 -- DIR SHAPE GROUPS` for
+offline analysis of the round-1 format. A recorded refusal now makes the trace
+partial and prevents control success even if the process later exits zero.
+After a failed process, the reader reports a final unterminated JSON record
+as a truncated tail and uses only complete preceding records. Malformed
+complete records and malformed records from a successful process are still
+errors. The corrected checker does not run queries or modify the trace.
+The frozen schedule is closed; neither issue occurred in its 38 attempts.
+
 ## What is still unknown
 
 - Collision freedom is a stated S4/S6 condition, not proved or directly observed.
