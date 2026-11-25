@@ -7,7 +7,125 @@ not be repeated. The original program ended at the human gate after Stage 4.
 The user subsequently authorized a bounded opt-in implementation and test
 series, with a separate approval gate for host result-ownership changes.
 
-## Stage status
+## Boundary round 1: preparation, 2026-11-23
+
+Authorized source-first continuation from PR #12 at
+6367810b98b9ad1a0ecfaeb49bf06de02e934493.
+Branch: research/boundary-round-1. Draft PR #13 is stacked on
+docs/public-workload-coverage. Preparation commit: cd7f27b.
+
+The coverage study is closed. Its single gate passed all 16 tasks and
+exact-commit verification at that head. Run:
+dc0b7788be06eb41537e5187fe18641e7d99f56493746091dced42d40e277505.
+Its historical gate-next entry below predates that result. No closed stage,
+raw plan or earlier measurement attempt is repeated.
+
+This round derives S1–S6 from pinned DataFusion 55.2.0 before measurement.
+Only tiny unsampled correctness/event-visibility runs may precede the freeze.
+The derivation, predictions, checker and schedule must be committed and pushed
+before controls or sampled runs. Controls run once at each selected group
+count; any control failure stops the round. Shape contradictions remain as
+results, with separate post-hoc explanations. Spill observations are outside
+the relevant step. Kill and refusal traces are partial.
+
+Present admission, pressure adapter, host, existing experimental packages,
+existing Lean files and DataFusion stay unchanged. No new unsafe code.
+No public-workload query runs. Nothing is merged, published or deployed.
+Current status: closed after the one frozen schedule. All 38 measured attempts
+completed. Closure and limits are recorded below. No next round is started.
+
+### Boundary round 1: preflight and freeze preparation
+
+Two sizes selected from earlier predictions: 1000000 and 2000000 groups.
+Eight tiny Linux checks passed, 48 rows/19 groups, measurement disabled:
+anchor, S1–S6 and nullable declaration without actual nulls. Each plan has
+one Single aggregate, one partition and no repartition. Each aggregate's
+registration, growth, shrink and unregistration is visible. Zero-byte free
+and caller identity remain unobservable. No engine instrumentation was added.
+
+The source derivation distinguishes primitive and multi-column key storage.
+Multi-column scratch/collision state prevents an unconditional b,n-only
+formula. S4/S6 retain a conditional collision-free forecast and that explicit
+edge. S6's numbers are substituted from its source inventory, not from S4 runs.
+Source uncertainty and the historical measured residual tolerance stay separate.
+
+The native Linux build passed. New pure checks: five diagnostic/support tests
+and four checker tests passed. Removing count validation and reversing the
+primary R comparison each made its targeted test fail. Both files were
+restored byte-for-byte and all nine tests passed again. New examples passed
+Clippy with warnings denied. The gate includes the new compiling inputs and
+pure tests; no existing test was removed or weakened.
+
+Freeze manifest: docs/evidence/boundary-round-1/freeze.sha256 (12 entries).
+Derivation SHA-256: 9dfb24f8adac930011d0b426b293e3369d493775a1da9c0e64ac4eada52bc7b0.
+Predictions SHA-256: 9b0a93de6a2948f998293774b9c690b6575a0a80d7d69f8850500ae2224580e4.
+Checker SHA-256: c66f443725f90adf3e96d8eb8db905b5c952ae87a15fe6b481b7896869029a93.
+The next commit freezes these files before the 38-attempt schedule. Record its
+pushed hash and gate result before starting the two controls. No attempt
+directory exists outside preflight. No earlier attempt is repeated.
+
+### Boundary round 1: freeze pushed; controls next
+
+Freeze commit pushed: 7234e1845dd4dbd36b912a58ac52558a53b03517.
+All 12 frozen hashes still match. Gate run
+50eca430f2faa8e0fc6411ffb8bd4aa247ca78701728e5c0cbfb93d40ba42f31
+passed all 16 tasks and verified against that exact commit. No gate memory
+figure is used as boundary evidence. Existing gate warnings about undeclared
+possible dynamic reads and large macOS unwind sections remain visible.
+
+Linux source/lock hashes match the freeze. Binary SHA-256:
+961848f8cf010f763fea79dd7256e8342da3ee0f5408cd713621bb7ceb62163b.
+Pre-launch available memory: 5606024 KiB; no swap. Audited Single stream,
+AVG and multi-key source hashes also match the Linux build cache.
+The next action is the one frozen schedule, controls first. No sampled
+attempt has started at this entry. A failed control stops immediately.
+
+### Boundary round 1: results and closure
+
+The one 38-attempt schedule finished without replacement. Both anchor controls
+passed first, including the exact reservation sequence, primary interval,
+largest query reservation and held capacity. All 36 changed-shape attempts
+then completed. Each of S1–S6 has three observations at each of 1000000 and
+2000000 groups. All 38 frozen primary verdicts are supported. All 38 peak-query
+reservation checks and all 38 held-buffer checks match exactly. All process
+and checker exits are zero. Every spill count is zero. There is no refusal,
+kill, retry, tuning, contradiction or contradiction post-mortem.
+
+Raw evidence and each independent checker result are under
+docs/evidence/boundary-round-1/. schedule-complete.txt closes the schedule.
+No existing attempt directory may be reused. All twelve frozen hashes still
+match. No frozen source, prediction or checker changed after 7234e18.
+The pre-run log and Linux source verification were pushed at 8c28a53.
+
+docs/boundary-round-1-result.md reports both primary and secondary quantities
+per attempt, including full pool peaks, sampled and pool-effect H, cgroup
+readings and handoff. At every result-held marker the aggregate's R is zero
+while the predicted result buffers remain alive. Whole-process X at the
+primary witnesses ranges from 313343 to 441698 bytes. Its error intervals fit
+the unchanged measured tolerance; no old 200000-byte residual was predicted.
+No measurement is averaged away or presented as a continuous peak.
+
+docs/boundary-map.md records six held axes, with six runs each. S6's frozen
+multi-key substitution matched all six attempts. The single steps and S6 are
+consistent with the branch-specific additive inventory. A universal b,n-only
+formula remains unjustified. Collision lists and scratch allocations prevent
+removing the explicitly unproved collision-free condition for S4/S6.
+
+Open problems: a source bound on residual process growth; collision-dependent
+multi-key storage; unsampled transient maxima; physical charge and retention;
+different capacities, input orders, null patterns, modes and partitions.
+No existing datasheet or admission profile is extended. Present admission,
+pressure adapter, host, experimental packages, existing Lean and DataFusion
+are unchanged. No new unsafe code or dependency was added. No public workload
+query ran. Nothing is merged, published, deployed or posted upstream.
+
+Validation before measurements: the 16-task gate at 7234e18 and its exact-commit
+verification passed, along with the native build, eight tiny checks and the
+recorded pure-test fault controls. The final documentation/evidence commit
+receives its own exact-commit gate; its receipt is identified in the handover.
+The requested round ends here. No later stage is authorized or started.
+
+## Earlier stage status
 
 | Stage | Status | Commits / frozen hashes | Verdict | Open problems |
 |---|---|---|---|---|
@@ -17,6 +135,94 @@ series, with a separate approval gate for host result-ownership changes.
 | 4: replay and design note | Closed with explicit partial replay coverage; human gate reached | Replay method/checker ed21266; results and note 879e78c | 208 traces inventoried, 39 complete pool-effect streams; both numerical ledger benchmarks pass all recorded requests; factor-only s=0 fails whole-process coverage in 39/39 | 169 traces lack complete usable calls; no call-time kernel observation for guard replay; no justified s; stop before implementation |
 | 5: bounded opt-in first version and frozen tests | Closed | Source 68aa461; freeze 92c13fb; results b371bd3; verified head a813df4 | Three controls and 15 experimental attempts supported; no retries or above-charge pool effects | Measured s, physical/continuous safety and host integration remain open; no repeat attempts |
 | 6: separate input consumer | Closed; authorized schedule complete | PR #11, experimental-input-consumer; starts a813df4; negative 97da88a; resumption feade9b; implementation acac35e; gate d78781b; freeze 8938270; pre-run log 6289cf5; results in this closure | Three controls passed; 30 frozen checker verdicts supported: 15 completions, nine refusals, six cancellations; 45 retirement intervals supported | Input nominal coverage passes, but error-bounded coverage is undecided; no contractual input step; host integration and further stages remain unauthorized |
+
+## Public workload coverage: preparation
+
+Authorized as a plans-only side study after Stage 6. Start:
+2f403d11eaa4c4da7e256621190c7d8f91ed9512, inherited from PR #11.
+Branch: docs/public-workload-coverage. Draft PR #12 is opened against
+experimental-input-consumer so this study does not repeat the earlier changes.
+The program log, four datasheets and all frozen evidence are inherited, not copied.
+No earlier stage or attempt is reopened. No plan has been read or generated for
+this study. Next: freeze the sorting rules, commit and push, then EXPLAIN only.
+No memory runs, query execution, tuning or admission changes are authorized.
+
+Sorting rules: docs/coverage-map-rules.md. The next commit freezes this file
+before any workload plan is read. Its SHA-256 and commit are recorded after
+the push. Query execution, memory experiments and earlier attempts remain out
+of scope. Stage 6 stays closed.
+
+Rules freeze pushed before any plan: 931cf7767e4a447064dc0fc4c846c8289a1828c3.
+Rules SHA-256: be06fe5d075d512dce670f35e40f68f2a2944263a881a33d35ac36d718edea0f.
+Pinned engine: DataFusion 55.2.0. Upstream tag resolves to source commit
+500744d5c25499055e3b2ca46b022bc425989203. Benchmark query provenance and
+schema-only planning are the next checks. No plan has run at this entry.
+
+### Coverage map: blocked after plan recording
+
+All 65 queries now have two EXPLAIN records: 43 ClickBench and 22 derived
+from TPC-H, target_partitions=1 and default=12. No workload execution or
+memory measurement occurred. Schemas, unknown statistics, SQL configuration
+and source revision are recorded. The rules freeze remains unchanged.
+
+A recorder splitter failed on a semicolon in q27's comment. The pinned SQL
+parser replaced it. The regression failed under deliberate restoration of
+the bug and passed after restoration of the fix. The first 27 files were
+preserved byte-for-byte; recording resumed without replacing them. All three
+pure recorder checks passed, with fault failures recorded. No prior program
+stage or measurement attempt was repeated.
+
+Block: the read-only Sykli plan reports no cached retained-query pass. Its
+required test executes tiny queries. The current task forbids any query
+execution. The gate has not run; no task was disabled. A decision is needed
+before continuing. The frozen rules explicitly require stopping in this case.
+The new pure helper gate is declared and re-locked, not substituted for the
+repository gate. Details and saved validation evidence: docs/coverage-map.md.
+
+Coverage classification, spill inventory, counts and priority list remain
+unfinished. Resume from those steps after the gate decision. Keep all 130
+recorded plans; do not repeat closed stages or edit the frozen rules.
+
+### Coverage map: gate decision, 2026-11-22
+
+The user authorized the existing repository gate. The query-execution ban
+applies to the 65 workload queries. None may execute, and no memory may be
+measured for this study. Existing gate tests may run unchanged: no test is
+added, removed, changed or skipped; no test may run a workload query; no
+memory figure from a gate test is recorded or used. A gate failure stops the
+stage without a fix or retry. The sorting rules remain frozen and unchanged.
+
+Resume from the saved plans: complete the retention/spill inventory, sorting,
+counts and candidate priorities. No plans or earlier attempts are regenerated.
+
+### Coverage map: analysis complete, gate next
+
+The read-only report applies the frozen rules to all 130 saved plan units.
+Totals are A=0, B=0, C=44, D=86. ClickBench one/default counts C=19/16 and
+D=24/27; derived-from-TPC-H one/default counts C=8/1 and D=14/21. All groups
+sum to 43 or 22 queries per setting. The complete per-node spill inventory,
+typed combinations and query decisions are in docs/coverage-map.md and the
+separate coverage-index.json. The original plan files and rules are unchanged.
+
+The 680 narrowly typed candidate shapes are ordered by whole-query immediate
+gain. Six each cover one ClickBench query at one partition: buffered Int64
+filter, and five non-grouped aggregate shapes. All other immediate gains are
+zero. Candidate details preserve every affected query and its other required
+sheets and bounds. S050+S523 is an explicit two-sheet bundle for q0/q1/q20;
+its three-query coverage is not credited to the COUNT sheet alone.
+
+Judgments are recorded, not hidden: filter output rather than input is buffered;
+hash join's build state is retained while current probe batches remain outside
+the scoped map; finite literal filters and bounded substring lengths propagate
+value-width constraints. Default temporary-file support differs from the four
+sheets even when no spill executes. D means missing bounds, not impossibility.
+
+The offline Rust reporter adds no gate test and changes no existing test. Its
+binary has test=false; the existing gate commands remain unchanged. Its source
+is declared as an additional build input. No new workload plan or measurement
+is made. A single gate execution follows the report commit. Its outcome will
+be recorded in the PR and working-copy handover. On failure, stop without a
+fix or retry. No gate memory figure is retained as study evidence.
 
 ## Stage 1 preparation
 

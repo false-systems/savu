@@ -1,0 +1,65 @@
+preserved clickbench q0: existing plans unchanged
+preserved clickbench q1: existing plans unchanged
+preserved clickbench q2: existing plans unchanged
+preserved clickbench q3: existing plans unchanged
+preserved clickbench q4: existing plans unchanged
+preserved clickbench q5: existing plans unchanged
+preserved clickbench q6: existing plans unchanged
+preserved clickbench q7: existing plans unchanged
+preserved clickbench q8: existing plans unchanged
+preserved clickbench q9: existing plans unchanged
+preserved clickbench q10: existing plans unchanged
+preserved clickbench q11: existing plans unchanged
+preserved clickbench q12: existing plans unchanged
+preserved clickbench q13: existing plans unchanged
+preserved clickbench q14: existing plans unchanged
+preserved clickbench q15: existing plans unchanged
+preserved clickbench q16: existing plans unchanged
+preserved clickbench q17: existing plans unchanged
+preserved clickbench q18: existing plans unchanged
+preserved clickbench q19: existing plans unchanged
+preserved clickbench q20: existing plans unchanged
+preserved clickbench q21: existing plans unchanged
+preserved clickbench q22: existing plans unchanged
+preserved clickbench q23: existing plans unchanged
+preserved clickbench q24: existing plans unchanged
+preserved clickbench q25: existing plans unchanged
+preserved clickbench q26: existing plans unchanged
+recorded clickbench q27: two EXPLAIN plans, no execution
+recorded clickbench q28: two EXPLAIN plans, no execution
+recorded clickbench q29: two EXPLAIN plans, no execution
+recorded clickbench q30: two EXPLAIN plans, no execution
+recorded clickbench q31: two EXPLAIN plans, no execution
+recorded clickbench q32: two EXPLAIN plans, no execution
+recorded clickbench q33: two EXPLAIN plans, no execution
+recorded clickbench q34: two EXPLAIN plans, no execution
+recorded clickbench q35: two EXPLAIN plans, no execution
+recorded clickbench q36: two EXPLAIN plans, no execution
+recorded clickbench q37: two EXPLAIN plans, no execution
+recorded clickbench q38: two EXPLAIN plans, no execution
+recorded clickbench q39: two EXPLAIN plans, no execution
+recorded clickbench q40: two EXPLAIN plans, no execution
+recorded clickbench q41: two EXPLAIN plans, no execution
+recorded clickbench q42: two EXPLAIN plans, no execution
+recorded derived-from-tpch q1: two EXPLAIN plans, no execution
+recorded derived-from-tpch q2: two EXPLAIN plans, no execution
+recorded derived-from-tpch q3: two EXPLAIN plans, no execution
+recorded derived-from-tpch q4: two EXPLAIN plans, no execution
+recorded derived-from-tpch q5: two EXPLAIN plans, no execution
+recorded derived-from-tpch q6: two EXPLAIN plans, no execution
+recorded derived-from-tpch q7: two EXPLAIN plans, no execution
+recorded derived-from-tpch q8: two EXPLAIN plans, no execution
+recorded derived-from-tpch q9: two EXPLAIN plans, no execution
+recorded derived-from-tpch q10: two EXPLAIN plans, no execution
+recorded derived-from-tpch q11: two EXPLAIN plans, no execution
+recorded derived-from-tpch q12: two EXPLAIN plans, no execution
+recorded derived-from-tpch q13: two EXPLAIN plans, no execution
+recorded derived-from-tpch q14: two EXPLAIN plans, no execution
+recorded derived-from-tpch q15: two EXPLAIN plans, no execution
+recorded derived-from-tpch q16: two EXPLAIN plans, no execution
+recorded derived-from-tpch q17: two EXPLAIN plans, no execution
+recorded derived-from-tpch q18: two EXPLAIN plans, no execution
+recorded derived-from-tpch q19: two EXPLAIN plans, no execution
+recorded derived-from-tpch q20: two EXPLAIN plans, no execution
+recorded derived-from-tpch q21: two EXPLAIN plans, no execution
+recorded derived-from-tpch q22: two EXPLAIN plans, no execution

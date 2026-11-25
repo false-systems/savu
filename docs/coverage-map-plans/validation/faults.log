@@ -1,0 +1,31 @@
+   Compiling savu-coverage-map v0.0.0 (/private/tmp/savu-coverage-map-1795094497/tools/coverage-map)
+    Finished `test` profile [unoptimized] target(s) in 0.90s
+     Running unittests src/main.rs (/Users/yair/.cargo-target/debug/deps/savu_coverage_map-9d0dda10beb0ba25)
+
+running 2 tests
+test tests::unknown_statistics_are_not_empty_statistics ... FAILED
+test tests::scan_execution_is_forbidden ... FAILED
+
+failures:
+
+---- tests::unknown_statistics_are_not_empty_statistics stdout ----
+
+thread 'tests::unknown_statistics_are_not_empty_statistics' (8952486) panicked at src/main.rs:397:9:
+assertion `left == right` failed
+  left: "Exact(0)"
+ right: "Absent"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- tests::scan_execution_is_forbidden stdout ----
+
+thread 'tests::scan_execution_is_forbidden' (8952485) panicked at src/main.rs:388:14:
+must refuse execution
+
+
+failures:
+    tests::scan_execution_is_forbidden
+    tests::unknown_statistics_are_not_empty_statistics
+
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--bin savu-coverage-map`

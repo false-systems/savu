@@ -1,0 +1,24 @@
+   Compiling savu v0.1.0 (/private/tmp/savu-boundary-round-1-1795094497/crates/savu)
+    Finished `test` profile [unoptimized] target(s) in 0.29s
+     Running unittests examples/boundary_round1_check.rs (/Users/yair/.cargo-target/debug/examples/boundary_round1_check-0a9b74045a33ce1c)
+
+running 1 test
+test tests::counter_interval_acceptance_and_negative_controls ... FAILED
+
+failures:
+
+---- tests::counter_interval_acceptance_and_negative_controls stdout ----
+
+thread 'tests::counter_interval_acceptance_and_negative_controls' (10294600) panicked at crates/savu/examples/boundary_round1_check.rs:305:9:
+assertion `left == right` failed
+  left: "contradicted"
+ right: "supported"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    tests::counter_interval_acceptance_and_negative_controls
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--example boundary_round1_check`

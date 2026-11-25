@@ -2,6 +2,12 @@
   "schema": "sykli-contract.v1",
   "tasks": [
     {
+      "name": "coverage-map",
+      "run": "cargo fmt --manifest-path tools/coverage-map/Cargo.toml --check && cargo clippy --locked --offline --manifest-path tools/coverage-map/Cargo.toml --all-targets -- -D warnings && cargo test --locked --offline --manifest-path tools/coverage-map/Cargo.toml",
+      "inputs": ["rust-toolchain.toml", "tools/coverage-map/.gitignore", "tools/coverage-map/Cargo.toml", "tools/coverage-map/Cargo.lock", "tools/coverage-map/src/main.rs", "tools/coverage-map/src/schemas.rs", "tools/coverage-map/report.rs"],
+      "env": {"CARGO_BUILD_BUILD_DIR":"${worktree_cache}/coverage-map-build", "CARGO_TARGET_DIR":"${worktree_cache}/coverage-map-target"}
+    },
+    {
       "name": "input-consumer",
       "run": "cargo fmt --manifest-path experiments/input-consumer/Cargo.toml --check && cargo clippy --locked --offline --manifest-path experiments/input-consumer/Cargo.toml --all-targets -- -D warnings && cargo test --locked --offline --manifest-path experiments/input-consumer/Cargo.toml",
       "inputs": ["rust-toolchain.toml", "experiments/input-consumer/.gitignore", "experiments/input-consumer/Cargo.toml", "experiments/input-consumer/Cargo.lock", "experiments/input-consumer/build.rs", "experiments/input-consumer/src/lib.rs", "experiments/input-consumer/src/main.rs", "experiments/input-consumer/src/policy.rs", "experiments/input-consumer/src/bin/check.rs", "experiments/input-consumer/src/bin/schedule.rs", "experiments/input-consumer/src/bin/fault_checks.rs", "experiments/retained-query/src/policy.rs", "experiments/retained-query/src/lib.rs", "experiments/retained-query/src/main.rs", "crates/savu/Cargo.toml", "crates/savu/src/admission.rs", "crates/savu/src/allocator.rs", "crates/savu/src/cgroup.rs", "crates/savu/src/ledger.rs", "crates/savu/src/lib.rs", "crates/savu/src/pressure.rs", "crates/savu/src/settle.rs", "crates/savu/src/snapshot.rs", "crates/savu/examples/support/string_keys.rs", "crates/savu/examples/support/gap.rs", "crates/savu/examples/support/pool_effect_readings.rs", "crates/savu/src/held.rs", "crates/savu/src/pressure_vectors.rs", "vectors/pressure/admission.json"],
@@ -123,6 +129,10 @@
         "crates/savu/examples/flight_control.rs",
         "crates/savu/examples/admission_boundary.rs",
         "crates/savu/examples/program_probe.rs",
+        "crates/savu/examples/boundary_round1.rs",
+        "crates/savu/examples/boundary_round1_check.rs",
+        "crates/savu/examples/boundary_round1_check_v2.rs",
+        "crates/savu/examples/boundary_round1_schedule.rs",
         "crates/savu/examples/support/pool_effect_readings.rs",
         "crates/savu/examples/support/gap.rs",
         "crates/savu/examples/memory_gap_report.rs",
@@ -165,6 +175,10 @@
         "crates/savu/examples/flight_control.rs",
         "crates/savu/examples/admission_boundary.rs",
         "crates/savu/examples/program_probe.rs",
+        "crates/savu/examples/boundary_round1.rs",
+        "crates/savu/examples/boundary_round1_check.rs",
+        "crates/savu/examples/boundary_round1_check_v2.rs",
+        "crates/savu/examples/boundary_round1_schedule.rs",
         "crates/savu/examples/support/pool_effect_readings.rs",
         "crates/savu/examples/support/gap.rs",
         "crates/savu/examples/memory_gap_report.rs",
@@ -198,7 +212,7 @@
     },
     {
       "name": "test",
-      "run": "cargo test --workspace --all-features && cargo test --example flight_control --all-features && cargo test --example admission_boundary --all-features && cargo test --example memory_gap_report --all-features && cargo test --example program_probe --all-features",
+      "run": "cargo test --workspace --all-features && cargo test --example flight_control --all-features && cargo test --example admission_boundary --all-features && cargo test --example memory_gap_report --all-features && cargo test --example program_probe --all-features && cargo test --example boundary_round1 --all-features && cargo test --example boundary_round1_check --all-features && cargo test --example boundary_round1_check_v2 --all-features",
       "after": [
         "fmt"
       ],
@@ -210,6 +224,10 @@
         "crates/savu/examples/flight_control.rs",
         "crates/savu/examples/admission_boundary.rs",
         "crates/savu/examples/program_probe.rs",
+        "crates/savu/examples/boundary_round1.rs",
+        "crates/savu/examples/boundary_round1_check.rs",
+        "crates/savu/examples/boundary_round1_check_v2.rs",
+        "crates/savu/examples/boundary_round1_schedule.rs",
         "crates/savu/examples/support/pool_effect_readings.rs",
         "crates/savu/examples/support/gap.rs",
         "crates/savu/examples/memory_gap_report.rs",
