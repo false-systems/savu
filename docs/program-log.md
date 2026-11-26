@@ -1,6 +1,6 @@
 # Savu admission-design program log
 
-## Boundary round 2: opened
+## Boundary round 2: freeze prepared
 
 Branch `research/boundary-round-2` starts from PR #14 at `051eabe`.
 This continuation tests FilterExec and non-grouped COUNT on synthetic
@@ -9,6 +9,20 @@ family is authorized. Only tiny unsampled correctness and visibility
 checks may precede the freeze. Freeze and push the source derivation,
 predictions, checker and schedule before both controls. A failed
 control stops the round. No measured attempt is repeated or replaced.
+
+Draft PR #15. Five native tiny checks passed with intended Single COUNT
+and/or FilterExec and one StreamingTableExec partition, sampling disabled.
+Tiny COUNT callbacks requested zero; the standalone filters emitted no
+query pool effects. T3 held 16 distinct tiny backings; T4 held one common
+backing through 16 slices. No optimizer shortcut or substitute shape
+was used. Three pure checker tests passed and reversing the residual
+test made its targeted check fail. The unchanged earlier anchor binary
+rebuilt to the exact round-1 binary hash.
+
+The derivation, two envelopes, predictions, witness rule, checker, 32-attempt
+schedule and native/host executable hashes are listed in
+`docs/evidence/boundary-round-2/freeze.sha256`. Both controls must pass
+before 30 shape attempts. No measured attempt directory has been created.
 
 ## Operator audit round 2: source audit complete
 
