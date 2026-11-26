@@ -1,5 +1,15 @@
 # Savu admission-design program log
 
+## Boundary round 2: opened
+
+Branch `research/boundary-round-2` starts from PR #14 at `051eabe`.
+This continuation tests FilterExec and non-grouped COUNT on synthetic
+in-memory input. No public query, file scan, or additional operator
+family is authorized. Only tiny unsampled correctness and visibility
+checks may precede the freeze. Freeze and push the source derivation,
+predictions, checker and schedule before both controls. A failed
+control stops the round. No measured attempt is repeated or replaced.
+
 ## Operator audit round 2: source audit complete
 
 Branch `research/operator-audit-round-2` starts from PR #13's source head
