@@ -38,6 +38,12 @@ See [every run](boundary-round-2-result.md) and the [boundary map](boundary-map.
 No public workload or scan ran. No new round is authorized. Never
 reuse an attempt directory or edit the freeze.
 
+Closure gate at `018ec7a` stopped before running tasks: Sykli requires
+`boundary_round2_case.rs` in the existing input-consumer and retained-query
+task input lists because they declare neighboring support files. The
+contract and lock are frozen, so there was no correction or retry.
+The draft preserves the evidence without an exact-commit gate pass.
+
 ## Operator audit round 2: source audit complete
 
 Branch `research/operator-audit-round-2` starts from PR #13's source head

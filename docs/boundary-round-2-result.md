@@ -162,6 +162,13 @@ admission formula, public query coverage or file-backed result follows.
 
 Preparation verified five tiny, unsampled Linux plans; native Clippy
 passed; three pure checker tests passed and the deliberate comparison
-fault failed. The freeze and earlier manifests are unchanged. The
-final repository gate receipt is recorded on the draft and in the
-working-copy handover.
+fault failed. The freeze and earlier manifests are unchanged.
+
+The repository gate stopped before executing any task at closure
+commit `018ec7a`. Its input validator requires the new
+`crates/savu/examples/support/boundary_round2_case.rs` to be listed in
+both the existing `input-consumer` and `retained-query` tasks because
+they already declare neighboring support files. The gate contract and
+lock are in the freeze manifest; neither was altered and the gate
+was not retried. The draft carries the complete schedule evidence,
+not an exact-commit gate pass.
