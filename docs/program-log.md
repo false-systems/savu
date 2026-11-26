@@ -1,6 +1,6 @@
 # Savu admission-design program log
 
-## Operator audit round 2: opened
+## Operator audit round 2: source audit complete
 
 Branch `research/operator-audit-round-2` starts from PR #13's source head
 `53f033f2d6b2b70deb6f894403cf5f27b75d741c`. The scope is source inspection of
@@ -9,6 +9,23 @@ read-only analysis of the saved PR #12 ClickBench q0 plan and index. No
 queries, EXPLAIN, new fixtures or measurements are authorized. No whole-query
 test is selected. Earlier schedules, frozen files and implementation stay
 unchanged. Only the existing gate exception of 22 November applies.
+
+Draft PR #14 targets the PR #13 source branch. Results:
+[operator audit](operator-audit-round-2.md),
+[candidate plan comparison](first-query-candidates.md), and the plain-language
+section in [gap explained](gap-explained.md). FilterExec reserves nothing;
+scalar AggregateStream asks for positive accumulator changes after
+updating, so ordinary COUNT uses a zero-byte callback; TopK resizes after
+retaining/compacting batches and only when winners change. Conditional
+named payload terms are derived; no complete consumer step is assigned.
+
+Read-only q0 records match PR #12 at `6367810`. At one partition q0 has
+only S050 as a retained-sheet blocker; q1 and q20 require S050 and S523.
+The default q0 plan adds Partial/Final COUNT, repartition and fan-in.
+No executable scan, input/backing, background, handoff, or whole-query
+bound is established. The candidate list does not pick or prepare a test.
+No runtime evidence, prediction freeze, datasheet or implementation change
+was added. Resume only on a new decision.
 
 Start: draft PR #10, `6c29b301d23997558d14fb433578a561045e8ccb`.
 The remote branch head was checked before work. No prior program log existed.

@@ -1216,3 +1216,33 @@ that no shorter peak was missed.
 The [boundary map](boundary-map.md) states the limits. The
 [result report](boundary-round-1-result.md) gives every run separately.
 No existing datasheet or admission mode was extended by this round.
+
+## Round 2: a small result can still need a large working area
+
+The source audit followed three operators. It did not run a query.
+
+A filter does not reserve memory from the pool. It builds a mask to
+decide which rows survive, then combines small outputs into batches for
+the next operator. Even a filter that sends no columns can forward a
+row count and build a mask. A slice of a batch can also keep the
+original allocation alive.
+
+A count without groups needs just one integer to remember its answer.
+The recorded COUNT plan still turns the literal one into an array for
+every incoming batch. That array is temporary. The aggregate registers
+with the pool, but it only asks for increases in the size of its
+accumulator after processing a batch. For this COUNT the increase is zero.
+
+A top-k sort remembers at most k winning rows. A winning row can keep a
+whole input batch alive. When the operator copies winners into a smaller
+batch, the old batches and the new one can coexist. The reservation is
+updated afterward, and the output can outlive it. A row limit by itself
+is not a byte limit.
+
+In the saved ClickBench q0 plan with one partition, COUNT is the only
+retained operator missing a sheet. The saved scan cannot run. It says
+nothing about what an executable scan reads, decodes or holds, and
+the default plan adds stages that pass batches between partitions.
+The [source audit](operator-audit-round-2.md) and
+[candidate note](first-query-candidates.md) keep those missing bounds
+separate. No whole-query test was selected.
