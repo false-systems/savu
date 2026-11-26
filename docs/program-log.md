@@ -1,6 +1,6 @@
 # Savu admission-design program log
 
-## Boundary round 2: freeze prepared
+## Boundary round 2: closed
 
 Branch `research/boundary-round-2` starts from PR #14 at `051eabe`.
 This continuation tests FilterExec and non-grouped COUNT on synthetic
@@ -19,10 +19,24 @@ was used. Three pure checker tests passed and reversing the residual
 test made its targeted check fail. The unchanged earlier anchor binary
 rebuilt to the exact round-1 binary hash.
 
-The derivation, two envelopes, predictions, witness rule, checker, 32-attempt
-schedule and native/host executable hashes are listed in
-`docs/evidence/boundary-round-2/freeze.sha256`. Both controls must pass
-before 30 shape attempts. No measured attempt directory has been created.
+Freeze `d797582a6c023c1f37c1dcad4f69328f7571aa84` was pushed and
+confirmed before launch. All 39 hashes match in
+`docs/evidence/boundary-round-2/freeze.sha256`. The two controls passed
+with the unchanged round-1 v2 checker, then all 30 shape attempts completed once.
+All process and checker exits were zero; all 32 analysis files replayed
+byte-for-byte from saved evidence. There were no refusals, retries,
+replacements, or measured contradictions.
+
+Exact zero-positive-growth and held-backing checks passed 30/30.
+The allocator comparison was undecided 30/30, including six expected
+low-mask cases: all counter intervals overlap the lower edge of the
+frozen historical residual range. T4's 16 output slices pinned one
+complete allocation after source plan drop and through result hold.
+The source terms fit a batch-count model for named transients; there
+is no complete allocator/cgroup bound or new admission guarantee.
+See [every run](boundary-round-2-result.md) and the [boundary map](boundary-map.md).
+No public workload or scan ran. No new round is authorized. Never
+reuse an attempt directory or edit the freeze.
 
 ## Operator audit round 2: source audit complete
 

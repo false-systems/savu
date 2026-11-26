@@ -1,0 +1,4 @@
+AggregateExec: mode=Single, gby=[], aggr=[count]
+  FilterExec: k@0 >= 0, projection=[]
+    StreamingTableExec: partition_sizes=1, projection=[k]
+

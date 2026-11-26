@@ -1,0 +1,77 @@
+{
+  "baseline": {
+    "allocator_bytes": 537220775,
+    "allocator_error": null,
+    "allocator_error_bound": 65536,
+    "complete": true,
+    "elapsed_us": 11,
+    "kernel_error": null,
+    "kind": "memory_sample",
+    "memory_current": 541577216,
+    "phase": "baseline",
+    "pool_reserved": 537919488
+  },
+  "completed": true,
+  "coverage": "sampled readings, not a continuous peak",
+  "held": {
+    "allocator_bytes": 288352,
+    "allocator_error_bound": 131072,
+    "kind": "result_held",
+    "memory_current": 5132288,
+    "pool_reserved": 537919488
+  },
+  "held_H": -536932423,
+  "held_buffers": {
+    "alias_batches": 0,
+    "batches": 1,
+    "buffers": 1,
+    "bytes": 8,
+    "kind": "held_buffers",
+    "rows": 1
+  },
+  "held_matches": true,
+  "ordinary_H_max": 34027645,
+  "ordinary_cgroup_max": 576425984,
+  "pool_matches": true,
+  "pool_max": 537919488,
+  "prediction": {
+    "B": 33554432,
+    "M": 16,
+    "N": 4194304,
+    "T": 8192,
+    "case": "t2-sparse",
+    "expected_undecided": false,
+    "held_batches": 1,
+    "held_bytes": 8,
+    "held_input_buffers": 0,
+    "input_grant": 537919488,
+    "input_unique": 536870912,
+    "named_query": 34078728,
+    "query_growth": 0,
+    "zero_grows": 8
+  },
+  "query_granted": 0,
+  "verdict": "undecided",
+  "witness": {
+    "H": 34027645,
+    "U": 196608,
+    "X": -51083,
+    "high": 145525,
+    "line": 21,
+    "low": -247691,
+    "sample": {
+      "allocator_bytes": 571248420,
+      "allocator_error": null,
+      "allocator_error_bound": 131072,
+      "complete": true,
+      "elapsed_us": 86852,
+      "kernel_error": null,
+      "kind": "memory_sample",
+      "memory_current": 575655936,
+      "phase": "sample",
+      "pool_reserved": 537919488
+    },
+    "verdict": "undecided"
+  },
+  "zero_grows": 8
+}

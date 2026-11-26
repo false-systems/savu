@@ -1,0 +1,3 @@
+AggregateExec: mode=Single, gby=[], aggr=[count]
+  StreamingTableExec: partition_sizes=1
+
