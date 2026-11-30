@@ -27,6 +27,20 @@ contradicted by that counter. Direct checks keep their own verdicts.
 exact pool and held-backing checks stand on their own. No closed round is
 re-scored. These decisions authorize no new branch, run or freeze.
 
+### Housekeeping gate, 2026-11-30
+
+Draft PR #16 starts at PR #15 head `4891ef5`. After round 2 closed, a
+declaration-only change added `boundary_round2_case.rs` to `input-consumer`
+and `retained-query` and refreshed `sykli.lock`. No round-2 prediction,
+checker, schedule or evidence file changed.
+
+The single repository gate invocation passed all 16 tasks on macOS.
+`sykli verify --commit` verified the receipt and 298 declared inputs against
+`6f81864212a505d518989996d5eb6b6785ec0f56`. Run ID:
+`e106e862dcc2d72a34497c18d49fea94dacc006985c50326d62b2f42da2d4c5d`.
+The pass applies only to that housekeeping commit, not to this later log
+entry or to PR #15. No round-2 verdict was re-scored.
+
 ## Boundary round 2: closed
 
 Branch `research/boundary-round-2` starts from PR #14 at `051eabe`.
