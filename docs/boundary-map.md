@@ -82,3 +82,30 @@ other hash collision patterns and a source bound on residual process growth
 remain unknown. Partial/Final modes, several partitions, strings, non-grouped
 aggregates, filters, top-k, joins and sorts are outside the round.
 The four existing datasheets and all admission modes remain unchanged.
+
+## Round 2: in-memory filter and scalar COUNT
+
+The two anchor controls passed. Every shape case ran three times at
+each batch envelope; the [result report](boundary-round-2-result.md)
+lists each attempt. “Held” below refers only to the exact pool and
+backing predictions. No shape had a resolved allocator comparison.
+
+| Shape | Exact checks that held | Whole-process transient comparison |
+|---|---|---|
+| T1: COUNT without filter | 6/6; zero positive query growth; fresh 8-byte result | 0 supported, 0 contradicted, 6 undecided |
+| T2 all: zero-column filter + COUNT, bypass | 6/6; zero positive growth, 16 zero-byte COUNT callbacks; fresh 8-byte result | 0 supported, 0 contradicted, 6 undecided |
+| T2 sparse: zero-column filter + COUNT, coalesced | 6/6; zero positive growth, one low or eight high zero-byte COUNT callbacks; fresh 8-byte result | 0 supported, 0 contradicted, 6 undecided |
+| T3: standalone filter, owned batches | 6/6; no query pool callbacks; 16 distinct retained backings, no new values backing | 0 supported, 0 contradicted, 6 undecided (3 expected) |
+| T4: standalone filter, shared backing | 6/6; no query pool callbacks; 16 aliases kept one full backing alive after source plan drop | 0 supported, 0 contradicted, 6 undecided (3 expected) |
+
+The source terms are consistent with bounding the named transient
+buffers as a number of batches: one current predicate/remainder or
+COUNT literal, not an accumulator that grows with total input rows.
+The measured intervals do not establish a whole-process bound. The
+reservation stayed flat, but input bytes and result ownership were
+real. Per-batch `N,B` does not bound the number or sharing of retained
+backings, collector metadata, expression/runtime overhead or physical
+retention. T4's single full allocation was retained until its last
+result slice dropped, not until a pool event. That allocation was
+33,554,432 or 536,870,912 bytes, depending on the envelope. No
+conclusion covers a file scan, public query, or a new admission mode.

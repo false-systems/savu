@@ -44,6 +44,9 @@ The historical record is retained in the appendix. Stage 2 added no runs.
    reasonable numerical alternative when source supports one; otherwise
    explicitly say no numeric bound is available. Use the table below.
    Do not reuse an observed ratio, residual point or capacity pattern as source.
+   For each whole-process comparison, prewrite what would rule out unrelated
+   frees and a missed peak, or mark it as unable to contradict the prediction
+   as described [below](#whole-process-counter-comparisons).
 8. [ ] **Check capacity against every admission condition.** Record physical
    free memory, child/ancestor limits, pool limit and timeout. Read the current
    governor. For the present guard, account for observed charge, margin,
@@ -51,7 +54,9 @@ The historical record is retained in the appendix. Stage 2 added no runs.
    setup and result coexistence. Identify unbounded omissions. Produce the
    arithmetic and actual environment, not only “fits in 4 GiB.”
    A capacity forecast does not authorize tuning after a failure.
-9. [ ] **Freeze before measuring.** Fix source derivation, predictability table,
+9. [ ] **Freeze before measuring.** Before freezing, check the gate input
+   declarations for every new source file in every task that uses it.
+   Fix source derivation, predictability table,
    numbers/ranges, witness selector, checker, controls, ordered attempt
    schedule, limits, stop rules and acceptance. Commit and push. Record commit
    and content hashes separately. Do not edit frozen files afterwards.
@@ -66,9 +71,9 @@ The historical record is retained in the appendix. Stage 2 added no runs.
     Report counter intervals, sample coverage and exact versus assumed event
     correspondence. No averaging. Missing is unknown, never zero.
 12. [ ] **Classify and preserve contradictions.** An exact R mismatch or direct
-    capacity mismatch contradicts that prediction. For a residual range,
-    wholly inside tolerance supports, wholly outside contradicts, crossing
-    is undecided. Counter-overlapping deviations are not refutations.
+    capacity mismatch contradicts that prediction. Apply the frozen rule for
+    [whole-process counter comparisons](#whole-process-counter-comparisons)
+    separately from direct checks.
     A contradiction gets a separate post-hoc file naming the failed term or
     judgment and checking its prewritten alternative. Never repair the freeze.
     A false stated theorem, failed control or missing material decision stops
@@ -119,6 +124,29 @@ outcome has no inferred completed release.
 A source component can be exact while its net process-drop lower bound remains
 undecided. Keep direct capacity equality, net allocator change and physical
 charge as separate checks. No result after the observed window is invented.
+
+## Whole-process counter comparisons
+
+Decision of 2026-11-30, effective from the next freeze onward. Do not apply
+this rule to any closed round.
+
+A whole-process counter can show that a named-buffer prediction is consistent
+with a measurement. It cannot show that those buffers existed. A prediction
+below the counter uncertainty is always undecided. For other predictions:
+
+- **Consistent:** Measured growth is at or above the prediction, allowing for
+  counter uncertainty. Report measured growth minus the prediction and its
+  uncertainty. Do not judge the excess or apply a residual allowance.
+- **Contradicted:** Measured growth falls short by more than the counter
+  uncertainty, and the witness and baseline rule out unrelated frees and
+  a missed peak. Each prediction states in advance what would rule these out.
+  If nothing can, freeze it as “cannot be contradicted by this counter”.
+- **Undecided:** Everything else, including a shortfall beyond uncertainty
+  when unrelated frees or a missed peak have not been ruled out.
+
+Do not use “supported” for these counter comparisons. Direct checks such as
+buffer identity, capacity and pool effects keep their own verdicts for exactly
+what they observe.
 
 ## Stage 2 outcome
 
