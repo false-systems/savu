@@ -12,6 +12,12 @@ path = "report.rs"
 test = false
 bench = false
 
+[[bin]]
+name = "q0-parquet-plan"
+path = "q0-parquet.rs"
+test = false
+bench = false
+
 [dependencies]
 datafusion = { version = "=55.2.0", default-features = false, features = ["sql", "parquet", "string_expressions", "unicode_expressions", "regex_expressions", "datetime_expressions"] }
 datafusion-datasource-parquet = "=55.2.0"

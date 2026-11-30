@@ -1,0 +1,44 @@
+{
+  "columns": 105,
+  "decoded_metadata_memory_size_estimate": 9886275,
+  "file_bytes": 14779976446,
+  "file_rows": 99997497,
+  "footer_bytes": 2439316,
+  "max_row_group_rows": 819200,
+  "min_row_group_rows": 151669,
+  "page_indexes": false,
+  "plans": [
+    {
+      "physical_plan": "ProjectionExec: expr=[99997497 as count(*)]\n  PlaceholderRowExec\n",
+      "settings": {
+        "batch_size": 8192,
+        "binary_as_string": true,
+        "collect_statistics": true,
+        "metadata_size_hint": 524288,
+        "target_partitions": 1
+      }
+    },
+    {
+      "physical_plan": "ProjectionExec: expr=[99997497 as count(*)]\n  PlaceholderRowExec\n",
+      "settings": {
+        "batch_size": 8192,
+        "binary_as_string": true,
+        "collect_statistics": true,
+        "metadata_size_hint": 524288,
+        "target_partitions": 12
+      }
+    },
+    {
+      "physical_plan": "ProjectionExec: expr=[count(Int64(1))@0 as count(*)]\n  AggregateExec: mode=Single, gby=[], aggr=[count(Int64(1))]\n    DataSourceExec: file_groups={1 group: [[<footer-mirror>:0..14779976446]]}, file_type=parquet\n",
+      "settings": {
+        "batch_size": 8192,
+        "binary_as_string": true,
+        "collect_statistics": false,
+        "metadata_size_hint": 524288,
+        "target_partitions": 1
+      }
+    }
+  ],
+  "row_groups": 226,
+  "sql": "SELECT COUNT(*) FROM hits"
+}
