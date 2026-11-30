@@ -1,5 +1,18 @@
 # Savu admission-design program log
 
+## ClickBench q0 Parquet plan audit, 2026-11-30
+
+The [audit](clickbench-q0-parquet-audit.md) uses the real single-file
+ClickBench footer, verified against the earlier public workload study, with
+DataFusion 55.2.0's normal Parquet table provider. The [recorded plans](clickbench-q0-plan.json)
+replace the COUNT with `99,997,497` and no scan at one and twelve target
+partitions. Turning statistics collection off restores the scan and aggregate.
+Only footer and trailer bytes were fetched; q0 was not executed.
+
+Cold metadata acquisition and decode remain outside an established memory
+bound; a later execution plan with no scan does not pay for planning. There is
+no new datasheet, coverage entry, measurement, prediction freeze or re-score.
+
 ## Decisions, 2026-11-30
 
 **Gate, draft PR #15.** Leave the PR unchanged. The schedule is complete,

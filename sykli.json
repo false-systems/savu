@@ -4,7 +4,7 @@
     {
       "name": "coverage-map",
       "run": "cargo fmt --manifest-path tools/coverage-map/Cargo.toml --check && cargo clippy --locked --offline --manifest-path tools/coverage-map/Cargo.toml --all-targets -- -D warnings && cargo test --locked --offline --manifest-path tools/coverage-map/Cargo.toml",
-      "inputs": ["rust-toolchain.toml", "tools/coverage-map/.gitignore", "tools/coverage-map/Cargo.toml", "tools/coverage-map/Cargo.lock", "tools/coverage-map/src/main.rs", "tools/coverage-map/src/schemas.rs", "tools/coverage-map/report.rs"],
+      "inputs": ["rust-toolchain.toml", "tools/coverage-map/.gitignore", "tools/coverage-map/Cargo.toml", "tools/coverage-map/Cargo.lock", "tools/coverage-map/src/main.rs", "tools/coverage-map/src/schemas.rs", "tools/coverage-map/report.rs", "tools/coverage-map/q0-parquet.rs"],
       "env": {"CARGO_BUILD_BUILD_DIR":"${worktree_cache}/coverage-map-build", "CARGO_TARGET_DIR":"${worktree_cache}/coverage-map-target"}
     },
     {
