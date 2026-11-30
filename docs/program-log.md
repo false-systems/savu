@@ -1,5 +1,19 @@
 # Savu admission-design program log
 
+## Savu's goal, 2026-11-30
+
+Savu gives programs a checkable way to decide, before accepting work, whether
+it will fit under a hard memory limit—and to say when it cannot make that
+promise. Establish how much memory is actually available, bound what each
+component can hold from its first allocation until its last owner lets go,
+and admit work only when those bounds fit. The method is the product: Ahti is
+the first user, and ClickBench tests it on a public workload others can check.
+
+The q0 audit is one step toward that goal. DataFusion can skip the scan, but
+planning uses memory before it knows the scan can be skipped. Until that
+memory is accounted for, q0 is not covered. Explaining exactly why a promise
+cannot be made is part of the method.
+
 ## ClickBench q0 Parquet plan audit, 2026-11-30
 
 The [audit](clickbench-q0-parquet-audit.md) uses the real single-file
