@@ -1,9 +1,11 @@
 # Memory admission and multi-node boundaries
 
-Status: design with an initial cooperative fixed-budget primitive. `admit` and
+Status: design with cooperative fixed-budget and bounded-growth primitives. `admit` and
 `Admitted<T>` implement reserve-before-construction and owned reservation
-lifetime using the host's DataFusion pool. Kernel-pressure enforcement,
-acknowledged reclaim and the distributed contract below remain proposed.
+lifetime using the host's DataFusion pool. `PressureGuard` checks fresh complete
+cgroup headroom and accounts for concurrent growth promises. `PressurePool`
+adapts DataFusion's native reservation growth. Acknowledged reclaim and the
+distributed contract below remain unimplemented.
 The existing abstract ledger rules and proofs are unchanged.
 
 ## Goal
@@ -38,9 +40,23 @@ allocation bound and ownership discipline. Infallible DataFusion growth and
 unmanaged allocations can bypass that pool. It neither samples the kernel nor
 uses the Protected/Elastic ledger for admission.
 
+`PressureGuard` uses the tightest finite ancestor headroom, a host-supplied
+unmanaged allowance and live growth permits. Missing/stale observations and
+hidden ancestors refuse admission. Callers must retain each permit until its
+bounded growth is fully materialized or abandoned, including async work and
+escaping error/panic owners. It cannot infer this from a DataFusion reservation.
+A conservative whole-query integration survived the reproduced pressure but failed
+query progress. `PressurePool` instead checks individual fallible reservation
+growth, retaining each promise until shrink/drop because DataFusion does not
+report materialization. It forwards registration and the existing logical pool
+policy, rolls back failed growth and accounts for infallible growth without
+violating DataFusion's requirement that it succeed. Typed pressure errors are
+not an automatic spill mechanism. Neither primitive purges retained pages or
+promises that logical release restores physical room.
+
 The ledger has no actuator. A cut changes a reservation number, not a buffer.
 Snapshots do not drive the ledger. Consumer membership is fixed. There is no
-kernel-pressure admission guard, cancellation integration or distributed protocol.
+reclaim actuator or distributed protocol.
 Lean proves the abstract ledger's rules, not physical reclamation, runtime
 integration or survival under memory pressure.
 

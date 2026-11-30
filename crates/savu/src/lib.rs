@@ -15,6 +15,10 @@
 //! - [`admit`] reserves from the host's DataFusion pool before constructing an
 //!   application value, and keeps the reservation with its owner. This is
 //!   cooperative fixed-budget admission, not kernel-pressure enforcement.
+//! - [`PressureGuard`] separately admits bounded physical growth using fresh
+//!   cgroup headroom and shared in-flight promises. Hosts must wire it into all
+//!   growth paths. [`PressurePool`] wraps DataFusion's logical pool to check each
+//!   fallible reservation growth, not arbitrary unreserved allocations.
 
 #![deny(unsafe_code)]
 
@@ -23,6 +27,7 @@ pub mod allocator;
 pub mod cgroup;
 mod held;
 pub mod ledger;
+mod pressure;
 pub mod settle;
 mod snapshot;
 
@@ -31,4 +36,5 @@ pub use allocator::{AllocatorView, CountingAllocator, SETTLE_THRESHOLD, allocato
 #[cfg(feature = "jemalloc")]
 pub use held::JemallocStats;
 pub use held::{AllocatorHeld, AllocatorStats};
+pub use pressure::{GrowthPermit, PressureError, PressureGuard, PressurePool};
 pub use snapshot::{Debt, PoolLimit, PoolView, Snapshot, snapshot};
