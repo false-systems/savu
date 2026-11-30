@@ -1147,6 +1147,17 @@ accounting justification; it is not described as an optimization.
 - A formal Rust-to-Lean refinement. Existing Lean hypotheses and transitions
   were mapped and tested; no new unconditional engine theorem was proved.
 
+## Offline checker after review
+
+The original checker and its outputs remain frozen. For offline reading of
+Stage 6 traces, run
+`cargo run --locked --offline --manifest-path experiments/input-consumer/Cargo.toml --bin check_v2 -- TRACE`.
+The corrected reader checks that completion, refusal, and cancellation keep
+their charge until the recorded last owner is dropped. Cancellation also
+requires the predicted reservation at the pre-drop marker. Only samples
+inside the live lease contribute to the charge comparison. This reader
+does not run queries or change the uncertainty qualification above.
+
 ## Stage close
 
 The authorized schedule is complete. No control failed. No nominal profile
