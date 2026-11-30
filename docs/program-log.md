@@ -1,5 +1,32 @@
 # Savu admission-design program log
 
+## Decisions, 2026-11-30
+
+**Gate, draft PR #15.** Leave the PR unchanged. The schedule is complete,
+all 39 frozen hashes match, and there is no exact-commit gate pass. The
+gate stopped at input validation before any task ran. Do not edit the
+frozen contract or lock on that branch and do not retry the gate there.
+
+On the next authorized branch, before its freeze, declare
+`crates/savu/examples/support/boundary_round2_case.rs` as an input of both
+the `input-consumer` and `retained-query` tasks, re-lock, and run the gate
+once. Record the outcome separately from round 2. This is a declaration-only
+change after round 2 closed; no round-2 prediction, checker, schedule or
+evidence file changes. The [procedure](contract-procedure.md) now requires
+checking the gate input declarations for every new source file before freezing.
+
+**Whole-process counter verdicts.** From the next freeze onward, use the
+[new comparison rule](contract-procedure.md#whole-process-counter-comparisons):
+consistent, contradicted or undecided. Report excess without judging it.
+A shortfall outside counter uncertainty can contradict a prediction only
+if the witness and baseline rule out unrelated frees and a missed peak.
+Freeze those conditions in advance or mark the prediction as unable to be
+contradicted by that counter. Direct checks keep their own verdicts.
+
+**Round 2 stays closed.** All 30 allocator verdicts stay undecided. The
+exact pool and held-backing checks stand on their own. No closed round is
+re-scored. These decisions authorize no new branch, run or freeze.
+
 ## Boundary round 2: closed
 
 Branch `research/boundary-round-2` starts from PR #14 at `051eabe`.
