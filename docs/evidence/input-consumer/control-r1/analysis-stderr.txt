@@ -1,0 +1,3 @@
+   Compiling program-stage1-analysis v0.0.0 (/private/tmp/savu-input-consumer-1795094497/docs/evidence/program-stage1)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.23s
+     Running `/Users/yair/.cargo-target/debug/program-stage1-analysis /private/tmp/savu-input-consumer-1795094497/docs/evidence/input-consumer/control-r1 control`

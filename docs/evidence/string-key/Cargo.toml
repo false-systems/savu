@@ -1,0 +1,13 @@
+[package]
+name = "string-key-analysis"
+version = "0.0.0"
+edition = "2024"
+[workspace]
+[[bin]]
+name = "string-key-analysis"
+path = "analyze.rs"
+[[bin]]
+name = "string-source-arithmetic"
+path = "arithmetic.rs"
+[dependencies]
+serde_json = "=1.0.154"

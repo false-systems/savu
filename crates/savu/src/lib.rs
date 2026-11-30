@@ -36,5 +36,5 @@ pub use allocator::{AllocatorView, CountingAllocator, SETTLE_THRESHOLD, allocato
 #[cfg(feature = "jemalloc")]
 pub use held::JemallocStats;
 pub use held::{AllocatorHeld, AllocatorStats};
-pub use pressure::{GrowthPermit, PressureError, PressureGuard, PressurePool};
+pub use pressure::{GrowthPermit, PressureError, PressureGuard, PressurePool, PressureStatus};
 pub use snapshot::{Debt, PoolLimit, PoolView, Snapshot, snapshot};

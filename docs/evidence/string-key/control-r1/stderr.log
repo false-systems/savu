@@ -1,0 +1,25 @@
+Running as unit: savu-string-73f0ef0-control-r1.service; invocation ID: 9fc243e0163a43f583dab61f8c14021b
+try-grow call=0 consumer=audit-input bytes=129048576
+try-grow call=1 consumer=audit-owned-input bytes=129048576
+{"batches_checked":1954,"buffer_capacity_equals_value_bytes":true,"copied_values_equal":true,"disjoint_from_original":true,"distinct_groups":1000000,"key_type":"Int64","kind":"ownership_proof","one_buffer_owner_before_registration":true,"original_array_dropped":true,"original_buffer_owners_before_drop":1,"pairwise_disjoint":true,"pool_reserved_after_original_drop":129048576,"rows_checked":16000000,"total_input_value_bytes":128000000}
+{"cgroup_limit_bytes":4294967296,"distinct_groups":1000000,"execution_batch_rows":16000000,"guard_margin_bytes":67108864,"input_batches":1954,"kind":"batch_configuration","largest_input_batch_backing_buffer_bytes":65536,"largest_input_batch_rows":8192,"largest_input_batch_value_bytes":65536,"owned_buffers":true,"pool_limit_bytes":3221225472,"query_shape":"count","rows":16000000,"temporary_files_enabled":false}
+before-query rows=16000000 batch_rows=8192 kernel=132993024 pending=129048576 available=3965816832
+ProjectionExec: expr=[key@0 as key, count(Int64(1))@1 as n]
+  AggregateExec: mode=Single, gby=[key@0 as key], aggr=[count(Int64(1))]
+    DataSourceExec: partitions=1, partition_sizes=[1954]
+
+try-grow call=2 consumer=SingleHashAggregateStream[0] bytes=425984
+try-grow call=3 consumer=SingleHashAggregateStream[0] bytes=360448
+try-grow call=4 consumer=SingleHashAggregateStream[0] bytes=262144
+try-grow call=5 consumer=SingleHashAggregateStream[0] bytes=458752
+try-grow call=6 consumer=SingleHashAggregateStream[0] bytes=524288
+try-grow call=7 consumer=SingleHashAggregateStream[0] bytes=917504
+{"bytes":258097152,"coverage":"successful growth callbacks from fixture construction through query completion","kind":"reservation_peak"}
+after-query growth_calls=16 logical_reserved=129048576
+completed rows=16000000
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 14.836s
+CPU time consumed: 14.933s
+Memory peak: 324.0K
+Memory swap peak: 0B

@@ -32,6 +32,26 @@ pub struct PressureGuard {
     max_age: Duration,
 }
 
+/// An advisory reading, not a reservation or a promise of future capacity.
+///
+/// The observation and pending counter are read under the admission lock, but
+/// kernel readings are sequential and other growth can occur immediately after
+/// return. Always use admission before allocating, even after a healthy report.
+#[derive(Clone, Debug)]
+pub struct PressureStatus {
+    /// The ancestor with the least observed remaining room, not always the leaf.
+    pub observation: Headroom,
+    /// Age at the time the guard checked the observation.
+    pub age: Duration,
+    /// All outstanding promises, including infallible DataFusion growth.
+    pub pending: u128,
+    /// Explicit allowance for unmanaged growth, lag and allocator overhead.
+    pub allowance: u64,
+    /// Observed room after deducting allowance and promises; zero is valid.
+    /// Does not include the logical pool's capacity or fairness restrictions.
+    pub available: u64,
+}
+
 /// Room promised to an operation whose physical growth may still be pending.
 ///
 /// Retain through allocation AND touching pages. For async work, keep it in the
@@ -139,24 +159,28 @@ impl PressureGuard {
             .map_err(|_| PressureError::Poisoned)
     }
 
+    /// Inspect readiness without reserving. Uses the same observation and
+    /// freshness checks as admission; missing data remains a typed error.
+    /// Performs synchronous procfs/cgroup I/O under the admission lock.
+    pub fn status(&self) -> Result<PressureStatus, PressureError> {
+        self.status_with(cgroup::read_headroom)
+    }
+
+    fn status_with(
+        &self,
+        observe: impl FnOnce() -> Result<Headroom, KernelUnavailable>,
+    ) -> Result<PressureStatus, PressureError> {
+        let pending = self.pending.lock().map_err(|_| PressureError::Poisoned)?;
+        self.observe_status(*pending, observe)
+    }
+
     fn reserve_with(
         &self,
         bytes: u64,
         observe: impl FnOnce() -> Result<Headroom, KernelUnavailable>,
     ) -> Result<GrowthPermit, PressureError> {
         let mut pending = self.pending.lock().map_err(|_| PressureError::Poisoned)?;
-        let sample = observe().map_err(PressureError::Unavailable)?;
-        let age = Instant::now()
-            .checked_duration_since(sample.observed_at)
-            .ok_or(PressureError::FutureObservation)?;
-        if age > self.max_age {
-            return Err(PressureError::StaleObservation {
-                age,
-                maximum: self.max_age,
-            });
-        }
-        let available = u128::from(sample.remaining().saturating_sub(self.headroom))
-            .saturating_sub(*pending) as u64;
+        let available = self.observe_status(*pending, observe)?.available;
         if bytes > available {
             return Err(PressureError::InsufficientHeadroom {
                 requested: bytes,
@@ -168,6 +192,32 @@ impl PressureGuard {
         Ok(GrowthPermit {
             pending: Arc::clone(&self.pending),
             bytes,
+        })
+    }
+
+    fn observe_status(
+        &self,
+        pending: u128,
+        observe: impl FnOnce() -> Result<Headroom, KernelUnavailable>,
+    ) -> Result<PressureStatus, PressureError> {
+        let sample = observe().map_err(PressureError::Unavailable)?;
+        let age = Instant::now()
+            .checked_duration_since(sample.observed_at)
+            .ok_or(PressureError::FutureObservation)?;
+        if age > self.max_age {
+            return Err(PressureError::StaleObservation {
+                age,
+                maximum: self.max_age,
+            });
+        }
+        let available = u128::from(sample.remaining().saturating_sub(self.headroom))
+            .saturating_sub(pending) as u64;
+        Ok(PressureStatus {
+            observation: sample,
+            age,
+            pending,
+            allowance: self.headroom,
+            available,
         })
     }
 }
@@ -185,6 +235,10 @@ impl PressureGuard {
 /// drops, so live bytes may also appear in the kernel charge. It does not infer
 /// reclamation from a logical release. Unreserved operator allocations and
 /// allocator overhead still need the host's explicit unmanaged headroom.
+/// Some DataFusion operators allocate before updating their reservation: hash
+/// aggregation can process an entire input batch before calling `try_resize`.
+/// Such growth can OOM before this adapter is called. The host must bound these
+/// pre-reservation bursts too; wrapping a pool does not establish those bounds.
 ///
 /// **Infallible `grow`/`resize` bypass refusal**, as required by DataFusion's trait.
 /// Their promises are nevertheless accounted for and restrict later fallible
@@ -278,6 +332,10 @@ impl MemoryPool for PressurePool {
 }
 
 #[cfg(test)]
+#[path = "pressure_vectors.rs"]
+mod vectors;
+
+#[cfg(test)]
 mod tests {
     use super::*;
     use datafusion_execution::memory_pool::{FairSpillPool, GreedyMemoryPool};
@@ -299,6 +357,70 @@ mod tests {
         let mut pool = PressurePool::new(inner, guard.clone());
         pool.observe = || sample(10);
         Arc::new(pool)
+    }
+
+    #[test]
+    fn status_is_advisory_and_accounts_for_pending_without_reserving() {
+        let guard = guard();
+        let held = guard.reserve_with(30, || sample(10)).unwrap();
+        let status = guard.status_with(|| sample(10)).unwrap();
+        assert_eq!(status.observation.cgroup, std::path::Path::new("/test"));
+        assert_eq!(status.observation.current, 10);
+        assert_eq!(status.observation.limit, 100);
+        assert_eq!(status.pending, 30);
+        assert_eq!(status.allowance, 10);
+        assert_eq!(status.available, 50);
+        assert!(status.age <= Duration::from_secs(1));
+        assert_eq!(guard.pending().unwrap(), 30);
+        let other = guard.reserve_with(50, || sample(10)).unwrap();
+        // The earlier report is not a transferable grant or permission to grow.
+        assert!(guard.reserve_with(status.available, || sample(10)).is_err());
+        drop((other, held));
+        assert_eq!(guard.status_with(|| sample(10)).unwrap().available, 80);
+        assert_eq!(guard.status_with(|| sample(110)).unwrap().available, 0);
+        // Dropping promises did not turn retained physical charge into room.
+        assert_eq!(guard.status_with(|| sample(90)).unwrap().available, 0);
+    }
+
+    #[test]
+    fn status_preserves_observation_failures_and_wide_pending() {
+        let guard = guard();
+        assert!(matches!(
+            guard.status_with(|| Err(KernelUnavailable::NoCgroupV2)),
+            Err(PressureError::Unavailable(KernelUnavailable::NoCgroupV2))
+        ));
+        assert!(matches!(
+            guard.status_with(|| {
+                let mut observation = sample(10)?;
+                observation.observed_at -= Duration::from_secs(2);
+                Ok(observation)
+            }),
+            Err(PressureError::StaleObservation { .. })
+        ));
+        assert!(matches!(
+            guard.status_with(|| {
+                let mut observation = sample(10)?;
+                observation.observed_at += Duration::from_secs(1);
+                Ok(observation)
+            }),
+            Err(PressureError::FutureObservation)
+        ));
+        let pool = pool(Arc::new(GreedyMemoryPool::new(100)), &guard);
+        let app = guard.reserve_with(1, || sample(10)).unwrap();
+        let reservation = MemoryConsumer::new("bypass").register(&pool);
+        reservation.grow(usize::MAX);
+        let status = guard.status_with(|| sample(10)).unwrap();
+        assert_eq!(status.pending, usize::MAX as u128 + 1);
+        assert_eq!(status.available, 0);
+        drop((reservation, app));
+        let _ = std::panic::catch_unwind(|| {
+            let _lock = guard.pending.lock().unwrap();
+            panic!("poison");
+        });
+        assert!(matches!(
+            guard.status_with(|| panic!("must not observe")),
+            Err(PressureError::Poisoned)
+        ));
     }
 
     #[test]

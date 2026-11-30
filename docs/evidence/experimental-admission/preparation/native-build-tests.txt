@@ -1,0 +1,74 @@
+rustc 1.97.1 (8bab26f4f 2026-07-14)
+   Compiling datafusion-execution v55.2.0
+   Compiling savu-retained-query v0.0.0 (/tmp/savu-retained-1795094497/experiments/retained-query)
+   Compiling datafusion-functions v55.2.0
+   Compiling datafusion-functions-aggregate v55.2.0
+   Compiling savu v0.1.0 (/tmp/savu-retained-1795094497/crates/savu)
+   Compiling datafusion-physical-plan v55.2.0
+   Compiling datafusion-physical-expr-adapter v55.2.0
+   Compiling datafusion-functions-nested v55.2.0
+   Compiling datafusion-sql v55.2.0
+   Compiling datafusion-session v55.2.0
+   Compiling datafusion-datasource v55.2.0
+   Compiling datafusion-catalog v55.2.0
+   Compiling datafusion-pruning v55.2.0
+   Compiling datafusion-datasource-json v55.2.0
+   Compiling datafusion-physical-optimizer v55.2.0
+   Compiling datafusion-datasource-arrow v55.2.0
+   Compiling datafusion-datasource-csv v55.2.0
+   Compiling datafusion-functions-table v55.2.0
+   Compiling datafusion-catalog-listing v55.2.0
+   Compiling datafusion v55.2.0
+    Finished `test` profile [unoptimized] target(s) in 1m 11s
+     Running unittests src/lib.rs (/tmp/savu-flight-1795094497/target/debug/deps/savu_retained_query-e354aff3119b1a08)
+
+running 12 tests
+test policy::tests::rounding_and_overflow ... ok
+test policy::tests::inner_refusal_preserves_peak ... ok
+test policy::tests::racing_registration ... ok
+test policy::tests::racing_grants_and_lifetime ... ok
+test string_keys::tests::key_cases_and_validation ... ok
+test tests::cancellation_and_error_destroy_payload_before_retirement ... ok
+test string_keys::tests::source_derived_utf8_layout ... ok
+test tests::cancelled_and_failed_owners_keep_lease ... ok
+test string_keys::tests::owned_copies_reject_sharing_and_wrong_values ... ok
+test tests::unsupported_configuration_is_refused ... ok
+test tests::slice_cannot_evade_byte_bound ... ok
+test tests::all_four_tiny_results_and_clone_retirement ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src/bin/check.rs (/tmp/savu-flight-1795094497/target/debug/deps/check-0e2edbde6e605c28)
+
+running 3 tests
+test tests::frozen_arithmetic ... ok
+test tests::missing_not_zero ... ok
+test tests::synthetic_refusal_checks_excess_and_retirement ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (/tmp/savu-flight-1795094497/target/debug/deps/savu_retained_query-a34f8cebd0fd7a42)
+
+running 1 test
+test gap::tests::missing_sources_are_unknown_not_zero ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests savu_retained_query
+
+running 8 tests
+test src/lib.rs - Execution (line 160) - compile fail ... ok
+test src/lib.rs - Failure (line 199) - compile fail ... ok
+test src/lib.rs - ResultHandle (line 244) - compile fail ... ok
+test src/lib.rs - ResultHandle (line 241) - compile fail ... ok
+test src/lib.rs - ResultHandle (line 238) - compile fail ... ok
+test src/lib.rs - Execution (line 157) - compile fail ... ok
+test src/lib.rs - ResultHandle (line 247) - compile fail ... ok
+test src/lib.rs - ResultHandle (line 250) - compile fail ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+
+   Compiling savu-retained-query v0.0.0 (/tmp/savu-retained-1795094497/experiments/retained-query)
+    Finished `dev` profile [unoptimized] target(s) in 8.16s
+   Compiling savu v0.1.0 (/tmp/savu-retained-1795094497/crates/savu)
+    Finished `dev` profile [unoptimized] target(s) in 9.15s

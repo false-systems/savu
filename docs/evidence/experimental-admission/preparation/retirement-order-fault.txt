@@ -1,0 +1,31 @@
+   Compiling savu-retained-query v0.0.0 (/private/tmp/savu-flight-control-1795094497/experiments/retained-query)
+warning: linker stderr: ld: __eh_frame section too large (max 16MB) to encode dwarf unwind offsets in compact unwind table, performance of exception handling might be affected
+  |
+  = note: `#[warn(linker_messages)]` on by default
+
+warning: `savu-retained-query` (lib test) generated 1 warning
+    Finished `test` profile [unoptimized] target(s) in 6.88s
+     Running unittests src/lib.rs (/Users/yair/.cargo-target/debug/deps/savu_retained_query-a52ef49cba894380)
+
+running 1 test
+test tests::all_four_tiny_results_and_clone_retirement ... FAILED
+
+failures:
+
+---- tests::all_four_tiny_results_and_clone_retirement stdout ----
+ProjectionExec: expr=[key@0 as key, count(Int64(1))@1 as count(*)]
+  AggregateExec: mode=Single, gby=[key@0 as key], aggr=[count(Int64(1))]
+    DataSourceExec: partitions=1, partition_sizes=[6]
+
+
+thread 'tests::all_four_tiny_results_and_clone_retirement' (6088194) panicked at src/lib.rs:717:13:
+assertion failed: !g.status().live
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    tests::all_four_tiny_results_and_clone_retirement
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 11 filtered out; finished in 0.04s
+
+error: test failed, to rerun pass `--lib`

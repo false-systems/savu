@@ -1,0 +1,120 @@
+{
+  "baseline": {
+    "allocator_bytes": 128657067,
+    "allocator_error": null,
+    "allocator_error_bound": 65536,
+    "complete": true,
+    "elapsed_us": 6,
+    "kernel_error": null,
+    "kind": "memory_sample",
+    "memory_current": 133001216,
+    "phase": "baseline",
+    "pool_reserved": 129048576
+  },
+  "eligible_samples": 2526,
+  "ended": true,
+  "first_decrease": {
+    "H": 16790760,
+    "H_minus_R": 16790760,
+    "R": 0,
+    "Rpeak": 50202880,
+    "U": 196608,
+    "line": 2544,
+    "ratio": null,
+    "ratio_high": null,
+    "ratio_low": null,
+    "sample": {
+      "allocator_bytes": 145447827,
+      "allocator_error": null,
+      "allocator_error_bound": 131072,
+      "complete": true,
+      "elapsed_us": 15051585,
+      "kernel_error": null,
+      "kind": "memory_sample",
+      "memory_current": 156332032,
+      "phase": "end",
+      "pool_reserved": 129048576
+    }
+  },
+  "full_max_H_minus_R": {
+    "H": 70664763,
+    "H_minus_R": 35471931,
+    "R": 35192832,
+    "Rpeak": 35192832,
+    "U": 196608,
+    "line": 124,
+    "ratio": 2.007930563814813,
+    "ratio_high": 2.013517155993584,
+    "ratio_low": 2.002343971636042,
+    "sample": {
+      "allocator_bytes": 199321830,
+      "allocator_error": null,
+      "allocator_error_bound": 131072,
+      "complete": true,
+      "elapsed_us": 633527,
+      "kernel_error": null,
+      "kind": "memory_sample",
+      "memory_current": 175779840,
+      "phase": "sample",
+      "pool_reserved": 164241408
+    }
+  },
+  "max_ratio_R_positive": {
+    "H": 1144870,
+    "H_minus_R": 686118,
+    "R": 458752,
+    "Rpeak": 458752,
+    "U": 196608,
+    "line": 16,
+    "ratio": 2.4956185477120534,
+    "ratio_high": 2.924189976283482,
+    "ratio_low": 2.067047119140625,
+    "sample": {
+      "allocator_bytes": 129801937,
+      "allocator_error": null,
+      "allocator_error_bound": 131072,
+      "complete": true,
+      "elapsed_us": 10815,
+      "kernel_error": null,
+      "kind": "memory_sample",
+      "memory_current": 134979584,
+      "phase": "sample",
+      "pool_reserved": 129507328
+    }
+  },
+  "outcome": "correct",
+  "peaks": {
+    "allocator": 199321830,
+    "cgroup": 207720448,
+    "pool": 179251456
+  },
+  "primary": {
+    "H": 70664763,
+    "H_minus_R": 35471931,
+    "R": 35192832,
+    "Rpeak": 35192832,
+    "U": 196608,
+    "line": 124,
+    "ratio": 2.007930563814813,
+    "ratio_high": 2.013517155993584,
+    "ratio_low": 2.002343971636042,
+    "sample": {
+      "allocator_bytes": 199321830,
+      "allocator_error": null,
+      "allocator_error_bound": 131072,
+      "complete": true,
+      "elapsed_us": 633527,
+      "kernel_error": null,
+      "kind": "memory_sample",
+      "memory_current": 175779840,
+      "phase": "sample",
+      "pool_reserved": 164241408
+    }
+  },
+  "samples": 2528,
+  "secondary": null,
+  "secondary_first_us": null,
+  "secondary_last_us": null,
+  "secondary_samples": 0,
+  "verdict": "contradicted at sampled witness"
+}

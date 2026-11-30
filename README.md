@@ -1,7 +1,8 @@
 # Savu
 
-Savu shows the smoke before the fire: how much memory DataFusion thinks it
-uses, how much the allocator sees, and how much Linux actually charges.
+**Experimental cooperative admission, not an OOM shield.** Savu compares how
+much memory DataFusion reports, how much the allocator sees, and how much Linux
+charges. A guarded query can still be OOM-killed before requesting a reservation.
 
 It is a Rust library for programs built on DataFusion and Arrow. Its first user
 is Ahti.
@@ -15,10 +16,30 @@ values. `PressureGuard` and `PressurePool` add cooperative physical-growth
 admission. Reclaim and multi-node coordination remain proposed, not capabilities
 or OOM guarantees of the current library.
 
+**Memory flight control for DataFusion.** One embedded Rust crate, one shared
+admission authority, three views of memory. Run the [flight-control
+demonstration](docs/flight-control.md) to see real SQL succeed, an application
+allocation refused before its constructor, and the same runtime recover.
+The guide covers installation,
+cgroup deployment, readiness reporting and the precise proof boundary.
+
+**Experimental integration, not a general OOM boundary.** A guarded DataFusion
+aggregation can still be OOM-killed before its first query reservation: some
+operators allocate first and update the pool afterwards. The [adversarial
+audit](docs/pressure-audit.md) includes a reproducible counterexample and explains
+what a host must establish before relying on protection.
+The named, ignored acceptance test
+`known_failure_large_batch_ooms_before_query_reservation` preserves that failure;
+it is not a passing safety test. See the [upstream assessment](docs/upstream-memory.md)
+for the matching issue and capabilities of the pinned DataFusion release.
+The [gap report](docs/gap-report.md) records three Linux runs per configuration,
+including the failing query. [Plain-language explanation](docs/gap-explained.md).
+
 ## Three views
 
-1. **The pool.** DataFusion's `MemoryPool` counts what operators reserve before
-   they build hash tables, sort buffers and batches.
+1. **The pool.** DataFusion's `MemoryPool` counts reservations reported by
+   operators. Some reserve before growing; others build state first and update
+   their reservation afterwards. It is not an interception point for every allocation.
 2. **The allocator.** A counting allocator counts every byte the program asks
    for and gives back.
 3. **The kernel.** Linux charges the process's cgroup for every page it uses.
@@ -236,8 +257,11 @@ let runtime = RuntimeEnvBuilder::new().with_memory_pool(queries).build_arc()?;
 DataFusion does not report when a reservation becomes resident, so the adapter
 conservatively retains its physical promise until shrink/drop. Live bytes can
 therefore also be counted in the kernel charge. It does not reserve an entire
-query's potential peak at once. Unreserved operator allocations and allocator
-overhead still need measured unmanaged headroom.
+query's potential peak at once. Even allocations later reported to the pool can
+occur before a reservation request. Hash aggregation processes a batch before
+updating its reservation; a large batch can therefore OOM before Savu can refuse.
+These bursts, permanently unreserved allocations and allocator overhead all need
+explicit bounds. A fixed allowance without those bounds is not a safety guarantee.
 
 Pressure refusals preserve a typed `PressureError` inside
 `DataFusionError::External`; they do not imply automatic spilling. **Infallible
@@ -291,6 +315,13 @@ limit and native incremental query reservation admission. The earlier whole-quer
 retained. Ordinary green tests do not establish that the pressure run passes.
 
 ## What is proved, and what is only tested
+
+The pressure-admission model now separately proves positive-grant safety,
+aggregate promise accounting and interleaved rollback. Nine shared scenarios run
+against Lean and the production Rust guard/adapter. See
+[pressure verification](docs/pressure-verification.md) for the correspondence,
+theorems and explicit assumptions. This proves neither the Rust binary nor
+physical OOM prevention; the older ledger proofs below remain separate.
 
 The rules are written twice: in Lean 4 (`spec/`) and in Rust
 (`crates/savu/src/ledger.rs`). Lean proves them. The Rust copy is tested

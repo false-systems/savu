@@ -1,0 +1,56 @@
+
+running 1 test
+
+thread 'policy::tests::pool_effect_identity_survives_all_callbacks' (7915996) panicked at src/policy.rs:674:13:
+assertion `left == right` failed
+  left: [("Register", "query"), ("TryGrow", "query"), ("Refused", "query"), ("Shrink", "query"), ("Unregister", "query")]
+ right: [("Register", "input"), ("TryGrow", "input"), ("Refused", "input"), ("Shrink", "input"), ("Unregister", "input")]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+thread 'policy::tests::pool_effect_identity_survives_all_callbacks' (7915996) panicked at src/policy.rs:234:28:
+called `Result::unwrap()` on an `Err` value: PoisonError { .. }
+stack backtrace:
+   0:        0x108343d48 - <<std[7648081134ee26d8]::sys::backtrace::BacktraceLock>::print::DisplayBacktrace as core[318a34b566a36fe]::fmt::Display>::fmt
+   1:        0x108358b30 - core[318a34b566a36fe]::fmt::write
+   2:        0x108347b84 - <alloc[fd24334a81e9fcd2]::vec::Vec<u8> as std[7648081134ee26d8]::io::Write>::write_fmt
+   3:        0x10832922c - std[7648081134ee26d8]::panicking::default_hook::{closure#0}
+   4:        0x10833cc34 - std[7648081134ee26d8]::panicking::default_hook
+   5:        0x10408e5cc - test[2c59eae1d55b8e96]::test_main_inner::<test[2c59eae1d55b8e96]::test_main_static::{closure#0}>::{closure#0}
+   6:        0x10833cfec - std[7648081134ee26d8]::panicking::panic_with_hook
+   7:        0x1083292c0 - std[7648081134ee26d8]::panicking::panic_handler::{closure#0}
+   8:        0x10831e938 - std[7648081134ee26d8]::sys::backtrace::__rust_end_short_backtrace::<std[7648081134ee26d8]::panicking::panic_handler::{closure#0}, !>
+   9:        0x108329b14 - __rustc[6ef78fba13ac776c]::rust_begin_unwind
+  10:        0x108492be0 - core[318a34b566a36fe]::panicking::panic_fmt
+  11:        0x1084929b8 - core[318a34b566a36fe]::result::unwrap_failed
+  12:        0x10404dfa8 - <savu_input_consumer[909bbc5ff02527ae]::policy::Governor>::record
+  13:        0x1040622e4 - <savu_input_consumer[909bbc5ff02527ae]::policy::Lease as core[318a34b566a36fe]::ops::drop::Drop>::drop
+  14:        0x104060498 - core[318a34b566a36fe]::ptr::drop_glue::<savu_input_consumer[909bbc5ff02527ae]::policy::Lease>
+  15:        0x10406dbb0 - <alloc[fd24334a81e9fcd2]::sync::Arc<savu_input_consumer[909bbc5ff02527ae]::policy::Lease>>::drop_slow
+  16:        0x104062800 - <alloc[fd24334a81e9fcd2]::sync::Arc<savu_input_consumer[909bbc5ff02527ae]::policy::Lease> as core[318a34b566a36fe]::ops::drop::Drop>::drop
+  17:        0x10405ec38 - core[318a34b566a36fe]::ptr::drop_glue::<alloc[fd24334a81e9fcd2]::sync::Arc<savu_input_consumer[909bbc5ff02527ae]::policy::Lease>>
+  18:        0x1040751e8 - savu_input_consumer[909bbc5ff02527ae]::policy::tests::pool_effect_identity_survives_all_callbacks
+  19:        0x10406e4fc - savu_input_consumer[909bbc5ff02527ae]::policy::tests::pool_effect_identity_survives_all_callbacks::{closure#0}
+  20:        0x104063ec8 - <savu_input_consumer[909bbc5ff02527ae]::policy::tests::pool_effect_identity_survives_all_callbacks::{closure#0} as core[318a34b566a36fe]::ops::function::FnOnce<()>>::call_once
+  21:        0x104083738 - test[2c59eae1d55b8e96]::__rust_begin_short_backtrace::<core[318a34b566a36fe]::result::Result<(), alloc[fd24334a81e9fcd2]::string::String>, fn() -> core[318a34b566a36fe]::result::Result<(), alloc[fd24334a81e9fcd2]::string::String>>
+  22:        0x10408eb80 - test[2c59eae1d55b8e96]::run_test::{closure#0}
+  23:        0x104089a08 - std[7648081134ee26d8]::sys::backtrace::__rust_begin_short_backtrace::<test[2c59eae1d55b8e96]::run_test::{closure#1}, ()>
+  24:        0x1040910d8 - <std[7648081134ee26d8]::thread::lifecycle::spawn_unchecked<test[2c59eae1d55b8e96]::run_test::{closure#1}, ()>::{closure#1} as core[318a34b566a36fe]::ops::function::FnOnce<()>>::call_once::{shim:vtable#0}
+  25:        0x1083436f4 - <std[7648081134ee26d8]::sys::thread::unix::Thread>::new::thread_start
+  26:        0x181845d00 - __pthread_exit
+
+   Compiling savu-input-consumer v0.0.0 (/private/tmp/savu-input-consumer-1795094497/experiments/input-consumer)
+warning: linker stderr: ld: __eh_frame section too large (max 16MB) to encode dwarf unwind offsets in compact unwind table, performance of exception handling might be affected
+  |
+  = note: `#[warn(linker_messages)]` on by default
+
+warning: `savu-input-consumer` (lib test) generated 1 warning
+    Finished `test` profile [unoptimized] target(s) in 9.29s
+     Running unittests src/lib.rs (/Users/yair/.cargo-target/debug/deps/savu_input_consumer-db2a8eb016a29c82)
+
+thread 'policy::tests::pool_effect_identity_survives_all_callbacks' (7915996) panicked at /rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/panicking.rs:233:5:
+panic in a destructor during cleanup
+thread caused non-unwinding panic. aborting.
+error: test failed, to rerun pass `--lib`
+
+Caused by:
+  process didn't exit successfully: `/Users/yair/.cargo-target/debug/deps/savu_input_consumer-db2a8eb016a29c82 pool_effect_identity_survives_all_callbacks` (signal: 6, SIGABRT: process abort signal)

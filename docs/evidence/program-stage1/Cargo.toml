@@ -1,0 +1,10 @@
+[package]
+name = "program-stage1-analysis"
+version = "0.0.0"
+edition = "2024"
+[workspace]
+[[bin]]
+name = "program-stage1-analysis"
+path = "analyze.rs"
+[dependencies]
+serde_json = "=1.0.154"

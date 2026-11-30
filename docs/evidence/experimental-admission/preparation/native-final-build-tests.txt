@@ -1,0 +1,60 @@
+   Compiling savu-retained-query v0.0.0 (/tmp/savu-retained-1795094497/experiments/retained-query)
+   Compiling savu v0.1.0 (/tmp/savu-retained-1795094497/crates/savu)
+    Finished `test` profile [unoptimized] target(s) in 9.41s
+     Running unittests src/lib.rs (/tmp/savu-flight-1795094497/target/debug/deps/savu_retained_query-e354aff3119b1a08)
+
+running 13 tests
+test policy::tests::rounding_and_overflow ... ok
+test policy::tests::inner_refusal_preserves_peak ... ok
+test string_keys::tests::key_cases_and_validation ... ok
+test string_keys::tests::owned_copies_reject_sharing_and_wrong_values ... ok
+test string_keys::tests::source_derived_utf8_layout ... ok
+test policy::tests::racing_registration ... ok
+test policy::tests::racing_grants_and_lifetime ... ok
+test tests::slice_cannot_evade_byte_bound ... ok
+test tests::cancelled_and_failed_owners_keep_lease ... ok
+test tests::cancellation_and_error_destroy_payload_before_retirement ... ok
+test tests::unsupported_configuration_is_refused ... ok
+test tests::tiny_cancellation_plan_uses_the_allowed_streaming_leaf ... ok
+test tests::all_four_tiny_results_and_clone_retirement ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 3 tests
+test tests::missing_not_zero ... ok
+test tests::frozen_arithmetic ... ok
+test tests::synthetic_refusal_checks_excess_and_retirement ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/check.rs (/tmp/savu-flight-1795094497/target/debug/deps/check-0e2edbde6e605c28)
+     Running unittests src/main.rs (/tmp/savu-flight-1795094497/target/debug/deps/savu_retained_query-a34f8cebd0fd7a42)
+
+running 1 test
+test gap::tests::missing_sources_are_unknown_not_zero ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/schedule.rs (/tmp/savu-flight-1795094497/target/debug/deps/schedule-1b56ed4b4abe200b)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests savu_retained_query
+
+running 8 tests
+test src/lib.rs - Execution (line 160) - compile fail ... ok
+test src/lib.rs - Failure (line 199) - compile fail ... ok
+test src/lib.rs - ResultHandle (line 244) - compile fail ... ok
+test src/lib.rs - Execution (line 157) - compile fail ... ok
+test src/lib.rs - ResultHandle (line 238) - compile fail ... ok
+test src/lib.rs - ResultHandle (line 241) - compile fail ... ok
+test src/lib.rs - ResultHandle (line 250) - compile fail ... ok
+test src/lib.rs - ResultHandle (line 247) - compile fail ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+   Compiling savu-retained-query v0.0.0 (/tmp/savu-retained-1795094497/experiments/retained-query)
+    Finished `dev` profile [unoptimized] target(s) in 7.79s

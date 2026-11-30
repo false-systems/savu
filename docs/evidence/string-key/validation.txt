@@ -1,0 +1,94 @@
+Utf8 prediction-series validation
+
+Preregistration commit: 73f0ef039a95b02ad1711c28d2570e9b616f4162.
+Both frozen document hashes and the frozen source/checker hashes were checked
+after sampled attempts began; all eight entries passed unchanged.
+
+The nine-task Sykli gate passed on that exact preregistration commit and
+verified 177 declared inputs. New string-key analysis, fmt, clippy and test
+ran; count-sum-analysis, scale-analysis, contract-model, lean and lean-vectors
+reused input-matched passes. Native Linux diagnostic tests passed before
+measurement: 11 passed, one explicitly named known-OOM test ignored.
+See source-check.txt and native-build.log.gz for premeasurement checks.
+
+Post-freeze negative analysis checks, using copies or read-only existing data:
+- Empty selection JSON: exit 4, "incomplete analysis: missing integer H".
+- Empty stdout with real selection: exit 4, "selector coverage mismatch".
+- Case A evidence labelled B: exit 4, "wrong string key configuration".
+No workload was run for these checks. Real raw evidence was not changed.
+Frozen checker unit tests additionally exercise wrong R, disjoint residual
+intervals, edge-overlap uncertainty and nondegenerate container ranges.
+
+Read-only replay after all attempts:
+control-r1: selector+checker replay and raw concatenation comparison exit 0
+control-r2: selector+checker replay and raw concatenation comparison exit 0
+control-r3: selector+checker replay and raw concatenation comparison exit 0
+a-g1000000-r1: selector+checker replay and raw concatenation comparison exit 0
+a-g1000000-r2: selector+checker replay and raw concatenation comparison exit 0
+a-g1000000-r3: selector+checker replay and raw concatenation comparison exit 0
+a-g2000000-r1: selector+checker replay and raw concatenation comparison exit 0
+a-g2000000-r2: selector+checker replay and raw concatenation comparison exit 0
+a-g2000000-r3: selector+checker replay and raw concatenation comparison exit 0
+a-g8000000-r1: selector+checker replay and raw concatenation comparison exit 0
+a-g8000000-r2: selector+checker replay and raw concatenation comparison exit 0
+a-g8000000-r3: selector+checker replay and raw concatenation comparison exit 0
+a-g16000000-r1: selector+checker replay and raw concatenation comparison exit 0
+a-g16000000-r2: selector+checker replay and raw concatenation comparison exit 0
+a-g16000000-r3: selector+checker replay and raw concatenation comparison exit 0
+b-g1000000-r1: selector+checker replay and raw concatenation comparison exit 0
+b-g1000000-r2: selector+checker replay and raw concatenation comparison exit 0
+b-g1000000-r3: selector+checker replay and raw concatenation comparison exit 0
+b-g2000000-r1: selector+checker replay and raw concatenation comparison exit 0
+b-g2000000-r2: selector+checker replay and raw concatenation comparison exit 0
+b-g2000000-r3: selector+checker replay and raw concatenation comparison exit 0
+b-g8000000-r1: selector+checker replay and raw concatenation comparison exit 0
+b-g8000000-r2: selector+checker replay and raw concatenation comparison exit 0
+b-g8000000-r3: selector+checker replay and raw concatenation comparison exit 0
+b-g16000000-r1: selector+checker replay and raw concatenation comparison exit 0
+b-g16000000-r2: selector+checker replay and raw concatenation comparison exit 0
+b-g16000000-r3: selector+checker replay and raw concatenation comparison exit 0
+
+Recorded tool statuses (process / selector / analysis / strict reporter):
+a-g1000000-r1: 0 / 0 / 0 / 0
+a-g1000000-r2: 0 / 0 / 0 / 0
+a-g1000000-r3: 0 / 0 / 0 / 0
+a-g16000000-r1: 0 / 0 / 0 / 0
+a-g16000000-r2: 0 / 0 / 0 / 0
+a-g16000000-r3: 0 / 0 / 0 / 0
+a-g2000000-r1: 0 / 0 / 0 / 0
+a-g2000000-r2: 0 / 0 / 0 / 0
+a-g2000000-r3: 0 / 0 / 0 / 0
+a-g8000000-r1: 0 / 0 / 0 / 0
+a-g8000000-r2: 0 / 0 / 0 / 0
+a-g8000000-r3: 0 / 0 / 0 / 0
+b-g1000000-r1: 0 / 0 / 0 / 0
+b-g1000000-r2: 0 / 0 / 0 / 0
+b-g1000000-r3: 0 / 0 / 0 / 0
+b-g16000000-r1: 2 / 0 / 0 / 0
+b-g16000000-r2: 2 / 0 / 0 / 0
+b-g16000000-r3: 2 / 0 / 0 / 0
+b-g2000000-r1: 0 / 0 / 0 / 0
+b-g2000000-r2: 0 / 0 / 0 / 0
+b-g2000000-r3: 0 / 0 / 0 / 0
+b-g8000000-r1: 0 / 0 / 0 / 0
+b-g8000000-r2: 0 / 0 / 0 / 0
+b-g8000000-r3: 0 / 0 / 0 / 0
+control-r1: 0 / 0 / 0 / 0
+control-r2: 0 / 0 / 0 / 0
+control-r3: 0 / 0 / 0 / 0
+
+All 27 strict reports cover the observed attempt window. Three are complete
+refusal windows, not successful completed queries. All retain the sequential,
+sampled-reading warning. All 24 string ownership proofs passed; no sample
+error was converted to zero. Every plan records one Single aggregate stream.
+
+The final native binary and both diagnostic source hashes match their
+premeasurement values; see environment-after.txt. No native rebuild occurred
+during the schedule. Frozen-file checksum verification again passed all eight
+entries after the last attempt. Admission, adapter, sampler, allocator and both
+Lean trees have no diff from e6e9004. No DataFusion patch was applied.
+
+The SHA256SUMS file seals the evidence and associated report files. Its own
+contents are excluded from its input list. It is checked after generation.
+The exact results commit is then subjected to the declared repository gate;
+its receipt and exact-commit verification are retained under .sykli/string-key.

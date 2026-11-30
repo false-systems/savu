@@ -203,6 +203,7 @@ fn sql_is_refused_while_application_owns_budget_and_recovers_after_release() {
 #[cfg(all(feature = "linux", target_os = "linux"))]
 mod pressure {
     use super::*;
+    use datafusion::physical_plan::SendableRecordBatchStream;
     use savu::{GrowthPermit, PressureError, PressureGuard, PressurePool};
     use std::future::{pending, poll_fn};
     use std::time::{Duration, Instant};
@@ -311,10 +312,29 @@ mod pressure {
         println!("live SQL task aborted; reservations recovered to {before}");
     }
 
-    async fn queries(ctx: SessionContext, until: Instant) -> (u64, u64, u64, u64) {
+    async fn queries(
+        ctx: SessionContext,
+        until: Instant,
+        armed: Option<(
+            SendableRecordBatchStream,
+            tokio::sync::oneshot::Receiver<()>,
+        )>,
+    ) -> (u64, u64, u64, u64) {
         let (mut completed, mut refused, mut cancelled) = (0, 0, 0);
         let mut pressure_refused = 0;
         let mut iteration = 0usize;
+        if let Some((stream, cancel)) = armed {
+            // The sampler signals only after concurrent workers reach physical
+            // pressure. New sorts may all be refused then; cancellation must
+            // still release work that was already admitted, without fresh room.
+            tokio::time::timeout(Duration::from_secs(10), cancel)
+                .await
+                .expect("workload never reached pressure for cancellation")
+                .expect("pressure sampler did not signal cancellation");
+            drop(stream);
+            cancelled += 1;
+            println!("pre-admitted partial SQL stream cancelled during measured pressure");
+        }
         while Instant::now() < until {
             // Cancel a real partially consumed result stream, not an unpolled future.
             let result = if iteration.is_multiple_of(8) {
@@ -480,6 +500,18 @@ mod pressure {
             drop(partial);
             assert_eq!(pool.reserved(), BASE);
 
+            // Arm an actual partial result before contention. Relying solely on
+            // a new sort being admitted during pressure is probabilistic: all
+            // sorts may correctly refuse while smaller aggregations succeed.
+            // Keep the original opportunistic sort/cancel attempts below too.
+            let mut armed_stream = ctx.sql(SORT).await.unwrap().execute_stream().await.unwrap();
+            let first = poll_fn(|cx| armed_stream.as_mut().poll_next(cx)).await.unwrap().unwrap();
+            assert!(first.num_rows() > 0 && first.num_rows() < ROWS);
+            drop(first);
+            assert!(pool.reserved() > BASE, "armed stream must hold a live reservation");
+            let (cancel, when_pressured) = tokio::sync::oneshot::channel();
+            let mut cancel = Some(cancel);
+            let mut armed = Some((armed_stream, when_pressured));
             let start = Instant::now();
             let until = start + Duration::from_secs(SECONDS);
             let mut app_workers = Vec::new();
@@ -488,7 +520,7 @@ mod pressure {
                 let pool = Arc::clone(&pool);
                 let app_guard = guard.clone();
                 app_workers.push(std::thread::spawn(move || allocations(pool, worker, until, app_guard)));
-                query_workers.push(tokio::spawn(queries(ctx.clone(), until)));
+                query_workers.push(tokio::spawn(queries(ctx.clone(), until, armed.take())));
             }
             let mut sampled_pool_peak = BASE;
             let mut next_report = 0;
@@ -499,6 +531,12 @@ mod pressure {
                 assert_eq!(counter(&kernel, "memory.events", Some("oom")), initial_oom);
                 assert_eq!(counter(&kernel, "memory.events", Some("oom_kill")), initial_kills);
                 let elapsed = start.elapsed().as_secs();
+                if cancel.is_some() && elapsed >= 1
+                    && counter(&kernel, "memory.current", None) >= (LIMIT * 4 / 5) as u64
+                    && let Some(cancel) = cancel.take()
+                {
+                    cancel.send(()).expect("armed cancellation worker disappeared");
+                }
                 if elapsed < 5 || elapsed >= next_report {
                     let allocator = savu::allocator_view().expect("counting allocator installed");
                     println!("elapsed_ms={} pool={reserved} allocator={} allocator_bound={} kernel={} kernel_peak={}",
@@ -508,6 +546,7 @@ mod pressure {
                 }
                 tokio::time::sleep(Duration::from_millis(100)).await;
             }
+            assert!(cancel.is_none(), "partial stream was never cancelled under pressure");
             let (mut app_ok, mut app_failed, mut app_refused) = (0, 0, 0);
             let mut app_pressure_refused = 0;
             for worker in app_workers {

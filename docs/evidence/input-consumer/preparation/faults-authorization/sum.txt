@@ -1,0 +1,28 @@
+
+running 1 test
+test policy::tests::separate_peaks_shrink_does_not_create_room_and_unregister_does_not_retire ... FAILED
+
+failures:
+
+---- policy::tests::separate_peaks_shrink_does_not_create_room_and_unregister_does_not_retire stdout ----
+
+thread 'policy::tests::separate_peaks_shrink_does_not_create_room_and_unregister_does_not_retire' (7914863) panicked at src/policy.rs:604:9:
+assertion failed: q.try_grow(11).is_err()
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    policy::tests::separate_peaks_shrink_does_not_create_room_and_unregister_does_not_retire
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 21 filtered out; finished in 0.03s
+
+
+   Compiling savu-input-consumer v0.0.0 (/private/tmp/savu-input-consumer-1795094497/experiments/input-consumer)
+warning: linker stderr: ld: __eh_frame section too large (max 16MB) to encode dwarf unwind offsets in compact unwind table, performance of exception handling might be affected
+  |
+  = note: `#[warn(linker_messages)]` on by default
+
+warning: `savu-input-consumer` (lib test) generated 1 warning
+    Finished `test` profile [unoptimized] target(s) in 4.37s
+     Running unittests src/lib.rs (/Users/yair/.cargo-target/debug/deps/savu_input_consumer-db2a8eb016a29c82)
+error: test failed, to rerun pass `--lib`

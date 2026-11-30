@@ -1,0 +1,37 @@
+   Compiling savu v0.1.0 (/private/tmp/savu-relative-verify-fada520/crates/savu)
+warning: unused variable: `temporary_files`
+   --> crates/savu/examples/admission_boundary.rs:165:5
+    |
+165 |     temporary_files: bool,
+    |     ^^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_temporary_files`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: linker stderr: ld: __eh_frame section too large (max 16MB) to encode dwarf unwind offsets in compact unwind table, performance of exception handling might be affected
+  |
+  = note: `#[warn(linker_messages)]` on by default
+
+warning: `savu` (example "admission_boundary" test) generated 2 warnings (run `cargo fix --example "admission_boundary" -p savu --tests` to apply 1 suggestion)
+    Finished `test` profile [unoptimized] target(s) in 3.63s
+     Running unittests examples/admission_boundary.rs (/Users/yair/projects/savu/.git/sykli/worktrees/feb36a240c83f7e4/cache/cargo-build/debug/examples/admission_boundary-ff992b13e25df313)
+
+running 1 test
+test tests::diagnostic_runtime_applies_temporary_file_mode_without_changing_pool ... FAILED
+
+failures:
+
+---- tests::diagnostic_runtime_applies_temporary_file_mode_without_changing_pool stdout ----
+
+thread 'tests::diagnostic_runtime_applies_temporary_file_mode_without_changing_pool' (2589656) panicked at crates/savu/examples/admission_boundary.rs:478:13:
+assertion `left == right` failed
+  left: true
+ right: false
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    tests::diagnostic_runtime_applies_temporary_file_mode_without_changing_pool
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.03s
+
+error: test failed, to rerun pass `--example admission_boundary`

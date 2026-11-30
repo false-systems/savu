@@ -1,0 +1,23 @@
+   Compiling savu v0.1.0 (/private/tmp/savu-boundary-round-1-1795094497/crates/savu)
+    Finished `test` profile [unoptimized] target(s) in 1.73s
+     Running unittests examples/boundary_round1.rs (/Users/yair/.cargo-target/debug/examples/boundary_round1-caec880f52227cfb)
+
+running 5 tests
+test gap::tests::missing_sources_are_unknown_not_zero ... ok
+test pool_effect_readings::tests::delegated_outcomes_and_order_match_with_stable_event_storage ... ok
+test pool_effect_readings::tests::registration_lifetime_is_visible_but_zero_free_is_not ... ok
+test pool_effect_readings::tests::lost_trace_is_visible_without_changing_delegated_outcome ... ok
+test tests::malformed_result_is_rejected ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests examples/boundary_round1_check.rs (/Users/yair/.cargo-target/debug/examples/boundary_round1_check-b17cb9956bc37c3d)
+
+running 4 tests
+test tests::unknown_shape_and_size_are_rejected ... ok
+test tests::counter_interval_acceptance_and_negative_controls ... ok
+test tests::missing_data_is_not_zero ... ok
+test tests::source_formula_matches_anchor ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

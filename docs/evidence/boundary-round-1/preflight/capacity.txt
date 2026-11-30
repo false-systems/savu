@@ -1,0 +1,19 @@
+Mon Nov 23 01:13:11 UTC 2026
+Linux 6.8.0-149-generic aarch64 GNU/Linux
+rustc 1.97.1 (8bab26f4f 2026-07-14)
+ldd (Ubuntu GLIBC 2.39-0ubuntu8.12) 2.39
+MemTotal:        6053276 kB
+MemAvailable:    4876800 kB
+SwapTotal:             0 kB
+SwapFree:              0 kB
+0::/user.slice/user-501.slice/session-4.scope
+    PID COMMAND           RSS
+  91220 rustc           388600
+  91235 rustc           360604
+  91323 rustc           220972
+  91391 rustc           169224
+  91032 cargo           77264
+    689 lima-guestagent 49248
+  87579 fwupd           45084
+    358 multipathd      26240
+    313 systemd-journal 12404

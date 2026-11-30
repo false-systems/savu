@@ -1,0 +1,8 @@
+✖ [3/6] Building PeakContractV2.Counterexample (3.0s)
+trace: .> LEAN_PATH=/private/tmp/savu-flight-control-1795094497/peak-contract-spec/.lake/build/lib/lean /Users/yair/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean /private/tmp/savu-flight-control-1795094497/peak-contract-spec/PeakContractV2/Counterexample.lean -o /private/tmp/savu-flight-control-1795094497/peak-contract-spec/.lake/build/lib/lean/PeakContractV2/Counterexample.olean -i /private/tmp/savu-flight-control-1795094497/peak-contract-spec/.lake/build/lib/lean/PeakContractV2/Counterexample.ilean -c /private/tmp/savu-flight-control-1795094497/peak-contract-spec/.lake/build/ir/PeakContractV2/Counterexample.c --setup /private/tmp/savu-flight-control-1795094497/peak-contract-spec/.lake/build/ir/PeakContractV2/Counterexample.setup.json --json
+error: PeakContractV2/Counterexample.lean:79:60: Tactic `decide` proved that the proposition
+  ledger forward4 = 1 ∧ ledger forward5 = 3 ∧ trueCharge forward4 = 1 ∧ trueCharge forward5 = 1
+is false
+Some required targets logged failures:
+- PeakContractV2.Counterexample
+error: build failed

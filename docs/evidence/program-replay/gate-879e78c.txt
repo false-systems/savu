@@ -1,0 +1,11 @@
+ok: schema sykli-receipt.v1
+ok: contract lock 5e7f643ab122b47fc0c77d1b00b0d8abdedf9945793770c294e8662d7596fbb2
+ok: contract 5e7f643ab122b47fc0c77d1b00b0d8abdedf9945793770c294e8662d7596fbb2
+ok: commit 9297a30316af4f3110b8f2c57e068e67618c637c
+ok: clean dirty false
+ok: inputs fc1ee27599fe130eb244cf85c57f25dc9c97e1c050d60f974ff35887959947b8: 211 declared inputs judged against commit 879e78cc34ef
+ok: records consistent
+ok: outcome passed with 13 task records
+verified: receipt matches this tree and contract
+established: a valid receipt schema; records consistent with each other and the contract; the contract's identity; the tree, and every declared input's bytes and execute bit, read from the checkout, or with --commit from the commit (save an input the run itself generates), never from the receipt (an input a checkout converts, as a checkout of the commit converts it); every contract input's, read from beside a contract outside the repository, with or without --commit
+not established: where the receipt came from, who produced it, that its tasks ran, or anything they read that is not a declared input. Receipts are unsigned: an outcome rewritten to passed, or a receipt recomputed in full for a commit with consistent digests, verifies; with --commit, the bytes of an input a task outputs are the receipt's claim (only that task's own inputs are established); and a converted input is bound only as the commit's attributes and this repository's configuration convert it

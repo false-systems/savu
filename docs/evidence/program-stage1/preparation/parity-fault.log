@@ -1,0 +1,24 @@
+   Compiling savu v0.1.0 (/private/tmp/savu-flight-control-1795094497/crates/savu)
+    Finished `test` profile [unoptimized] target(s) in 2.61s
+     Running unittests examples/program_probe.rs (/Users/yair/.cargo-target/debug/examples/program_probe-5ab2ae03c6dbfe3a)
+
+running 1 test
+test decision_trace::tests::delegated_outcomes_and_order_match_with_stable_event_storage ... FAILED
+
+failures:
+
+---- decision_trace::tests::delegated_outcomes_and_order_match_with_stable_event_storage stdout ----
+
+thread 'decision_trace::tests::delegated_outcomes_and_order_match_with_stable_event_storage' (4705679) panicked at crates/savu/examples/support/decision_trace.rs:311:9:
+assertion `left == right` failed
+  left: [(true, 41), (false, 41), (true, 31), (true, 91), (true, 21), (true, 1), (true, 5), (true, 2)]
+ right: [(true, 40), (false, 40), (true, 30), (true, 90), (true, 20), (true, 0), (true, 3), (true, 0)]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    decision_trace::tests::delegated_outcomes_and_order_match_with_stable_event_storage
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--example program_probe`

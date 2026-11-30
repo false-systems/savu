@@ -1,0 +1,11 @@
+{"allocator":"CountingAllocator<System>","baseline":"before query registration and all input construction","batch_rows":16000000,"byte_bound":65536,"caller_identity":"not observable","factor":[67,30],"groups":16000000,"input_grants":"same query; included in peak","kind":"experimental_configuration","limit":4294967296,"margin":67108864,"pool_limit":3221225472,"profile":"count","release_path":"input refusal","rows":16000000,"shape":"Count","sink":"std::io::sink; caller-owned allocation excluded","slack":2097152,"zero_free":"not observable"}
+{"allocator_bytes":0,"allocator_error":null,"allocator_error_bound":65536,"complete":true,"elapsed_us":10,"kernel_error":null,"kind":"memory_sample","memory_current":3723264,"phase":"baseline","pool_reserved":0}
+{"kind":"experimental_pool_effect","sequence":0,"operation":"Baseline","bytes":0,"pool_reserved":0,"peak":0,"charge":0,"live":false,"allocator_bytes":0,"allocator_error_bound":65536,"elapsed_us":146}
+{"kind":"experimental_pool_effect","sequence":1,"operation":"QueryRegister","bytes":0,"pool_reserved":0,"peak":0,"charge":2097152,"live":true,"allocator_bytes":0,"allocator_error_bound":65536,"elapsed_us":159}
+{"kind":"experimental_pool_effect","sequence":2,"operation":"FailureHeld","bytes":0,"pool_reserved":0,"peak":0,"charge":2097152,"live":true,"allocator_bytes":0,"allocator_error_bound":131072,"elapsed_us":211}
+{"kind":"retirement_ownership","live_arrays":0}
+{"kind":"experimental_pool_effect","sequence":3,"operation":"Retirement","bytes":0,"pool_reserved":0,"peak":0,"charge":2097152,"live":true,"allocator_bytes":0,"allocator_error_bound":131072,"elapsed_us":223}
+{"kind":"experimental_pool_effect","sequence":4,"operation":"FailureDropped","bytes":0,"pool_reserved":0,"peak":0,"charge":0,"live":false,"allocator_bytes":0,"allocator_error_bound":131072,"elapsed_us":224}
+{"allocator_bytes":0,"allocator_error":null,"allocator_error_bound":131072,"complete":true,"elapsed_us":157,"kernel_error":null,"kind":"memory_sample","memory_current":3985408,"phase":"sample","pool_reserved":0}
+{"allocator_bytes":0,"allocator_error":null,"allocator_error_bound":131072,"complete":true,"elapsed_us":185,"kernel_error":null,"kind":"memory_sample","memory_current":3985408,"phase":"end","pool_reserved":0}
+{"code":2,"kind":"experimental_result","outcome":"input_refusal","retirements":1}

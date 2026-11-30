@@ -1,0 +1,3 @@
+   Compiling savu v0.1.0 (/tmp/savu-contract-rerun-6f2cfb0/crates/savu)
+    Finished `dev` profile [unoptimized] target(s) in 0.20s
+     Running `/tmp/savu-flight-1795094497/target/debug/examples/memory_gap_report rerun-report-input.log`

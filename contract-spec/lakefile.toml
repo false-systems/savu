@@ -1,0 +1,9 @@
+name = "cooperative_contract"
+defaultTargets = ["CooperativeContract", "ContractContinuation"]
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "CooperativeContract"
+
+[[lean_lib]]
+name = "ContractContinuation"

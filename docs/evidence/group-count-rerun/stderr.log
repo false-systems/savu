@@ -1,0 +1,24 @@
+Running as unit: savu-groups-rerun-6f2cfb0-1.service; invocation ID: 2fc656c127a34b5b914805c3d3b72094
+try-grow call=0 consumer=audit-input bytes=129048576
+try-grow call=1 consumer=audit-owned-input bytes=129048576
+{"batches_checked":1954,"buffer_capacity_equals_value_bytes":true,"copied_values_equal":true,"disjoint_from_original":true,"distinct_groups":16000000,"kind":"ownership_proof","one_buffer_owner_before_registration":true,"original_array_dropped":true,"original_buffer_owners_before_drop":1,"pairwise_disjoint":true,"pool_reserved_after_original_drop":129048576,"rows_checked":16000000,"total_input_value_bytes":128000000}
+{"distinct_groups":16000000,"execution_batch_rows":16000000,"input_batches":1954,"kind":"batch_configuration","largest_input_batch_backing_buffer_bytes":65536,"largest_input_batch_rows":8192,"largest_input_batch_value_bytes":65536,"owned_buffers":true,"rows":16000000}
+before-query rows=16000000 batch_rows=8192 kernel=133156864 pending=129048576 available=241111040
+ProjectionExec: expr=[key@0 as key, count(Int64(1))@1 as n]
+  AggregateExec: mode=Single, gby=[key@0 as key], aggr=[count(Int64(1))]
+    DataSourceExec: partitions=1, partition_sizes=[1954]
+
+try-grow call=2 consumer=SingleHashAggregateStream[0] bytes=458752
+try-grow call=3 consumer=SingleHashAggregateStream[0] bytes=393216
+try-grow call=4 consumer=SingleHashAggregateStream[0] bytes=294912
+try-grow call=5 consumer=SingleHashAggregateStream[0] bytes=491520
+try-grow call=6 consumer=SingleHashAggregateStream[0] bytes=557056
+try-grow call=7 consumer=SingleHashAggregateStream[0] bytes=32768
+after-query growth_calls=263 logical_reserved=129048576
+audit outcome: External error: physical growth refused: requested 32768 bytes, 0 bytes available
+Finished with result: exit-code
+Main processes terminated with: code=exited/status=2
+Service runtime: 2.523s
+CPU time consumed: 2.536s
+Memory peak: 324.0K
+Memory swap peak: 0B

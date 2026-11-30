@@ -1,0 +1,80 @@
+   Compiling savu-input-consumer v0.0.0 (/tmp/savu-input-1795094497/experiments/input-consumer)
+   Compiling savu v0.1.0 (/tmp/savu-input-1795094497/crates/savu)
+    Finished `test` profile [unoptimized] target(s) in 15.54s
+     Running unittests src/lib.rs (/tmp/savu-flight-1795094497/target/debug/deps/savu_input_consumer-3cb358cb3b6f5332)
+
+running 22 tests
+test policy::original::tests::rounding_and_overflow ... ok
+test policy::tests::exact_ceiling_vectors_and_overflow ... ok
+test policy::original::tests::racing_registration ... ok
+test policy::original::tests::inner_refusal_preserves_peak ... ok
+test policy::tests::separate_peaks_shrink_does_not_create_room_and_unregister_does_not_retire ... ok
+test policy::tests::pool_effect_identity_survives_all_callbacks ... ok
+test policy::original::tests::racing_grants_and_lifetime ... ok
+test policy::tests::inner_refusal_and_unsupported_growth_preserve_state ... ok
+test policy::tests::two_registrations_check_sum_and_refusal_changes_nothing ... ok
+test policy::tests::two_consumers_race_for_one_remaining_grant ... ok
+test policy::tests::unified_decisions_match_original_source ... ok
+test policy::tests::watched_owner_blocks_retirement_even_without_reservation ... ok
+test string_keys::tests::source_derived_utf8_layout ... ok
+test string_keys::tests::key_cases_and_validation ... ok
+test string_keys::tests::owned_copies_reject_sharing_and_wrong_values ... ok
+test tests::cancellation_and_error_destroy_payload_before_retirement ... ok
+test tests::cancelled_and_failed_owners_keep_lease ... ok
+test tests::slice_cannot_evade_byte_bound ... ok
+test tests::input_clones_retain_the_session_and_hide_the_owner ... ok
+test tests::unsupported_configuration_is_refused ... ok
+test tests::tiny_cancellation_plan_uses_the_allowed_streaming_leaf ... ok
+test tests::all_four_tiny_results_and_clone_retirement ... ok
+
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running unittests src/bin/check.rs (/tmp/savu-flight-1795094497/target/debug/deps/check-4f169693c1218f66)
+
+running 3 tests
+test tests::missing_data_is_not_zero ... ok
+test tests::derived_refusals_and_capacity_boundary ... ok
+test tests::checker_rejects_deliberate_evidence_faults ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/fault_checks.rs (/tmp/savu-flight-1795094497/target/debug/deps/fault_checks-b0e61942ba3b2703)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (/tmp/savu-flight-1795094497/target/debug/deps/savu_input_consumer-89fb015a574d89d7)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/schedule.rs (/tmp/savu-flight-1795094497/target/debug/deps/schedule-d8693d28fb06cdb1)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests savu_input_consumer
+
+running 12 tests
+test src/lib.rs - InputHandle (line 261) - compile fail ... ok
+test src/lib.rs - Execution (line 160) - compile fail ... ok
+test src/lib.rs - Failure (line 199) - compile fail ... ok
+test src/lib.rs - Execution (line 157) - compile fail ... ok
+test src/lib.rs - InputHandle (line 264) - compile fail ... ok
+test src/lib.rs - InputHandle (line 270) - compile fail ... ok
+test src/lib.rs - InputHandle (line 267) - compile fail ... ok
+test src/lib.rs - ResultHandle (line 244) - compile fail ... ok
+test src/lib.rs - ResultHandle (line 238) - compile fail ... ok
+test src/lib.rs - ResultHandle (line 241) - compile fail ... ok
+test src/lib.rs - ResultHandle (line 247) - compile fail ... ok
+test src/lib.rs - ResultHandle (line 250) - compile fail ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+
+   Compiling savu-input-consumer v0.0.0 (/tmp/savu-input-1795094497/experiments/input-consumer)
+    Finished `dev` profile [unoptimized] target(s) in 7.38s
+   Compiling savu v0.1.0 (/tmp/savu-input-1795094497/crates/savu)
+    Finished `dev` profile [unoptimized] target(s) in 12.35s

@@ -57,8 +57,11 @@ promises that logical release restores physical room.
 The ledger has no actuator. A cut changes a reservation number, not a buffer.
 Snapshots do not drive the ledger. Consumer membership is fixed. There is no
 reclaim actuator or distributed protocol.
-Lean proves the abstract ledger's rules, not physical reclamation, runtime
-integration or survival under memory pressure.
+Lean proves the abstract ledger's rules and, separately, the pressure model's
+positive-grant safety, aggregate accounting and rollback. Shared scenarios test
+agreement with Rust, not implementation equivalence. See
+[pressure verification](pressure-verification.md). Physical reclamation and
+survival under memory pressure are not proved.
 
 The real Linux experiments on 2026-11-19 motivate two requirements:
 

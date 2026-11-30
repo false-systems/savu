@@ -1,0 +1,29 @@
+COUNT+SUM completed-series validation (read-only after the scheduled runs)
+
+15 attempts: control-r1..r3, g1000000-r1..r3, g2000000-r1..r3,
+g8000000-r1..r3, g16000000-r1..r3.
+Each process exited 0 and reported correct output.
+Each unchanged strict reporter invocation exited 0.
+Each summary preserves: sampled, sequential readings; transient peaks may be missed.
+Each configuration and ownership proof was inspected against the frozen settings.
+
+For every attempt:
+- Reran the unchanged no-spill selector on the closed stdout log.
+- Reran the frozen count-sum-analysis checker with the declared group count/shape.
+- cmp against committed-candidate analysis.json: exit 0, byte-for-byte identical.
+- cat stderr.log stdout.log and cmp against report-input.log: exit 0.
+
+Frozen derivation, prediction and checker SHA-256 checks: OK.
+Selector SHA-256: 53c41d619b12a685d83bbba144a3f18790b40ee11def0ebf401ab4d8b14210fa.
+Native binary and harness source hashes match environment-before.txt and
+environment-after.txt. No binary rebuild occurred during the series.
+
+Read-only negative controls, not measured attempts:
+- g1000000-r1 deliberately analyzed as 2000000/count-sum: primary_verdict contradicted.
+- Empty stdout paired with its real selector: exit 4;
+  stderr: incomplete analysis: selector coverage mismatch
+No query, input log, checker or prediction was changed for these controls.
+
+Preregistration gate: all eight tasks passed, including input-matched cached
+passes; receipt verified against cf06a1d96e637a37468e0d209469aaf50a8abbd5,
+169 declared inputs. Software tests are distinct from experimental acceptance.

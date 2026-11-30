@@ -1,0 +1,22 @@
+   Compiling savu v0.1.0 (/private/tmp/savu-boundary-round-1-1795094497/crates/savu)
+    Finished `test` profile [unoptimized] target(s) in 2.15s
+     Running unittests examples/boundary_round1.rs (/Users/yair/.cargo-target/debug/examples/boundary_round1-297708b34c4c9942)
+
+running 1 test
+test tests::malformed_result_is_rejected ... FAILED
+
+failures:
+
+---- tests::malformed_result_is_rejected stdout ----
+
+thread 'tests::malformed_result_is_rejected' (10294504) panicked at crates/savu/examples/boundary_round1.rs:559:9:
+assertion failed: validate(&[b], Shape::Anchor, 4, 2).is_err()
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    tests::malformed_result_is_rejected
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--example boundary_round1`

@@ -1,0 +1,31 @@
+
+running 4 tests
+test src/lib.rs - InputHandle (line 261) - compile fail ... FAILED
+test src/lib.rs - InputHandle (line 270) - compile fail ... FAILED
+test src/lib.rs - InputHandle (line 264) - compile fail ... FAILED
+test src/lib.rs - InputHandle (line 267) - compile fail ... FAILED
+
+failures:
+
+---- src/lib.rs - InputHandle (line 261) stdout ----
+Test compiled successfully, but it's marked `compile_fail`.
+---- src/lib.rs - InputHandle (line 270) stdout ----
+Test compiled successfully, but it's marked `compile_fail`.
+---- src/lib.rs - InputHandle (line 264) stdout ----
+Test compiled successfully, but it's marked `compile_fail`.
+---- src/lib.rs - InputHandle (line 267) stdout ----
+Test compiled successfully, but it's marked `compile_fail`.
+
+failures:
+    src/lib.rs - InputHandle (line 261)
+    src/lib.rs - InputHandle (line 264)
+    src/lib.rs - InputHandle (line 267)
+    src/lib.rs - InputHandle (line 270)
+
+test result: FAILED. 0 passed; 4 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.70s
+
+
+   Compiling savu-input-consumer v0.0.0 (/private/tmp/savu-input-consumer-1795094497/experiments/input-consumer)
+    Finished `test` profile [unoptimized] target(s) in 1.02s
+   Doc-tests savu_input_consumer
+error: doctest failed, to rerun pass `--doc`

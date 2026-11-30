@@ -1,0 +1,121 @@
+{
+  "scenarios": [
+    {
+      "name": "competing grants cannot reuse promised room",
+      "budget": 100,
+      "observation": {"limits": [[10,100]], "complete": true, "future": false, "age": 0},
+      "steps": [
+        {"op":"app","id":"a","bytes":50,"result":"ok","pending":"50","logical":0},
+        {"op":"app","id":"b","bytes":31,"result":"pressure","pending":"50","logical":0},
+        {"op":"app","id":"c","bytes":30,"result":"ok","pending":"80","logical":0},
+        {"op":"drop_app","id":"a","result":"ok","pending":"30","logical":0},
+        {"op":"app","id":"d","bytes":50,"result":"ok","pending":"80","logical":0},
+        {"op":"drop_app","id":"c","result":"ok","pending":"50","logical":0},
+        {"op":"drop_app","id":"d","result":"ok","pending":"0","logical":0}
+      ]
+    },
+    {
+      "name": "parent is tighter than leaf and can tighten further",
+      "budget": 100,
+      "observation": {"limits": [[10,200],[70,100]], "complete": true, "future": false, "age": 0},
+      "steps": [
+        {"op":"query","id":"q","bytes":20,"result":"ok","pending":"20","logical":20},
+        {"op":"query","id":"q","bytes":1,"result":"pressure","pending":"20","logical":20},
+        {"op":"observe","observation":{"limits":[[10,200],[95,100]],"complete":true,"future":false,"age":0},"result":"ok","pending":"20","logical":20},
+        {"op":"query","id":"q","bytes":1,"result":"pressure","pending":"20","logical":20},
+        {"op":"drop_query","id":"q","result":"ok","pending":"0","logical":0}
+      ]
+    },
+    {
+      "name": "logical refusal preserves a concurrent application grant",
+      "budget": 5,
+      "observation": {"limits": [[10,100]], "complete": true, "future": false, "age": 0},
+      "steps": [
+        {"op":"query","id":"q","bytes":10,"hook":{"id":"a","bytes":20,"before":"10","after":"30","result":"ok"},"result":"logical","pending":"20","logical":0},
+        {"op":"drop_app","id":"a","result":"ok","pending":"0","logical":0},
+        {"op":"drop_query","id":"q","result":"ok","pending":"0","logical":0}
+      ]
+    },
+    {
+      "name": "successful handoff keeps the in-flight promise",
+      "budget": 100,
+      "observation": {"limits": [[10,100]], "complete": true, "future": false, "age": 0},
+      "steps": [
+        {"op":"query","id":"q","bytes":60,"hook":{"id":"a","bytes":21,"before":"60","after":"60","result":"pressure"},"result":"ok","pending":"60","logical":60},
+        {"op":"split","id":"q","other":"r","bytes":20,"result":"ok","pending":"60","logical":60},
+        {"op":"shrink","id":"q","bytes":10,"result":"ok","pending":"50","logical":50},
+        {"op":"drop_query","id":"r","result":"ok","pending":"30","logical":30},
+        {"op":"drop_query","id":"q","result":"ok","pending":"0","logical":0}
+      ]
+    },
+    {
+      "name": "retained pages are not freed by a permit release",
+      "budget": 100,
+      "observation": {"limits": [[10,100]], "complete": true, "future": false, "age": 0},
+      "steps": [
+        {"op":"app","id":"a","bytes":80,"result":"ok","pending":"80","logical":0},
+        {"op":"observe","observation":{"limits":[[90,100]],"complete":true,"future":false,"age":0},"result":"ok","pending":"80","logical":0},
+        {"op":"drop_app","id":"a","result":"ok","pending":"0","logical":0},
+        {"op":"app","id":"b","bytes":1,"result":"pressure","pending":"0","logical":0},
+        {"op":"observe","observation":{"limits":[[10,100]],"complete":true,"future":false,"age":0},"result":"ok","pending":"0","logical":0},
+        {"op":"query","id":"q","bytes":80,"result":"ok","pending":"80","logical":80},
+        {"op":"drop_query","id":"q","result":"ok","pending":"0","logical":0}
+      ]
+    },
+    {
+      "name": "missing stale future and incomplete observations fail closed",
+      "budget": 100,
+      "observation": {"limits": [], "complete": true, "future": false, "age": 0},
+      "steps": [
+        {"op":"app","id":"a","bytes":0,"result":"unavailable","pending":"0","logical":0},
+        {"op":"query","id":"q","bytes":0,"result":"ok","pending":"0","logical":0},
+        {"op":"query","id":"q","bytes":1,"result":"unavailable","pending":"0","logical":0},
+        {"op":"observe","observation":{"limits":[[10,100]],"complete":false,"future":false,"age":0},"result":"ok","pending":"0","logical":0},
+        {"op":"query","id":"q","bytes":1,"result":"unavailable","pending":"0","logical":0},
+        {"op":"observe","observation":{"limits":[[10,100]],"complete":true,"future":false,"age":2000},"result":"ok","pending":"0","logical":0},
+        {"op":"query","id":"q","bytes":1,"result":"stale","pending":"0","logical":0},
+        {"op":"observe","observation":{"limits":[[10,100]],"complete":true,"future":true,"age":0},"result":"ok","pending":"0","logical":0},
+        {"op":"query","id":"q","bytes":1,"result":"future","pending":"0","logical":0},
+        {"op":"drop_query","id":"q","result":"ok","pending":"0","logical":0}
+      ]
+    },
+    {
+      "name": "zero growth does not establish physical safety",
+      "budget": 100,
+      "observation": {"limits": [[110,100]], "complete": true, "future": false, "age": 0},
+      "steps": [
+        {"op":"app","id":"a","bytes":0,"result":"ok","pending":"0","logical":0},
+        {"op":"query","id":"q","bytes":0,"result":"ok","pending":"0","logical":0},
+        {"op":"query","id":"q","bytes":1,"result":"pressure","pending":"0","logical":0},
+        {"op":"drop_app","id":"a","result":"ok","pending":"0","logical":0},
+        {"op":"drop_query","id":"q","result":"ok","pending":"0","logical":0}
+      ]
+    },
+    {
+      "name": "infallible growth crosses u64 without wrapping promises",
+      "budget": 100,
+      "observation": {"limits": [[10,100]], "complete": true, "future": false, "age": 0},
+      "steps": [
+        {"op":"app","id":"a","bytes":1,"result":"ok","pending":"1","logical":0},
+        {"op":"force","id":"q","bytes":18446744073709551615,"result":"ok","pending":"18446744073709551616","logical":18446744073709551615},
+        {"op":"app","id":"b","bytes":1,"result":"pressure","pending":"18446744073709551616","logical":18446744073709551615},
+        {"op":"drop_query","id":"q","result":"ok","pending":"1","logical":0},
+        {"op":"drop_app","id":"a","result":"ok","pending":"0","logical":0}
+      ]
+    },
+    {
+      "name": "poison blocks new fallible growth but not release or bypass",
+      "budget": 100,
+      "observation": {"limits": [[10,100]], "complete": true, "future": false, "age": 0},
+      "steps": [
+        {"op":"query","id":"q","bytes":20,"result":"ok","pending":"20","logical":20},
+        {"op":"poison","result":"ok","pending":"20","logical":20},
+        {"op":"query","id":"q","bytes":1,"result":"poisoned","pending":"20","logical":20},
+        {"op":"query","id":"q","bytes":0,"result":"ok","pending":"20","logical":20},
+        {"op":"force","id":"q","bytes":100,"result":"ok","pending":"120","logical":120},
+        {"op":"shrink","id":"q","bytes":50,"result":"ok","pending":"70","logical":70},
+        {"op":"drop_query","id":"q","result":"ok","pending":"0","logical":0}
+      ]
+    }
+  ]
+}

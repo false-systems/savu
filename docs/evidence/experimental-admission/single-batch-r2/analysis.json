@@ -1,0 +1,70 @@
+{
+  "baseline": {
+    "allocator_bytes": 0,
+    "allocator_error_bound": 65536,
+    "bytes": 0,
+    "charge": 0,
+    "elapsed_us": 143,
+    "kind": "experimental_pool_effect",
+    "live": false,
+    "operation": "Baseline",
+    "peak": 0,
+    "pool_reserved": 0,
+    "sequence": 0
+  },
+  "expected": {
+    "charge": 2097152,
+    "groups": 16000000,
+    "ledger_with_margin": 69206016,
+    "limit": 4294967296,
+    "margin": 67108864,
+    "mode": "single-batch",
+    "outcome": "input_refusal",
+    "output_buffer_bytes": 0,
+    "peak": 0,
+    "permitted_above_charge_readings": 0,
+    "retirement_nominal_delta_range": [
+      -2097152,
+      2097152
+    ],
+    "room": 4225761280,
+    "shape": "Count",
+    "slack": 2097152
+  },
+  "full_observed_path": true,
+  "input": "/private/tmp/savu-flight-control-1795094497/docs/evidence/experimental-admission/single-batch-r2/stdout.log",
+  "max_pool_effect_H": 0,
+  "observed_outcome": "input_refusal",
+  "observed_pool_max": 0,
+  "ownership": [
+    [
+      6,
+      {
+        "kind": "retirement_ownership",
+        "live_arrays": 0
+      }
+    ]
+  ],
+  "peak_charge": 2097152,
+  "retirement": [
+    {
+      "allocator_bytes": 0,
+      "baseline_allocator": 0,
+      "delta": 0,
+      "interval": [
+        -196608,
+        196608
+      ],
+      "line": 7,
+      "nominal_range": [
+        -2097152,
+        2097152
+      ],
+      "verdict": "supported"
+    }
+  ],
+  "sampled_allocator_max": 0,
+  "sampled_cgroup_max": 4100096,
+  "verdict": "supported",
+  "violations": []
+}

@@ -1,0 +1,29 @@
+Initial capacity check: 2026-11-21 02:26:06 UTC, before repository discovery,
+edits or any scale-series diagnostic run.
+Linux lima-linux-dev 6.8.0-149-generic aarch64, four vCPUs.
+Selected /proc/meminfo fields, in the kernel's reported kB (KiB):
+MemTotal:       6053276 kB
+MemFree:        2068244 kB
+MemAvailable:   5649848 kB
+Cached:         3602260 kB
+SwapTotal:            0 kB
+SwapFree:             0 kB
+
+The first check of memory.max/current/swap.max at the cgroup2 root returned
+No such file or directory. These root files do not exist; this was not treated
+as a numeric zero or an inferred finite limit. The follow-up read the actual
+user-service ancestor files before proceeding:
+ControlGroup=/user.slice/user-501.slice/user@501.service
+/sys/fs/cgroup/user.slice/memory.max:max
+/sys/fs/cgroup/user.slice/memory.current:3708362752
+/sys/fs/cgroup/user.slice/user-501.slice/memory.max:max
+/sys/fs/cgroup/user.slice/user-501.slice/memory.current:3708350464
+/sys/fs/cgroup/user.slice/user-501.slice/user@501.service/memory.max:max
+/sys/fs/cgroup/user.slice/user-501.slice/user@501.service/memory.current:28180480
+/sys/fs/cgroup/user.slice/user-501.slice/user@501.service/app.slice/memory.max:max
+/sys/fs/cgroup/user.slice/user-501.slice/user@501.service/app.slice/memory.current:22646784
+
+Decision before measurement: keep 16,000,000 groups; no fallback. Available
+memory is about 5.39 GiB. Use a dedicated 4 GiB cgroup and the common raised
+profile in docs/scale-prediction.md. No competing diagnostic/build was observed.
+This file transcribes the initial tool readings; it is not a later measurement.

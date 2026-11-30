@@ -1,0 +1,5 @@
+✔ [5/9] Built ReCoverContract.Examples (15s)
+✔ [6/9] Built ReCoverContract.Guard (607ms)
+✔ [7/9] Built ReCoverContract.Audit (9.8s)
+✔ [8/9] Built ReCoverContract (888ms)
+Build completed successfully (9 jobs).

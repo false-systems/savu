@@ -1,0 +1,22 @@
+Before preregistration, each of the 15 files in source-files.sha256 was
+compared byte for byte with its member in the cached .crate archive. All
+comparisons exited 0. No source file was patched.
+
+The Linux cache hashes in linux-source-files.sha256 were then compared with
+the audited local source hashes. The two manifests matched exactly.
+
+Rust growth-policy lines were read from the installed Rust 1.97.1 rust-src
+component. The native compiler version and target cfg are recorded in
+environment-before.txt. These implementation details are version and target
+conditions, not permanent collection API guarantees.
+
+source-arithmetic.tsv columns:
+groups, old_buckets, primary_R, primary_containers, query_peak_R,
+query_peak_raw_pool, full_process_peak_pool, end_H_floor,
+retained_output_value_capacity.
+
+The table was calculated with integer Rust arithmetic directly from:
+R=38*b+65536; containers=75*b+65552; peak_R=52*b+65536;
+P0=16000000*8+1048576; full_peak=max(2*P0,P0+peak_R);
+end_floor=24*groups; retained_capacity=24*b.
+No query or allocator measurement was used for this calculation.

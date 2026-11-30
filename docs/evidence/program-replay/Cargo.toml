@@ -1,0 +1,13 @@
+[package]
+name = "program-replay"
+version = "0.0.0"
+edition = "2024"
+[workspace]
+[[bin]]
+name = "program-replay"
+path = "replay.rs"
+[[bin]]
+name = "render-replay"
+path = "render.rs"
+[dependencies]
+serde_json = "=1.0.154"
