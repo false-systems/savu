@@ -1,0 +1,7 @@
+{"input_backing_per_batch":128,"kind":"round2_config","m":16,"n":16,"name":"t1","t":8,"tiny":true,"unique_input_bytes":2048}
+{"kind":"query_start"}
+{"kind":"query_end"}
+{"alias_batches":0,"batches":1,"buffers":1,"bytes":8,"kind":"held_buffers","rows":1}
+{"kind":"result_dropped"}
+{"events":[["Register","round-2-input",0],["TryGrow","round-2-input",1050624],["Register","AggregateStream[0]",0],["TryGrow","AggregateStream[0]",0],["TryGrow","AggregateStream[0]",0],["TryGrow","AggregateStream[0]",0],["TryGrow","AggregateStream[0]",0],["TryGrow","AggregateStream[0]",0],["TryGrow","AggregateStream[0]",0],["TryGrow","AggregateStream[0]",0],["TryGrow","AggregateStream[0]",0],["TryGrow","AggregateStream[0]",0],["TryGrow","AggregateStream[0]",0],["TryGrow","AggregateStream[0]",0],["TryGrow","AggregateStream[0]",0],["TryGrow","AggregateStream[0]",0],["TryGrow","AggregateStream[0]",0],["TryGrow","AggregateStream[0]",0],["TryGrow","AggregateStream[0]",0],["Unregister","AggregateStream[0]",0],["Shrink","round-2-input",1050624],["Unregister","round-2-input",0]],"kind":"tiny_pool_effects"}
+{"kind":"round2_correct"}

@@ -1,0 +1,5 @@
+remote freeze confirmed before launch: d797582a6c023c1f37c1dcad4f69328f7571aa84
+37efe92b94d55f2a0371868a305c52efe8ce4c1bd52f17177050ba56f7ab8683  docs/evidence/boundary-round-2/freeze.sha256
+MemAvailable:    5585884 kB
+SwapTotal:             0 kB
+system.slice memory.max: max

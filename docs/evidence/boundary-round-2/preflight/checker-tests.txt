@@ -1,0 +1,7 @@
+
+running 3 tests
+test tests::interval_and_resolution_do_not_promote_unknowns ... ok
+test tests::kill_is_partial_and_torn_success_is_invalid ... ok
+test tests::exact_checks_are_not_hidden_by_counter_uncertainty ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

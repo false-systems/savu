@@ -1,5 +1,90 @@
 # Savu admission-design program log
 
+## Decisions, 2026-11-30
+
+**Gate, draft PR #15.** Leave the PR unchanged. The schedule is complete,
+all 39 frozen hashes match, and there is no exact-commit gate pass. The
+gate stopped at input validation before any task ran. Do not edit the
+frozen contract or lock on that branch and do not retry the gate there.
+
+On the next authorized branch, before its freeze, declare
+`crates/savu/examples/support/boundary_round2_case.rs` as an input of both
+the `input-consumer` and `retained-query` tasks, re-lock, and run the gate
+once. Record the outcome separately from round 2. This is a declaration-only
+change after round 2 closed; no round-2 prediction, checker, schedule or
+evidence file changes. The [procedure](contract-procedure.md) now requires
+checking the gate input declarations for every new source file before freezing.
+
+**Whole-process counter verdicts.** From the next freeze onward, use the
+[new comparison rule](contract-procedure.md#whole-process-counter-comparisons):
+consistent, contradicted or undecided. Report excess without judging it.
+A shortfall outside counter uncertainty can contradict a prediction only
+if the witness and baseline rule out unrelated frees and a missed peak.
+Freeze those conditions in advance or mark the prediction as unable to be
+contradicted by that counter. Direct checks keep their own verdicts.
+
+**Round 2 stays closed.** All 30 allocator verdicts stay undecided. The
+exact pool and held-backing checks stand on their own. No closed round is
+re-scored. These decisions authorize no new branch, run or freeze.
+
+### Housekeeping gate, 2026-11-30
+
+Draft PR #16 starts at PR #15 head `4891ef5`. After round 2 closed, a
+declaration-only change added `boundary_round2_case.rs` to `input-consumer`
+and `retained-query` and refreshed `sykli.lock`. No round-2 prediction,
+checker, schedule or evidence file changed.
+
+The single repository gate invocation passed all 16 tasks on macOS.
+`sykli verify --commit` verified the receipt and 298 declared inputs against
+`6f81864212a505d518989996d5eb6b6785ec0f56`. Run ID:
+`e106e862dcc2d72a34497c18d49fea94dacc006985c50326d62b2f42da2d4c5d`.
+The pass applies only to that housekeeping commit, not to this later log
+entry or to PR #15. No round-2 verdict was re-scored.
+
+## Boundary round 2: closed
+
+Branch `research/boundary-round-2` starts from PR #14 at `051eabe`.
+This continuation tests FilterExec and non-grouped COUNT on synthetic
+in-memory input. No public query, file scan, or additional operator
+family is authorized. Only tiny unsampled correctness and visibility
+checks may precede the freeze. Freeze and push the source derivation,
+predictions, checker and schedule before both controls. A failed
+control stops the round. No measured attempt is repeated or replaced.
+
+Draft PR #15. Five native tiny checks passed with intended Single COUNT
+and/or FilterExec and one StreamingTableExec partition, sampling disabled.
+Tiny COUNT callbacks requested zero; the standalone filters emitted no
+query pool effects. T3 held 16 distinct tiny backings; T4 held one common
+backing through 16 slices. No optimizer shortcut or substitute shape
+was used. Three pure checker tests passed and reversing the residual
+test made its targeted check fail. The unchanged earlier anchor binary
+rebuilt to the exact round-1 binary hash.
+
+Freeze `d797582a6c023c1f37c1dcad4f69328f7571aa84` was pushed and
+confirmed before launch. All 39 hashes match in
+`docs/evidence/boundary-round-2/freeze.sha256`. The two controls passed
+with the unchanged round-1 v2 checker, then all 30 shape attempts completed once.
+All process and checker exits were zero; all 32 analysis files replayed
+byte-for-byte from saved evidence. There were no refusals, retries,
+replacements, or measured contradictions.
+
+Exact zero-positive-growth and held-backing checks passed 30/30.
+The allocator comparison was undecided 30/30, including six expected
+low-mask cases: all counter intervals overlap the lower edge of the
+frozen historical residual range. T4's 16 output slices pinned one
+complete allocation after source plan drop and through result hold.
+The source terms fit a batch-count model for named transients; there
+is no complete allocator/cgroup bound or new admission guarantee.
+See [every run](boundary-round-2-result.md) and the [boundary map](boundary-map.md).
+No public workload or scan ran. No new round is authorized. Never
+reuse an attempt directory or edit the freeze.
+
+Closure gate at `018ec7a` stopped before running tasks: Sykli requires
+`boundary_round2_case.rs` in the existing input-consumer and retained-query
+task input lists because they declare neighboring support files. The
+contract and lock are frozen, so there was no correction or retry.
+The draft preserves the evidence without an exact-commit gate pass.
+
 ## Operator audit round 2: source audit complete
 
 Branch `research/operator-audit-round-2` starts from PR #13's source head

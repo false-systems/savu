@@ -1,0 +1,20 @@
+
+running 1 test
+test tests::interval_and_resolution_do_not_promote_unknowns ... FAILED
+
+failures:
+
+---- tests::interval_and_resolution_do_not_promote_unknowns stdout ----
+
+thread 'tests::interval_and_resolution_do_not_promote_unknowns' (20699120) panicked at .sykli/boundary-round-2-bin/fault/check.rs:273:9:
+assertion `left == right` failed
+  left: "contradicted"
+ right: "supported"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    tests::interval_and_resolution_do_not_promote_unknowns
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.01s
+

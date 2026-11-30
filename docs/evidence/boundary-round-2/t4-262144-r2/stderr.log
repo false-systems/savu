@@ -1,0 +1,3 @@
+FilterExec: k@0 >= 0
+  StreamingTableExec: partition_sizes=1, projection=[k]
+

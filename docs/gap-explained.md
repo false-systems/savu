@@ -1246,3 +1246,25 @@ the default plan adds stages that pass batches between partitions.
 The [source audit](operator-audit-round-2.md) and
 [candidate note](first-query-candidates.md) keep those missing bounds
 separate. No whole-query test was selected.
+
+## Boundary round 2: a flat pool can hide batch work
+
+The synthetic filter and COUNT fixtures were run with an explicit cap
+on rows and backing bytes per input batch. Both controls matched.
+In all 30 fixture attempts, the query added zero bytes to the pool.
+The allocator still moved: COUNT builds a temporary literal array,
+and the filters build a row mask. Those are different from the
+bytes still held by the input and by the returned result.
+
+The owned-batch filter returned 16 distinct original buffers. The
+slice filter returned 16 slices of a single buffer. Each slice kept
+that entire allocation alive, even after the input plan was dropped.
+The batch count and ownership rules therefore matter alongside the
+per-batch cap. A pool reading alone cannot tell which rule applies.
+
+The exact pool and buffer checks matched. The allocator comparison
+remained undecided in every attempt: the counter's uncertainty
+crossed the lower edge of the old residual tolerance. The source
+formulas remain consistent with the evidence, but no whole-process
+or file-backed bound follows. The [result report](boundary-round-2-result.md)
+lists the runs separately.
