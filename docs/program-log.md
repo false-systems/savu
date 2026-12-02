@@ -1,5 +1,72 @@
 # Savu admission-design program log
 
+## First whole-query program: human gate reached
+
+### Observed
+
+[Draft PR #19](https://github.com/false-systems/savu/pull/19) continues
+housekeeping PR #16. Stage 0 inherits the single passing gate at
+`6f81864`. PR #15 still points to `4891ef5`. Its 39 frozen hashes match.
+The 37 non-gate paths match here, with the gate contract and lock
+different by design. Stages 1 and 2 reused the records, including the
+separate PR #18 plans, and inspected the pinned source. No workload
+or control ran, and no dataset bytes, freeze or attempt directory were
+created in this program.
+
+### Proved or derived
+
+[Stage 1 ledger](q0-ledger.md) has 23 rows: 7 derived, 0 measured only,
+16 missing. Shared backing stays attributed once to its original
+consumer through the last holder under retain. Any change of attribution
+requires the existing checked re-cover transition. The paper rule fits
+the current Lean model. The stock run has no verified lease wired
+through registration, cache, late I/O and collected results.
+
+[Stage 2 audit](q0-scan-audit.md) distinguishes the two one-partition
+paths. Statistics-on q0 returns a footer count over one placeholder
+row. Statistics-off q0 opens the Parquet scan but uses an empty
+projection, so its scan emits row counts without requesting column
+pages. Neither path tests page decoding. Cold metadata acquisition and
+decode still lack a complete source byte bound.
+
+### Unknown
+
+Neither path has a whole-life bound. Parser peak, metadata/cache
+overlap, administrative allocations, background and physical charge
+remain open. The saved S tree puts cooperative yielding inside the
+file stream, while the schema-only plan shows an explicit
+`CooperativeExec`. The current evidence cannot establish the literal
+Stage 3 plan-match condition.
+
+### Blocked
+
+Stop at the human gate. Decisions for any prospective Stage 3:
+
+1. Allow settings only, allow validated footer/trailer quantities, or
+   also allow quantities discovered during reads. Recommend footer
+   quantities after separately bounded acquisition and validation.
+   Require a separate pre-allocation check for any read-time quantity.
+2. Choose the exact full hits file or a smaller file with matching
+   schema and writer settings. Recommend the full file for this
+   file-specific question. A smaller one can test the path and ownership
+   but cannot establish full-file metadata and group coverage.
+3. Choose statistics-on M or statistics-off S. Recommend S for the
+   saved Single COUNT pipeline and decide explicitly whether its
+   internal cooperative wrapper meets the leaf-equivalence condition.
+   M would require a separate expected execution tree. Both paths
+   exclude column-page decode.
+4. Choose a fixed limit and isolated Linux machine. Recommend a
+   512 MiB zero-swap cgroup in `linux-dev` if available, or choose
+   an equivalent Linux VM and an explicit larger limit if the
+   prospective governor/control capacity checks require it. The
+   limit must be chosen before freeze.
+5. Accept retain through the last accountable owner or stop for a
+   revised attribution decision. Recommend retain and require evidence
+   of last-owner and I/O teardown before claiming enforcement.
+
+Resume only after those decisions and express run authorization. The
+unchanged Stage 3 conditions still apply. Stages 3 and 4 are unstarted.
+
 ## First whole-query program: Stage 0 complete
 
 ### Observed
