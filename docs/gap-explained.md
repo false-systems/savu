@@ -1268,3 +1268,44 @@ crossed the lower edge of the old residual tolerance. The source
 formulas remain consistent with the evidence, but no whole-process
 or file-backed bound follows. The [result report](boundary-round-2-result.md)
 lists the runs separately.
+
+## First whole-query run on a file
+
+q0 stays in the **no bound** tier. The study checked derived quantities
+on one file at one partition and one q0 limit, and observed some of the
+other memory. It produces no benchmark result or timing.
+
+### Observed
+
+On `fedora.fritz.box` (x86_64), the two controls passed in individual
+4 GiB cgroups. All three q0 attempts completed in individual 512 MiB
+cgroups. Both limits used zero swap. Each q0 attempt counted 99,997,497
+rows, returned one 8-byte value, and recorded zero bytes added to the
+engine pool. [Individual results](q0-result.md)
+
+### Proved or derived
+
+This Parquet file stores groups of rows. Its footer records the row
+count for each group. With statistics disabled for planning, the engine
+still runs the COUNT and sends it batches containing row counts without
+column values. The recorded reads were the two footer ranges. The pool
+only sees bytes that the engine declares. The COUNT's zero-byte requests
+therefore leave the file reader, footer parser and other allocations outside
+that pool account. [Final ledger](q0-ledger.md)
+
+### Unknown
+
+The requested-live allocator samples rose by about 13 million bytes in
+each attempt. The readings include several kinds of work and leave short
+peaks unseen. The first run's cgroup already had about 108 million bytes
+of file-backed charge before table registration. That reading covers the
+whole cgroup. The separate check of the hits file found zero resident
+pages before every attempt. These readings leave the source of the first
+run's file-backed charge open.
+
+### Blocked
+
+A whole-query admission claim needs bounds for the footer parser and caches,
+the memory held between steps, and the rest of the process. It also needs
+evidence of when the final holder of shared data and any outstanding I/O
+release their charge. The three completions leave those requirements open.
