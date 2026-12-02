@@ -1,0 +1,12 @@
+{
+  "groups": 1000000,
+  "growth_point_matches": true,
+  "peak_query": 46202880,
+  "held_bytes": 16777216,
+  "whole_process_verdict": "undecided",
+  "largest_observed_allocator_delta": 70633326,
+  "counter_interval_for_that_delta": [
+    70436718,
+    70829934
+  ]
+}

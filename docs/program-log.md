@@ -1,5 +1,55 @@
 # Savu admission-design program log
 
+## First whole-query program: native closure, 2026-12-02
+
+q0 has ledger rows with no bound, so its tier stays **no bound**.
+The study tests derived terms on one real file and observes the remainder.
+It covers one query, one file, one partition and one q0 limit. It produces
+no benchmark result or timing.
+
+### Observed
+
+The [Stage 3 freeze](evidence/q0-native/freeze.sha256) was pushed to draft
+PR #19 at `e05e0de326163db25218bc83cbaa9c08de247900`. Its 26 entries
+matched at launch. Repository gate run
+`99f40e08b81200ca2c0f384fe1a6dbf16b7b29e76100af9f44b58143482466bb`
+passed all 17 tasks and verified against that exact commit. The receipt
+SHA-256 is `85ecc4e784f42215c015fac6d0fda2dfaed996bd0b5edd9437e30d7afd762631`.
+
+On `fedora.fritz.box` (x86_64), both Int64 + COUNT targets passed in
+individual `MemoryMax=4294967296`, `MemorySwapMax=0` services. The three
+case S runs then passed at `MemoryMax=536870912`, `MemorySwapMax=0`, with
+zero hits-file resident pages at each pre-exec check. Each run returned
+99,997,497, recorded 12,218 zero-growth requests and kept an 8-byte
+result backing. Each saw the two predicted footer reads. The cooperative
+wrapper inside the executable leaf is accepted as a plan match with the
+saved schema-only tree. Case M remained a planning record. There were no
+retries or replacements. [Individual attempts](q0-result.md)
+
+### Proved or derived
+
+The final 23-row ledger records five derived and matched, one conditional
+on the file and matched, three observed only, two undecided, and twelve
+missing. The direct anchor witnesses match the native source formulas at
+both group counts. Every whole-process comparison remains undecided. The
+cgroup values are samples. They show a larger pre-registration file-backed
+charge in run 1 than in runs 2 and 3. The trace cannot attribute that charge
+to a file or owner. [Final ledger](q0-ledger.md)
+
+### Unknown
+
+Footer parsing, cache and reader lifetimes, simultaneous batch owners and
+the physical background still lack complete bounds. Retain is accepted as
+the paper attribution rule. Last-owner and I/O teardown have no complete
+witness, so enforcement remains unestablished. The [ledger form](whole-query-ledger-template.md)
+records what a future authorized study would need to capture.
+
+### Blocked
+
+Stages 3 and 4 are closed. Resume point is the completed q0 report and its
+ledger of missing bounds. The whole-query admission claim remains blocked
+by that ledger. The program stops here with the five attempts recorded.
+
 ## First whole-query program: native-host decision, 2026-12-02
 
 q0 has ledger rows with no bound, so its tier stays **no bound**
