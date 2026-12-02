@@ -49,11 +49,22 @@ Step A.
 
 ### Blocked
 
-Step B requires an existing isolated Linux environment with a fixed
-512 MiB zero-swap cgroup. Stop if that environment is absent, the saved
-footer comparison fails, or the governor or either control cannot fit.
-The limit is fixed. Commit and push Step A before checking Step B.
-Stages 0–2 are closed.
+**Stopped at Step B.1 on 2026-12-02.** Step A was committed and pushed
+as `485f1ad` before the environment check. `limactl list` returned no
+instances. The native Linux process is in a user-session cgroup with
+`memory.max=max` and `memory.swap.max=max`. The accessible cgroup v2
+hierarchy contained no group with both required limits.
+
+Resume at B.1 when an accessible isolated Linux environment and
+cgroup exist with `memory.max=536870912` and `memory.swap.max=0`.
+It needs room to store the 14,779,976,446-byte file and must allow the
+file-cache protocol to be applied within the isolation boundary.
+Keep the fixed limit. Stop on a footer mismatch or a governor or
+control that cannot fit.
+
+No dataset bytes were fetched. File identity validation and the cache
+protocol freeze are pending. No q0 or control ran. Stages 3–4 are
+unstarted and Stages 0–2 remain closed.
 
 ## First whole-query program: human gate reached
 
