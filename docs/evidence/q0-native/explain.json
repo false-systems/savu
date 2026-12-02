@@ -1,0 +1,1 @@
+{"kind":"explain","physical_plan":"ProjectionExec: expr=[count(Int64(1))@0 as count(*)]\n  AggregateExec: mode=Single, gby=[], aggr=[count(Int64(1))]\n    DataSourceExec: file_groups={1 group: [[home/yair/projects/savu/.sykli/q0-native-20261202/hits.parquet:0..14779976446]]}, file_type=parquet\n"}

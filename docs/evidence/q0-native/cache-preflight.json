@@ -1,0 +1,1 @@
+{"kind": "file_cache", "method": "posix_fadvise DONTNEED and fincore PAGES", "resident_pages": 0, "device": 52, "inode": 3326979, "bytes": 14779976446, "mtime_ns": 1796174650088504232}

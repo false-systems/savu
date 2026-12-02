@@ -183,6 +183,40 @@
       "env": {"CARGO_BUILD_BUILD_DIR":"${worktree_cache}/cargo-build", "CARGO_TARGET_DIR":"${worktree_cache}/cargo-target"}
     },
     {
+      "name": "q0-native",
+      "run": "cargo fmt --manifest-path tools/q0-native/Cargo.toml --check && cargo clippy --locked --offline --manifest-path tools/q0-native/Cargo.toml --all-targets -- -D warnings && python3 -m py_compile tools/q0-native/file_identity.py tools/q0-native/cold_exec.py tools/q0-native/check.py tools/q0-native/schedule.py",
+      "inputs": [
+        "rust-toolchain.toml",
+        "tools/q0-native/.gitignore",
+        "tools/q0-native/Cargo.toml",
+        "tools/q0-native/Cargo.lock",
+        "tools/q0-native/src/main.rs",
+        "tools/q0-native/src/pool.rs",
+        "tools/q0-native/src/store.rs",
+        "tools/q0-native/file_identity.py",
+        "tools/q0-native/cold_exec.py",
+        "tools/q0-native/check.py",
+        "tools/q0-native/schedule.py",
+        "crates/savu/Cargo.toml",
+        "crates/savu/src/admission.rs",
+        "crates/savu/src/allocator.rs",
+        "crates/savu/src/cgroup.rs",
+        "crates/savu/src/held.rs",
+        "crates/savu/src/ledger.rs",
+        "crates/savu/src/lib.rs",
+        "crates/savu/src/pressure.rs",
+        "crates/savu/src/pressure/recheck.rs",
+        "crates/savu/src/pressure_vectors.rs",
+        "crates/savu/src/settle.rs",
+        "crates/savu/src/snapshot.rs"
+      ],
+      "env": {
+        "CARGO_BUILD_BUILD_DIR": "${worktree_cache}/q0-native-build",
+        "CARGO_TARGET_DIR": "${worktree_cache}/q0-native-target",
+        "PYTHONPYCACHEPREFIX": "${worktree_cache}/q0-native-pycache"
+      }
+    },
+    {
       "name": "input-consumer",
       "run": "cargo fmt --manifest-path experiments/input-consumer/Cargo.toml --check && cargo clippy --locked --offline --manifest-path experiments/input-consumer/Cargo.toml --all-targets -- -D warnings && cargo test --locked --offline --manifest-path experiments/input-consumer/Cargo.toml",
       "inputs": ["rust-toolchain.toml", "experiments/input-consumer/.gitignore", "experiments/input-consumer/Cargo.toml", "experiments/input-consumer/Cargo.lock", "experiments/input-consumer/build.rs", "experiments/input-consumer/src/lib.rs", "experiments/input-consumer/src/main.rs", "experiments/input-consumer/src/policy.rs", "experiments/input-consumer/src/bin/check.rs", "experiments/input-consumer/src/bin/check_v2.rs", "experiments/input-consumer/src/bin/schedule.rs", "experiments/input-consumer/src/bin/fault_checks.rs", "experiments/retained-query/src/policy.rs", "experiments/retained-query/src/lib.rs", "experiments/retained-query/src/main.rs", "crates/savu/Cargo.toml", "crates/savu/src/admission.rs", "crates/savu/src/allocator.rs", "crates/savu/src/cgroup.rs", "crates/savu/src/ledger.rs", "crates/savu/src/lib.rs", "crates/savu/src/pressure.rs", "crates/savu/src/pressure/recheck.rs", "crates/savu/src/settle.rs", "crates/savu/src/snapshot.rs", "crates/savu/examples/support/string_keys.rs", "crates/savu/examples/support/gap.rs", "crates/savu/examples/support/pool_effect_readings.rs", "crates/savu/examples/support/boundary_round2_case.rs", "crates/savu/src/held.rs", "crates/savu/src/pressure_vectors.rs", "vectors/pressure/admission.json"],

@@ -1,0 +1,11 @@
+{
+  "bytes": 14779976446,
+  "etag": "\"6b028bb94eecf0ff4e6cde62a0f8fa48-829\"",
+  "sha256": "a390f6cb782f6aaef278c72fc1dd86c4f30bc843ebab3c159e9bd4d45ddb079f",
+  "footer_bytes": 2439316,
+  "footer_sha256": "d09066b254b8314eff29929fc373416e62992f11bcfd2f1ee6763bf43d0e23b5",
+  "trailer_hex": "9438250050415231",
+  "device": 52,
+  "inode": 3326979,
+  "mtime_ns": 1796174650088504232
+}
