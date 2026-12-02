@@ -1,5 +1,60 @@
 # Savu admission-design program log
 
+## First whole-query program: gate decisions, 2026-12-02
+
+q0 has ledger rows with no bound, so its tier stays **no bound**
+regardless of what is measured. The study tests derived terms on one
+real file and observes the remainder. It covers one query, one file,
+one partition and one limit. It produces no benchmark result or timing.
+
+### Observed
+
+The owner authorized Steps A and B and Stages 3–4 on draft PR #19
+from `5e1c1e7`. The chosen data is the exact full hits file named by
+the benchmark. Record its size, ETag and SHA-256 and compare its footer
+with the saved PR #18 record after the environment check.
+
+The chosen path is case S with statistics off, one partition,
+Projection, Single COUNT and the file data source. The cooperative
+wrapper inside the executable leaf is accepted as a plan match with
+the saved schema-only tree. Case M stays a note: with statistics on,
+the recorded tree is a literal projection of 99,997,497 over one
+placeholder row. Case M will not run.
+
+### Proved or derived
+
+Settings and validated footer quantities may enter a bound. Footer
+acquisition and validation must be separately bounded. Label a bound
+that uses footer quantities **conditional on the file**. A quantity
+discovered while reading may enter a bound only if it can be checked
+before the allocation it governs.
+
+Retain through the last accountable owner is accepted as the
+attribution rule. Enforcement requires last-owner and I/O teardown
+evidence. The accepted paper rule does not establish that enforcement.
+
+### Unknown
+
+Step A rechecked all 16 missing rows. The [ledger](q0-ledger.md)
+keeps the Stage 1 column and adds the case S disposition. The 23
+rows now comprise 7 derived, 1 conditional on the file, and 15 missing.
+The placeholder holder is absent in case S. The raw footer range
+formula awaits bounded file validation.
+
+The ledger records an observation channel or a visibility gap for
+each missing row. Process samples describe phase totals and cannot
+assign each holder a size. Anything first measured in this run is
+observed only for this run. No data was fetched and no query ran in
+Step A.
+
+### Blocked
+
+Step B requires an existing isolated Linux environment with a fixed
+512 MiB zero-swap cgroup. Stop if that environment is absent, the saved
+footer comparison fails, or the governor or either control cannot fit.
+The limit is fixed. Commit and push Step A before checking Step B.
+Stages 0–2 are closed.
+
 ## First whole-query program: human gate reached
 
 ### Observed
