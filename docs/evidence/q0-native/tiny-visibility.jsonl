@@ -1,0 +1,4 @@
+{"kind":"plan","physical_plan":"ProjectionExec: expr=[count(Int64(1))@0 as count(*)]\n  AggregateExec: mode=Single, gby=[], aggr=[count(Int64(1))]\n    DataSourceExec: file_groups={1 group: [[home/yair/projects/savu/.sykli/q0-native-20261202/tiny.parquet]]}, file_type=parquet\n"}
+{"capacity":8,"collector_capacity":4,"identity":"0x55bf0f5f5d70","kind":"result","rows":1,"value":32,"value_bytes":8}
+{"active":false,"infallible_grows":0,"invalid":false,"kind":"pool_effects","positive_growth":0,"refused":0,"registrations":1,"reserved":0,"shrinks":0,"unregistrations":1,"zero_growth":2}
+{"invalid":false,"kind":"object_store_reads","ranges":[[0,45644,45644]],"unobserved_gets":0}

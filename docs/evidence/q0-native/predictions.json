@@ -1,0 +1,49 @@
+{
+  "host": "fedora.fritz.box",
+  "architecture": "x86_64",
+  "limits": {
+    "control_memory_max": 4294967296,
+    "q0_memory_max": 536870912,
+    "memory_swap_max": 0
+  },
+  "native_binaries": {
+    "q0": "b03c2645a1c685880e9feb1e638941f56b518e8d4280a3d1ebb304a46424d9dc",
+    "anchor": "cc235aaada86364fa424103b85172761ea52dd745df7bdd9a6b3d9b8a593e122"
+  },
+  "controls": {
+    "1000000": {
+      "groups": 1000000,
+      "input_baseline": 129048576,
+      "before_growth": 31522816,
+      "growth_request": 14680064,
+      "peak_query": 46202880,
+      "held_bytes": 16777216,
+      "named_core_overlap": 70320160
+    },
+    "2000000": {
+      "groups": 2000000,
+      "input_baseline": 129048576,
+      "before_growth": 62980096,
+      "growth_request": 29360128,
+      "peak_query": 92340224,
+      "held_bytes": 33554432,
+      "named_core_overlap": 140574752
+    }
+  },
+  "q0": {
+    "rows": 99997497,
+    "batches": 12218,
+    "ranges": [
+      [
+        14779452158,
+        14779976446,
+        524288
+      ],
+      [
+        14777537122,
+        14779976438,
+        2439316
+      ]
+    ]
+  }
+}

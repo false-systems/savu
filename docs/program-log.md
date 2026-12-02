@@ -51,6 +51,51 @@ separate capped footer/trailer comparison. The exact file, case S,
 retain attribution and all remaining freeze, gate and stop
 conditions still apply.
 
+## First whole-query program: native pre-freeze checks, 2026-12-02
+
+q0 has ledger rows with no bound, so its tier stays **no bound**
+regardless of what is measured. The study covers one query, one file,
+one partition and one q0 limit. It produces no benchmark result or timing.
+
+### Observed
+
+On `fedora.fritz.box` (x86_64), the exact full file downloaded to
+disk-backed workspace storage. [Identity](evidence/q0-native/file-identity.json)
+records size, ETag, new full SHA-256 and the saved footer match.
+The [full-file EXPLAIN](evidence/q0-native/explain.json) matches case S.
+The cooperative wrapper inside the executable leaf is accepted as a
+plan match with the saved schema-only tree. The only query executed
+in this preparation used the [same-schema tiny file](evidence/q0-native/tiny-visibility.jsonl)
+with sampling disabled. It returned 32 and exposed exactly two
+fallible zero-growth calls. The settings-only cache probe verified
+zero resident pages for the full input inode.
+
+### Proved or derived
+
+[Native schedule](q0-native-schedule.md) applies the source-derived
+x86_64 anchor values. Its controls each use `MemoryMax=4294967296`
+and `MemorySwapMax=0`. q0 uses `MemoryMax=536870912` and
+`MemorySwapMax=0`. Pinned-file geometry gives 12,218 COUNT updates
+and the 99,997,497-row oracle. The whole-process counter cannot
+contradict these payload terms by a shortfall. No historical
+allocator tolerance is used.
+
+The current gate declares the new diagnostic's inputs in an additive
+task and is re-locked on this continuation. All 16 earlier task
+definitions and historical freeze objects remain intact.
+
+### Unknown
+
+Phase observations cannot establish a parser bound or complete
+last-owner attribution. Case M stays a saved planning note.
+
+### Blocked
+
+Only a committed, pushed freeze with a passing exact-commit
+repository gate can authorize launch. Controls precede the three
+case S attempts. No full-file q0, anchor control, or scheduled
+attempt has started at this entry.
+
 ## First whole-query program: gate decisions, 2026-12-02
 
 q0 has ledger rows with no bound, so its tier stays **no bound**
