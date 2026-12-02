@@ -1,5 +1,36 @@
 # Savu admission-design program log
 
+## First whole-query program: Stage 0 complete
+
+### Observed
+
+The q0 continuation starts from housekeeping PR #16 head `e7851d6` on
+`research/q0-whole-query`. The November 30 decisions and both procedure
+additions are in `b4d550c`. Commit `6f81864` declares
+`boundary_round2_case.rs` in both affected tasks and refreshes the lock.
+The completed Stage 0 gate is the one 16-task macOS pass verified against
+`6f81864` and 298 inputs, recorded below. This continuation inherits that
+receipt record. Its head has no new exact-commit gate receipt.
+
+### Proved or derived
+
+PR #15 remains at `4891ef5f198be01602f06e020740363461b6e9b5`. All 39
+manifest entries match at that commit. All 37 non-gate paths match in
+the continuation, including the prediction, checker, schedule and
+evidence. The gate contract and lock differ on this branch by design.
+
+### Unknown
+
+Whether the existing contract can state shared-buffer ownership for the
+file-backed q0 path, and whether source supplies an end-to-end bound.
+
+### Blocked
+
+Stages 3 and 4 require a human decision. Resume with the Stage 1 paper
+ledger, then the Stage 2 source audit if ownership can be stated.
+Target: ClickBench q0, file-backed, one partition. No workload execution,
+data fetch, freeze, new attempt directory or closed-stage gate repeat.
+
 ## Savu's goal, 2026-11-30
 
 Savu gives programs a checkable way to decide, before accepting work, whether
