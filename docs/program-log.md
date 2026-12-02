@@ -1,5 +1,56 @@
 # Savu admission-design program log
 
+## First whole-query program: native-host decision, 2026-12-02
+
+q0 has ledger rows with no bound, so its tier stays **no bound**
+regardless of what is measured. The study covers one query, one file,
+one partition and one q0 limit. It produces no benchmark result or timing.
+
+### Observed
+
+The owner selected the current Linux host for the continuation of
+draft PR #19. This supersedes the requirement for `linux-dev` and
+amends the December 2 gate decision 4. The control limit is
+`MemoryMax=4294967296` and `MemorySwapMax=0`, one transient systemd
+unit per attempt. The q0 limit is `MemoryMax=536870912` and
+`MemorySwapMax=0`. Reports name the native host and architecture as
+well as both limits.
+
+### Proved or derived
+
+Re-derive both Int64 + COUNT anchor controls from the pinned source
+and the native build before using data or running a control. Compare
+the resulting values with the saved aarch64 numbers. Only the native
+predictions, frozen with Stage 3, are pass criteria. Whole-process
+residual and counter uncertainty concern the native host and
+allocator. The earlier tolerance does not transfer.
+
+Use a file-specific cache protocol with recorded starting state.
+Host-wide cache dropping is outside the authorized scope.
+
+### Unknown
+
+The [native preflight](q0-native-preflight.md) records
+`fedora.fritz.box` (x86_64), Linux 7.3.6-300.fc45.x86_64, glibc
+2.44, Rust 1.97.1 and cgroup v2. Disk-backed workspace storage
+fits the file and builds. Two settings-only transient user units
+confirmed both memory limits, zero leaf swap and unlimited parent
+memory.max values. No engine ran. Source arithmetic carries the
+historical pool and held values over unchanged. SSE2 adds 16
+requested bytes at the named two-table overlap.
+
+Only the HTTP metadata has been confirmed at this entry. Its size
+and ETag agree with the saved record. File bytes and footer still
+need verification before any workload planning check.
+
+### Blocked
+
+Platform and control preflight cleared the previous B.1 stop.
+B.2 verifies the downloaded file with a full SHA-256 and a
+separate capped footer/trailer comparison. The exact file, case S,
+retain attribution and all remaining freeze, gate and stop
+conditions still apply.
+
 ## First whole-query program: gate decisions, 2026-12-02
 
 q0 has ledger rows with no bound, so its tier stays **no bound**
