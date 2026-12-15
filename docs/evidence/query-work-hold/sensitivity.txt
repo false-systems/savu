@@ -1,0 +1,16 @@
+447 batches
+Different later classes 5
+Peak change in bytes at 224 by normal class delayed [9158656, 9273344, 9744384, 9891840, 11255808]
+Peak change in bytes at 224 by normal class split [-1363968, -1298432, -1208320, -1040384, -954368, -712704, 417792]
+Excluded []
+Hold False first persistent gap 224 gap at 224 in bytes 9404416
+Hold True first persistent gap None gap at 224 in bytes -20480
+Median paired change in bytes after exclusions {'current224': -147456.0, 'peak224': -147456.0, 'held_peak': 489472.0}
+448 batches
+Different later classes 4
+Peak change in bytes at 224 by normal class delayed [569344, 4980736, 6553600, 8372224, 8667136, 8765440, 10403840]
+Peak change in bytes at 224 by normal class split [-1871872, -1556480, -638976, -479232, 1101824]
+Excluded [('hold448-0-LS-A-3-default-0', 'hold448-1-LS-A-3-default-0')]
+Hold False first persistent gap 295 gap at 224 in bytes 1626112
+Hold True first persistent gap 448 gap at 224 in bytes -1024000
+Median paired change in bytes after exclusions {'current224': 19202048, 'peak224': 4980736, 'held_peak': -528384}

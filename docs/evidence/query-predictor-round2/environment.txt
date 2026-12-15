@@ -1,0 +1,17 @@
+Mon Dec 14 21:19:19 UTC 2026
+Linux 7.3.6-300.fc45.x86_64 x86_64
+rustc 1.97.1 (8bab26f4f 2026-07-14)
+e900983b5e7c9387f392274a2b0a735e9d373d374f61c879c198eae496b5d9c5  savu-ownership
+MemAvailable:   15464664 kB
+user.slice
+23430074368
+max
+user.slice/user-1000.slice
+23404703744
+max
+user.slice/user-1000.slice/user@1000.service
+23394054144
+max
+user.slice/user-1000.slice/user@1000.service/app.slice
+22567948288
+max

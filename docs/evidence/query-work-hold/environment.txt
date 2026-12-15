@@ -1,0 +1,9 @@
+Tue Dec 15 11:27:28 UTC 2026
+Linux 7.3.6-300.fc45.x86_64 x86_64
+rustc 1.97.1 (8bab26f4f 2026-07-14)
+glibc 2.44
+16
+Cpus_allowed_list:	0-15
+cargo build --release --jobs 7 --offline --locked --manifest-path experiments/query-predictor-round2/Cargo.toml --example enforce
+9c1771e58c8aacf43c4c6ca28722034708e26e2678d10ea5f013f39f3e28c0b5  enforce
+MemAvailable:   22469452 kB

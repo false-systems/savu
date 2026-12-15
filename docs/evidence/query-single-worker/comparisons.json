@@ -1,0 +1,172 @@
+{
+  "groups": [
+    {
+      "setting": "default",
+      "blocks": {
+        "SS": {
+          "median_step": 0.0,
+          "median_last_eight": 71680.0,
+          "counts": [
+            {
+              "threshold": 8388608,
+              "jumps": 0,
+              "sustained": 0
+            },
+            {
+              "threshold": 16777216,
+              "jumps": 0,
+              "sustained": 0
+            }
+          ]
+        },
+        "LS": {
+          "median_step": 11337728.0,
+          "median_last_eight": 23889920.0,
+          "counts": [
+            {
+              "threshold": 8388608,
+              "jumps": 4,
+              "sustained": 4
+            },
+            {
+              "threshold": 16777216,
+              "jumps": 0,
+              "sustained": 4
+            }
+          ]
+        },
+        "SL": {
+          "median_step": 16941056.0,
+          "median_last_eight": 23329792.0,
+          "counts": [
+            {
+              "threshold": 8388608,
+              "jumps": 4,
+              "sustained": 4
+            },
+            {
+              "threshold": 16777216,
+              "jumps": 2,
+              "sustained": 4
+            }
+          ]
+        },
+        "LL": {
+          "median_step": 22630400.0,
+          "median_last_eight": 23640064.0,
+          "counts": [
+            {
+              "threshold": 8388608,
+              "jumps": 4,
+              "sustained": 4
+            },
+            {
+              "threshold": 16777216,
+              "jumps": 4,
+              "sustained": 4
+            }
+          ]
+        }
+      },
+      "a_minus_b": {
+        "step": [
+          -10620928,
+          -32768,
+          -20480,
+          -11378688
+        ],
+        "last_eight": [
+          315392.0,
+          -591872.0,
+          575488.0,
+          548864.0
+        ]
+      }
+    },
+    {
+      "setting": "one",
+      "blocks": {
+        "SS": {
+          "median_step": 0.0,
+          "median_last_eight": 73728.0,
+          "counts": [
+            {
+              "threshold": 8388608,
+              "jumps": 0,
+              "sustained": 0
+            },
+            {
+              "threshold": 16777216,
+              "jumps": 0,
+              "sustained": 0
+            }
+          ]
+        },
+        "LS": {
+          "median_step": -8192.0,
+          "median_last_eight": 72704.0,
+          "counts": [
+            {
+              "threshold": 8388608,
+              "jumps": 1,
+              "sustained": 0
+            },
+            {
+              "threshold": 16777216,
+              "jumps": 1,
+              "sustained": 0
+            }
+          ]
+        },
+        "SL": {
+          "median_step": 0.0,
+          "median_last_eight": 82944.0,
+          "counts": [
+            {
+              "threshold": 8388608,
+              "jumps": 1,
+              "sustained": 0
+            },
+            {
+              "threshold": 16777216,
+              "jumps": 0,
+              "sustained": 0
+            }
+          ]
+        },
+        "LL": {
+          "median_step": 0.0,
+          "median_last_eight": 59392.0,
+          "counts": [
+            {
+              "threshold": 8388608,
+              "jumps": 0,
+              "sustained": 0
+            },
+            {
+              "threshold": 16777216,
+              "jumps": 0,
+              "sustained": 0
+            }
+          ]
+        }
+      },
+      "a_minus_b": {
+        "step": [
+          8679424,
+          16977920,
+          -6135808,
+          -15945728
+        ],
+        "last_eight": [
+          2048.0,
+          -180224.0,
+          -12288.0,
+          38912.0
+        ]
+      }
+    }
+  ],
+  "queries": 8192,
+  "above_budget": 0
+}

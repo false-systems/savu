@@ -1,0 +1,138 @@
+{
+  "cases": [
+    {
+      "actual": "strict_refusal",
+      "expected": "strict_refusal",
+      "failures": [],
+      "id": "strict"
+    },
+    {
+      "actual": "unsupported",
+      "expected": "unsupported",
+      "failures": [],
+      "id": "unknown"
+    },
+    {
+      "actual": "budget_refusal",
+      "expected": "budget_refusal",
+      "failures": [],
+      "id": "budget-75"
+    },
+    {
+      "actual": "budget_refusal",
+      "expected": "budget_refusal",
+      "failures": [],
+      "id": "budget-99"
+    },
+    {
+      "actual": "complete",
+      "estimated_bytes": 9019168,
+      "excess_pct": 65.2,
+      "expected": "complete",
+      "failures": [],
+      "id": "budget-100",
+      "observed_bytes": 5459657
+    },
+    {
+      "actual": "complete",
+      "estimated_bytes": 9019168,
+      "excess_pct": 65.2,
+      "expected": "complete",
+      "failures": [],
+      "id": "budget-110",
+      "observed_bytes": 5459657
+    },
+    {
+      "actual": "complete",
+      "estimated_bytes": 9019168,
+      "excess_pct": 65.2,
+      "expected": "complete",
+      "failures": [],
+      "id": "budget-150",
+      "observed_bytes": 5459657
+    },
+    {
+      "actual": "complete",
+      "estimated_bytes": 96482848,
+      "excess_pct": 991.4,
+      "expected": "complete",
+      "failures": [],
+      "id": "blind-low",
+      "observed_bytes": 8840281
+    },
+    {
+      "actual": "complete",
+      "estimated_bytes": 10937120,
+      "excess_pct": 23.72,
+      "expected": "complete",
+      "failures": [],
+      "id": "capped-low",
+      "observed_bytes": 8840281
+    },
+    {
+      "actual": "complete",
+      "estimated_bytes": 16219168,
+      "excess_pct": 27.81,
+      "expected": "complete",
+      "failures": [],
+      "id": "capped-mid",
+      "observed_bytes": 12690537
+    },
+    {
+      "actual": "complete",
+      "estimated_bytes": 53355552,
+      "excess_pct": 22.86,
+      "expected": "complete",
+      "failures": [],
+      "id": "capped-half",
+      "observed_bytes": 43426921
+    },
+    {
+      "actual": "complete",
+      "estimated_bytes": 96368160,
+      "excess_pct": 22.48,
+      "expected": "complete",
+      "failures": [],
+      "id": "unique-small-batch",
+      "observed_bytes": 78680393
+    },
+    {
+      "actual": "complete",
+      "estimated_bytes": 96482848,
+      "excess_pct": 22.82,
+      "expected": "complete",
+      "failures": [],
+      "id": "unique",
+      "observed_bytes": 78554217
+    },
+    {
+      "actual": "complete",
+      "estimated_bytes": 97400352,
+      "excess_pct": 22.61,
+      "expected": "complete",
+      "failures": [],
+      "id": "unique-big-batch",
+      "observed_bytes": 79441561
+    },
+    {
+      "actual": "complete",
+      "estimated_bytes": 105260064,
+      "excess_pct": 21.56,
+      "expected": "complete",
+      "failures": [],
+      "id": "boundary-before",
+      "observed_bytes": 86588617
+    },
+    {
+      "actual": "complete",
+      "estimated_bytes": 105260080,
+      "excess_pct": 21.56,
+      "expected": "complete",
+      "failures": [],
+      "id": "boundary-after",
+      "observed_bytes": 86588617
+    }
+  ],
+  "completed": 12,
+  "failed": 0
+}

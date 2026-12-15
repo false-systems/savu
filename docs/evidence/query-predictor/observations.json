@@ -1,0 +1,477 @@
+{
+  "fixtures": [
+    {
+      "groups": 100000,
+      "id": "strict",
+      "order": "cyclic"
+    },
+    {
+      "groups": 100000,
+      "id": "unknown",
+      "order": "cyclic"
+    },
+    {
+      "groups": 100000,
+      "id": "budget-75",
+      "order": "cyclic"
+    },
+    {
+      "groups": 100000,
+      "id": "budget-99",
+      "order": "cyclic"
+    },
+    {
+      "groups": 100000,
+      "id": "budget-100",
+      "order": "cyclic"
+    },
+    {
+      "groups": 100000,
+      "id": "budget-110",
+      "order": "cyclic"
+    },
+    {
+      "groups": 100000,
+      "id": "budget-150",
+      "order": "cyclic"
+    },
+    {
+      "groups": 10000,
+      "id": "blind-low",
+      "order": "cyclic"
+    },
+    {
+      "groups": 10000,
+      "id": "capped-low",
+      "order": "cyclic"
+    },
+    {
+      "groups": 100000,
+      "id": "capped-mid",
+      "order": "cyclic"
+    },
+    {
+      "groups": 500000,
+      "id": "capped-half",
+      "order": "cyclic"
+    },
+    {
+      "groups": 1000000,
+      "id": "unique-small-batch",
+      "order": "cyclic"
+    },
+    {
+      "groups": 1000000,
+      "id": "unique",
+      "order": "cyclic"
+    },
+    {
+      "groups": 1000000,
+      "id": "unique-big-batch",
+      "order": "cyclic"
+    },
+    {
+      "groups": 1048576,
+      "id": "boundary-before",
+      "order": "cyclic"
+    },
+    {
+      "groups": 1048577,
+      "id": "boundary-after",
+      "order": "cyclic"
+    }
+  ],
+  "fixtures_sha256": "209585014b2064fc4ff4ac2e221a0fd53678d35f85047eb5582741eda9ac51f6",
+  "isolated": true,
+  "outcomes": [
+    {
+      "id": "strict",
+      "isolation": {
+        "max": 76152832,
+        "oom_kill": 0,
+        "peak": 6389760,
+        "swap_max": 0
+      },
+      "outcome": "strict_refusal"
+    },
+    {
+      "id": "unknown",
+      "isolation": {
+        "max": 67108864,
+        "oom_kill": 0,
+        "peak": 6393856,
+        "swap_max": 0
+      },
+      "outcome": "unsupported"
+    },
+    {
+      "id": "budget-75",
+      "isolation": {
+        "max": 73924608,
+        "oom_kill": 0,
+        "peak": 6389760,
+        "swap_max": 0
+      },
+      "outcome": "budget_refusal"
+    },
+    {
+      "id": "budget-99",
+      "isolation": {
+        "max": 76087296,
+        "oom_kill": 0,
+        "peak": 6705152,
+        "swap_max": 0
+      },
+      "outcome": "budget_refusal"
+    },
+    {
+      "id": "budget-100",
+      "isolation": {
+        "max": 76152832,
+        "oom_kill": 0,
+        "peak": 13271040,
+        "swap_max": 0
+      },
+      "outcome": {
+        "complete": {
+          "after_drop": 60798,
+          "allocator_peak": 5459657,
+          "elapsed_us": 150919,
+          "engine_peak": 3997696,
+          "final_reserved": 0,
+          "kernel": {
+            "baseline": 6393856,
+            "sampled_max": 13201408,
+            "samples": 30
+          },
+          "response_bytes": 1600000,
+          "response_held": 1661876,
+          "result_capacity": 2097152,
+          "result_held": 2168864,
+          "verified_groups": 100000,
+          "work_peak": 5459657
+        }
+      }
+    },
+    {
+      "id": "budget-110",
+      "isolation": {
+        "max": 77070336,
+        "oom_kill": 0,
+        "peak": 13193216,
+        "swap_max": 0
+      },
+      "outcome": {
+        "complete": {
+          "after_drop": 60798,
+          "allocator_peak": 5459657,
+          "elapsed_us": 152409,
+          "engine_peak": 3997696,
+          "final_reserved": 0,
+          "kernel": {
+            "baseline": 6385664,
+            "sampled_max": 13193216,
+            "samples": 31
+          },
+          "response_bytes": 1600000,
+          "response_held": 1661876,
+          "result_capacity": 2097152,
+          "result_held": 2168864,
+          "verified_groups": 100000,
+          "work_peak": 5459657
+        }
+      }
+    },
+    {
+      "id": "budget-150",
+      "isolation": {
+        "max": 80674816,
+        "oom_kill": 0,
+        "peak": 13103104,
+        "swap_max": 0
+      },
+      "outcome": {
+        "complete": {
+          "after_drop": 60798,
+          "allocator_peak": 5459657,
+          "elapsed_us": 151799,
+          "engine_peak": 3997696,
+          "final_reserved": 0,
+          "kernel": {
+            "baseline": 6709248,
+            "sampled_max": 13033472,
+            "samples": 31
+          },
+          "response_bytes": 1600000,
+          "response_held": 1661876,
+          "result_capacity": 2097152,
+          "result_held": 2168864,
+          "verified_groups": 100000,
+          "work_peak": 5459657
+        }
+      }
+    },
+    {
+      "id": "blind-low",
+      "isolation": {
+        "max": 163643392,
+        "oom_kill": 0,
+        "peak": 16470016,
+        "swap_max": 0
+      },
+      "outcome": {
+        "complete": {
+          "after_drop": 60798,
+          "allocator_peak": 8840281,
+          "elapsed_us": 481628,
+          "engine_peak": 557056,
+          "final_reserved": 0,
+          "kernel": {
+            "baseline": 6397952,
+            "sampled_max": 16470016,
+            "samples": 94
+          },
+          "response_bytes": 160000,
+          "response_held": 221876,
+          "result_capacity": 262144,
+          "result_held": 333856,
+          "verified_groups": 10000,
+          "work_peak": 8840281
+        }
+      }
+    },
+    {
+      "id": "capped-low",
+      "isolation": {
+        "max": 78053376,
+        "oom_kill": 0,
+        "peak": 16936960,
+        "swap_max": 0
+      },
+      "outcome": {
+        "complete": {
+          "after_drop": 60798,
+          "allocator_peak": 8840281,
+          "elapsed_us": 480526,
+          "engine_peak": 557056,
+          "final_reserved": 0,
+          "kernel": {
+            "baseline": 6332416,
+            "sampled_max": 16936960,
+            "samples": 94
+          },
+          "response_bytes": 160000,
+          "response_held": 221876,
+          "result_capacity": 262144,
+          "result_held": 333856,
+          "verified_groups": 10000,
+          "work_peak": 8840281
+        }
+      }
+    },
+    {
+      "id": "capped-mid",
+      "isolation": {
+        "max": 83361792,
+        "oom_kill": 0,
+        "peak": 21323776,
+        "swap_max": 0
+      },
+      "outcome": {
+        "complete": {
+          "after_drop": 60798,
+          "allocator_peak": 12690537,
+          "elapsed_us": 745544,
+          "engine_peak": 3997696,
+          "final_reserved": 0,
+          "kernel": {
+            "baseline": 6393856,
+            "sampled_max": 21065728,
+            "samples": 145
+          },
+          "response_bytes": 1600000,
+          "response_held": 1661876,
+          "result_capacity": 2097152,
+          "result_held": 2168864,
+          "verified_groups": 100000,
+          "work_peak": 12690537
+        }
+      }
+    },
+    {
+      "id": "capped-half",
+      "isolation": {
+        "max": 120520704,
+        "oom_kill": 0,
+        "peak": 53698560,
+        "swap_max": 0
+      },
+      "outcome": {
+        "complete": {
+          "after_drop": 60798,
+          "allocator_peak": 43426921,
+          "elapsed_us": 1914310,
+          "engine_peak": 23134208,
+          "final_reserved": 0,
+          "kernel": {
+            "baseline": 6397952,
+            "sampled_max": 53436416,
+            "samples": 372
+          },
+          "response_bytes": 8000000,
+          "response_held": 8061876,
+          "result_capacity": 8388608,
+          "result_held": 8460320,
+          "verified_groups": 500000,
+          "work_peak": 43426921
+        }
+      }
+    },
+    {
+      "id": "unique-small-batch",
+      "isolation": {
+        "max": 163512320,
+        "oom_kill": 0,
+        "peak": 91942912,
+        "swap_max": 0
+      },
+      "outcome": {
+        "complete": {
+          "after_drop": 60798,
+          "allocator_peak": 78680393,
+          "elapsed_us": 9130147,
+          "engine_peak": 46145536,
+          "final_reserved": 0,
+          "kernel": {
+            "baseline": 6361088,
+            "sampled_max": 91942912,
+            "samples": 1772
+          },
+          "response_bytes": 16000000,
+          "response_held": 16061876,
+          "result_capacity": 16777216,
+          "result_held": 16848928,
+          "verified_groups": 1000000,
+          "work_peak": 78680393
+        }
+      }
+    },
+    {
+      "id": "unique",
+      "isolation": {
+        "max": 163643392,
+        "oom_kill": 0,
+        "peak": 91955200,
+        "swap_max": 0
+      },
+      "outcome": {
+        "complete": {
+          "after_drop": 60798,
+          "allocator_peak": 78554217,
+          "elapsed_us": 2649017,
+          "engine_peak": 46202880,
+          "final_reserved": 0,
+          "kernel": {
+            "baseline": 6385664,
+            "sampled_max": 91693056,
+            "samples": 516
+          },
+          "response_bytes": 16000000,
+          "response_held": 16061876,
+          "result_capacity": 16777216,
+          "result_held": 16848928,
+          "verified_groups": 1000000,
+          "work_peak": 78554217
+        }
+      }
+    },
+    {
+      "id": "unique-big-batch",
+      "isolation": {
+        "max": 164560896,
+        "oom_kill": 0,
+        "peak": 91779072,
+        "swap_max": 0
+      },
+      "outcome": {
+        "complete": {
+          "after_drop": 60798,
+          "allocator_peak": 79441561,
+          "elapsed_us": 1752881,
+          "engine_peak": 46661632,
+          "final_reserved": 0,
+          "kernel": {
+            "baseline": 6397952,
+            "sampled_max": 91779072,
+            "samples": 341
+          },
+          "response_bytes": 16000000,
+          "response_held": 16061876,
+          "result_capacity": 16777216,
+          "result_held": 16848928,
+          "verified_groups": 1000000,
+          "work_peak": 79441561
+        }
+      }
+    },
+    {
+      "id": "boundary-before",
+      "isolation": {
+        "max": 172425216,
+        "oom_kill": 0,
+        "peak": 99266560,
+        "swap_max": 0
+      },
+      "outcome": {
+        "complete": {
+          "after_drop": 60798,
+          "allocator_peak": 86588617,
+          "elapsed_us": 5520688,
+          "engine_peak": 46202880,
+          "final_reserved": 0,
+          "kernel": {
+            "baseline": 6385664,
+            "sampled_max": 99266560,
+            "samples": 1074
+          },
+          "response_bytes": 16777216,
+          "response_held": 16839092,
+          "result_capacity": 16777216,
+          "result_held": 16848928,
+          "verified_groups": 1048576,
+          "work_peak": 86588617
+        }
+      }
+    },
+    {
+      "id": "boundary-after",
+      "isolation": {
+        "max": 172425216,
+        "oom_kill": 0,
+        "peak": 101466112,
+        "swap_max": 0
+      },
+      "outcome": {
+        "complete": {
+          "after_drop": 60798,
+          "allocator_peak": 86588617,
+          "elapsed_us": 5875636,
+          "engine_peak": 62980096,
+          "final_reserved": 0,
+          "kernel": {
+            "baseline": 6586368,
+            "sampled_max": 101466112,
+            "samples": 1140
+          },
+          "response_bytes": 16777232,
+          "response_held": 16839108,
+          "result_capacity": 33554432,
+          "result_held": 33626144,
+          "verified_groups": 1048577,
+          "work_peak": 86588617
+        }
+      }
+    }
+  ],
+  "predictions_sha256": "421d6f071f194571ed66038aeba82c66f1c87f897c21e801fdfc632840f75677"
+}

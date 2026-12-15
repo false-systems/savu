@@ -1,0 +1,426 @@
+{
+  "arch": "x86_64",
+  "cases": [
+    [
+      {
+        "batch_rows": 8192,
+        "budget_pct": 100,
+        "domain": null,
+        "id": "strict",
+        "rows": 100000,
+        "shape": "int64_count",
+        "strict": true
+      },
+      {
+        "estimated": {
+          "allowance": 2097152,
+          "budget": 9019168,
+          "engine_pool": 3997696,
+          "group_cap": 100000,
+          "input": 800000,
+          "overlap": 4456480,
+          "response_bound": 1600000,
+          "result_capacity": 2097152,
+          "scratch": 65536,
+          "stable": 4390928,
+          "total": 9019168,
+          "work": 7419168
+        }
+      }
+    ],
+    [
+      {
+        "batch_rows": 8192,
+        "budget_pct": 100,
+        "domain": null,
+        "id": "unknown",
+        "rows": 100000,
+        "shape": "utf8_count",
+        "strict": false
+      },
+      {
+        "unknown": "unsupported shape"
+      }
+    ],
+    [
+      {
+        "batch_rows": 8192,
+        "budget_pct": 75,
+        "domain": null,
+        "id": "budget-75",
+        "rows": 100000,
+        "shape": "int64_count",
+        "strict": false
+      },
+      {
+        "estimated": {
+          "allowance": 2097152,
+          "budget": 6764376,
+          "engine_pool": 3997696,
+          "group_cap": 100000,
+          "input": 800000,
+          "overlap": 4456480,
+          "response_bound": 1600000,
+          "result_capacity": 2097152,
+          "scratch": 65536,
+          "stable": 4390928,
+          "total": 9019168,
+          "work": 7419168
+        }
+      }
+    ],
+    [
+      {
+        "batch_rows": 8192,
+        "budget_pct": 99,
+        "domain": null,
+        "id": "budget-99",
+        "rows": 100000,
+        "shape": "int64_count",
+        "strict": false
+      },
+      {
+        "estimated": {
+          "allowance": 2097152,
+          "budget": 8928976,
+          "engine_pool": 3997696,
+          "group_cap": 100000,
+          "input": 800000,
+          "overlap": 4456480,
+          "response_bound": 1600000,
+          "result_capacity": 2097152,
+          "scratch": 65536,
+          "stable": 4390928,
+          "total": 9019168,
+          "work": 7419168
+        }
+      }
+    ],
+    [
+      {
+        "batch_rows": 8192,
+        "budget_pct": 100,
+        "domain": null,
+        "id": "budget-100",
+        "rows": 100000,
+        "shape": "int64_count",
+        "strict": false
+      },
+      {
+        "estimated": {
+          "allowance": 2097152,
+          "budget": 9019168,
+          "engine_pool": 3997696,
+          "group_cap": 100000,
+          "input": 800000,
+          "overlap": 4456480,
+          "response_bound": 1600000,
+          "result_capacity": 2097152,
+          "scratch": 65536,
+          "stable": 4390928,
+          "total": 9019168,
+          "work": 7419168
+        }
+      }
+    ],
+    [
+      {
+        "batch_rows": 8192,
+        "budget_pct": 110,
+        "domain": null,
+        "id": "budget-110",
+        "rows": 100000,
+        "shape": "int64_count",
+        "strict": false
+      },
+      {
+        "estimated": {
+          "allowance": 2097152,
+          "budget": 9921084,
+          "engine_pool": 3997696,
+          "group_cap": 100000,
+          "input": 800000,
+          "overlap": 4456480,
+          "response_bound": 1600000,
+          "result_capacity": 2097152,
+          "scratch": 65536,
+          "stable": 4390928,
+          "total": 9019168,
+          "work": 7419168
+        }
+      }
+    ],
+    [
+      {
+        "batch_rows": 8192,
+        "budget_pct": 150,
+        "domain": null,
+        "id": "budget-150",
+        "rows": 100000,
+        "shape": "int64_count",
+        "strict": false
+      },
+      {
+        "estimated": {
+          "allowance": 2097152,
+          "budget": 13528752,
+          "engine_pool": 3997696,
+          "group_cap": 100000,
+          "input": 800000,
+          "overlap": 4456480,
+          "response_bound": 1600000,
+          "result_capacity": 2097152,
+          "scratch": 65536,
+          "stable": 4390928,
+          "total": 9019168,
+          "work": 7419168
+        }
+      }
+    ],
+    [
+      {
+        "batch_rows": 8192,
+        "budget_pct": 100,
+        "domain": null,
+        "id": "blind-low",
+        "rows": 1000000,
+        "shape": "int64_count",
+        "strict": false
+      },
+      {
+        "estimated": {
+          "allowance": 2097152,
+          "budget": 96482848,
+          "engine_pool": 46202880,
+          "group_cap": 1000000,
+          "input": 8000000,
+          "overlap": 70320160,
+          "response_bound": 16000000,
+          "result_capacity": 16777216,
+          "scratch": 65536,
+          "stable": 52494352,
+          "total": 96482848,
+          "work": 80482848
+        }
+      }
+    ],
+    [
+      {
+        "batch_rows": 8192,
+        "budget_pct": 100,
+        "domain": 10000,
+        "id": "capped-low",
+        "rows": 1000000,
+        "shape": "int64_count",
+        "strict": false
+      },
+      {
+        "estimated": {
+          "allowance": 2097152,
+          "budget": 10937120,
+          "engine_pool": 557056,
+          "group_cap": 10000,
+          "input": 8000000,
+          "overlap": 614432,
+          "response_bound": 160000,
+          "result_capacity": 262144,
+          "scratch": 65536,
+          "stable": 606224,
+          "total": 10937120,
+          "work": 10777120
+        }
+      }
+    ],
+    [
+      {
+        "batch_rows": 8192,
+        "budget_pct": 100,
+        "domain": 100000,
+        "id": "capped-mid",
+        "rows": 1000000,
+        "shape": "int64_count",
+        "strict": false
+      },
+      {
+        "estimated": {
+          "allowance": 2097152,
+          "budget": 16219168,
+          "engine_pool": 3997696,
+          "group_cap": 100000,
+          "input": 8000000,
+          "overlap": 4456480,
+          "response_bound": 1600000,
+          "result_capacity": 2097152,
+          "scratch": 65536,
+          "stable": 4390928,
+          "total": 16219168,
+          "work": 14619168
+        }
+      }
+    ],
+    [
+      {
+        "batch_rows": 8192,
+        "budget_pct": 100,
+        "domain": 500000,
+        "id": "capped-half",
+        "rows": 1000000,
+        "shape": "int64_count",
+        "strict": false
+      },
+      {
+        "estimated": {
+          "allowance": 2097152,
+          "budget": 53355552,
+          "engine_pool": 23134208,
+          "group_cap": 500000,
+          "input": 8000000,
+          "overlap": 35192864,
+          "response_bound": 8000000,
+          "result_capacity": 8388608,
+          "scratch": 65536,
+          "stable": 26279952,
+          "total": 53355552,
+          "work": 45355552
+        }
+      }
+    ],
+    [
+      {
+        "batch_rows": 1024,
+        "budget_pct": 100,
+        "domain": null,
+        "id": "unique-small-batch",
+        "rows": 1000000,
+        "shape": "int64_count",
+        "strict": false
+      },
+      {
+        "estimated": {
+          "allowance": 2097152,
+          "budget": 96368160,
+          "engine_pool": 46145536,
+          "group_cap": 1000000,
+          "input": 8000000,
+          "overlap": 70262816,
+          "response_bound": 16000000,
+          "result_capacity": 16777216,
+          "scratch": 8192,
+          "stable": 52437008,
+          "total": 96368160,
+          "work": 80368160
+        }
+      }
+    ],
+    [
+      {
+        "batch_rows": 8192,
+        "budget_pct": 100,
+        "domain": null,
+        "id": "unique",
+        "rows": 1000000,
+        "shape": "int64_count",
+        "strict": false
+      },
+      {
+        "estimated": {
+          "allowance": 2097152,
+          "budget": 96482848,
+          "engine_pool": 46202880,
+          "group_cap": 1000000,
+          "input": 8000000,
+          "overlap": 70320160,
+          "response_bound": 16000000,
+          "result_capacity": 16777216,
+          "scratch": 65536,
+          "stable": 52494352,
+          "total": 96482848,
+          "work": 80482848
+        }
+      }
+    ],
+    [
+      {
+        "batch_rows": 65536,
+        "budget_pct": 100,
+        "domain": null,
+        "id": "unique-big-batch",
+        "rows": 1000000,
+        "shape": "int64_count",
+        "strict": false
+      },
+      {
+        "estimated": {
+          "allowance": 2097152,
+          "budget": 97400352,
+          "engine_pool": 46661632,
+          "group_cap": 1000000,
+          "input": 8000000,
+          "overlap": 70778912,
+          "response_bound": 16000000,
+          "result_capacity": 16777216,
+          "scratch": 524288,
+          "stable": 52953104,
+          "total": 97400352,
+          "work": 81400352
+        }
+      }
+    ],
+    [
+      {
+        "batch_rows": 8192,
+        "budget_pct": 100,
+        "domain": 1048576,
+        "id": "boundary-before",
+        "rows": 2000000,
+        "shape": "int64_count",
+        "strict": false
+      },
+      {
+        "estimated": {
+          "allowance": 2097152,
+          "budget": 105260064,
+          "engine_pool": 46202880,
+          "group_cap": 1048576,
+          "input": 16000000,
+          "overlap": 70320160,
+          "response_bound": 16777216,
+          "result_capacity": 16777216,
+          "scratch": 65536,
+          "stable": 52494352,
+          "total": 105260064,
+          "work": 88482848
+        }
+      }
+    ],
+    [
+      {
+        "batch_rows": 8192,
+        "budget_pct": 100,
+        "domain": 1048577,
+        "id": "boundary-after",
+        "rows": 2000000,
+        "shape": "int64_count",
+        "strict": false
+      },
+      {
+        "estimated": {
+          "allowance": 2097152,
+          "budget": 105260080,
+          "engine_pool": 62980096,
+          "group_cap": 1048577,
+          "input": 16000000,
+          "overlap": 70320160,
+          "response_bound": 16777232,
+          "result_capacity": 33554432,
+          "scratch": 65536,
+          "stable": 69271568,
+          "total": 105260080,
+          "work": 88482848
+        }
+      }
+    ]
+  ],
+  "sql": "SELECT key, COUNT(*) AS n FROM t GROUP BY key",
+  "version": "int64-count-v1"
+}

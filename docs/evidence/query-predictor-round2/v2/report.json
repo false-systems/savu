@@ -1,0 +1,100 @@
+[
+  {
+    "id": "edge",
+    "failures": [],
+    "v1_misses": [],
+    "work_peak": 17575209,
+    "total_peak": 17575209,
+    "additional": 450800,
+    "v1_work_headroom": 1512471,
+    "work_headroom": 1963271,
+    "total_headroom": 3011863,
+    "cgroup_peak": 26046464
+  },
+  {
+    "id": "hot",
+    "failures": [],
+    "v1_misses": [],
+    "work_peak": 27786257,
+    "total_peak": 27786257,
+    "additional": 225520,
+    "v1_work_headroom": 1737751,
+    "work_headroom": 1963271,
+    "total_headroom": 2487559,
+    "cgroup_peak": 35414016
+  },
+  {
+    "id": "sorted",
+    "failures": [],
+    "v1_misses": [],
+    "work_peak": 33897745,
+    "total_peak": 33897745,
+    "additional": 69040,
+    "v1_work_headroom": 1894167,
+    "work_headroom": 1963207,
+    "total_headroom": 5963223,
+    "cgroup_peak": 43229184
+  },
+  {
+    "id": "sorted-wide",
+    "failures": [
+      "engine_pool",
+      "result_capacity"
+    ],
+    "v1_misses": [
+      "engine_pool",
+      "result_capacity"
+    ],
+    "work_peak": 83765857,
+    "total_peak": 83765857,
+    "additional": 216880,
+    "v1_work_headroom": 1590679,
+    "work_headroom": 1807559,
+    "total_headroom": 14607559,
+    "cgroup_peak": 99274752
+  },
+  {
+    "id": "one-past",
+    "failures": [],
+    "v1_misses": [
+      "work",
+      "total"
+    ],
+    "work_peak": 72076305,
+    "total_peak": 72076305,
+    "additional": 2621680,
+    "v1_work_headroom": -658409,
+    "work_headroom": 1963271,
+    "total_headroom": 2475271,
+    "cgroup_peak": 80207872
+  },
+  {
+    "id": "many-small",
+    "failures": [],
+    "v1_misses": [
+      "work",
+      "total"
+    ],
+    "work_peak": 108401362,
+    "total_peak": 108401362,
+    "additional": 3655600,
+    "v1_work_headroom": -1692330,
+    "work_headroom": 1963270,
+    "total_headroom": 2603270,
+    "cgroup_peak": 117780480
+  },
+  {
+    "id": "half-batches",
+    "failures": [],
+    "v1_misses": [
+      "work"
+    ],
+    "work_peak": 126643282,
+    "total_peak": 126643282,
+    "additional": 2085680,
+    "v1_work_headroom": -122410,
+    "work_headroom": 1963270,
+    "total_headroom": 3083286,
+    "cgroup_peak": 136163328
+  }
+]

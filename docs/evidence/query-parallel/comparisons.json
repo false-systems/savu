@@ -1,0 +1,222 @@
+{
+  "summaries": [
+    {
+      "groups": 229376,
+      "concurrent": true,
+      "setting": "default",
+      "processes": 12,
+      "arenas": [
+        3
+      ],
+      "budget": 79554592,
+      "median_qps": 58.06224531688912,
+      "median_service_ms": 33.953461,
+      "median_pair_ms": 34.44848,
+      "median_rust_peak": 65074044.0,
+      "median_kernel_peak": 72394752.0,
+      "max_kernel_peak": 72900608,
+      "above_budget": 0,
+      "min_overlap": 0.9965943356862793,
+      "min_cpu_per_wall": 1.894545475136143
+    },
+    {
+      "groups": 229376,
+      "concurrent": true,
+      "setting": "one",
+      "processes": 12,
+      "arenas": [
+        1
+      ],
+      "budget": 79554592,
+      "median_qps": 50.208152656991096,
+      "median_service_ms": 39.040595,
+      "median_pair_ms": 39.854857,
+      "median_rust_peak": 65074020.0,
+      "median_kernel_peak": 71159808.0,
+      "max_kernel_peak": 73146368,
+      "above_budget": 0,
+      "min_overlap": 0.9997623374511803,
+      "min_cpu_per_wall": 1.8105338446468553
+    },
+    {
+      "groups": 229376,
+      "concurrent": false,
+      "setting": "one",
+      "processes": 12,
+      "arenas": [
+        1
+      ],
+      "budget": 79554592,
+      "median_qps": 36.4937821667984,
+      "median_service_ms": 25.5538645,
+      "median_pair_ms": 54.8120865,
+      "median_rust_peak": 36237568.0,
+      "median_kernel_peak": 43014144.0,
+      "max_kernel_peak": 43257856,
+      "above_budget": 0,
+      "min_overlap": 0.0,
+      "min_cpu_per_wall": 0.8962608147506744
+    },
+    {
+      "groups": 229376,
+      "concurrent": false,
+      "setting": "default",
+      "processes": 12,
+      "arenas": [
+        2
+      ],
+      "budget": 79554592,
+      "median_qps": 35.60814815454811,
+      "median_service_ms": 25.8568115,
+      "median_pair_ms": 56.175162,
+      "median_rust_peak": 36237568.0,
+      "median_kernel_peak": 43137024.0,
+      "max_kernel_peak": 43524096,
+      "above_budget": 0,
+      "min_overlap": 0.0,
+      "min_cpu_per_wall": 0.8967625966839955
+    },
+    {
+      "groups": 458752,
+      "concurrent": true,
+      "setting": "default",
+      "processes": 12,
+      "arenas": [
+        3
+      ],
+      "budget": 154658848,
+      "median_qps": 31.329184564563988,
+      "median_service_ms": 62.875418,
+      "median_pair_ms": 63.8405105,
+      "median_rust_peak": 129692540.0,
+      "median_kernel_peak": 139890688.0,
+      "max_kernel_peak": 140320768,
+      "above_budget": 0,
+      "min_overlap": 0.9948453641603339,
+      "min_cpu_per_wall": 1.8751939579863013
+    },
+    {
+      "groups": 458752,
+      "concurrent": true,
+      "setting": "one",
+      "processes": 12,
+      "arenas": [
+        1
+      ],
+      "budget": 154658848,
+      "median_qps": 27.514550242029763,
+      "median_service_ms": 70.941638,
+      "median_pair_ms": 72.689084,
+      "median_rust_peak": 129692540.0,
+      "median_kernel_peak": 136878080.0,
+      "max_kernel_peak": 140255232,
+      "above_budget": 0,
+      "min_overlap": 0.9998066369596219,
+      "min_cpu_per_wall": 1.819052733413204
+    },
+    {
+      "groups": 458752,
+      "concurrent": false,
+      "setting": "one",
+      "processes": 12,
+      "arenas": [
+        1
+      ],
+      "budget": 154658848,
+      "median_qps": 19.773262519658495,
+      "median_service_ms": 49.8909775,
+      "median_pair_ms": 101.146809,
+      "median_rust_peak": 72216832.0,
+      "median_kernel_peak": 82802688.0,
+      "max_kernel_peak": 83001344,
+      "above_budget": 0,
+      "min_overlap": 0.0,
+      "min_cpu_per_wall": 0.9209255508309989
+    },
+    {
+      "groups": 458752,
+      "concurrent": false,
+      "setting": "default",
+      "processes": 12,
+      "arenas": [
+        2
+      ],
+      "budget": 154658848,
+      "median_qps": 19.36549292596149,
+      "median_service_ms": 49.380383,
+      "median_pair_ms": 103.276485,
+      "median_rust_peak": 72216832.0,
+      "median_kernel_peak": 83062784.0,
+      "max_kernel_peak": 83390464,
+      "above_budget": 0,
+      "min_overlap": 0.0,
+      "min_cpu_per_wall": 0.9221515696436178
+    }
+  ],
+  "contrasts": [
+    {
+      "groups": 229376,
+      "comparison": "parallel_vs_serial_default",
+      "median_throughput_ratio": 1.6071188874683582,
+      "faster": 12,
+      "median_service_ratio": 1.2392448254418178,
+      "median_kernel_delta": 29310976.0
+    },
+    {
+      "groups": 229376,
+      "comparison": "parallel_vs_serial_one",
+      "median_throughput_ratio": 1.364409821783115,
+      "faster": 12,
+      "median_service_ratio": 1.4537117593713953,
+      "median_kernel_delta": 27912192.0
+    },
+    {
+      "groups": 229376,
+      "comparison": "one_vs_default_parallel",
+      "median_throughput_ratio": 0.8449038519263905,
+      "faster": 3,
+      "median_service_ratio": 1.1767196659961643,
+      "median_kernel_delta": -972800.0
+    },
+    {
+      "groups": 229376,
+      "comparison": "one_vs_default_serial",
+      "median_throughput_ratio": 1.0335047768427594,
+      "faster": 7,
+      "median_service_ratio": 0.9678096668674686,
+      "median_kernel_delta": 14336.0
+    },
+    {
+      "groups": 458752,
+      "comparison": "parallel_vs_serial_default",
+      "median_throughput_ratio": 1.612560423446822,
+      "faster": 12,
+      "median_service_ratio": 1.2325433456752837,
+      "median_kernel_delta": 56795136.0
+    },
+    {
+      "groups": 458752,
+      "comparison": "parallel_vs_serial_one",
+      "median_throughput_ratio": 1.3832191242974758,
+      "faster": 12,
+      "median_service_ratio": 1.4289698616984783,
+      "median_kernel_delta": 54138880.0
+    },
+    {
+      "groups": 458752,
+      "comparison": "one_vs_default_parallel",
+      "median_throughput_ratio": 0.8621799657940624,
+      "faster": 0,
+      "median_service_ratio": 1.1603909687822274,
+      "median_kernel_delta": -2326528.0
+    },
+    {
+      "groups": 458752,
+      "comparison": "one_vs_default_serial",
+      "median_throughput_ratio": 1.0111910766782886,
+      "faster": 6,
+      "median_service_ratio": 0.9886838266528996,
+      "median_kernel_delta": -290816.0
+    }
+  ]
+}

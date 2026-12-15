@@ -1,0 +1,1890 @@
+[
+  {
+    "job": {
+      "input": {
+        "id": "g229376-r1-mixed-one",
+        "rows": 1835008,
+        "batch_rows": 4096,
+        "domain": 229376,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "budget": 43447312,
+      "order": "eight",
+      "handoff": {
+        "retention": "mixed"
+      }
+    },
+    "grant": {
+      "budget": 43447312
+    },
+    "expected": "complete",
+    "plan": {
+      "group_cap": 229376,
+      "metadata": 128000,
+      "response_bound": 3670016,
+      "stable": 14712832,
+      "overlap": 19169296,
+      "work": 36107280,
+      "result_capacity": 5767152,
+      "engine_pool": 13139952,
+      "total": 39777296
+    },
+    "capacities": {
+      "key_bytes": 2097152,
+      "count_bytes": 2097152,
+      "engine_peak": 11567104
+    },
+    "threads": [
+      0,
+      1,
+      2
+    ],
+    "balances": {
+      "baseline": 0,
+      "a": 3670016,
+      "ab": 7340032,
+      "b": 3670016,
+      "bc": 7340032,
+      "b_again": 3670016,
+      "empty": 0,
+      "joined": 0,
+      "idle": 0,
+      "pre_trim": 0,
+      "post_trim": 0,
+      "settled": 0
+    },
+    "repeat": 1,
+    "additional": "one"
+  },
+  {
+    "job": {
+      "input": {
+        "id": "g229376-r1-mixed-def",
+        "rows": 1835008,
+        "batch_rows": 4096,
+        "domain": 229376,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "budget": 43447312,
+      "order": "eight",
+      "handoff": {
+        "retention": "mixed"
+      }
+    },
+    "grant": {
+      "budget": 43447312
+    },
+    "expected": "complete",
+    "plan": {
+      "group_cap": 229376,
+      "metadata": 128000,
+      "response_bound": 3670016,
+      "stable": 14712832,
+      "overlap": 19169296,
+      "work": 36107280,
+      "result_capacity": 5767152,
+      "engine_pool": 13139952,
+      "total": 39777296
+    },
+    "capacities": {
+      "key_bytes": 2097152,
+      "count_bytes": 2097152,
+      "engine_peak": 11567104
+    },
+    "threads": [
+      0,
+      1,
+      2
+    ],
+    "balances": {
+      "baseline": 0,
+      "a": 3670016,
+      "ab": 7340032,
+      "b": 3670016,
+      "bc": 7340032,
+      "b_again": 3670016,
+      "empty": 0,
+      "joined": 0,
+      "idle": 0,
+      "pre_trim": 0,
+      "post_trim": 0,
+      "settled": 0
+    },
+    "repeat": 1,
+    "additional": "default"
+  },
+  {
+    "job": {
+      "input": {
+        "id": "g229376-r1-fresh-one",
+        "rows": 1835008,
+        "batch_rows": 4096,
+        "domain": 229376,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "budget": 43447312,
+      "order": "eight",
+      "handoff": {
+        "retention": "fresh"
+      }
+    },
+    "grant": {
+      "budget": 43447312
+    },
+    "expected": "complete",
+    "plan": {
+      "group_cap": 229376,
+      "metadata": 128000,
+      "response_bound": 3670016,
+      "stable": 14712832,
+      "overlap": 19169296,
+      "work": 36107280,
+      "result_capacity": 5767152,
+      "engine_pool": 13139952,
+      "total": 39777296
+    },
+    "capacities": {
+      "key_bytes": 2097152,
+      "count_bytes": 2097152,
+      "engine_peak": 11567104
+    },
+    "threads": [
+      1,
+      2,
+      3
+    ],
+    "balances": {
+      "baseline": 0,
+      "a": 3670016,
+      "ab": 7340032,
+      "b": 3670016,
+      "bc": 7340032,
+      "b_again": 3670016,
+      "empty": 0,
+      "joined": 0,
+      "idle": 0,
+      "pre_trim": 0,
+      "post_trim": 0,
+      "settled": 0
+    },
+    "repeat": 1,
+    "additional": "one"
+  },
+  {
+    "job": {
+      "input": {
+        "id": "g229376-r1-fresh-def",
+        "rows": 1835008,
+        "batch_rows": 4096,
+        "domain": 229376,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "budget": 43447312,
+      "order": "eight",
+      "handoff": {
+        "retention": "fresh"
+      }
+    },
+    "grant": {
+      "budget": 43447312
+    },
+    "expected": "complete",
+    "plan": {
+      "group_cap": 229376,
+      "metadata": 128000,
+      "response_bound": 3670016,
+      "stable": 14712832,
+      "overlap": 19169296,
+      "work": 36107280,
+      "result_capacity": 5767152,
+      "engine_pool": 13139952,
+      "total": 39777296
+    },
+    "capacities": {
+      "key_bytes": 2097152,
+      "count_bytes": 2097152,
+      "engine_peak": 11567104
+    },
+    "threads": [
+      1,
+      2,
+      3
+    ],
+    "balances": {
+      "baseline": 0,
+      "a": 3670016,
+      "ab": 7340032,
+      "b": 3670016,
+      "bc": 7340032,
+      "b_again": 3670016,
+      "empty": 0,
+      "joined": 0,
+      "idle": 0,
+      "pre_trim": 0,
+      "post_trim": 0,
+      "settled": 0
+    },
+    "repeat": 1,
+    "additional": "default"
+  },
+  {
+    "job": {
+      "input": {
+        "id": "g229376-r1-main-one",
+        "rows": 1835008,
+        "batch_rows": 4096,
+        "domain": 229376,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "budget": 43447312,
+      "order": "eight",
+      "handoff": {
+        "retention": "main"
+      }
+    },
+    "grant": {
+      "budget": 43447312
+    },
+    "expected": "complete",
+    "plan": {
+      "group_cap": 229376,
+      "metadata": 128000,
+      "response_bound": 3670016,
+      "stable": 14712832,
+      "overlap": 19169296,
+      "work": 36107280,
+      "result_capacity": 5767152,
+      "engine_pool": 13139952,
+      "total": 39777296
+    },
+    "capacities": {
+      "key_bytes": 2097152,
+      "count_bytes": 2097152,
+      "engine_peak": 11567104
+    },
+    "threads": [
+      0,
+      0,
+      0
+    ],
+    "balances": {
+      "baseline": 0,
+      "a": 3670016,
+      "ab": 7340032,
+      "b": 3670016,
+      "bc": 7340032,
+      "b_again": 3670016,
+      "empty": 0,
+      "joined": 0,
+      "idle": 0,
+      "pre_trim": 0,
+      "post_trim": 0,
+      "settled": 0
+    },
+    "repeat": 1,
+    "additional": "one"
+  },
+  {
+    "job": {
+      "input": {
+        "id": "g229376-r1-main-def",
+        "rows": 1835008,
+        "batch_rows": 4096,
+        "domain": 229376,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "budget": 43447312,
+      "order": "eight",
+      "handoff": {
+        "retention": "main"
+      }
+    },
+    "grant": {
+      "budget": 43447312
+    },
+    "expected": "complete",
+    "plan": {
+      "group_cap": 229376,
+      "metadata": 128000,
+      "response_bound": 3670016,
+      "stable": 14712832,
+      "overlap": 19169296,
+      "work": 36107280,
+      "result_capacity": 5767152,
+      "engine_pool": 13139952,
+      "total": 39777296
+    },
+    "capacities": {
+      "key_bytes": 2097152,
+      "count_bytes": 2097152,
+      "engine_peak": 11567104
+    },
+    "threads": [
+      0,
+      0,
+      0
+    ],
+    "balances": {
+      "baseline": 0,
+      "a": 3670016,
+      "ab": 7340032,
+      "b": 3670016,
+      "bc": 7340032,
+      "b_again": 3670016,
+      "empty": 0,
+      "joined": 0,
+      "idle": 0,
+      "pre_trim": 0,
+      "post_trim": 0,
+      "settled": 0
+    },
+    "repeat": 1,
+    "additional": "default"
+  },
+  {
+    "job": {
+      "input": {
+        "id": "g229376-r1-reuse-one",
+        "rows": 1835008,
+        "batch_rows": 4096,
+        "domain": 229376,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "budget": 43447312,
+      "order": "eight",
+      "handoff": {
+        "retention": "reuse"
+      }
+    },
+    "grant": {
+      "budget": 43447312
+    },
+    "expected": "complete",
+    "plan": {
+      "group_cap": 229376,
+      "metadata": 128000,
+      "response_bound": 3670016,
+      "stable": 14712832,
+      "overlap": 19169296,
+      "work": 36107280,
+      "result_capacity": 5767152,
+      "engine_pool": 13139952,
+      "total": 39777296
+    },
+    "capacities": {
+      "key_bytes": 2097152,
+      "count_bytes": 2097152,
+      "engine_peak": 11567104
+    },
+    "threads": [
+      1,
+      1,
+      1
+    ],
+    "balances": {
+      "baseline": 0,
+      "a": 3670016,
+      "ab": 7340032,
+      "b": 3670016,
+      "bc": 7340032,
+      "b_again": 3670016,
+      "empty": 0,
+      "joined": 0,
+      "idle": 0,
+      "pre_trim": 0,
+      "post_trim": 0,
+      "settled": 0
+    },
+    "repeat": 1,
+    "additional": "one"
+  },
+  {
+    "job": {
+      "input": {
+        "id": "g229376-r1-reuse-def",
+        "rows": 1835008,
+        "batch_rows": 4096,
+        "domain": 229376,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "budget": 43447312,
+      "order": "eight",
+      "handoff": {
+        "retention": "reuse"
+      }
+    },
+    "grant": {
+      "budget": 43447312
+    },
+    "expected": "complete",
+    "plan": {
+      "group_cap": 229376,
+      "metadata": 128000,
+      "response_bound": 3670016,
+      "stable": 14712832,
+      "overlap": 19169296,
+      "work": 36107280,
+      "result_capacity": 5767152,
+      "engine_pool": 13139952,
+      "total": 39777296
+    },
+    "capacities": {
+      "key_bytes": 2097152,
+      "count_bytes": 2097152,
+      "engine_peak": 11567104
+    },
+    "threads": [
+      1,
+      1,
+      1
+    ],
+    "balances": {
+      "baseline": 0,
+      "a": 3670016,
+      "ab": 7340032,
+      "b": 3670016,
+      "bc": 7340032,
+      "b_again": 3670016,
+      "empty": 0,
+      "joined": 0,
+      "idle": 0,
+      "pre_trim": 0,
+      "post_trim": 0,
+      "settled": 0
+    },
+    "repeat": 1,
+    "additional": "default"
+  },
+  {
+    "job": {
+      "input": {
+        "id": "g458752-r1-mixed-one",
+        "rows": 3670016,
+        "batch_rows": 8192,
+        "domain": 458752,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "budget": 84669456,
+      "order": "eight",
+      "handoff": {
+        "retention": "mixed"
+      }
+    },
+    "grant": {
+      "budget": 84669456
+    },
+    "expected": "complete",
+    "plan": {
+      "group_cap": 458752,
+      "metadata": 128000,
+      "response_bound": 7340032,
+      "stable": 29425664,
+      "overlap": 38338576,
+      "work": 69989392,
+      "result_capacity": 11534320,
+      "engine_pool": 26279920,
+      "total": 77329424
+    },
+    "capacities": {
+      "key_bytes": 4194304,
+      "count_bytes": 4194304,
+      "engine_peak": 23134208
+    },
+    "threads": [
+      0,
+      1,
+      2
+    ],
+    "balances": {
+      "baseline": 0,
+      "a": 7340032,
+      "ab": 14680064,
+      "b": 7340032,
+      "bc": 14680064,
+      "b_again": 7340032,
+      "empty": 0,
+      "joined": 0,
+      "idle": 0,
+      "pre_trim": 0,
+      "post_trim": 0,
+      "settled": 0
+    },
+    "repeat": 1,
+    "additional": "one"
+  },
+  {
+    "job": {
+      "input": {
+        "id": "g458752-r1-mixed-def",
+        "rows": 3670016,
+        "batch_rows": 8192,
+        "domain": 458752,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "budget": 84669456,
+      "order": "eight",
+      "handoff": {
+        "retention": "mixed"
+      }
+    },
+    "grant": {
+      "budget": 84669456
+    },
+    "expected": "complete",
+    "plan": {
+      "group_cap": 458752,
+      "metadata": 128000,
+      "response_bound": 7340032,
+      "stable": 29425664,
+      "overlap": 38338576,
+      "work": 69989392,
+      "result_capacity": 11534320,
+      "engine_pool": 26279920,
+      "total": 77329424
+    },
+    "capacities": {
+      "key_bytes": 4194304,
+      "count_bytes": 4194304,
+      "engine_peak": 23134208
+    },
+    "threads": [
+      0,
+      1,
+      2
+    ],
+    "balances": {
+      "baseline": 0,
+      "a": 7340032,
+      "ab": 14680064,
+      "b": 7340032,
+      "bc": 14680064,
+      "b_again": 7340032,
+      "empty": 0,
+      "joined": 0,
+      "idle": 0,
+      "pre_trim": 0,
+      "post_trim": 0,
+      "settled": 0
+    },
+    "repeat": 1,
+    "additional": "default"
+  },
+  {
+    "job": {
+      "input": {
+        "id": "g458752-r1-fresh-one",
+        "rows": 3670016,
+        "batch_rows": 8192,
+        "domain": 458752,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "budget": 84669456,
+      "order": "eight",
+      "handoff": {
+        "retention": "fresh"
+      }
+    },
+    "grant": {
+      "budget": 84669456
+    },
+    "expected": "complete",
+    "plan": {
+      "group_cap": 458752,
+      "metadata": 128000,
+      "response_bound": 7340032,
+      "stable": 29425664,
+      "overlap": 38338576,
+      "work": 69989392,
+      "result_capacity": 11534320,
+      "engine_pool": 26279920,
+      "total": 77329424
+    },
+    "capacities": {
+      "key_bytes": 4194304,
+      "count_bytes": 4194304,
+      "engine_peak": 23134208
+    },
+    "threads": [
+      1,
+      2,
+      3
+    ],
+    "balances": {
+      "baseline": 0,
+      "a": 7340032,
+      "ab": 14680064,
+      "b": 7340032,
+      "bc": 14680064,
+      "b_again": 7340032,
+      "empty": 0,
+      "joined": 0,
+      "idle": 0,
+      "pre_trim": 0,
+      "post_trim": 0,
+      "settled": 0
+    },
+    "repeat": 1,
+    "additional": "one"
+  },
+  {
+    "job": {
+      "input": {
+        "id": "g458752-r1-fresh-def",
+        "rows": 3670016,
+        "batch_rows": 8192,
+        "domain": 458752,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "budget": 84669456,
+      "order": "eight",
+      "handoff": {
+        "retention": "fresh"
+      }
+    },
+    "grant": {
+      "budget": 84669456
+    },
+    "expected": "complete",
+    "plan": {
+      "group_cap": 458752,
+      "metadata": 128000,
+      "response_bound": 7340032,
+      "stable": 29425664,
+      "overlap": 38338576,
+      "work": 69989392,
+      "result_capacity": 11534320,
+      "engine_pool": 26279920,
+      "total": 77329424
+    },
+    "capacities": {
+      "key_bytes": 4194304,
+      "count_bytes": 4194304,
+      "engine_peak": 23134208
+    },
+    "threads": [
+      1,
+      2,
+      3
+    ],
+    "balances": {
+      "baseline": 0,
+      "a": 7340032,
+      "ab": 14680064,
+      "b": 7340032,
+      "bc": 14680064,
+      "b_again": 7340032,
+      "empty": 0,
+      "joined": 0,
+      "idle": 0,
+      "pre_trim": 0,
+      "post_trim": 0,
+      "settled": 0
+    },
+    "repeat": 1,
+    "additional": "default"
+  },
+  {
+    "job": {
+      "input": {
+        "id": "g458752-r1-main-one",
+        "rows": 3670016,
+        "batch_rows": 8192,
+        "domain": 458752,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "budget": 84669456,
+      "order": "eight",
+      "handoff": {
+        "retention": "main"
+      }
+    },
+    "grant": {
+      "budget": 84669456
+    },
+    "expected": "complete",
+    "plan": {
+      "group_cap": 458752,
+      "metadata": 128000,
+      "response_bound": 7340032,
+      "stable": 29425664,
+      "overlap": 38338576,
+      "work": 69989392,
+      "result_capacity": 11534320,
+      "engine_pool": 26279920,
+      "total": 77329424
+    },
+    "capacities": {
+      "key_bytes": 4194304,
+      "count_bytes": 4194304,
+      "engine_peak": 23134208
+    },
+    "threads": [
+      0,
+      0,
+      0
+    ],
+    "balances": {
+      "baseline": 0,
+      "a": 7340032,
+      "ab": 14680064,
+      "b": 7340032,
+      "bc": 14680064,
+      "b_again": 7340032,
+      "empty": 0,
+      "joined": 0,
+      "idle": 0,
+      "pre_trim": 0,
+      "post_trim": 0,
+      "settled": 0
+    },
+    "repeat": 1,
+    "additional": "one"
+  },
+  {
+    "job": {
+      "input": {
+        "id": "g458752-r1-main-def",
+        "rows": 3670016,
+        "batch_rows": 8192,
+        "domain": 458752,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "budget": 84669456,
+      "order": "eight",
+      "handoff": {
+        "retention": "main"
+      }
+    },
+    "grant": {
+      "budget": 84669456
+    },
+    "expected": "complete",
+    "plan": {
+      "group_cap": 458752,
+      "metadata": 128000,
+      "response_bound": 7340032,
+      "stable": 29425664,
+      "overlap": 38338576,
+      "work": 69989392,
+      "result_capacity": 11534320,
+      "engine_pool": 26279920,
+      "total": 77329424
+    },
+    "capacities": {
+      "key_bytes": 4194304,
+      "count_bytes": 4194304,
+      "engine_peak": 23134208
+    },
+    "threads": [
+      0,
+      0,
+      0
+    ],
+    "balances": {
+      "baseline": 0,
+      "a": 7340032,
+      "ab": 14680064,
+      "b": 7340032,
+      "bc": 14680064,
+      "b_again": 7340032,
+      "empty": 0,
+      "joined": 0,
+      "idle": 0,
+      "pre_trim": 0,
+      "post_trim": 0,
+      "settled": 0
+    },
+    "repeat": 1,
+    "additional": "default"
+  },
+  {
+    "job": {
+      "input": {
+        "id": "g458752-r1-reuse-one",
+        "rows": 3670016,
+        "batch_rows": 8192,
+        "domain": 458752,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "budget": 84669456,
+      "order": "eight",
+      "handoff": {
+        "retention": "reuse"
+      }
+    },
+    "grant": {
+      "budget": 84669456
+    },
+    "expected": "complete",
+    "plan": {
+      "group_cap": 458752,
+      "metadata": 128000,
+      "response_bound": 7340032,
+      "stable": 29425664,
+      "overlap": 38338576,
+      "work": 69989392,
+      "result_capacity": 11534320,
+      "engine_pool": 26279920,
+      "total": 77329424
+    },
+    "capacities": {
+      "key_bytes": 4194304,
+      "count_bytes": 4194304,
+      "engine_peak": 23134208
+    },
+    "threads": [
+      1,
+      1,
+      1
+    ],
+    "balances": {
+      "baseline": 0,
+      "a": 7340032,
+      "ab": 14680064,
+      "b": 7340032,
+      "bc": 14680064,
+      "b_again": 7340032,
+      "empty": 0,
+      "joined": 0,
+      "idle": 0,
+      "pre_trim": 0,
+      "post_trim": 0,
+      "settled": 0
+    },
+    "repeat": 1,
+    "additional": "one"
+  },
+  {
+    "job": {
+      "input": {
+        "id": "g458752-r1-reuse-def",
+        "rows": 3670016,
+        "batch_rows": 8192,
+        "domain": 458752,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "budget": 84669456,
+      "order": "eight",
+      "handoff": {
+        "retention": "reuse"
+      }
+    },
+    "grant": {
+      "budget": 84669456
+    },
+    "expected": "complete",
+    "plan": {
+      "group_cap": 458752,
+      "metadata": 128000,
+      "response_bound": 7340032,
+      "stable": 29425664,
+      "overlap": 38338576,
+      "work": 69989392,
+      "result_capacity": 11534320,
+      "engine_pool": 26279920,
+      "total": 77329424
+    },
+    "capacities": {
+      "key_bytes": 4194304,
+      "count_bytes": 4194304,
+      "engine_peak": 23134208
+    },
+    "threads": [
+      1,
+      1,
+      1
+    ],
+    "balances": {
+      "baseline": 0,
+      "a": 7340032,
+      "ab": 14680064,
+      "b": 7340032,
+      "bc": 14680064,
+      "b_again": 7340032,
+      "empty": 0,
+      "joined": 0,
+      "idle": 0,
+      "pre_trim": 0,
+      "post_trim": 0,
+      "settled": 0
+    },
+    "repeat": 1,
+    "additional": "default"
+  },
+  {
+    "job": {
+      "input": {
+        "id": "g229376-r2-reuse-def",
+        "rows": 1835008,
+        "batch_rows": 4096,
+        "domain": 229376,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "budget": 43447312,
+      "order": "eight",
+      "handoff": {
+        "retention": "reuse"
+      }
+    },
+    "grant": {
+      "budget": 43447312
+    },
+    "expected": "complete",
+    "plan": {
+      "group_cap": 229376,
+      "metadata": 128000,
+      "response_bound": 3670016,
+      "stable": 14712832,
+      "overlap": 19169296,
+      "work": 36107280,
+      "result_capacity": 5767152,
+      "engine_pool": 13139952,
+      "total": 39777296
+    },
+    "capacities": {
+      "key_bytes": 2097152,
+      "count_bytes": 2097152,
+      "engine_peak": 11567104
+    },
+    "threads": [
+      1,
+      1,
+      1
+    ],
+    "balances": {
+      "baseline": 0,
+      "a": 3670016,
+      "ab": 7340032,
+      "b": 3670016,
+      "bc": 7340032,
+      "b_again": 3670016,
+      "empty": 0,
+      "joined": 0,
+      "idle": 0,
+      "pre_trim": 0,
+      "post_trim": 0,
+      "settled": 0
+    },
+    "repeat": 2,
+    "additional": "default"
+  },
+  {
+    "job": {
+      "input": {
+        "id": "g229376-r2-reuse-one",
+        "rows": 1835008,
+        "batch_rows": 4096,
+        "domain": 229376,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "budget": 43447312,
+      "order": "eight",
+      "handoff": {
+        "retention": "reuse"
+      }
+    },
+    "grant": {
+      "budget": 43447312
+    },
+    "expected": "complete",
+    "plan": {
+      "group_cap": 229376,
+      "metadata": 128000,
+      "response_bound": 3670016,
+      "stable": 14712832,
+      "overlap": 19169296,
+      "work": 36107280,
+      "result_capacity": 5767152,
+      "engine_pool": 13139952,
+      "total": 39777296
+    },
+    "capacities": {
+      "key_bytes": 2097152,
+      "count_bytes": 2097152,
+      "engine_peak": 11567104
+    },
+    "threads": [
+      1,
+      1,
+      1
+    ],
+    "balances": {
+      "baseline": 0,
+      "a": 3670016,
+      "ab": 7340032,
+      "b": 3670016,
+      "bc": 7340032,
+      "b_again": 3670016,
+      "empty": 0,
+      "joined": 0,
+      "idle": 0,
+      "pre_trim": 0,
+      "post_trim": 0,
+      "settled": 0
+    },
+    "repeat": 2,
+    "additional": "one"
+  },
+  {
+    "job": {
+      "input": {
+        "id": "g229376-r2-main-def",
+        "rows": 1835008,
+        "batch_rows": 4096,
+        "domain": 229376,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "budget": 43447312,
+      "order": "eight",
+      "handoff": {
+        "retention": "main"
+      }
+    },
+    "grant": {
+      "budget": 43447312
+    },
+    "expected": "complete",
+    "plan": {
+      "group_cap": 229376,
+      "metadata": 128000,
+      "response_bound": 3670016,
+      "stable": 14712832,
+      "overlap": 19169296,
+      "work": 36107280,
+      "result_capacity": 5767152,
+      "engine_pool": 13139952,
+      "total": 39777296
+    },
+    "capacities": {
+      "key_bytes": 2097152,
+      "count_bytes": 2097152,
+      "engine_peak": 11567104
+    },
+    "threads": [
+      0,
+      0,
+      0
+    ],
+    "balances": {
+      "baseline": 0,
+      "a": 3670016,
+      "ab": 7340032,
+      "b": 3670016,
+      "bc": 7340032,
+      "b_again": 3670016,
+      "empty": 0,
+      "joined": 0,
+      "idle": 0,
+      "pre_trim": 0,
+      "post_trim": 0,
+      "settled": 0
+    },
+    "repeat": 2,
+    "additional": "default"
+  },
+  {
+    "job": {
+      "input": {
+        "id": "g229376-r2-main-one",
+        "rows": 1835008,
+        "batch_rows": 4096,
+        "domain": 229376,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "budget": 43447312,
+      "order": "eight",
+      "handoff": {
+        "retention": "main"
+      }
+    },
+    "grant": {
+      "budget": 43447312
+    },
+    "expected": "complete",
+    "plan": {
+      "group_cap": 229376,
+      "metadata": 128000,
+      "response_bound": 3670016,
+      "stable": 14712832,
+      "overlap": 19169296,
+      "work": 36107280,
+      "result_capacity": 5767152,
+      "engine_pool": 13139952,
+      "total": 39777296
+    },
+    "capacities": {
+      "key_bytes": 2097152,
+      "count_bytes": 2097152,
+      "engine_peak": 11567104
+    },
+    "threads": [
+      0,
+      0,
+      0
+    ],
+    "balances": {
+      "baseline": 0,
+      "a": 3670016,
+      "ab": 7340032,
+      "b": 3670016,
+      "bc": 7340032,
+      "b_again": 3670016,
+      "empty": 0,
+      "joined": 0,
+      "idle": 0,
+      "pre_trim": 0,
+      "post_trim": 0,
+      "settled": 0
+    },
+    "repeat": 2,
+    "additional": "one"
+  },
+  {
+    "job": {
+      "input": {
+        "id": "g229376-r2-fresh-def",
+        "rows": 1835008,
+        "batch_rows": 4096,
+        "domain": 229376,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "budget": 43447312,
+      "order": "eight",
+      "handoff": {
+        "retention": "fresh"
+      }
+    },
+    "grant": {
+      "budget": 43447312
+    },
+    "expected": "complete",
+    "plan": {
+      "group_cap": 229376,
+      "metadata": 128000,
+      "response_bound": 3670016,
+      "stable": 14712832,
+      "overlap": 19169296,
+      "work": 36107280,
+      "result_capacity": 5767152,
+      "engine_pool": 13139952,
+      "total": 39777296
+    },
+    "capacities": {
+      "key_bytes": 2097152,
+      "count_bytes": 2097152,
+      "engine_peak": 11567104
+    },
+    "threads": [
+      1,
+      2,
+      3
+    ],
+    "balances": {
+      "baseline": 0,
+      "a": 3670016,
+      "ab": 7340032,
+      "b": 3670016,
+      "bc": 7340032,
+      "b_again": 3670016,
+      "empty": 0,
+      "joined": 0,
+      "idle": 0,
+      "pre_trim": 0,
+      "post_trim": 0,
+      "settled": 0
+    },
+    "repeat": 2,
+    "additional": "default"
+  },
+  {
+    "job": {
+      "input": {
+        "id": "g229376-r2-fresh-one",
+        "rows": 1835008,
+        "batch_rows": 4096,
+        "domain": 229376,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "budget": 43447312,
+      "order": "eight",
+      "handoff": {
+        "retention": "fresh"
+      }
+    },
+    "grant": {
+      "budget": 43447312
+    },
+    "expected": "complete",
+    "plan": {
+      "group_cap": 229376,
+      "metadata": 128000,
+      "response_bound": 3670016,
+      "stable": 14712832,
+      "overlap": 19169296,
+      "work": 36107280,
+      "result_capacity": 5767152,
+      "engine_pool": 13139952,
+      "total": 39777296
+    },
+    "capacities": {
+      "key_bytes": 2097152,
+      "count_bytes": 2097152,
+      "engine_peak": 11567104
+    },
+    "threads": [
+      1,
+      2,
+      3
+    ],
+    "balances": {
+      "baseline": 0,
+      "a": 3670016,
+      "ab": 7340032,
+      "b": 3670016,
+      "bc": 7340032,
+      "b_again": 3670016,
+      "empty": 0,
+      "joined": 0,
+      "idle": 0,
+      "pre_trim": 0,
+      "post_trim": 0,
+      "settled": 0
+    },
+    "repeat": 2,
+    "additional": "one"
+  },
+  {
+    "job": {
+      "input": {
+        "id": "g229376-r2-mixed-def",
+        "rows": 1835008,
+        "batch_rows": 4096,
+        "domain": 229376,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "budget": 43447312,
+      "order": "eight",
+      "handoff": {
+        "retention": "mixed"
+      }
+    },
+    "grant": {
+      "budget": 43447312
+    },
+    "expected": "complete",
+    "plan": {
+      "group_cap": 229376,
+      "metadata": 128000,
+      "response_bound": 3670016,
+      "stable": 14712832,
+      "overlap": 19169296,
+      "work": 36107280,
+      "result_capacity": 5767152,
+      "engine_pool": 13139952,
+      "total": 39777296
+    },
+    "capacities": {
+      "key_bytes": 2097152,
+      "count_bytes": 2097152,
+      "engine_peak": 11567104
+    },
+    "threads": [
+      0,
+      1,
+      2
+    ],
+    "balances": {
+      "baseline": 0,
+      "a": 3670016,
+      "ab": 7340032,
+      "b": 3670016,
+      "bc": 7340032,
+      "b_again": 3670016,
+      "empty": 0,
+      "joined": 0,
+      "idle": 0,
+      "pre_trim": 0,
+      "post_trim": 0,
+      "settled": 0
+    },
+    "repeat": 2,
+    "additional": "default"
+  },
+  {
+    "job": {
+      "input": {
+        "id": "g229376-r2-mixed-one",
+        "rows": 1835008,
+        "batch_rows": 4096,
+        "domain": 229376,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "budget": 43447312,
+      "order": "eight",
+      "handoff": {
+        "retention": "mixed"
+      }
+    },
+    "grant": {
+      "budget": 43447312
+    },
+    "expected": "complete",
+    "plan": {
+      "group_cap": 229376,
+      "metadata": 128000,
+      "response_bound": 3670016,
+      "stable": 14712832,
+      "overlap": 19169296,
+      "work": 36107280,
+      "result_capacity": 5767152,
+      "engine_pool": 13139952,
+      "total": 39777296
+    },
+    "capacities": {
+      "key_bytes": 2097152,
+      "count_bytes": 2097152,
+      "engine_peak": 11567104
+    },
+    "threads": [
+      0,
+      1,
+      2
+    ],
+    "balances": {
+      "baseline": 0,
+      "a": 3670016,
+      "ab": 7340032,
+      "b": 3670016,
+      "bc": 7340032,
+      "b_again": 3670016,
+      "empty": 0,
+      "joined": 0,
+      "idle": 0,
+      "pre_trim": 0,
+      "post_trim": 0,
+      "settled": 0
+    },
+    "repeat": 2,
+    "additional": "one"
+  },
+  {
+    "job": {
+      "input": {
+        "id": "g458752-r2-reuse-def",
+        "rows": 3670016,
+        "batch_rows": 8192,
+        "domain": 458752,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "budget": 84669456,
+      "order": "eight",
+      "handoff": {
+        "retention": "reuse"
+      }
+    },
+    "grant": {
+      "budget": 84669456
+    },
+    "expected": "complete",
+    "plan": {
+      "group_cap": 458752,
+      "metadata": 128000,
+      "response_bound": 7340032,
+      "stable": 29425664,
+      "overlap": 38338576,
+      "work": 69989392,
+      "result_capacity": 11534320,
+      "engine_pool": 26279920,
+      "total": 77329424
+    },
+    "capacities": {
+      "key_bytes": 4194304,
+      "count_bytes": 4194304,
+      "engine_peak": 23134208
+    },
+    "threads": [
+      1,
+      1,
+      1
+    ],
+    "balances": {
+      "baseline": 0,
+      "a": 7340032,
+      "ab": 14680064,
+      "b": 7340032,
+      "bc": 14680064,
+      "b_again": 7340032,
+      "empty": 0,
+      "joined": 0,
+      "idle": 0,
+      "pre_trim": 0,
+      "post_trim": 0,
+      "settled": 0
+    },
+    "repeat": 2,
+    "additional": "default"
+  },
+  {
+    "job": {
+      "input": {
+        "id": "g458752-r2-reuse-one",
+        "rows": 3670016,
+        "batch_rows": 8192,
+        "domain": 458752,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "budget": 84669456,
+      "order": "eight",
+      "handoff": {
+        "retention": "reuse"
+      }
+    },
+    "grant": {
+      "budget": 84669456
+    },
+    "expected": "complete",
+    "plan": {
+      "group_cap": 458752,
+      "metadata": 128000,
+      "response_bound": 7340032,
+      "stable": 29425664,
+      "overlap": 38338576,
+      "work": 69989392,
+      "result_capacity": 11534320,
+      "engine_pool": 26279920,
+      "total": 77329424
+    },
+    "capacities": {
+      "key_bytes": 4194304,
+      "count_bytes": 4194304,
+      "engine_peak": 23134208
+    },
+    "threads": [
+      1,
+      1,
+      1
+    ],
+    "balances": {
+      "baseline": 0,
+      "a": 7340032,
+      "ab": 14680064,
+      "b": 7340032,
+      "bc": 14680064,
+      "b_again": 7340032,
+      "empty": 0,
+      "joined": 0,
+      "idle": 0,
+      "pre_trim": 0,
+      "post_trim": 0,
+      "settled": 0
+    },
+    "repeat": 2,
+    "additional": "one"
+  },
+  {
+    "job": {
+      "input": {
+        "id": "g458752-r2-main-def",
+        "rows": 3670016,
+        "batch_rows": 8192,
+        "domain": 458752,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "budget": 84669456,
+      "order": "eight",
+      "handoff": {
+        "retention": "main"
+      }
+    },
+    "grant": {
+      "budget": 84669456
+    },
+    "expected": "complete",
+    "plan": {
+      "group_cap": 458752,
+      "metadata": 128000,
+      "response_bound": 7340032,
+      "stable": 29425664,
+      "overlap": 38338576,
+      "work": 69989392,
+      "result_capacity": 11534320,
+      "engine_pool": 26279920,
+      "total": 77329424
+    },
+    "capacities": {
+      "key_bytes": 4194304,
+      "count_bytes": 4194304,
+      "engine_peak": 23134208
+    },
+    "threads": [
+      0,
+      0,
+      0
+    ],
+    "balances": {
+      "baseline": 0,
+      "a": 7340032,
+      "ab": 14680064,
+      "b": 7340032,
+      "bc": 14680064,
+      "b_again": 7340032,
+      "empty": 0,
+      "joined": 0,
+      "idle": 0,
+      "pre_trim": 0,
+      "post_trim": 0,
+      "settled": 0
+    },
+    "repeat": 2,
+    "additional": "default"
+  },
+  {
+    "job": {
+      "input": {
+        "id": "g458752-r2-main-one",
+        "rows": 3670016,
+        "batch_rows": 8192,
+        "domain": 458752,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "budget": 84669456,
+      "order": "eight",
+      "handoff": {
+        "retention": "main"
+      }
+    },
+    "grant": {
+      "budget": 84669456
+    },
+    "expected": "complete",
+    "plan": {
+      "group_cap": 458752,
+      "metadata": 128000,
+      "response_bound": 7340032,
+      "stable": 29425664,
+      "overlap": 38338576,
+      "work": 69989392,
+      "result_capacity": 11534320,
+      "engine_pool": 26279920,
+      "total": 77329424
+    },
+    "capacities": {
+      "key_bytes": 4194304,
+      "count_bytes": 4194304,
+      "engine_peak": 23134208
+    },
+    "threads": [
+      0,
+      0,
+      0
+    ],
+    "balances": {
+      "baseline": 0,
+      "a": 7340032,
+      "ab": 14680064,
+      "b": 7340032,
+      "bc": 14680064,
+      "b_again": 7340032,
+      "empty": 0,
+      "joined": 0,
+      "idle": 0,
+      "pre_trim": 0,
+      "post_trim": 0,
+      "settled": 0
+    },
+    "repeat": 2,
+    "additional": "one"
+  },
+  {
+    "job": {
+      "input": {
+        "id": "g458752-r2-fresh-def",
+        "rows": 3670016,
+        "batch_rows": 8192,
+        "domain": 458752,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "budget": 84669456,
+      "order": "eight",
+      "handoff": {
+        "retention": "fresh"
+      }
+    },
+    "grant": {
+      "budget": 84669456
+    },
+    "expected": "complete",
+    "plan": {
+      "group_cap": 458752,
+      "metadata": 128000,
+      "response_bound": 7340032,
+      "stable": 29425664,
+      "overlap": 38338576,
+      "work": 69989392,
+      "result_capacity": 11534320,
+      "engine_pool": 26279920,
+      "total": 77329424
+    },
+    "capacities": {
+      "key_bytes": 4194304,
+      "count_bytes": 4194304,
+      "engine_peak": 23134208
+    },
+    "threads": [
+      1,
+      2,
+      3
+    ],
+    "balances": {
+      "baseline": 0,
+      "a": 7340032,
+      "ab": 14680064,
+      "b": 7340032,
+      "bc": 14680064,
+      "b_again": 7340032,
+      "empty": 0,
+      "joined": 0,
+      "idle": 0,
+      "pre_trim": 0,
+      "post_trim": 0,
+      "settled": 0
+    },
+    "repeat": 2,
+    "additional": "default"
+  },
+  {
+    "job": {
+      "input": {
+        "id": "g458752-r2-fresh-one",
+        "rows": 3670016,
+        "batch_rows": 8192,
+        "domain": 458752,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "budget": 84669456,
+      "order": "eight",
+      "handoff": {
+        "retention": "fresh"
+      }
+    },
+    "grant": {
+      "budget": 84669456
+    },
+    "expected": "complete",
+    "plan": {
+      "group_cap": 458752,
+      "metadata": 128000,
+      "response_bound": 7340032,
+      "stable": 29425664,
+      "overlap": 38338576,
+      "work": 69989392,
+      "result_capacity": 11534320,
+      "engine_pool": 26279920,
+      "total": 77329424
+    },
+    "capacities": {
+      "key_bytes": 4194304,
+      "count_bytes": 4194304,
+      "engine_peak": 23134208
+    },
+    "threads": [
+      1,
+      2,
+      3
+    ],
+    "balances": {
+      "baseline": 0,
+      "a": 7340032,
+      "ab": 14680064,
+      "b": 7340032,
+      "bc": 14680064,
+      "b_again": 7340032,
+      "empty": 0,
+      "joined": 0,
+      "idle": 0,
+      "pre_trim": 0,
+      "post_trim": 0,
+      "settled": 0
+    },
+    "repeat": 2,
+    "additional": "one"
+  },
+  {
+    "job": {
+      "input": {
+        "id": "g458752-r2-mixed-def",
+        "rows": 3670016,
+        "batch_rows": 8192,
+        "domain": 458752,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "budget": 84669456,
+      "order": "eight",
+      "handoff": {
+        "retention": "mixed"
+      }
+    },
+    "grant": {
+      "budget": 84669456
+    },
+    "expected": "complete",
+    "plan": {
+      "group_cap": 458752,
+      "metadata": 128000,
+      "response_bound": 7340032,
+      "stable": 29425664,
+      "overlap": 38338576,
+      "work": 69989392,
+      "result_capacity": 11534320,
+      "engine_pool": 26279920,
+      "total": 77329424
+    },
+    "capacities": {
+      "key_bytes": 4194304,
+      "count_bytes": 4194304,
+      "engine_peak": 23134208
+    },
+    "threads": [
+      0,
+      1,
+      2
+    ],
+    "balances": {
+      "baseline": 0,
+      "a": 7340032,
+      "ab": 14680064,
+      "b": 7340032,
+      "bc": 14680064,
+      "b_again": 7340032,
+      "empty": 0,
+      "joined": 0,
+      "idle": 0,
+      "pre_trim": 0,
+      "post_trim": 0,
+      "settled": 0
+    },
+    "repeat": 2,
+    "additional": "default"
+  },
+  {
+    "job": {
+      "input": {
+        "id": "g458752-r2-mixed-one",
+        "rows": 3670016,
+        "batch_rows": 8192,
+        "domain": 458752,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "budget": 84669456,
+      "order": "eight",
+      "handoff": {
+        "retention": "mixed"
+      }
+    },
+    "grant": {
+      "budget": 84669456
+    },
+    "expected": "complete",
+    "plan": {
+      "group_cap": 458752,
+      "metadata": 128000,
+      "response_bound": 7340032,
+      "stable": 29425664,
+      "overlap": 38338576,
+      "work": 69989392,
+      "result_capacity": 11534320,
+      "engine_pool": 26279920,
+      "total": 77329424
+    },
+    "capacities": {
+      "key_bytes": 4194304,
+      "count_bytes": 4194304,
+      "engine_peak": 23134208
+    },
+    "threads": [
+      0,
+      1,
+      2
+    ],
+    "balances": {
+      "baseline": 0,
+      "a": 7340032,
+      "ab": 14680064,
+      "b": 7340032,
+      "bc": 14680064,
+      "b_again": 7340032,
+      "empty": 0,
+      "joined": 0,
+      "idle": 0,
+      "pre_trim": 0,
+      "post_trim": 0,
+      "settled": 0
+    },
+    "repeat": 2,
+    "additional": "one"
+  }
+]

@@ -1,0 +1,188 @@
+{
+  "groups": [
+    {
+      "setting": "default",
+      "blocks": [
+        {
+          "arm": "LS",
+          "orders": [
+            {
+              "large_first": true,
+              "split": 4,
+              "delayed": 0,
+              "sustained": 4,
+              "median_early": 11597824.0,
+              "median_step": 11307008.0,
+              "median_last_eight": 23877632.0
+            },
+            {
+              "large_first": false,
+              "split": 3,
+              "delayed": 1,
+              "sustained": 4,
+              "median_early": 11307008.0,
+              "median_step": 11335680.0,
+              "median_last_eight": 23610368.0
+            }
+          ],
+          "large_first_minus_small_first": {
+            "early": [
+              11313152,
+              12288,
+              569344,
+              598016
+            ],
+            "step": [
+              -11264000,
+              -36864,
+              -647168,
+              -20480
+            ],
+            "last_eight": [
+              -491520.0,
+              12288.0,
+              530432.0,
+              1091584.0
+            ]
+          }
+        },
+        {
+          "arm": "SL",
+          "orders": [
+            {
+              "large_first": false,
+              "split": 3,
+              "delayed": 1,
+              "sustained": 4,
+              "median_early": 11319296.0,
+              "median_step": 11632640.0,
+              "median_last_eight": 23323648.0
+            },
+            {
+              "large_first": true,
+              "split": 3,
+              "delayed": 1,
+              "sustained": 4,
+              "median_early": 11315200.0,
+              "median_step": 11341824.0,
+              "median_last_eight": 23314432.0
+            }
+          ],
+          "large_first_minus_small_first": {
+            "early": [
+              -11317248,
+              -565248,
+              643072,
+              11313152
+            ],
+            "step": [
+              10641408,
+              -602112,
+              0,
+              -10612736
+            ],
+            "last_eight": [
+              -16384.0,
+              -8192.0,
+              -28672.0,
+              20480.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "setting": "one",
+      "blocks": [
+        {
+          "arm": "LS",
+          "orders": [
+            {
+              "large_first": true,
+              "split": 0,
+              "delayed": 0,
+              "sustained": 1,
+              "median_early": 2320384.0,
+              "median_step": 6621184.0,
+              "median_last_eight": 63488.0
+            },
+            {
+              "large_first": false,
+              "split": 1,
+              "delayed": 0,
+              "sustained": 0,
+              "median_early": 10141696.0,
+              "median_step": -8118272.0,
+              "median_last_eight": 96256.0
+            }
+          ],
+          "large_first_minus_small_first": {
+            "early": [
+              1069056,
+              -5697536,
+              -12304384,
+              -9945088
+            ],
+            "step": [
+              19533824,
+              6295552,
+              12304384,
+              9945088
+            ],
+            "last_eight": [
+              6144.0,
+              21659648.0,
+              -24576.0,
+              -73728.0
+            ]
+          }
+        },
+        {
+          "arm": "SL",
+          "orders": [
+            {
+              "large_first": false,
+              "split": 1,
+              "delayed": 0,
+              "sustained": 0,
+              "median_early": 6291456.0,
+              "median_step": -1568768.0,
+              "median_last_eight": 95232.0
+            },
+            {
+              "large_first": true,
+              "split": 0,
+              "delayed": 0,
+              "sustained": 0,
+              "median_early": 4794368.0,
+              "median_step": -1857536.0,
+              "median_last_eight": 78848.0
+            }
+          ],
+          "large_first_minus_small_first": {
+            "early": [
+              3723264,
+              1191936,
+              -6291456,
+              -4071424
+            ],
+            "step": [
+              -6868992,
+              19927040,
+              6291456,
+              -15040512
+            ],
+            "last_eight": [
+              -18432.0,
+              -30720.0,
+              12288.0,
+              -14336.0
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "queries": 8192,
+  "above_budget": 0
+}

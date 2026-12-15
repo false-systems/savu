@@ -1,0 +1,222 @@
+//! Reuse a host and two query threads through repeated pairs. No heap trim.
+use super::{Job, Pair, Peer, Plan, Request, Result, Window};
+use crate::predictor::Input;
+use datafusion::execution::memory_pool::{GreedyMemoryPool, MemoryLimit, MemoryPool};
+use serde::{Deserialize, Serialize};
+use serde_json::{Value, json};
+use std::sync::{Arc, mpsc};
+use std::time::{Duration, Instant};
+use std::{fs, thread};
+
+const PAIRS: usize = 128;
+
+#[derive(Clone, Copy, Deserialize, Serialize)]
+#[serde(rename_all = "snake_case")]
+enum Pattern {
+    Steady,
+    Alternating,
+    Burst,
+    Shifted { small_before: u8 },
+}
+
+impl Pattern {
+    fn validate(self) -> Result<()> {
+        if let Self::Shifted { small_before } = self
+            && usize::from(small_before) > PAIRS / 2
+        {
+            return Err("large burst would exceed the schedule".into());
+        }
+        Ok(())
+    }
+
+    fn index(self, round: usize) -> usize {
+        match self {
+            Self::Steady => 0,
+            Self::Alternating => round % 2,
+            Self::Burst => Self::Shifted { small_before: 32 }.index(round),
+            Self::Shifted { small_before } => {
+                let start = usize::from(small_before);
+                usize::from((start..start + PAIRS / 2).contains(&round))
+            }
+        }
+    }
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+pub(crate) struct Setup {
+    sustained: Pattern,
+    larger: Option<Input>,
+}
+
+#[derive(Serialize)]
+struct Sample {
+    reserved: usize,
+    live: i64,
+    total_peak: u64,
+    current: u64,
+    kernel_peak: u64,
+    cgroup_anon: u64,
+    process_anon: u64,
+}
+
+fn sample(host: &Arc<dyn MemoryPool>, window: &Window) -> Result<Sample> {
+    let reserved = host.reserved();
+    let live = window.live();
+    let total_peak = window.peak();
+    let view = savu::cgroup::read().map_err(|e| format!("{e:?}"))?;
+    let kernel_peak = fs::read_to_string(view.cgroup.join("memory.peak"))?
+        .trim()
+        .parse()?;
+    let maps = fs::read_to_string("/proc/self/smaps_rollup")?;
+    let anon = maps
+        .lines()
+        .find_map(|line| line.strip_prefix("Anonymous:"))
+        .and_then(|v| v.trim().strip_suffix(" kB"))
+        .ok_or("missing process anonymous memory")?;
+    Ok(Sample {
+        reserved,
+        live,
+        total_peak,
+        current: view.current,
+        kernel_peak,
+        cgroup_anon: view.stat.anon.ok_or("missing cgroup anonymous memory")?,
+        process_anon: anon
+            .parse::<u64>()?
+            .checked_mul(1024)
+            .ok_or("anonymous bytes overflow")?,
+    })
+}
+
+#[derive(Serialize)]
+struct Round {
+    index: usize,
+    requests: [Request; 2],
+    elapsed_ns: u128,
+    both: usize,
+    remaining: usize,
+    released: Sample,
+}
+
+type Command<'a> = (Pair<'a>, Peer);
+type Response = std::result::Result<Request, String>;
+
+fn worker(commands: mpsc::Receiver<Command<'_>>, results: mpsc::SyncSender<Response>) {
+    while let Ok((pair, peer)) = commands.recv() {
+        let response = pair.request(Some(peer)).map_err(|e| e.to_string());
+        if results.send(response).is_err() {
+            break;
+        }
+    }
+}
+
+pub(crate) fn run(job: &Job, setup: &Setup) -> Result<Value> {
+    setup.sustained.validate()?;
+    let other = setup.larger.clone().map(|input| Job {
+        input,
+        order: job.order,
+        budget: job.budget,
+        handoff: None,
+    });
+    if matches!(setup.sustained, Pattern::Steady) == other.is_some() {
+        return Err("only varying schedules require two inputs".into());
+    }
+    let jobs: Vec<_> = std::iter::once(job).chain(other.as_ref()).collect();
+    let plans = jobs
+        .iter()
+        .map(|j| Plan::estimate(&j.input))
+        .collect::<std::result::Result<Vec<_>, _>>()
+        .map_err(|_| "unsupported query")?;
+    let host: Arc<dyn MemoryPool> = Arc::new(GreedyMemoryPool::new(job.budget as usize));
+    let MemoryLimit::Finite(host_limit) = host.memory_limit() else {
+        return Err("unlimited host".into());
+    };
+    if plans.iter().map(|p| 2 * p.total()).max() != Some(host_limit) {
+        return Err("budget must cover exactly the largest pair".into());
+    }
+
+    // Reserve fixed-size trace storage up front. Keep no reply or growing
+    // JSON tree across rounds. All samples share a single allocator baseline.
+    let mut rounds = Vec::with_capacity(PAIRS);
+    let window = Window::start();
+    let baseline = sample(&host, &window)?;
+    let (elapsed_ns, idle) = thread::scope(|scope| -> Result<_> {
+        let (send_a, receive_a) = mpsc::sync_channel(0);
+        let (send_b, receive_b) = mpsc::sync_channel(0);
+        let (return_a, result_a) = mpsc::sync_channel(0);
+        let (return_b, result_b) = mpsc::sync_channel(0);
+        scope.spawn(move || worker(receive_a, return_a));
+        scope.spawn(move || worker(receive_b, return_b));
+        let start = Instant::now();
+        for n in 0..PAIRS {
+            let index = setup.sustained.index(n);
+            let epoch = Instant::now();
+            let pair = Pair {
+                job: jobs[index],
+                plan: &plans[index],
+                host: &host,
+                window: &window,
+                epoch,
+            };
+            let [a, b] = Peer::pair();
+            send_a
+                .send((pair, a))
+                .map_err(|_| "worker A disconnected")?;
+            send_b
+                .send((pair, b))
+                .map_err(|_| "worker B disconnected")?;
+            let mut requests = [result_a.recv()??, result_b.recv()??];
+            let elapsed_ns = epoch.elapsed().as_nanos();
+            let both = host.reserved();
+            drop(requests[0].attempt.reply.take());
+            let remaining = host.reserved();
+            drop(requests[1].attempt.reply.take());
+            let released = sample(&host, &window)?;
+            rounds.push(Round {
+                index,
+                requests,
+                elapsed_ns,
+                both,
+                remaining,
+                released,
+            });
+        }
+        let elapsed_ns = start.elapsed().as_nanos();
+        thread::sleep(Duration::from_millis(250));
+        Ok((elapsed_ns, sample(&host, &window)?))
+    })?;
+    let joined = sample(&host, &window)?;
+    Ok(json!({
+        "host_limit":host_limit, "pattern":setup.sustained, "plans":plans, "rounds":rounds,
+        "baseline":baseline, "idle":idle, "joined":joined, "elapsed_ns":elapsed_ns,
+        "optimized":!cfg!(debug_assertions),
+    }))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn shifted_burst_keeps_all_large_pairs_and_can_end_at_the_last_pair() {
+        for small_before in 0..=64 {
+            let pattern = Pattern::Shifted { small_before };
+            pattern.validate().unwrap();
+            let large: Vec<_> = (0..PAIRS).filter(|&i| pattern.index(i) == 1).collect();
+            let first = usize::from(small_before);
+            assert_eq!(large, (first..first + 64).collect::<Vec<_>>());
+        }
+        assert!(Pattern::Shifted { small_before: 65 }.validate().is_err());
+    }
+
+    #[test]
+    fn varying_schedules_have_equal_demand_in_different_orders() {
+        let indices = |pattern: Pattern| (0..PAIRS).map(|i| pattern.index(i)).collect::<Vec<_>>();
+        let burst = indices(Pattern::Burst);
+        assert_eq!(&burst[31..33], &[0, 1]);
+        assert_eq!(&burst[95..97], &[1, 0]);
+        for pattern in [Pattern::Burst, Pattern::Alternating] {
+            assert_eq!(indices(pattern).iter().sum::<usize>(), PAIRS / 2);
+        }
+        assert_eq!(indices(Pattern::Steady), vec![0; PAIRS]);
+    }
+}

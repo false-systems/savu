@@ -1,0 +1,100 @@
+{
+  "blocks": [
+    {
+      "groups": 229376,
+      "repeat": 1,
+      "default_arenas": {
+        "main": 1,
+        "reuse": 2,
+        "fresh": 2,
+        "mixed": 2
+      },
+      "default_gap": 21422080,
+      "one_gap": 393216,
+      "gap_reduction": 21028864,
+      "peak_reduction": {
+        "main": -266240,
+        "reuse": 73728,
+        "fresh": -372736,
+        "mixed": 20656128
+      },
+      "reproduced": true,
+      "small_gap": true,
+      "mixed_improved": true,
+      "main_stable": true
+    },
+    {
+      "groups": 229376,
+      "repeat": 2,
+      "default_arenas": {
+        "main": 1,
+        "reuse": 2,
+        "fresh": 2,
+        "mixed": 2
+      },
+      "default_gap": 21065728,
+      "one_gap": 417792,
+      "gap_reduction": 20647936,
+      "peak_reduction": {
+        "main": 380928,
+        "reuse": 348160,
+        "fresh": 53248,
+        "mixed": 20701184
+      },
+      "reproduced": true,
+      "small_gap": true,
+      "mixed_improved": true,
+      "main_stable": true
+    },
+    {
+      "groups": 458752,
+      "repeat": 1,
+      "default_arenas": {
+        "main": 1,
+        "reuse": 2,
+        "fresh": 2,
+        "mixed": 2
+      },
+      "default_gap": 40398848,
+      "one_gap": 2170880,
+      "gap_reduction": 38227968,
+      "peak_reduction": {
+        "main": 98304,
+        "reuse": -114688,
+        "fresh": -200704,
+        "mixed": 38027264
+      },
+      "reproduced": true,
+      "small_gap": true,
+      "mixed_improved": true,
+      "main_stable": true
+    },
+    {
+      "groups": 458752,
+      "repeat": 2,
+      "default_arenas": {
+        "main": 1,
+        "reuse": 2,
+        "fresh": 2,
+        "mixed": 2
+      },
+      "default_gap": 38678528,
+      "one_gap": 2252800,
+      "gap_reduction": 36425728,
+      "peak_reduction": {
+        "main": 233472,
+        "reuse": -352256,
+        "fresh": 1609728,
+        "mixed": 38035456
+      },
+      "reproduced": true,
+      "small_gap": true,
+      "mixed_improved": true,
+      "main_stable": true
+    }
+  ],
+  "above_budget": {
+    "default": 16,
+    "one": 16
+  }
+}

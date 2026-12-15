@@ -5,10 +5,80 @@ use std::thread;
 use datafusion_execution::memory_pool::{
     GreedyMemoryPool, MemoryConsumer, MemoryPool, UnboundedMemoryPool,
 };
-use savu::{AdmissionError, AdmissionPanic, admit};
+use savu::{AdmissionError, AdmissionPanic, admit, admit_with_completion};
 
 fn pool(bytes: usize) -> Arc<dyn MemoryPool> {
     Arc::new(GreedyMemoryPool::new(bytes))
+}
+
+#[test]
+fn completion_uses_existing_capacity_and_only_output_remains_charged() {
+    let pool = pool(10);
+    let (work, finish) = admit_with_completion(&pool, "query", 8, 2, || {
+        assert_eq!(pool.reserved(), 10);
+        Ok::<_, Infallible>([7u8; 8])
+    })
+    .unwrap();
+    assert_eq!((work.reserved(), finish.reserved()), (8, 2));
+    assert_eq!(pool.reserved(), 10);
+    let reply = Arc::new(
+        finish
+            .build(|| {
+                assert_eq!(pool.reserved(), 10);
+                Ok::<_, Infallible>([work.get()[0]; 2])
+            })
+            .unwrap(),
+    );
+    drop(work);
+    let client = reply.clone();
+    drop(reply);
+    assert_eq!(pool.reserved(), 2);
+    assert_eq!(client.get(), &[7; 2]);
+    drop(client);
+    assert_eq!(pool.reserved(), 0);
+}
+
+#[test]
+fn combined_refusal_and_overflow_never_start_work() {
+    let pool = pool(8);
+    let never = || -> Result<(), Infallible> { panic!("work must not start") };
+    assert!(matches!(
+        admit_with_completion(&pool, "short", 8, 1, never),
+        Err(AdmissionError::Reservation(_))
+    ));
+    assert!(matches!(
+        admit_with_completion(&pool, "overflow", usize::MAX, 1, never),
+        Err(AdmissionError::InvalidSize { .. })
+    ));
+    assert_eq!(pool.reserved(), 0);
+}
+
+#[test]
+fn failure_retains_only_the_reservation_owned_by_that_stage() {
+    let pool = pool(10);
+    let error =
+        admit_with_completion(&pool, "work error", 8, 2, || Err::<(), _>([0u8; 8])).unwrap_err();
+    assert_eq!(pool.reserved(), 10);
+    drop(error);
+    let (work, finish) =
+        admit_with_completion(&pool, "output error", 8, 2, || Ok::<_, Infallible>(())).unwrap();
+    let error = finish.build(|| Err::<(), _>([0u8; 2])).unwrap_err();
+    drop(work);
+    assert!(matches!(&error, AdmissionError::Build(owner) if owner.reserved() == 2));
+    assert_eq!(pool.reserved(), 2);
+    drop(error);
+    assert_eq!(pool.reserved(), 0);
+}
+
+#[test]
+fn cancelling_unused_completion_keeps_work_covered() {
+    let pool = pool(10);
+    let (work, finish) =
+        admit_with_completion(&pool, "cancel", 8, 2, || Ok::<_, Infallible>(())).unwrap();
+    drop(finish);
+    assert_eq!(pool.reserved(), 8);
+    drop(work);
+    assert_eq!(pool.reserved(), 0);
 }
 
 #[test]

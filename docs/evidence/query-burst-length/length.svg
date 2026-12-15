@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="710" viewBox="0 0 1060 710" role="img" aria-labelledby="title desc">
+<title id="title">Memory left after different lengths of large queries</title>
+<desc id="desc">The upper chart shows the step at pair 97. The lower chart compares the last eight small pairs to the common small baseline. Each group shows the four passes under each glibc setting.</desc>
+<rect width="1060" height="710" fill="#ffffff"/>
+<text x="28" y="40" text-anchor="start" font-family="DejaVu Sans" font-size="26" fill="#173348" font-weight="700">Anonymous memory after both replies drop</text>
+<text x="28" y="73" text-anchor="start" font-family="DejaVu Sans" font-size="17" fill="#425768" font-weight="400">Four passes per setting, left to right within each color</text>
+<circle cx="667" cy="67" r="4.65" fill="#13558c"/>
+<text x="680" y="73" text-anchor="start" font-family="DejaVu Sans" font-size="18" fill="#13558c" font-weight="700">Default glibc</text>
+<path d="M858,61.5 l5.5,5.5 -5.5,5.5 -5.5,-5.5 Z" fill="#ce580f"/>
+<text x="871" y="73" text-anchor="start" font-family="DejaVu Sans" font-size="18" fill="#ce580f" font-weight="700">One arena</text>
+<text x="28" y="120" text-anchor="start" font-family="DejaVu Sans" font-size="20" fill="#173348" font-weight="700">Step from pair 96 to pair 97  (MB)</text>
+<rect x="80" y="136" width="108" height="192" fill="#f3f7fa"/>
+<text x="134" y="351" text-anchor="middle" font-family="DejaVu Sans" font-size="17" fill="#173348" font-weight="700">0</text>
+<text x="242" y="351" text-anchor="middle" font-family="DejaVu Sans" font-size="17" fill="#173348" font-weight="700">1</text>
+<rect x="296" y="136" width="108" height="192" fill="#f3f7fa"/>
+<text x="350" y="351" text-anchor="middle" font-family="DejaVu Sans" font-size="17" fill="#173348" font-weight="700">2</text>
+<text x="458" y="351" text-anchor="middle" font-family="DejaVu Sans" font-size="17" fill="#173348" font-weight="700">4</text>
+<rect x="512" y="136" width="108" height="192" fill="#f3f7fa"/>
+<text x="566" y="351" text-anchor="middle" font-family="DejaVu Sans" font-size="17" fill="#173348" font-weight="700">8</text>
+<text x="674" y="351" text-anchor="middle" font-family="DejaVu Sans" font-size="17" fill="#173348" font-weight="700">16</text>
+<rect x="728" y="136" width="108" height="192" fill="#f3f7fa"/>
+<text x="782" y="351" text-anchor="middle" font-family="DejaVu Sans" font-size="17" fill="#173348" font-weight="700">32</text>
+<text x="890" y="351" text-anchor="middle" font-family="DejaVu Sans" font-size="17" fill="#173348" font-weight="700">64</text>
+<line x1="80" x2="944" y1="315.0" y2="315.0" stroke="#8fa2b2" />
+<text x="64" y="320.0" text-anchor="end" font-family="DejaVu Sans" font-size="15" fill="#4a6070" font-weight="400">0</text>
+<line x1="80" x2="944" y1="257.67" y2="257.67" stroke="#d3dfe7" />
+<text x="64" y="262.67" text-anchor="end" font-family="DejaVu Sans" font-size="15" fill="#4a6070" font-weight="400">10</text>
+<line x1="80" x2="944" y1="200.33" y2="200.33" stroke="#d3dfe7" />
+<text x="64" y="205.33" text-anchor="end" font-family="DejaVu Sans" font-size="15" fill="#4a6070" font-weight="400">20</text>
+<line x1="80" x2="944" y1="143.0" y2="143.0" stroke="#d3dfe7" />
+<text x="64" y="148.0" text-anchor="end" font-family="DejaVu Sans" font-size="15" fill="#4a6070" font-weight="400">30</text>
+<line x1="80" x2="944" y1="218.81" y2="218.81" stroke="#685488" stroke-width="1.8" stroke-dasharray="6 5"/>
+<text x="953" y="223.81" text-anchor="start" font-family="DejaVu Sans" font-size="16" fill="#685488" font-weight="700">16 MiB</text>
+<circle cx="93.5" cy="314.91" r="4.65" fill="#13558c"/>
+<path d="M141.5,309.24 l5.5,5.5 -5.5,5.5 -5.5,-5.5 Z" fill="#ce580f"/>
+<circle cx="201.5" cy="185.16" r="4.65" fill="#13558c"/>
+<path d="M249.5,309.5 l5.5,5.5 -5.5,5.5 -5.5,-5.5 Z" fill="#ce580f"/>
+<circle cx="309.5" cy="181.94" r="4.65" fill="#13558c"/>
+<path d="M357.5,309.5 l5.5,5.5 -5.5,5.5 -5.5,-5.5 Z" fill="#ce580f"/>
+<circle cx="417.5" cy="184.95" r="4.65" fill="#13558c"/>
+<path d="M465.5,309.5 l5.5,5.5 -5.5,5.5 -5.5,-5.5 Z" fill="#ce580f"/>
+<circle cx="525.5" cy="181.64" r="4.65" fill="#13558c"/>
+<path d="M573.5,309.5 l5.5,5.5 -5.5,5.5 -5.5,-5.5 Z" fill="#ce580f"/>
+<circle cx="633.5" cy="184.95" r="4.65" fill="#13558c"/>
+<path d="M681.5,291.46 l5.5,5.5 -5.5,5.5 -5.5,-5.5 Z" fill="#ce580f"/>
+<circle cx="741.5" cy="184.88" r="4.65" fill="#13558c"/>
+<path d="M789.5,309.5 l5.5,5.5 -5.5,5.5 -5.5,-5.5 Z" fill="#ce580f"/>
+<circle cx="849.5" cy="181.66" r="4.65" fill="#13558c"/>
+<path d="M897.5,309.5 l5.5,5.5 -5.5,5.5 -5.5,-5.5 Z" fill="#ce580f"/>
+<path d="M908.5,309.5 l5.5,5.5 -5.5,5.5 -5.5,-5.5 Z" fill="#ce580f"/>
+<circle cx="860.5" cy="184.78" r="4.65" fill="#13558c"/>
+<path d="M800.5,291.46 l5.5,5.5 -5.5,5.5 -5.5,-5.5 Z" fill="#ce580f"/>
+<circle cx="752.5" cy="184.88" r="4.65" fill="#13558c"/>
+<path d="M692.5,309.5 l5.5,5.5 -5.5,5.5 -5.5,-5.5 Z" fill="#ce580f"/>
+<circle cx="644.5" cy="181.68" r="4.65" fill="#13558c"/>
+<path d="M584.5,309.5 l5.5,5.5 -5.5,5.5 -5.5,-5.5 Z" fill="#ce580f"/>
+<circle cx="536.5" cy="185.21" r="4.65" fill="#13558c"/>
+<path d="M476.5,309.5 l5.5,5.5 -5.5,5.5 -5.5,-5.5 Z" fill="#ce580f"/>
+<circle cx="428.5" cy="181.57" r="4.65" fill="#13558c"/>
+<path d="M368.5,309.5 l5.5,5.5 -5.5,5.5 -5.5,-5.5 Z" fill="#ce580f"/>
+<circle cx="320.5" cy="181.66" r="4.65" fill="#13558c"/>
+<path d="M260.5,291.46 l5.5,5.5 -5.5,5.5 -5.5,-5.5 Z" fill="#ce580f"/>
+<circle cx="212.5" cy="185.18" r="4.65" fill="#13558c"/>
+<path d="M152.5,309.5 l5.5,5.5 -5.5,5.5 -5.5,-5.5 Z" fill="#ce580f"/>
+<circle cx="104.5" cy="315.0" r="4.65" fill="#13558c"/>
+<circle cx="439.5" cy="185.28" r="4.65" fill="#13558c"/>
+<path d="M487.5,291.46 l5.5,5.5 -5.5,5.5 -5.5,-5.5 Z" fill="#ce580f"/>
+<circle cx="763.5" cy="184.85" r="4.65" fill="#13558c"/>
+<path d="M811.5,309.5 l5.5,5.5 -5.5,5.5 -5.5,-5.5 Z" fill="#ce580f"/>
+<circle cx="223.5" cy="189.17" r="4.65" fill="#13558c"/>
+<path d="M271.5,291.46 l5.5,5.5 -5.5,5.5 -5.5,-5.5 Z" fill="#ce580f"/>
+<circle cx="547.5" cy="189.06" r="4.65" fill="#13558c"/>
+<path d="M595.5,309.5 l5.5,5.5 -5.5,5.5 -5.5,-5.5 Z" fill="#ce580f"/>
+<circle cx="871.5" cy="181.57" r="4.65" fill="#13558c"/>
+<path d="M919.5,309.5 l5.5,5.5 -5.5,5.5 -5.5,-5.5 Z" fill="#ce580f"/>
+<circle cx="115.5" cy="315.0" r="4.65" fill="#13558c"/>
+<path d="M163.5,309.5 l5.5,5.5 -5.5,5.5 -5.5,-5.5 Z" fill="#ce580f"/>
+<circle cx="655.5" cy="184.71" r="4.65" fill="#13558c"/>
+<path d="M703.5,309.5 l5.5,5.5 -5.5,5.5 -5.5,-5.5 Z" fill="#ce580f"/>
+<circle cx="331.5" cy="188.87" r="4.65" fill="#13558c"/>
+<path d="M379.5,309.5 l5.5,5.5 -5.5,5.5 -5.5,-5.5 Z" fill="#ce580f"/>
+<path d="M390.5,309.5 l5.5,5.5 -5.5,5.5 -5.5,-5.5 Z" fill="#ce580f"/>
+<circle cx="342.5" cy="185.18" r="4.65" fill="#13558c"/>
+<path d="M714.5,309.5 l5.5,5.5 -5.5,5.5 -5.5,-5.5 Z" fill="#ce580f"/>
+<circle cx="666.5" cy="184.69" r="4.65" fill="#13558c"/>
+<path d="M174.5,309.5 l5.5,5.5 -5.5,5.5 -5.5,-5.5 Z" fill="#ce580f"/>
+<circle cx="126.5" cy="315.0" r="4.65" fill="#13558c"/>
+<path d="M930.5,309.5 l5.5,5.5 -5.5,5.5 -5.5,-5.5 Z" fill="#ce580f"/>
+<circle cx="882.5" cy="184.85" r="4.65" fill="#13558c"/>
+<path d="M606.5,309.5 l5.5,5.5 -5.5,5.5 -5.5,-5.5 Z" fill="#ce580f"/>
+<circle cx="558.5" cy="185.16" r="4.65" fill="#13558c"/>
+<path d="M282.5,309.5 l5.5,5.5 -5.5,5.5 -5.5,-5.5 Z" fill="#ce580f"/>
+<circle cx="234.5" cy="185.06" r="4.65" fill="#13558c"/>
+<path d="M822.5,309.5 l5.5,5.5 -5.5,5.5 -5.5,-5.5 Z" fill="#ce580f"/>
+<circle cx="774.5" cy="185.16" r="4.65" fill="#13558c"/>
+<path d="M498.5,309.5 l5.5,5.5 -5.5,5.5 -5.5,-5.5 Z" fill="#ce580f"/>
+<circle cx="450.5" cy="185.16" r="4.65" fill="#13558c"/>
+<text x="28" y="381" text-anchor="start" font-family="DejaVu Sans" font-size="20" fill="#173348" font-weight="700">Change from baseline to the final eight pairs  (MB)</text>
+<rect x="80" y="397" width="108" height="192" fill="#f3f7fa"/>
+<text x="134" y="612" text-anchor="middle" font-family="DejaVu Sans" font-size="17" fill="#173348" font-weight="700">0</text>
+<text x="242" y="612" text-anchor="middle" font-family="DejaVu Sans" font-size="17" fill="#173348" font-weight="700">1</text>
+<rect x="296" y="397" width="108" height="192" fill="#f3f7fa"/>
+<text x="350" y="612" text-anchor="middle" font-family="DejaVu Sans" font-size="17" fill="#173348" font-weight="700">2</text>
+<text x="458" y="612" text-anchor="middle" font-family="DejaVu Sans" font-size="17" fill="#173348" font-weight="700">4</text>
+<rect x="512" y="397" width="108" height="192" fill="#f3f7fa"/>
+<text x="566" y="612" text-anchor="middle" font-family="DejaVu Sans" font-size="17" fill="#173348" font-weight="700">8</text>
+<text x="674" y="612" text-anchor="middle" font-family="DejaVu Sans" font-size="17" fill="#173348" font-weight="700">16</text>
+<rect x="728" y="397" width="108" height="192" fill="#f3f7fa"/>
+<text x="782" y="612" text-anchor="middle" font-family="DejaVu Sans" font-size="17" fill="#173348" font-weight="700">32</text>
+<text x="890" y="612" text-anchor="middle" font-family="DejaVu Sans" font-size="17" fill="#173348" font-weight="700">64</text>
+<line x1="80" x2="944" y1="576.0" y2="576.0" stroke="#8fa2b2" />
+<text x="64" y="581.0" text-anchor="end" font-family="DejaVu Sans" font-size="15" fill="#4a6070" font-weight="400">0</text>
+<line x1="80" x2="944" y1="518.67" y2="518.67" stroke="#d3dfe7" />
+<text x="64" y="523.67" text-anchor="end" font-family="DejaVu Sans" font-size="15" fill="#4a6070" font-weight="400">10</text>
+<line x1="80" x2="944" y1="461.33" y2="461.33" stroke="#d3dfe7" />
+<text x="64" y="466.33" text-anchor="end" font-family="DejaVu Sans" font-size="15" fill="#4a6070" font-weight="400">20</text>
+<line x1="80" x2="944" y1="404.0" y2="404.0" stroke="#d3dfe7" />
+<text x="64" y="409.0" text-anchor="end" font-family="DejaVu Sans" font-size="15" fill="#4a6070" font-weight="400">30</text>
+<line x1="80" x2="944" y1="479.81" y2="479.81" stroke="#685488" stroke-width="1.8" stroke-dasharray="6 5"/>
+<text x="953" y="484.81" text-anchor="start" font-family="DejaVu Sans" font-size="16" fill="#685488" font-weight="700">16 MiB</text>
+<circle cx="93.5" cy="575.77" r="4.65" fill="#13558c"/>
+<path d="M141.5,570.15 l5.5,5.5 -5.5,5.5 -5.5,-5.5 Z" fill="#ce580f"/>
+<circle cx="201.5" cy="442.45" r="4.65" fill="#13558c"/>
+<path d="M249.5,570.15 l5.5,5.5 -5.5,5.5 -5.5,-5.5 Z" fill="#ce580f"/>
+<circle cx="309.5" cy="442.44" r="4.65" fill="#13558c"/>
+<path d="M357.5,570.15 l5.5,5.5 -5.5,5.5 -5.5,-5.5 Z" fill="#ce580f"/>
+<circle cx="417.5" cy="439.08" r="4.65" fill="#13558c"/>
+<path d="M465.5,569.87 l5.5,5.5 -5.5,5.5 -5.5,-5.5 Z" fill="#ce580f"/>
+<circle cx="525.5" cy="438.83" r="4.65" fill="#13558c"/>
+<path d="M573.5,570.34 l5.5,5.5 -5.5,5.5 -5.5,-5.5 Z" fill="#ce580f"/>
+<circle cx="633.5" cy="439.01" r="4.65" fill="#13558c"/>
+<path d="M681.5,570.15 l5.5,5.5 -5.5,5.5 -5.5,-5.5 Z" fill="#ce580f"/>
+<circle cx="741.5" cy="439.03" r="4.65" fill="#13558c"/>
+<path d="M789.5,570.15 l5.5,5.5 -5.5,5.5 -5.5,-5.5 Z" fill="#ce580f"/>
+<circle cx="849.5" cy="442.31" r="4.65" fill="#13558c"/>
+<path d="M897.5,570.16 l5.5,5.5 -5.5,5.5 -5.5,-5.5 Z" fill="#ce580f"/>
+<path d="M908.5,570.16 l5.5,5.5 -5.5,5.5 -5.5,-5.5 Z" fill="#ce580f"/>
+<circle cx="860.5" cy="441.91" r="4.65" fill="#13558c"/>
+<path d="M800.5,569.98 l5.5,5.5 -5.5,5.5 -5.5,-5.5 Z" fill="#ce580f"/>
+<circle cx="752.5" cy="438.75" r="4.65" fill="#13558c"/>
+<path d="M692.5,569.28 l5.5,5.5 -5.5,5.5 -5.5,-5.5 Z" fill="#ce580f"/>
+<circle cx="644.5" cy="438.88" r="4.65" fill="#13558c"/>
+<path d="M584.5,570.12 l5.5,5.5 -5.5,5.5 -5.5,-5.5 Z" fill="#ce580f"/>
+<circle cx="536.5" cy="439.04" r="4.65" fill="#13558c"/>
+<path d="M476.5,570.16 l5.5,5.5 -5.5,5.5 -5.5,-5.5 Z" fill="#ce580f"/>
+<circle cx="428.5" cy="438.97" r="4.65" fill="#13558c"/>
+<path d="M368.5,570.28 l5.5,5.5 -5.5,5.5 -5.5,-5.5 Z" fill="#ce580f"/>
+<circle cx="320.5" cy="438.97" r="4.65" fill="#13558c"/>
+<path d="M260.5,569.94 l5.5,5.5 -5.5,5.5 -5.5,-5.5 Z" fill="#ce580f"/>
+<circle cx="212.5" cy="438.97" r="4.65" fill="#13558c"/>
+<path d="M152.5,569.97 l5.5,5.5 -5.5,5.5 -5.5,-5.5 Z" fill="#ce580f"/>
+<circle cx="104.5" cy="575.93" r="4.65" fill="#13558c"/>
+<circle cx="439.5" cy="442.17" r="4.65" fill="#13558c"/>
+<path d="M487.5,569.96 l5.5,5.5 -5.5,5.5 -5.5,-5.5 Z" fill="#ce580f"/>
+<circle cx="763.5" cy="438.82" r="4.65" fill="#13558c"/>
+<path d="M811.5,569.91 l5.5,5.5 -5.5,5.5 -5.5,-5.5 Z" fill="#ce580f"/>
+<circle cx="223.5" cy="439.07" r="4.65" fill="#13558c"/>
+<path d="M271.5,570.24 l5.5,5.5 -5.5,5.5 -5.5,-5.5 Z" fill="#ce580f"/>
+<circle cx="547.5" cy="442.22" r="4.65" fill="#13558c"/>
+<path d="M595.5,569.73 l5.5,5.5 -5.5,5.5 -5.5,-5.5 Z" fill="#ce580f"/>
+<circle cx="871.5" cy="439.04" r="4.65" fill="#13558c"/>
+<path d="M919.5,570.15 l5.5,5.5 -5.5,5.5 -5.5,-5.5 Z" fill="#ce580f"/>
+<circle cx="115.5" cy="575.55" r="4.65" fill="#13558c"/>
+<path d="M163.5,570.17 l5.5,5.5 -5.5,5.5 -5.5,-5.5 Z" fill="#ce580f"/>
+<circle cx="655.5" cy="441.76" r="4.65" fill="#13558c"/>
+<path d="M703.5,570.15 l5.5,5.5 -5.5,5.5 -5.5,-5.5 Z" fill="#ce580f"/>
+<circle cx="331.5" cy="442.28" r="4.65" fill="#13558c"/>
+<path d="M379.5,569.94 l5.5,5.5 -5.5,5.5 -5.5,-5.5 Z" fill="#ce580f"/>
+<path d="M390.5,438.73 l5.5,5.5 -5.5,5.5 -5.5,-5.5 Z" fill="#ce580f"/>
+<circle cx="342.5" cy="438.9" r="4.65" fill="#13558c"/>
+<path d="M714.5,570.04 l5.5,5.5 -5.5,5.5 -5.5,-5.5 Z" fill="#ce580f"/>
+<circle cx="666.5" cy="442.1" r="4.65" fill="#13558c"/>
+<path d="M174.5,569.91 l5.5,5.5 -5.5,5.5 -5.5,-5.5 Z" fill="#ce580f"/>
+<circle cx="126.5" cy="575.67" r="4.65" fill="#13558c"/>
+<path d="M930.5,570.15 l5.5,5.5 -5.5,5.5 -5.5,-5.5 Z" fill="#ce580f"/>
+<circle cx="882.5" cy="445.58" r="4.65" fill="#13558c"/>
+<path d="M606.5,570.16 l5.5,5.5 -5.5,5.5 -5.5,-5.5 Z" fill="#ce580f"/>
+<circle cx="558.5" cy="439.11" r="4.65" fill="#13558c"/>
+<path d="M282.5,570.05 l5.5,5.5 -5.5,5.5 -5.5,-5.5 Z" fill="#ce580f"/>
+<circle cx="234.5" cy="439.14" r="4.65" fill="#13558c"/>
+<path d="M822.5,570.07 l5.5,5.5 -5.5,5.5 -5.5,-5.5 Z" fill="#ce580f"/>
+<circle cx="774.5" cy="442.26" r="4.65" fill="#13558c"/>
+<path d="M498.5,570.12 l5.5,5.5 -5.5,5.5 -5.5,-5.5 Z" fill="#ce580f"/>
+<circle cx="450.5" cy="438.95" r="4.65" fill="#13558c"/>
+<text x="512" y="650" text-anchor="middle" font-family="DejaVu Sans" font-size="19" fill="#173348" font-weight="700">Consecutive large pairs ending at pair 96</text>
+<text x="530" y="687" text-anchor="middle" font-family="DejaVu Sans" font-size="17" fill="#425768" font-weight="400">Zero is the small-only control. The lower chart compares medians for pairs 121–128 and 25–32.</text>
+</svg>

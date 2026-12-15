@@ -1,0 +1,7 @@
+[
+  {"id": "sorted-loose", "shape": "int64_count", "rows": 333333, "batch_rows": 8192, "domain": 50000, "budget_pct": 100, "strict": false},
+  {"id": "hot-blind", "shape": "int64_count", "rows": 1000003, "batch_rows": 8192, "domain": null, "budget_pct": 100, "strict": false},
+  {"id": "sorted-tight", "shape": "int64_count", "rows": 1000000, "batch_rows": 8192, "domain": 100000, "budget_pct": 100, "strict": false},
+  {"id": "large-half", "shape": "int64_count", "rows": 4000000, "batch_rows": 65536, "domain": 2000000, "budget_pct": 100, "strict": false},
+  {"id": "many-batches", "shape": "int64_count", "rows": 16000000, "batch_rows": 1024, "domain": 160000, "budget_pct": 100, "strict": false}
+]

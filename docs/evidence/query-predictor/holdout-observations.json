@@ -1,0 +1,179 @@
+{
+  "fixtures": [
+    {
+      "groups": 37111,
+      "id": "sorted-loose",
+      "order": "sorted"
+    },
+    {
+      "groups": 100003,
+      "id": "hot-blind",
+      "order": "hot"
+    },
+    {
+      "groups": 100000,
+      "id": "sorted-tight",
+      "order": "sorted"
+    },
+    {
+      "groups": 2000000,
+      "id": "large-half",
+      "order": "cyclic"
+    },
+    {
+      "groups": 160000,
+      "id": "many-batches",
+      "order": "cyclic"
+    }
+  ],
+  "fixtures_sha256": "ec2cf706e4c313ec261c1384ba46d761ae0768b234056c1132b0540e69679172",
+  "isolated": true,
+  "outcomes": [
+    {
+      "id": "sorted-loose",
+      "isolation": {
+        "max": 75038720,
+        "oom_kill": 0,
+        "peak": 14045184,
+        "swap_max": 0
+      },
+      "outcome": {
+        "complete": {
+          "after_drop": 60798,
+          "allocator_peak": 5110833,
+          "elapsed_us": 226272,
+          "engine_peak": 1974272,
+          "final_reserved": 0,
+          "kernel": {
+            "baseline": 7655424,
+            "sampled_max": 13746176,
+            "samples": 45
+          },
+          "response_bytes": 593776,
+          "response_held": 655652,
+          "result_capacity": 991232,
+          "result_held": 1062944,
+          "verified_groups": 37111,
+          "work_peak": 5110833
+        }
+      }
+    },
+    {
+      "id": "hot-blind",
+      "isolation": {
+        "max": 163643392,
+        "oom_kill": 0,
+        "peak": 20561920,
+        "swap_max": 0
+      },
+      "outcome": {
+        "complete": {
+          "after_drop": 60798,
+          "allocator_peak": 12690561,
+          "elapsed_us": 709401,
+          "engine_peak": 3997696,
+          "final_reserved": 0,
+          "kernel": {
+            "baseline": 6389760,
+            "sampled_max": 20561920,
+            "samples": 139
+          },
+          "response_bytes": 1600048,
+          "response_held": 1661924,
+          "result_capacity": 2097152,
+          "result_held": 2168864,
+          "verified_groups": 100003,
+          "work_peak": 12690561
+        }
+      }
+    },
+    {
+      "id": "sorted-tight",
+      "isolation": {
+        "max": 83361792,
+        "oom_kill": 0,
+        "peak": 20631552,
+        "swap_max": 0
+      },
+      "outcome": {
+        "complete": {
+          "after_drop": 60798,
+          "allocator_peak": 13005929,
+          "elapsed_us": 701793,
+          "engine_peak": 3788800,
+          "final_reserved": 0,
+          "kernel": {
+            "baseline": 6393856,
+            "sampled_max": 20631552,
+            "samples": 138
+          },
+          "response_bytes": 1600000,
+          "response_held": 1661917,
+          "result_capacity": 1888256,
+          "result_held": 1959968,
+          "verified_groups": 100000,
+          "work_peak": 13005929
+        }
+      }
+    },
+    {
+      "id": "large-half",
+      "isolation": {
+        "max": 274792448,
+        "oom_kill": 0,
+        "peak": 191639552,
+        "swap_max": 0
+      },
+      "outcome": {
+        "complete": {
+          "after_drop": 60798,
+          "allocator_peak": 173709114,
+          "elapsed_us": 7011132,
+          "engine_peak": 92798976,
+          "final_reserved": 0,
+          "kernel": {
+            "baseline": 6713344,
+            "sampled_max": 191639552,
+            "samples": 1360
+          },
+          "response_bytes": 32000000,
+          "response_held": 32061876,
+          "result_capacity": 33554432,
+          "result_held": 33626144,
+          "verified_groups": 2000000,
+          "work_peak": 173709114
+        }
+      }
+    },
+    {
+      "id": "many-batches",
+      "isolation": {
+        "max": 208601088,
+        "oom_kill": 0,
+        "peak": 153145344,
+        "swap_max": 0
+      },
+      "outcome": {
+        "complete": {
+          "after_drop": 60798,
+          "allocator_peak": 141337482,
+          "elapsed_us": 50086907,
+          "engine_peak": 7872512,
+          "final_reserved": 0,
+          "kernel": {
+            "baseline": 6307840,
+            "sampled_max": 153145344,
+            "samples": 9703
+          },
+          "response_bytes": 2560000,
+          "response_held": 2621876,
+          "result_capacity": 4194304,
+          "result_held": 4266016,
+          "verified_groups": 160000,
+          "work_peak": 141337482
+        }
+      }
+    }
+  ],
+  "predictions_sha256": "29a2780f2613139df84fb5e9fc302209d913aa7bf50af77be3d8f4046b6ac487"
+}

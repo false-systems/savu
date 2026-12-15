@@ -1,0 +1,53 @@
+{
+  "cases": [
+    {
+      "actual": "complete",
+      "estimated_bytes": 7890376,
+      "excess_pct": 54.39,
+      "expected": "complete",
+      "failures": [],
+      "id": "sorted-loose",
+      "observed_bytes": 5110833
+    },
+    {
+      "actual": "complete",
+      "estimated_bytes": 96482920,
+      "excess_pct": 660.27,
+      "expected": "complete",
+      "failures": [],
+      "id": "hot-blind",
+      "observed_bytes": 12690561
+    },
+    {
+      "actual": "complete",
+      "estimated_bytes": 16219168,
+      "excess_pct": 24.71,
+      "expected": "complete",
+      "failures": [],
+      "id": "sorted-tight",
+      "observed_bytes": 13005929
+    },
+    {
+      "actual": "complete",
+      "estimated_bytes": 207654944,
+      "excess_pct": 19.54,
+      "expected": "complete",
+      "failures": [],
+      "id": "large-half",
+      "observed_bytes": 173709114
+    },
+    {
+      "actual": "complete",
+      "estimated_bytes": 141455392,
+      "excess_pct": 0.08,
+      "expected": "complete",
+      "failures": [
+        "work"
+      ],
+      "id": "many-batches",
+      "observed_bytes": 141337482
+    }
+  ],
+  "completed": 5,
+  "failed": 1
+}

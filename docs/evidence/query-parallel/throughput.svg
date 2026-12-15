@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="486" viewBox="0 0 1040 486" role="img" aria-labelledby="title description">
+<title id="title">Throughput change with one glibc arena</title>
+<desc id="description">Results of 12 comparisons per condition. With two simultaneous queries the median change was minus 15.5 percent at 229,376 groups and minus 13.8 percent at 458,752 groups.</desc>
+<rect width="1040" height="486" fill="#ffffff"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="28" y="38" font-size="24" fill="#203452" font-weight="700" text-anchor="start">Throughput change with one glibc arena</text>
+<text x="28" y="68" font-size="16" fill="#475C72" font-weight="400" text-anchor="start">Each dot compares one run with its matched default. Values left of zero mean fewer queries per second.</text>
+<path d="M28 87L1012 87" stroke="#DAE2E9" stroke-width="1"/>
+<path d="M274 134L274 447" stroke="#DAE2E9" stroke-width="1"/>
+<text x="274" y="119" font-size="15" fill="#475C72" font-weight="400" text-anchor="middle">-30%</text>
+<path d="M394 134L394 447" stroke="#DAE2E9" stroke-width="1"/>
+<text x="394" y="119" font-size="15" fill="#475C72" font-weight="400" text-anchor="middle">-20%</text>
+<path d="M514 134L514 447" stroke="#DAE2E9" stroke-width="1"/>
+<text x="514" y="119" font-size="15" fill="#475C72" font-weight="400" text-anchor="middle">-10%</text>
+<path d="M634 134L634 447" stroke="#475C72" stroke-width="1.8"/>
+<text x="634" y="119" font-size="15" fill="#475C72" font-weight="700" text-anchor="middle">0%</text>
+<path d="M754 134L754 447" stroke="#DAE2E9" stroke-width="1"/>
+<text x="754" y="119" font-size="15" fill="#475C72" font-weight="400" text-anchor="middle">+10%</text>
+<path d="M874 134L874 447" stroke="#DAE2E9" stroke-width="1"/>
+<text x="874" y="119" font-size="15" fill="#475C72" font-weight="400" text-anchor="middle">+20%</text>
+<text x="28" y="119" font-size="15" fill="#475C72" font-weight="400" text-anchor="start">Groups</text>
+<text x="144" y="119" font-size="15" fill="#475C72" font-weight="400" text-anchor="start">Execution</text>
+<text x="960" y="119" font-size="15" fill="#475C72" font-weight="400" text-anchor="middle">Median</text>
+<text x="28" y="177" font-size="17" fill="#203452" font-weight="700" text-anchor="start">229,376</text>
+<text x="144" y="177" font-size="16" fill="#203452" font-weight="700" text-anchor="start">Serial</text>
+<text x="960" y="178" font-size="19" fill="#203452" font-weight="700" text-anchor="middle">+3.4%</text>
+<path d="M477.61 171L838.1 171" stroke="#DAE2E9" stroke-width="2"/>
+<circle cx="477.61" cy="171" r="6" fill="#203452"><title>229,376 groups, repetition 5 | -13.03%</title></circle>
+<circle cx="557.14" cy="171" r="6" fill="#203452"><title>229,376 groups, repetition 6 | -6.41%</title></circle>
+<circle cx="580.3" cy="171" r="6" fill="#203452"><title>229,376 groups, repetition 12 | -4.48%</title></circle>
+<circle cx="614.41" cy="171" r="6" fill="#203452"><title>229,376 groups, repetition 11 | -1.63%</title></circle>
+<circle cx="627.68" cy="156" r="6" fill="#203452"><title>229,376 groups, repetition 8 | -0.53%</title></circle>
+<circle cx="644.44" cy="171" r="6" fill="#203452"><title>229,376 groups, repetition 7 | +0.87%</title></circle>
+<circle cx="703.97" cy="171" r="6" fill="#203452"><title>229,376 groups, repetition 2 | +5.83%</title></circle>
+<circle cx="710.69" cy="156" r="6" fill="#203452"><title>229,376 groups, repetition 1 | +6.39%</title></circle>
+<circle cx="714.73" cy="186" r="6" fill="#203452"><title>229,376 groups, repetition 4 | +6.73%</title></circle>
+<circle cx="762.59" cy="171" r="6" fill="#203452"><title>229,376 groups, repetition 3 | +10.72%</title></circle>
+<circle cx="764.1" cy="156" r="6" fill="#203452"><title>229,376 groups, repetition 10 | +10.84%</title></circle>
+<circle cx="838.1" cy="171" r="6" fill="#203452"><title>229,376 groups, repetition 9 | +17.01%</title></circle>
+<text x="28" y="252" font-size="17" fill="#203452" font-weight="700" text-anchor="start">229,376</text>
+<text x="144" y="252" font-size="16" fill="#00766F" font-weight="700" text-anchor="start">Concurrent</text>
+<text x="960" y="253" font-size="19" fill="#00766F" font-weight="700" text-anchor="middle">-15.5%</text>
+<path d="M335.86 246L655.33 246" stroke="#DAE2E9" stroke-width="2"/>
+<circle cx="335.86" cy="246" r="6" fill="#00766F"><title>229,376 groups, repetition 3 | -24.85%</title></circle>
+<circle cx="353.47" cy="246" r="6" fill="#00766F"><title>229,376 groups, repetition 6 | -23.38%</title></circle>
+<circle cx="378.62" cy="246" r="6" fill="#00766F"><title>229,376 groups, repetition 12 | -21.28%</title></circle>
+<circle cx="382.72" cy="231" r="6" fill="#00766F"><title>229,376 groups, repetition 7 | -20.94%</title></circle>
+<circle cx="412.81" cy="246" r="6" fill="#00766F"><title>229,376 groups, repetition 9 | -18.43%</title></circle>
+<circle cx="438.7" cy="246" r="6" fill="#00766F"><title>229,376 groups, repetition 1 | -16.28%</title></circle>
+<circle cx="457.07" cy="246" r="6" fill="#00766F"><title>229,376 groups, repetition 2 | -14.74%</title></circle>
+<circle cx="551.65" cy="246" r="6" fill="#00766F"><title>229,376 groups, repetition 11 | -6.86%</title></circle>
+<circle cx="572.51" cy="246" r="6" fill="#00766F"><title>229,376 groups, repetition 10 | -5.12%</title></circle>
+<circle cx="637.79" cy="246" r="6" fill="#00766F"><title>229,376 groups, repetition 8 | +0.32%</title></circle>
+<circle cx="652.19" cy="246" r="6" fill="#00766F"><title>229,376 groups, repetition 4 | +1.52%</title></circle>
+<circle cx="655.33" cy="231" r="6" fill="#00766F"><title>229,376 groups, repetition 5 | +1.78%</title></circle>
+<text x="28" y="339" font-size="17" fill="#203452" font-weight="700" text-anchor="start">458,752</text>
+<text x="144" y="339" font-size="16" fill="#203452" font-weight="700" text-anchor="start">Serial</text>
+<text x="960" y="340" font-size="19" fill="#203452" font-weight="700" text-anchor="middle">+1.1%</text>
+<path d="M563.58 333L744.97 333" stroke="#DAE2E9" stroke-width="2"/>
+<circle cx="563.58" cy="333" r="6" fill="#203452"><title>458,752 groups, repetition 12 | -5.87%</title></circle>
+<circle cx="602.72" cy="333" r="6" fill="#203452"><title>458,752 groups, repetition 10 | -2.61%</title></circle>
+<circle cx="607.56" cy="318" r="6" fill="#203452"><title>458,752 groups, repetition 11 | -2.20%</title></circle>
+<circle cx="608.49" cy="348" r="6" fill="#203452"><title>458,752 groups, repetition 1 | -2.13%</title></circle>
+<circle cx="613.34" cy="303" r="6" fill="#203452"><title>458,752 groups, repetition 5 | -1.72%</title></circle>
+<circle cx="623.66" cy="333" r="6" fill="#203452"><title>458,752 groups, repetition 9 | -0.86%</title></circle>
+<circle cx="671.2" cy="333" r="6" fill="#203452"><title>458,752 groups, repetition 8 | +3.10%</title></circle>
+<circle cx="674.67" cy="318" r="6" fill="#203452"><title>458,752 groups, repetition 4 | +3.39%</title></circle>
+<circle cx="691.55" cy="333" r="6" fill="#203452"><title>458,752 groups, repetition 7 | +4.80%</title></circle>
+<circle cx="704.97" cy="318" r="6" fill="#203452"><title>458,752 groups, repetition 3 | +5.91%</title></circle>
+<circle cx="742.82" cy="333" r="6" fill="#203452"><title>458,752 groups, repetition 2 | +9.07%</title></circle>
+<circle cx="744.97" cy="318" r="6" fill="#203452"><title>458,752 groups, repetition 6 | +9.25%</title></circle>
+<text x="28" y="414" font-size="17" fill="#203452" font-weight="700" text-anchor="start">458,752</text>
+<text x="144" y="414" font-size="16" fill="#00766F" font-weight="700" text-anchor="start">Concurrent</text>
+<text x="960" y="415" font-size="19" fill="#00766F" font-weight="700" text-anchor="middle">-13.8%</text>
+<path d="M375.19 408L592.26 408" stroke="#DAE2E9" stroke-width="2"/>
+<circle cx="375.19" cy="408" r="6" fill="#00766F"><title>458,752 groups, repetition 5 | -21.57%</title></circle>
+<circle cx="383.45" cy="393" r="6" fill="#00766F"><title>458,752 groups, repetition 2 | -20.88%</title></circle>
+<circle cx="399.13" cy="408" r="6" fill="#00766F"><title>458,752 groups, repetition 3 | -19.57%</title></circle>
+<circle cx="412.69" cy="393" r="6" fill="#00766F"><title>458,752 groups, repetition 6 | -18.44%</title></circle>
+<circle cx="445.51" cy="408" r="6" fill="#00766F"><title>458,752 groups, repetition 8 | -15.71%</title></circle>
+<circle cx="457.61" cy="393" r="6" fill="#00766F"><title>458,752 groups, repetition 7 | -14.70%</title></circle>
+<circle cx="479.62" cy="408" r="6" fill="#00766F"><title>458,752 groups, repetition 4 | -12.87%</title></circle>
+<circle cx="523.55" cy="408" r="6" fill="#00766F"><title>458,752 groups, repetition 1 | -9.20%</title></circle>
+<circle cx="529.76" cy="393" r="6" fill="#00766F"><title>458,752 groups, repetition 11 | -8.69%</title></circle>
+<circle cx="552.05" cy="408" r="6" fill="#00766F"><title>458,752 groups, repetition 10 | -6.83%</title></circle>
+<circle cx="588.97" cy="408" r="6" fill="#00766F"><title>458,752 groups, repetition 12 | -3.75%</title></circle>
+<circle cx="592.26" cy="393" r="6" fill="#00766F"><title>458,752 groups, repetition 9 | -3.48%</title></circle>
+<path d="M28 290L1012 290" stroke="#DAE2E9" stroke-width="1"/>
+</g>
+</svg>

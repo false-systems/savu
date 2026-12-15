@@ -1973,6 +1973,7 @@ dependencies = [
  "datafusion-execution",
  "futures",
  "serde_json",
+ "tempfile",
  "tikv-jemalloc-ctl",
  "tikv-jemallocator",
  "tokio",

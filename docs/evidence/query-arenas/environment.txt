@@ -1,0 +1,18 @@
+Mon Dec 14 23:45:57 UTC 2026
+Linux 7.3.6-300.fc45.x86_64 x86_64
+rustc 1.97.1 (8bab26f4f 2026-07-14)
+glibc 2.44
+925f15489fdfc5d205f1cc7ce928f09813c625836f9f0f7fd0b4bb892a0bd80f  enforce
+MemAvailable:   15056480 kB
+user.slice
+22144290816
+max
+user.slice/user-1000.slice
+22119759872
+max
+user.slice/user-1000.slice/user@1000.service
+22109130752
+max
+user.slice/user-1000.slice/user@1000.service/app.slice
+21312372736
+max

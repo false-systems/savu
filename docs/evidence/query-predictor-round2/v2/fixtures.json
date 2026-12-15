@@ -1,0 +1,37 @@
+[
+  {
+    "id": "edge",
+    "groups": 65537,
+    "order": "cyclic"
+  },
+  {
+    "id": "hot",
+    "groups": 31003,
+    "order": "hot"
+  },
+  {
+    "id": "sorted",
+    "groups": 250001,
+    "order": "sorted"
+  },
+  {
+    "id": "sorted-wide",
+    "groups": 777777,
+    "order": "sorted"
+  },
+  {
+    "id": "one-past",
+    "groups": 32000,
+    "order": "cyclic"
+  },
+  {
+    "id": "many-small",
+    "groups": 40000,
+    "order": "cyclic"
+  },
+  {
+    "id": "half-batches",
+    "groups": 70001,
+    "order": "cyclic"
+  }
+]

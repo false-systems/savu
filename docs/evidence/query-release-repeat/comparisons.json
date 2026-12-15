@@ -1,0 +1,1047 @@
+{
+  "studies": [
+    {
+      "batches": 320,
+      "budget": 95352864,
+      "groups": [
+        {
+          "setting": "default",
+          "blocks": [
+            {
+              "arm": "LS",
+              "orders": [
+                {
+                  "large_first": true,
+                  "split": 3,
+                  "delayed": 1,
+                  "sustained": 4,
+                  "median_early": 11063296.0,
+                  "median_step": 11384832.0,
+                  "median_last_eight": 23416832.0
+                },
+                {
+                  "large_first": false,
+                  "split": 4,
+                  "delayed": 0,
+                  "sustained": 4,
+                  "median_early": 11063296.0,
+                  "median_step": 11071488.0,
+                  "median_last_eight": 23420928.0
+                }
+              ],
+              "large_first_minus_small_first": {
+                "early": [
+                  -16384,
+                  0,
+                  606208,
+                  -11059200
+                ],
+                "step": [
+                  647168,
+                  8192,
+                  -606208,
+                  11636736
+                ],
+                "last_eight": [
+                  16384.0,
+                  -28672.0,
+                  49152.0,
+                  -40960.0
+                ]
+              }
+            },
+            {
+              "arm": "SL",
+              "orders": [
+                {
+                  "large_first": false,
+                  "split": 3,
+                  "delayed": 1,
+                  "sustained": 4,
+                  "median_early": 11061248.0,
+                  "median_step": 11661312.0,
+                  "median_last_eight": 23438336.0
+                },
+                {
+                  "large_first": true,
+                  "split": 1,
+                  "delayed": 3,
+                  "sustained": 4,
+                  "median_early": 0.0,
+                  "median_step": 22419456.0,
+                  "median_last_eight": 23437312.0
+                }
+              ],
+              "large_first_minus_small_first": {
+                "early": [
+                  0,
+                  0,
+                  -11055104,
+                  -11091968
+                ],
+                "step": [
+                  -602112,
+                  1011712,
+                  12251136,
+                  10457088
+                ],
+                "last_eight": [
+                  10240.0,
+                  0.0,
+                  -24576.0,
+                  -4096.0
+                ]
+              }
+            }
+          ],
+          "counts": {
+            "split": 11,
+            "delayed": 5,
+            "other": 0
+          },
+          "held_peak": {
+            "ranges": {
+              "split": [
+                68882432,
+                71225344
+              ],
+              "delayed": [
+                59293696,
+                60239872
+              ],
+              "other": null
+            },
+            "gap": 8642560
+          },
+          "held_anon": {
+            "ranges": {
+              "split": [
+                36941824,
+                37601280
+              ],
+              "delayed": [
+                25935872,
+                25952256
+              ],
+              "other": null
+            },
+            "gap": 10989568
+          },
+          "held_current": {
+            "ranges": {
+              "split": [
+                37871616,
+                39374848
+              ],
+              "delayed": [
+                27119616,
+                27709440
+              ],
+              "other": null
+            },
+            "gap": 10162176
+          },
+          "peak96": {
+            "ranges": {
+              "split": [
+                68882432,
+                71225344
+              ],
+              "delayed": [
+                59293696,
+                60239872
+              ],
+              "other": null
+            },
+            "gap": 8642560
+          },
+          "kernel_peak": {
+            "ranges": {
+              "split": [
+                68882432,
+                71225344
+              ],
+              "delayed": [
+                59293696,
+                60239872
+              ],
+              "other": null
+            },
+            "gap": 8642560
+          },
+          "peak_set_before_release": 16
+        },
+        {
+          "setting": "one",
+          "blocks": [
+            {
+              "arm": "LS",
+              "orders": [
+                {
+                  "large_first": true,
+                  "split": 0,
+                  "delayed": 0,
+                  "sustained": 0,
+                  "median_early": 0.0,
+                  "median_step": 0.0,
+                  "median_last_eight": 61440.0
+                },
+                {
+                  "large_first": false,
+                  "split": 1,
+                  "delayed": 0,
+                  "sustained": 0,
+                  "median_early": 6912000.0,
+                  "median_step": -4876288.0,
+                  "median_last_eight": 60416.0
+                }
+              ],
+              "large_first_minus_small_first": {
+                "early": [
+                  -5242880,
+                  -9347072,
+                  -4509696,
+                  -8581120
+                ],
+                "step": [
+                  5242880,
+                  -10424320,
+                  7266304,
+                  5959680
+                ],
+                "last_eight": [
+                  -18432.0,
+                  0.0,
+                  30720.0,
+                  -34816.0
+                ]
+              }
+            },
+            {
+              "arm": "SL",
+              "orders": [
+                {
+                  "large_first": false,
+                  "split": 0,
+                  "delayed": 0,
+                  "sustained": 0,
+                  "median_early": 5242880.0,
+                  "median_step": -5242880.0,
+                  "median_last_eight": 129024.0
+                },
+                {
+                  "large_first": true,
+                  "split": 0,
+                  "delayed": 1,
+                  "sustained": 0,
+                  "median_early": 0.0,
+                  "median_step": 0.0,
+                  "median_last_eight": 105472.0
+                }
+              ],
+              "large_first_minus_small_first": {
+                "early": [
+                  -5242880,
+                  -5242880,
+                  -9404416,
+                  -417792
+                ],
+                "step": [
+                  5242880,
+                  5242880,
+                  5242880,
+                  21012480
+                ],
+                "last_eight": [
+                  73728.0,
+                  14336.0,
+                  -20320256.0,
+                  -59392.0
+                ]
+              }
+            }
+          ],
+          "counts": {
+            "split": 1,
+            "delayed": 1,
+            "other": 14
+          },
+          "held_peak": {
+            "ranges": {
+              "split": [
+                67616768,
+                67616768
+              ],
+              "delayed": [
+                68911104,
+                68911104
+              ],
+              "other": [
+                66809856,
+                69709824
+              ]
+            },
+            "gap": -1294336
+          },
+          "held_anon": {
+            "ranges": {
+              "split": [
+                57016320,
+                57016320
+              ],
+              "delayed": [
+                51961856,
+                51961856
+              ],
+              "other": [
+                49360896,
+                59564032
+              ]
+            },
+            "gap": 5054464
+          },
+          "held_current": {
+            "ranges": {
+              "split": [
+                58703872,
+                58703872
+              ],
+              "delayed": [
+                54423552,
+                54423552
+              ],
+              "other": [
+                51441664,
+                60792832
+              ]
+            },
+            "gap": 4280320
+          },
+          "peak96": {
+            "ranges": {
+              "split": [
+                67616768,
+                67616768
+              ],
+              "delayed": [
+                68911104,
+                68911104
+              ],
+              "other": [
+                66809856,
+                69709824
+              ]
+            },
+            "gap": -1294336
+          },
+          "kernel_peak": {
+            "ranges": {
+              "split": [
+                67616768,
+                67616768
+              ],
+              "delayed": [
+                68911104,
+                68911104
+              ],
+              "other": [
+                66809856,
+                69709824
+              ]
+            },
+            "gap": -1294336
+          },
+          "peak_set_before_release": 16
+        }
+      ],
+      "queries": 8192,
+      "above_budget": 0
+    },
+    {
+      "batches": 447,
+      "budget": 118810144,
+      "groups": [
+        {
+          "setting": "default",
+          "blocks": [
+            {
+              "arm": "LS",
+              "orders": [
+                {
+                  "large_first": true,
+                  "split": 3,
+                  "delayed": 1,
+                  "sustained": 4,
+                  "median_early": 11575296.0,
+                  "median_step": 11870208.0,
+                  "median_last_eight": 23804928.0
+                },
+                {
+                  "large_first": false,
+                  "split": 1,
+                  "delayed": 3,
+                  "sustained": 4,
+                  "median_early": 0.0,
+                  "median_step": 22241280.0,
+                  "median_last_eight": 23831552.0
+                }
+              ],
+              "large_first_minus_small_first": {
+                "early": [
+                  11583488,
+                  12156928,
+                  -11579392,
+                  11567104
+                ],
+                "step": [
+                  -10080256,
+                  -10665984,
+                  11534336,
+                  -10661888
+                ],
+                "last_eight": [
+                  -36864.0,
+                  -6144.0,
+                  -612352.0,
+                  524288.0
+                ]
+              }
+            },
+            {
+              "arm": "SL",
+              "orders": [
+                {
+                  "large_first": false,
+                  "split": 1,
+                  "delayed": 3,
+                  "sustained": 4,
+                  "median_early": 2048.0,
+                  "median_step": 21760000.0,
+                  "median_last_eight": 23048192.0
+                },
+                {
+                  "large_first": true,
+                  "split": 3,
+                  "delayed": 1,
+                  "sustained": 4,
+                  "median_early": 11579392.0,
+                  "median_step": 11878400.0,
+                  "median_last_eight": 23841792.0
+                }
+              ],
+              "large_first_minus_small_first": {
+                "early": [
+                  4096,
+                  11579392,
+                  0,
+                  11575296
+                ],
+                "step": [
+                  -4096,
+                  -9150464,
+                  598016,
+                  -10616832
+                ],
+                "last_eight": [
+                  616448.0,
+                  1515520.0,
+                  8192.0,
+                  970752.0
+                ]
+              }
+            }
+          ],
+          "counts": {
+            "split": 8,
+            "delayed": 8,
+            "other": 0
+          },
+          "held_peak": {
+            "ranges": {
+              "split": [
+                83161088,
+                84131840
+              ],
+              "delayed": [
+                71274496,
+                72302592
+              ],
+              "other": null
+            },
+            "gap": 10858496
+          },
+          "held_anon": {
+            "ranges": {
+              "split": [
+                45912064,
+                46505984
+              ],
+              "delayed": [
+                34353152,
+                34385920
+              ],
+              "other": null
+            },
+            "gap": 11526144
+          },
+          "held_current": {
+            "ranges": {
+              "split": [
+                47124480,
+                47984640
+              ],
+              "delayed": [
+                35078144,
+                36057088
+              ],
+              "other": null
+            },
+            "gap": 11067392
+          },
+          "peak96": {
+            "ranges": {
+              "split": [
+                83161088,
+                84131840
+              ],
+              "delayed": [
+                71274496,
+                72302592
+              ],
+              "other": null
+            },
+            "gap": 10858496
+          },
+          "kernel_peak": {
+            "ranges": {
+              "split": [
+                83161088,
+                84131840
+              ],
+              "delayed": [
+                71274496,
+                72302592
+              ],
+              "other": null
+            },
+            "gap": 10858496
+          },
+          "peak_set_before_release": 16
+        },
+        {
+          "setting": "one",
+          "blocks": [
+            {
+              "arm": "LS",
+              "orders": [
+                {
+                  "large_first": true,
+                  "split": 0,
+                  "delayed": 0,
+                  "sustained": 0,
+                  "median_early": 1986560.0,
+                  "median_step": 0.0,
+                  "median_last_eight": 100352.0
+                },
+                {
+                  "large_first": false,
+                  "split": 0,
+                  "delayed": 0,
+                  "sustained": 0,
+                  "median_early": 7323648.0,
+                  "median_step": -7323648.0,
+                  "median_last_eight": 115712.0
+                }
+              ],
+              "large_first_minus_small_first": {
+                "early": [
+                  -3346432,
+                  -7323648,
+                  -3203072,
+                  -7323648
+                ],
+                "step": [
+                  7323648,
+                  3641344,
+                  7323648,
+                  7323648
+                ],
+                "last_eight": [
+                  1824768.0,
+                  -59392.0,
+                  -10240.0,
+                  -32768.0
+                ]
+              }
+            },
+            {
+              "arm": "SL",
+              "orders": [
+                {
+                  "large_first": false,
+                  "split": 2,
+                  "delayed": 0,
+                  "sustained": 0,
+                  "median_early": 9293824.0,
+                  "median_step": 2516992.0,
+                  "median_last_eight": 97280.0
+                },
+                {
+                  "large_first": true,
+                  "split": 0,
+                  "delayed": 0,
+                  "sustained": 0,
+                  "median_early": 0.0,
+                  "median_step": 0.0,
+                  "median_last_eight": 90112.0
+                }
+              ],
+              "large_first_minus_small_first": {
+                "early": [
+                  -11268096,
+                  -7319552,
+                  -7270400,
+                  -11575296
+                ],
+                "step": [
+                  -9977856,
+                  3694592,
+                  3567616,
+                  -8601600
+                ],
+                "last_eight": [
+                  38912.0,
+                  8192.0,
+                  -155648.0,
+                  -6144.0
+                ]
+              }
+            }
+          ],
+          "counts": {
+            "split": 2,
+            "delayed": 0,
+            "other": 14
+          },
+          "held_peak": {
+            "ranges": {
+              "split": [
+                80023552,
+                80879616
+              ],
+              "delayed": null,
+              "other": [
+                79343616,
+                81936384
+              ]
+            },
+            "gap": null
+          },
+          "held_anon": {
+            "ranges": {
+              "split": [
+                70094848,
+                70156288
+              ],
+              "delayed": null,
+              "other": [
+                65134592,
+                71438336
+              ]
+            },
+            "gap": null
+          },
+          "held_current": {
+            "ranges": {
+              "split": [
+                71122944,
+                71962624
+              ],
+              "delayed": null,
+              "other": [
+                66363392,
+                73019392
+              ]
+            },
+            "gap": null
+          },
+          "peak96": {
+            "ranges": {
+              "split": [
+                80023552,
+                80879616
+              ],
+              "delayed": null,
+              "other": [
+                79343616,
+                81936384
+              ]
+            },
+            "gap": null
+          },
+          "kernel_peak": {
+            "ranges": {
+              "split": [
+                80023552,
+                80879616
+              ],
+              "delayed": null,
+              "other": [
+                79343616,
+                81936384
+              ]
+            },
+            "gap": null
+          },
+          "peak_set_before_release": 16
+        }
+      ],
+      "queries": 8192,
+      "above_budget": 0
+    },
+    {
+      "batches": 448,
+      "budget": 154658848,
+      "groups": [
+        {
+          "setting": "default",
+          "blocks": [
+            {
+              "arm": "LS",
+              "orders": [
+                {
+                  "large_first": true,
+                  "split": 2,
+                  "delayed": 2,
+                  "sustained": 4,
+                  "median_early": 10248192.0,
+                  "median_step": 29822976.0,
+                  "median_last_eight": 41752576.0
+                },
+                {
+                  "large_first": false,
+                  "split": 2,
+                  "delayed": 2,
+                  "sustained": 4,
+                  "median_early": 10252288.0,
+                  "median_step": 29804544.0,
+                  "median_last_eight": 42043392.0
+                }
+              ],
+              "large_first_minus_small_first": {
+                "early": [
+                  21078016,
+                  20500480,
+                  -20508672,
+                  -21094400
+                ],
+                "step": [
+                  -20500480,
+                  -18575360,
+                  19542016,
+                  18620416
+                ],
+                "last_eight": [
+                  -16384.0,
+                  1587200.0,
+                  -618496.0,
+                  -1179648.0
+                ]
+              }
+            },
+            {
+              "arm": "SL",
+              "orders": [
+                {
+                  "large_first": false,
+                  "split": 4,
+                  "delayed": 0,
+                  "sustained": 4,
+                  "median_early": 20482048.0,
+                  "median_step": 20793344.0,
+                  "median_last_eight": 41607168.0
+                },
+                {
+                  "large_first": true,
+                  "split": 2,
+                  "delayed": 2,
+                  "sustained": 4,
+                  "median_early": 10246144.0,
+                  "median_step": 30259200.0,
+                  "median_last_eight": 42435584.0
+                }
+              ],
+              "large_first_minus_small_first": {
+                "early": [
+                  -12288,
+                  -20475904,
+                  24576,
+                  -20484096
+                ],
+                "step": [
+                  -1536000,
+                  19554304,
+                  -880640,
+                  19537920
+                ],
+                "last_eight": [
+                  819200.0,
+                  462848.0,
+                  -14336.0,
+                  1421312.0
+                ]
+              }
+            }
+          ],
+          "counts": {
+            "split": 10,
+            "delayed": 6,
+            "other": 0
+          },
+          "held_peak": {
+            "ranges": {
+              "split": [
+                110694400,
+                112791552
+              ],
+              "delayed": [
+                91557888,
+                92291072
+              ],
+              "other": null
+            },
+            "gap": 18403328
+          },
+          "held_anon": {
+            "ranges": {
+              "split": [
+                54915072,
+                93523968
+              ],
+              "delayed": [
+                72454144,
+                72462336
+              ],
+              "other": null
+            },
+            "gap": -17547264
+          },
+          "held_current": {
+            "ranges": {
+              "split": [
+                56770560,
+                94982144
+              ],
+              "delayed": [
+                73842688,
+                74461184
+              ],
+              "other": null
+            },
+            "gap": -17690624
+          },
+          "peak96": {
+            "ranges": {
+              "split": [
+                110694400,
+                112791552
+              ],
+              "delayed": [
+                91557888,
+                92291072
+              ],
+              "other": null
+            },
+            "gap": 18403328
+          },
+          "kernel_peak": {
+            "ranges": {
+              "split": [
+                110694400,
+                112791552
+              ],
+              "delayed": [
+                91557888,
+                92291072
+              ],
+              "other": null
+            },
+            "gap": 18403328
+          },
+          "peak_set_before_release": 16
+        },
+        {
+          "setting": "one",
+          "blocks": [
+            {
+              "arm": "LS",
+              "orders": [
+                {
+                  "large_first": true,
+                  "split": 0,
+                  "delayed": 1,
+                  "sustained": 0,
+                  "median_early": 18305024.0,
+                  "median_step": 2412544.0,
+                  "median_last_eight": 72704.0
+                },
+                {
+                  "large_first": false,
+                  "split": 0,
+                  "delayed": 1,
+                  "sustained": 1,
+                  "median_early": 17788928.0,
+                  "median_step": 3624960.0,
+                  "median_last_eight": -2048.0
+                }
+              ],
+              "large_first_minus_small_first": {
+                "early": [
+                  2056192,
+                  0,
+                  -28991488,
+                  30031872
+                ],
+                "step": [
+                  1613824,
+                  0,
+                  25653248,
+                  -28467200
+                ],
+                "last_eight": [
+                  -8192.0,
+                  12173312.0,
+                  -39880704.0,
+                  149504.0
+                ]
+              }
+            },
+            {
+              "arm": "SL",
+              "orders": [
+                {
+                  "large_first": false,
+                  "split": 0,
+                  "delayed": 1,
+                  "sustained": 0,
+                  "median_early": 5132288.0,
+                  "median_step": -3670016.0,
+                  "median_last_eight": 92160.0
+                },
+                {
+                  "large_first": true,
+                  "split": 0,
+                  "delayed": 0,
+                  "sustained": 0,
+                  "median_early": 27746304.0,
+                  "median_step": -15155200.0,
+                  "median_last_eight": 99328.0
+                }
+              ],
+              "large_first_minus_small_first": {
+                "early": [
+                  -327680,
+                  31051776,
+                  23863296,
+                  -6217728
+                ],
+                "step": [
+                  38023168,
+                  -61370368,
+                  -33456128,
+                  7335936
+                ],
+                "last_eight": [
+                  -69632.0,
+                  43008.0,
+                  32768.0,
+                  2048.0
+                ]
+              }
+            }
+          ],
+          "counts": {
+            "split": 0,
+            "delayed": 3,
+            "other": 13
+          },
+          "held_peak": {
+            "ranges": {
+              "split": null,
+              "delayed": [
+                98385920,
+                107933696
+              ],
+              "other": [
+                97251328,
+                109817856
+              ]
+            },
+            "gap": null
+          },
+          "held_anon": {
+            "ranges": {
+              "split": null,
+              "delayed": [
+                79384576,
+                88694784
+              ],
+              "other": [
+                65871872,
+                90689536
+              ]
+            },
+            "gap": null
+          },
+          "held_current": {
+            "ranges": {
+              "split": null,
+              "delayed": [
+                80650240,
+                90157056
+              ],
+              "other": [
+                67211264,
+                91996160
+              ]
+            },
+            "gap": null
+          },
+          "peak96": {
+            "ranges": {
+              "split": null,
+              "delayed": [
+                98385920,
+                107933696
+              ],
+              "other": [
+                97251328,
+                109817856
+              ]
+            },
+            "gap": null
+          },
+          "kernel_peak": {
+            "ranges": {
+              "split": null,
+              "delayed": [
+                98385920,
+                107933696
+              ],
+              "other": [
+                97251328,
+                109817856
+              ]
+            },
+            "gap": null
+          },
+          "peak_set_before_release": 16
+        }
+      ],
+      "queries": 8192,
+      "above_budget": 0
+    }
+  ],
+  "queries": 24576,
+  "above_budget": 0
+}

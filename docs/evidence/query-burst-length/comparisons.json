@@ -1,0 +1,133 @@
+{
+  "groups": [
+    {
+      "setting": "default",
+      "blocks": [
+        {
+          "length": 0,
+          "jumps": 0,
+          "sustained": 0,
+          "median_step": 0.0,
+          "median_last_eight": 49152.0
+        },
+        {
+          "length": 1,
+          "jumps": 4,
+          "sustained": 4,
+          "median_step": 22644736.0,
+          "median_last_eight": 23877632.0
+        },
+        {
+          "length": 2,
+          "jumps": 4,
+          "sustained": 4,
+          "median_step": 22925312.0,
+          "median_last_eight": 23611392.0
+        },
+        {
+          "length": 4,
+          "jumps": 4,
+          "sustained": 4,
+          "median_step": 22665216.0,
+          "median_last_eight": 23890944.0
+        },
+        {
+          "length": 8,
+          "jumps": 4,
+          "sustained": 4,
+          "median_step": 22642688.0,
+          "median_last_eight": 23881728.0
+        },
+        {
+          "length": 16,
+          "jumps": 4,
+          "sustained": 4,
+          "median_step": 22726656.0,
+          "median_last_eight": 23654400.0
+        },
+        {
+          "length": 32,
+          "jumps": 4,
+          "sustained": 4,
+          "median_step": 22695936.0,
+          "median_last_eight": 23908352.0
+        },
+        {
+          "length": 64,
+          "jumps": 4,
+          "sustained": 4,
+          "median_step": 22984704.0,
+          "median_last_eight": 23353344.0
+        }
+      ],
+      "shortest_jump": 1,
+      "shortest_sustained": 1
+    },
+    {
+      "setting": "one",
+      "blocks": [
+        {
+          "length": 0,
+          "jumps": 0,
+          "sustained": 0,
+          "median_step": 0.0,
+          "median_last_eight": 76800.0
+        },
+        {
+          "length": 1,
+          "jumps": 0,
+          "sustained": 0,
+          "median_step": 1572864.0,
+          "median_last_eight": 69632.0
+        },
+        {
+          "length": 2,
+          "jumps": 0,
+          "sustained": 1,
+          "median_step": 0.0,
+          "median_last_eight": 79872.0
+        },
+        {
+          "length": 4,
+          "jumps": 0,
+          "sustained": 0,
+          "median_step": 0.0,
+          "median_last_eight": 79872.0
+        },
+        {
+          "length": 8,
+          "jumps": 0,
+          "sustained": 0,
+          "median_step": 0.0,
+          "median_last_eight": 62464.0
+        },
+        {
+          "length": 16,
+          "jumps": 0,
+          "sustained": 0,
+          "median_step": 0.0,
+          "median_last_eight": 70656.0
+        },
+        {
+          "length": 32,
+          "jumps": 0,
+          "sustained": 0,
+          "median_step": 0.0,
+          "median_last_eight": 82944.0
+        },
+        {
+          "length": 64,
+          "jumps": 0,
+          "sustained": 0,
+          "median_step": 0.0,
+          "median_last_eight": 60416.0
+        }
+      ],
+      "shortest_jump": null,
+      "shortest_sustained": null
+    }
+  ],
+  "threshold": 16777216,
+  "queries": 16384,
+  "above_budget": 0
+}

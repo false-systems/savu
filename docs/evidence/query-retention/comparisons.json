@@ -1,0 +1,42 @@
+{
+  "pairs": [
+    {
+      "groups": 229376,
+      "repeat": 1,
+      "fresh_minus_reuse": -36864,
+      "mixed_minus_fresh": 20533248,
+      "mixed_minus_main": 21004288,
+      "churn_material": false,
+      "switch_material": true
+    },
+    {
+      "groups": 229376,
+      "repeat": 2,
+      "fresh_minus_reuse": -421888,
+      "mixed_minus_fresh": 21123072,
+      "mixed_minus_main": 21192704,
+      "churn_material": false,
+      "switch_material": true
+    },
+    {
+      "groups": 458752,
+      "repeat": 1,
+      "fresh_minus_reuse": -1667072,
+      "mixed_minus_fresh": 40185856,
+      "mixed_minus_main": 38612992,
+      "churn_material": false,
+      "switch_material": true
+    },
+    {
+      "groups": 458752,
+      "repeat": 2,
+      "fresh_minus_reuse": -1736704,
+      "mixed_minus_fresh": 40124416,
+      "mixed_minus_main": 38567936,
+      "churn_material": false,
+      "switch_material": true
+    }
+  ],
+  "stable_idle": 16,
+  "material_trim": 16
+}

@@ -15,6 +15,8 @@
 //! - [`admit`] reserves from the host's DataFusion pool before constructing an
 //!   application value, and keeps the reservation with its owner. This is
 //!   cooperative fixed-budget admission, not kernel-pressure enforcement.
+//! - [`admit_with_completion`] reserves work and output together so encoding
+//!   can proceed even when the pool has no remaining capacity.
 //! - [`PressureGuard`] separately admits bounded physical growth using fresh
 //!   cgroup headroom and shared in-flight promises. Hosts must wire it into all
 //!   growth paths. [`PressurePool`] wraps DataFusion's logical pool to check each
@@ -31,7 +33,9 @@ mod pressure;
 pub mod settle;
 mod snapshot;
 
-pub use admission::{AdmissionError, AdmissionPanic, Admitted, admit};
+pub use admission::{
+    AdmissionError, AdmissionPanic, Admitted, CompletionPermit, admit, admit_with_completion,
+};
 pub use allocator::{AllocatorView, CountingAllocator, SETTLE_THRESHOLD, allocator_view};
 #[cfg(feature = "jemalloc")]
 pub use held::JemallocStats;

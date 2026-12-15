@@ -16,6 +16,66 @@ values. `PressureGuard` and `PressurePool` add cooperative physical-growth
 admission. Reclaim and multi-node coordination remain proposed, not capabilities
 or OOM guarantees of the current library.
 
+[What would make a query safe to admit?](docs/query-memory-roadmap.md)
+follows one query that exceeded its grant despite an accurate pool forecast.
+It lays out the next tests for input ownership, engine growth and delivery.
+The [ownership results](docs/query-ownership-result.md) show how spare batch
+capacity affected memory and why sorted keys still broke two v2 forecasts.
+The [group arrival study](docs/query-growth-result.md) measures the two
+output buffers separately. One more distinct key in the first batch saved
+6,217,728 bytes in the last batch, with identical per-key frequencies.
+The [replacement study](docs/query-overlap-result.md) tracks which buffers
+coexist when a hash table doubles. A duplicate lookup at full capacity
+triggered growth even with a guaranteed limit on distinct keys.
+The [admission experiment](docs/query-enforcement-result.md) reserves the
+corrected estimate before constructing input. Both one-byte shortfalls
+stopped before construction, and all nine admitted queries completed.
+The [shared host experiment](docs/query-handoff-result.md) kept a client
+response live while two threads competed for one grant. All four races
+admitted one contender. Linux charges exceeded the logical budget by up to
+40,770,544 bytes.
+The [thread placement study](docs/query-retention-result.md) measured
+current charges after release. Switching from the main thread to workers
+added 20.5–40.2 MB to the peak compared with using fresh workers throughout.
+In the [one-arena experiment](docs/query-arenas-result.md), restricting
+glibc to one arena reduced the peak by about 38 MB in both large runs
+that switched from the main thread to workers. Every measured Linux peak
+still exceeded the logical budget.
+The [parallel SQL experiment](docs/query-parallel-result.md) ran two
+admitted queries at once. The default allocator delivered about 1.61
+times the serial throughput. One arena cut concurrent throughput by
+13.8–15.5% for a median peak saving of about 1.0–2.3 MB.
+The [sustained study](docs/query-sustained-result.md) kept both workers
+alive for 128 pairs. All 16 first pairs fit their host budgets. Linux
+charges later crossed the budget in five default-allocator runs.
+The [three-pass repeat](docs/query-sustained-repeat-result.md) reduced
+each query to 384 batches. The third pass caught the only budget
+crossing in 24 runs. With the default allocator, the first small pair
+after a burst left about 23 MB more resident on all three passes.
+The [burst-position study](docs/query-burst-position-result.md) moved
+that switch to pairs 81, 97 and 113. With default glibc, memory jumped
+at 11 of 12 switches and at none of 36 control readings. Tracked live
+Rust bytes stayed unchanged at the switch.
+The [burst-length study](docs/query-burst-length-result.md) found that
+one large pair was enough. The next small pair left 21.95–22.66 MB
+more resident on all four default passes.
+The [single-worker study](docs/query-single-worker-result.md) kept
+one query small. One large query on either worker left about 23 MB
+extra through the final eight pairs in all eight mixed default runs.
+The [release-order study](docs/query-release-order-result.md) found
+two-step rises in seven of eight default runs with the large reply
+released first and six of eight with the small reply released first.
+The [three-size repeat](docs/query-release-repeat-result.md) found
+distinct peak ranges before either reply dropped at all three sizes
+under default glibc. The median extra memory in the final window rose
+from 23.82 MB at 447 batches to 41.95 MB at 448.
+The [execution traces](docs/query-execution-phases-result.md) place the
+first persistent peak gap at batch 224 of the large query in both sizes.
+By then the small worker had released its work and still held its reply.
+[Holding the small worker's work](docs/query-work-hold-result.md)
+through batch 224 removed the persistent gap at 447 batches and
+moved it to the last batch at 448. Peak memory did not consistently fall.
+
 **Memory flight control for DataFusion.** One embedded Rust crate, one shared
 admission authority, three views of memory. Run the [flight-control
 demonstration](docs/flight-control.md) to see real SQL succeed, an application
@@ -197,6 +257,21 @@ the pool still need headroom. **DataFusion's infallible `grow`/`resize` paths ca
 bypass its limit**; only cooperative fallible reservations are constrained.
 Returning a reservation says nothing about pages retained by the allocator.
 Unknown/infinite pool limits and sizes/limits above `isize::MAX` are refused.
+
+### Reserving room to finish
+
+When a result must stay live while the host encodes a response, use
+`admit_with_completion(pool, name, work_bytes, completion_bytes, build)`.
+One pool request covers both stages before `build` runs. On success it
+returns the admitted work and a single-use `CompletionPermit`. Call
+`permit.build(encode)` to construct the response without asking for more
+capacity. An independent response keeps just its own grant after the work
+is dropped. A response sharing work buffers must keep their owner alive too.
+Dropping an unused permit returns its share.
+
+The host must bound peak memory for both stages and decide when to retry a
+refused request. Reserving output early can reduce query concurrency. It
+removes the need to wait for another pool grant during bounded encoding.
 
 ### Bounded physical growth
 
@@ -477,9 +552,56 @@ thread still holding bytes. The ± shows that bound.
 
 ## Checks
 
-`sykli run` runs them all: Lean build and proofs, Lean replay of the vectors,
-`cargo fmt`, `cargo clippy` and `cargo test`. The Linux-only code is built and
-tested in a Linux machine with `cargo test --features linux`.
+`cargo test --test execution_contract` runs a file-backed SQL query in a
+standalone process. The [test host](crates/savu/tests/execution_contract.rs)
+generates a CSV with 65,536 distinct Int64 keys and runs a single-partition
+GROUP BY with COUNT and spilling disabled. It reserves 16 MiB from a 24 MiB
+host pool before planning. DataFusion's own finite pool operates inside that
+grant. The host keeps the grant through the last Arrow batch and separately
+admits a 1 MiB binary response before encoding it.
+
+The test deliberately bypasses admission and detaches Arrow results to check
+that both failures are visible. It then holds a response clone under 8 MiB
+of background reservations. Dropping the last clone lets the next query run.
+Encoding has to wait until the background reservation is released.
+
+The same test then runs [two concurrent sessions](crates/savu/tests/execution_contract/concurrent.rs)
+against a 32 MiB host pool. A slow client holds 1 MiB, so only one query
+can start. Releasing the response lets the other retry. The test pauses
+both CSV streams just before end-of-input, cancels one task with live
+aggregate state and checks that its permit survives unregistration.
+The other session keeps its reservation.
+
+The control reuses the cancelled session and exposes a progress problem.
+Two completed results hold 16 MiB each, leaving neither encoder its 1 MiB.
+The test drops one result, encodes the other and replays the discarded
+read-only query against the unchanged CSV. It validates every key and count
+in both responses and checks that both pools and the host return to zero.
+
+With `admit_with_completion`, the same 32 MiB admits one 17 MiB request.
+The test fills the remaining 15 MiB and verifies the first encoder still
+finishes. Once the background reservation is released, it retries the
+waiting request while the first client holds its 1 MiB reply. At 34 MiB
+both requests execute concurrently. Each case checks exactly one CSV scan
+per query, two correct responses and zero outstanding reservations at the
+end. A separate cancellation checks that both grants return.
+
+The printed intervals are whole-process allocator growth in bytes, including
+counter uncertainty at both readings. Only the serial run checks these
+intervals. The concurrent run checks ownership and reservations. The budgets
+are test inputs. Neither run establishes a continuous allocation bound or
+physical OOM protection.
+
+`savu-predict` [forecasts memory before seeing the keys](experiments/query-predictor/README.md)
+for one Int64 GROUP BY plan. The [measured results](docs/query-predictor-result.md)
+show why work and response grants need separate checks. In a 15,625-batch
+holdout, the work peak exceeded its forecast by 2.33 MiB while the combined
+grant still covered the peak. The experiment's strict policy refuses this
+estimate. The measured runs are manual.
+
+`sykli run` checks the predictor's unit tests, Lean build and proofs, Lean
+replay of the vectors, `cargo fmt`, `cargo clippy` and `cargo test`. The Linux-only
+code is built and tested on Linux with `cargo test --features linux`.
 
 ## License
 

@@ -1,0 +1,29 @@
+[
+  {
+    "id": "fixed-8192",
+    "shape": "int64_count",
+    "rows": 12000000,
+    "batch_rows": 8192,
+    "domain": 40000,
+    "budget_pct": 100,
+    "strict": false
+  },
+  {
+    "id": "fixed-2048",
+    "shape": "int64_count",
+    "rows": 12000000,
+    "batch_rows": 2048,
+    "domain": 40000,
+    "budget_pct": 100,
+    "strict": false
+  },
+  {
+    "id": "fixed-1024",
+    "shape": "int64_count",
+    "rows": 12000000,
+    "batch_rows": 1024,
+    "domain": 40000,
+    "budget_pct": 100,
+    "strict": false
+  }
+]

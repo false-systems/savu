@@ -1,0 +1,483 @@
+[
+  {
+    "job": {
+      "input": {
+        "id": "one-short",
+        "rows": 1835008,
+        "batch_rows": 4096,
+        "domain": 229376,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "budget": 39777295,
+      "order": "eight"
+    },
+    "grant": {
+      "budget": 39777295
+    },
+    "expected": "refused",
+    "plan": {
+      "group_cap": 229376,
+      "metadata": 128000,
+      "response_bound": 3670016,
+      "stable": 14712832,
+      "overlap": 19169296,
+      "work": 36107280,
+      "result_capacity": 5767152,
+      "engine_pool": 13139952,
+      "total": 39777296
+    },
+    "capacities": null
+  },
+  {
+    "job": {
+      "input": {
+        "id": "old-budget",
+        "rows": 1835008,
+        "batch_rows": 4096,
+        "domain": 229376,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "budget": 30864384,
+      "order": "eight"
+    },
+    "grant": {
+      "budget": 30864384
+    },
+    "expected": "refused",
+    "plan": {
+      "group_cap": 229376,
+      "metadata": 128000,
+      "response_bound": 3670016,
+      "stable": 14712832,
+      "overlap": 19169296,
+      "work": 36107280,
+      "result_capacity": 5767152,
+      "engine_pool": 13139952,
+      "total": 39777296
+    },
+    "capacities": null
+  },
+  {
+    "job": {
+      "input": {
+        "id": "strict",
+        "rows": 1835008,
+        "batch_rows": 4096,
+        "domain": 229376,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": true
+      },
+      "budget": 39777296,
+      "order": "eight"
+    },
+    "grant": {
+      "budget": 39777296
+    },
+    "expected": "strict",
+    "plan": null,
+    "capacities": null
+  },
+  {
+    "job": {
+      "input": {
+        "id": "unsupported",
+        "rows": 1835008,
+        "batch_rows": 4096,
+        "domain": 229376,
+        "shape": "utf8_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "budget": 39777296,
+      "order": "eight"
+    },
+    "grant": {
+      "budget": 39777296
+    },
+    "expected": "unsupported",
+    "plan": null,
+    "capacities": null
+  },
+  {
+    "job": {
+      "input": {
+        "id": "edge-exact",
+        "rows": 1835008,
+        "batch_rows": 4096,
+        "domain": 229376,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "budget": 39777296,
+      "order": "eight"
+    },
+    "grant": {
+      "budget": 39777296
+    },
+    "expected": "complete",
+    "plan": {
+      "group_cap": 229376,
+      "metadata": 128000,
+      "response_bound": 3670016,
+      "stable": 14712832,
+      "overlap": 19169296,
+      "work": 36107280,
+      "result_capacity": 5767152,
+      "engine_pool": 13139952,
+      "total": 39777296
+    },
+    "capacities": {
+      "key_bytes": 2097152,
+      "count_bytes": 2097152,
+      "engine_peak": 11567104
+    }
+  },
+  {
+    "job": {
+      "input": {
+        "id": "last-new",
+        "rows": 1835008,
+        "batch_rows": 4096,
+        "domain": 229376,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "budget": 39777296,
+      "order": "last_new"
+    },
+    "grant": {
+      "budget": 39777296
+    },
+    "expected": "complete",
+    "plan": {
+      "group_cap": 229376,
+      "metadata": 128000,
+      "response_bound": 3670016,
+      "stable": 14712832,
+      "overlap": 19169296,
+      "work": 36107280,
+      "result_capacity": 5767152,
+      "engine_pool": 13139952,
+      "total": 39777296
+    },
+    "capacities": {
+      "key_bytes": 2097152,
+      "count_bytes": 2097152,
+      "engine_peak": 7897088
+    }
+  },
+  {
+    "job": {
+      "input": {
+        "id": "last-duplicate",
+        "rows": 1835008,
+        "batch_rows": 4096,
+        "domain": 229376,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "budget": 39777296,
+      "order": "last_duplicate"
+    },
+    "grant": {
+      "budget": 39777296
+    },
+    "expected": "complete",
+    "plan": {
+      "group_cap": 229376,
+      "metadata": 128000,
+      "response_bound": 3670016,
+      "stable": 14712832,
+      "overlap": 19169296,
+      "work": 36107280,
+      "result_capacity": 5767152,
+      "engine_pool": 13139952,
+      "total": 39777296
+    },
+    "capacities": {
+      "key_bytes": 2097152,
+      "count_bytes": 2097152,
+      "engine_peak": 11567104
+    }
+  },
+  {
+    "job": {
+      "input": {
+        "id": "small-old",
+        "rows": 917504,
+        "batch_rows": 2048,
+        "domain": 114688,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "budget": 16544768,
+      "order": "eight"
+    },
+    "grant": {
+      "budget": 16544768
+    },
+    "expected": "refused",
+    "plan": {
+      "group_cap": 114688,
+      "metadata": 128000,
+      "response_bound": 1835008,
+      "stable": 7356416,
+      "overlap": 9584656,
+      "work": 19166224,
+      "result_capacity": 2883568,
+      "engine_pool": 6569968,
+      "total": 21001232
+    },
+    "capacities": null
+  },
+  {
+    "job": {
+      "input": {
+        "id": "small-exact",
+        "rows": 917504,
+        "batch_rows": 2048,
+        "domain": 114688,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "budget": 21001232,
+      "order": "eight"
+    },
+    "grant": {
+      "budget": 21001232
+    },
+    "expected": "complete",
+    "plan": {
+      "group_cap": 114688,
+      "metadata": 128000,
+      "response_bound": 1835008,
+      "stable": 7356416,
+      "overlap": 9584656,
+      "work": 19166224,
+      "result_capacity": 2883568,
+      "engine_pool": 6569968,
+      "total": 21001232
+    },
+    "capacities": {
+      "key_bytes": 1048576,
+      "count_bytes": 1048576,
+      "engine_peak": 5783552
+    }
+  },
+  {
+    "job": {
+      "input": {
+        "id": "small-plus",
+        "rows": 917504,
+        "batch_rows": 2048,
+        "domain": 114688,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "budget": 21001233,
+      "order": "eight"
+    },
+    "grant": {
+      "budget": 21001233
+    },
+    "expected": "complete",
+    "plan": {
+      "group_cap": 114688,
+      "metadata": 128000,
+      "response_bound": 1835008,
+      "stable": 7356416,
+      "overlap": 9584656,
+      "work": 19166224,
+      "result_capacity": 2883568,
+      "engine_pool": 6569968,
+      "total": 21001232
+    },
+    "capacities": {
+      "key_bytes": 1048576,
+      "count_bytes": 1048576,
+      "engine_peak": 5783552
+    }
+  },
+  {
+    "job": {
+      "input": {
+        "id": "next-short",
+        "rows": 3670016,
+        "batch_rows": 8192,
+        "domain": 458752,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "budget": 77329423,
+      "order": "eight"
+    },
+    "grant": {
+      "budget": 77329423
+    },
+    "expected": "refused",
+    "plan": {
+      "group_cap": 458752,
+      "metadata": 128000,
+      "response_bound": 7340032,
+      "stable": 29425664,
+      "overlap": 38338576,
+      "work": 69989392,
+      "result_capacity": 11534320,
+      "engine_pool": 26279920,
+      "total": 77329424
+    },
+    "capacities": null
+  },
+  {
+    "job": {
+      "input": {
+        "id": "next-exact",
+        "rows": 3670016,
+        "batch_rows": 8192,
+        "domain": 458752,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "budget": 77329424,
+      "order": "eight"
+    },
+    "grant": {
+      "budget": 77329424
+    },
+    "expected": "complete",
+    "plan": {
+      "group_cap": 458752,
+      "metadata": 128000,
+      "response_bound": 7340032,
+      "stable": 29425664,
+      "overlap": 38338576,
+      "work": 69989392,
+      "result_capacity": 11534320,
+      "engine_pool": 26279920,
+      "total": 77329424
+    },
+    "capacities": {
+      "key_bytes": 4194304,
+      "count_bytes": 4194304,
+      "engine_peak": 23134208
+    }
+  },
+  {
+    "job": {
+      "input": {
+        "id": "engine-exact",
+        "rows": 1048584,
+        "batch_rows": 4096,
+        "domain": 131073,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "budget": 22298960,
+      "order": "eight"
+    },
+    "grant": {
+      "budget": 22298960
+    },
+    "expected": "complete",
+    "plan": {
+      "group_cap": 131073,
+      "metadata": 82160,
+      "response_bound": 2097168,
+      "stable": 8683536,
+      "overlap": 9601040,
+      "work": 20201792,
+      "result_capacity": 4194304,
+      "engine_pool": 7897088,
+      "total": 22298960
+    },
+    "capacities": {
+      "key_bytes": 2097152,
+      "count_bytes": 2097152,
+      "engine_peak": 7897088
+    }
+  },
+  {
+    "job": {
+      "input": {
+        "id": "loose-domain",
+        "rows": 848984,
+        "batch_rows": 2048,
+        "domain": 120000,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "budget": 20530144,
+      "order": "eight"
+    },
+    "grant": {
+      "budget": 20530144
+    },
+    "expected": "complete",
+    "plan": {
+      "group_cap": 120000,
+      "metadata": 120080,
+      "response_bound": 1920000,
+      "stable": 7441408,
+      "overlap": 9584656,
+      "work": 18610144,
+      "result_capacity": 2968560,
+      "engine_pool": 6654960,
+      "total": 20530144
+    },
+    "capacities": {
+      "key_bytes": 1048576,
+      "count_bytes": 1048576,
+      "engine_peak": 3948544
+    }
+  },
+  {
+    "job": {
+      "input": {
+        "id": "unknown-domain",
+        "rows": 524288,
+        "batch_rows": 4096,
+        "domain": null,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "budget": 53054480,
+      "order": "eight"
+    },
+    "grant": {
+      "budget": 53054480
+    },
+    "expected": "complete",
+    "plan": {
+      "group_cap": 524288,
+      "metadata": 35840,
+      "response_bound": 8388608,
+      "stable": 30441472,
+      "overlap": 38305808,
+      "work": 44665872,
+      "result_capacity": 12582896,
+      "engine_pool": 27295728,
+      "total": 53054480
+    },
+    "capacities": {
+      "key_bytes": 524288,
+      "count_bytes": 524288,
+      "engine_peak": 2916352
+    }
+  }
+]

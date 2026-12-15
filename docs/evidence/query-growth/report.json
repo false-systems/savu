@@ -1,0 +1,200 @@
+[
+  {
+    "id": "full",
+    "failures": [],
+    "first_two": [
+      8192,
+      8192
+    ],
+    "growth_events": 14,
+    "key_bytes": 8388608,
+    "count_bytes": 8388608,
+    "result_bytes": 16777216,
+    "pool_bytes": 31522816,
+    "work_peak": 83609282,
+    "v2_work_headroom": 1964134,
+    "v2_total_headroom": 14764134,
+    "v2_result_headroom": 0,
+    "v2_pool_headroom": 0
+  },
+  {
+    "id": "sorted",
+    "failures": [],
+    "first_two": [
+      1062,
+      2124
+    ],
+    "growth_events": 26,
+    "key_bytes": 8388608,
+    "count_bytes": 8699904,
+    "result_bytes": 17088512,
+    "pool_bytes": 31834112,
+    "work_peak": 83764930,
+    "v2_work_headroom": 1808486,
+    "v2_total_headroom": 14608486,
+    "v2_result_headroom": -311296,
+    "v2_pool_headroom": -311296
+  },
+  {
+    "id": "promote-1062",
+    "failures": [],
+    "first_two": [
+      1062,
+      2124
+    ],
+    "growth_events": 26,
+    "key_bytes": 8388608,
+    "count_bytes": 8699904,
+    "result_bytes": 17088512,
+    "pool_bytes": 31834112,
+    "work_peak": 83764930,
+    "v2_work_headroom": 1808486,
+    "v2_total_headroom": 14608486,
+    "v2_result_headroom": -311296,
+    "v2_pool_headroom": -311296
+  },
+  {
+    "id": "promote-1063",
+    "failures": [],
+    "first_two": [
+      1063,
+      2124
+    ],
+    "growth_events": 26,
+    "key_bytes": 8388608,
+    "count_bytes": 8708096,
+    "result_bytes": 17096704,
+    "pool_bytes": 31842304,
+    "work_peak": 83769026,
+    "v2_work_headroom": 1804390,
+    "v2_total_headroom": 14604390,
+    "v2_result_headroom": -319488,
+    "v2_pool_headroom": -319488
+  },
+  {
+    "id": "promote-1519",
+    "failures": [],
+    "first_two": [
+      1519,
+      2124
+    ],
+    "growth_events": 26,
+    "key_bytes": 8388608,
+    "count_bytes": 12443648,
+    "result_bytes": 20832256,
+    "pool_bytes": 35577856,
+    "work_peak": 87103114,
+    "v2_work_headroom": -1529698,
+    "v2_total_headroom": 11270302,
+    "v2_result_headroom": -4055040,
+    "v2_pool_headroom": -4055040
+  },
+  {
+    "id": "promote-1520",
+    "failures": [],
+    "first_two": [
+      1520,
+      2124
+    ],
+    "growth_events": 25,
+    "key_bytes": 8388608,
+    "count_bytes": 6225920,
+    "result_bytes": 14614528,
+    "pool_bytes": 29360128,
+    "work_peak": 85640898,
+    "v2_work_headroom": -67482,
+    "v2_total_headroom": 12732518,
+    "v2_result_headroom": 2162688,
+    "v2_pool_headroom": 2162688
+  },
+  {
+    "id": "burst-1062",
+    "failures": [],
+    "first_two": [
+      1062,
+      9254
+    ],
+    "growth_events": 21,
+    "key_bytes": 8388608,
+    "count_bytes": 9476096,
+    "result_bytes": 17864704,
+    "pool_bytes": 32610304,
+    "work_peak": 84172466,
+    "v2_work_headroom": 1400950,
+    "v2_total_headroom": 14200950,
+    "v2_result_headroom": -1087488,
+    "v2_pool_headroom": -1087488
+  },
+  {
+    "id": "burst-1519",
+    "failures": [],
+    "first_two": [
+      1519,
+      9711
+    ],
+    "growth_events": 21,
+    "key_bytes": 8388608,
+    "count_bytes": 9944064,
+    "result_bytes": 18332672,
+    "pool_bytes": 33078272,
+    "work_peak": 84640434,
+    "v2_work_headroom": 932982,
+    "v2_total_headroom": 13732982,
+    "v2_result_headroom": -1555456,
+    "v2_pool_headroom": -1555456
+  },
+  {
+    "id": "holdout-narrow",
+    "failures": [],
+    "first_two": [
+      333,
+      333
+    ],
+    "growth_events": 28,
+    "key_bytes": 2097152,
+    "count_bytes": 1363968,
+    "result_bytes": 3461120,
+    "pool_bytes": 7139328,
+    "work_peak": 21680178,
+    "v2_work_headroom": 1648742,
+    "v2_total_headroom": 4288758,
+    "v2_result_headroom": 733184,
+    "v2_pool_headroom": 733184
+  },
+  {
+    "id": "holdout-burst",
+    "failures": [],
+    "first_two": [
+      557,
+      4653
+    ],
+    "growth_events": 19,
+    "key_bytes": 2097152,
+    "count_bytes": 2382336,
+    "result_bytes": 4479488,
+    "pool_bytes": 11852288,
+    "work_peak": 35996482,
+    "v2_work_headroom": 1678950,
+    "v2_total_headroom": 5998950,
+    "v2_result_headroom": 3909120,
+    "v2_pool_headroom": 3909120
+  },
+  {
+    "id": "holdout-wide",
+    "failures": [],
+    "first_two": [
+      3126,
+      3792
+    ],
+    "growth_events": 20,
+    "key_bytes": 4194304,
+    "count_bytes": 3201024,
+    "result_bytes": 7395328,
+    "pool_bytes": 14866432,
+    "work_peak": 46777842,
+    "v2_work_headroom": 860326,
+    "v2_total_headroom": 7660326,
+    "v2_result_headroom": 993280,
+    "v2_pool_headroom": 993280
+  }
+]

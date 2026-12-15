@@ -1,0 +1,142 @@
+{
+  "arch": "x86_64",
+  "cases": [
+    [
+      {
+        "batch_rows": 8192,
+        "budget_pct": 100,
+        "domain": 50000,
+        "id": "sorted-loose",
+        "rows": 333333,
+        "shape": "int64_count",
+        "strict": false
+      },
+      {
+        "estimated": {
+          "allowance": 2097152,
+          "budget": 7890376,
+          "engine_pool": 2031616,
+          "group_cap": 50000,
+          "input": 2666664,
+          "overlap": 2261024,
+          "response_bound": 800000,
+          "result_capacity": 1048576,
+          "scratch": 65536,
+          "stable": 2228240,
+          "total": 7890376,
+          "work": 7090376
+        }
+      }
+    ],
+    [
+      {
+        "batch_rows": 8192,
+        "budget_pct": 100,
+        "domain": null,
+        "id": "hot-blind",
+        "rows": 1000003,
+        "shape": "int64_count",
+        "strict": false
+      },
+      {
+        "estimated": {
+          "allowance": 2097152,
+          "budget": 96482920,
+          "engine_pool": 46202880,
+          "group_cap": 1000003,
+          "input": 8000024,
+          "overlap": 70320160,
+          "response_bound": 16000048,
+          "result_capacity": 16777216,
+          "scratch": 65536,
+          "stable": 52494352,
+          "total": 96482920,
+          "work": 80482872
+        }
+      }
+    ],
+    [
+      {
+        "batch_rows": 8192,
+        "budget_pct": 100,
+        "domain": 100000,
+        "id": "sorted-tight",
+        "rows": 1000000,
+        "shape": "int64_count",
+        "strict": false
+      },
+      {
+        "estimated": {
+          "allowance": 2097152,
+          "budget": 16219168,
+          "engine_pool": 3997696,
+          "group_cap": 100000,
+          "input": 8000000,
+          "overlap": 4456480,
+          "response_bound": 1600000,
+          "result_capacity": 2097152,
+          "scratch": 65536,
+          "stable": 4390928,
+          "total": 16219168,
+          "work": 14619168
+        }
+      }
+    ],
+    [
+      {
+        "batch_rows": 65536,
+        "budget_pct": 100,
+        "domain": 2000000,
+        "id": "large-half",
+        "rows": 4000000,
+        "shape": "int64_count",
+        "strict": false
+      },
+      {
+        "estimated": {
+          "allowance": 2097152,
+          "budget": 207654944,
+          "engine_pool": 92798976,
+          "group_cap": 2000000,
+          "input": 32000000,
+          "overlap": 141033504,
+          "response_bound": 32000000,
+          "result_capacity": 33554432,
+          "scratch": 524288,
+          "stable": 105381904,
+          "total": 207654944,
+          "work": 175654944
+        }
+      }
+    ],
+    [
+      {
+        "batch_rows": 1024,
+        "budget_pct": 100,
+        "domain": 160000,
+        "id": "many-batches",
+        "rows": 16000000,
+        "shape": "int64_count",
+        "strict": false
+      },
+      {
+        "estimated": {
+          "allowance": 2097152,
+          "budget": 141455392,
+          "engine_pool": 7872512,
+          "group_cap": 160000,
+          "input": 128000000,
+          "overlap": 8790048,
+          "response_bound": 2560000,
+          "result_capacity": 4194304,
+          "scratch": 8192,
+          "stable": 8658960,
+          "total": 141455392,
+          "work": 138895392
+        }
+      }
+    ]
+  ],
+  "sql": "SELECT key, COUNT(*) AS n FROM t GROUP BY key",
+  "version": "int64-count-v1"
+}

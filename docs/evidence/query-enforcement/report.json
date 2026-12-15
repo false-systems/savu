@@ -1,0 +1,161 @@
+[
+  {
+    "id": "one-short",
+    "outcome": "refused",
+    "failures": [],
+    "available": 39777295,
+    "required": 39777296
+  },
+  {
+    "id": "old-budget",
+    "outcome": "refused",
+    "failures": [],
+    "available": 30864384,
+    "required": 39777296
+  },
+  {
+    "id": "strict",
+    "outcome": "strict",
+    "failures": [],
+    "available": 39777296,
+    "required": null
+  },
+  {
+    "id": "unsupported",
+    "outcome": "unsupported",
+    "failures": [],
+    "available": 39777296,
+    "required": null
+  },
+  {
+    "id": "edge-exact",
+    "outcome": "complete",
+    "failures": [],
+    "available": 39777296,
+    "required": 39777296,
+    "work_headroom": 3537075,
+    "total_headroom": 7207091,
+    "engine_peak": 11567104,
+    "engine_limit": 13139952,
+    "response_bytes": 3670016,
+    "held": 3670016
+  },
+  {
+    "id": "last-new",
+    "outcome": "complete",
+    "failures": [],
+    "available": 39777296,
+    "required": 39777296,
+    "work_headroom": 12318899,
+    "total_headroom": 15988915,
+    "engine_peak": 7897088,
+    "engine_limit": 13139952,
+    "response_bytes": 3670016,
+    "held": 3670016
+  },
+  {
+    "id": "last-duplicate",
+    "outcome": "complete",
+    "failures": [],
+    "available": 39777296,
+    "required": 39777296,
+    "work_headroom": 3537075,
+    "total_headroom": 7207091,
+    "engine_peak": 11567104,
+    "engine_limit": 13139952,
+    "response_bytes": 3670016,
+    "held": 3670016
+  },
+  {
+    "id": "small-old",
+    "outcome": "refused",
+    "failures": [],
+    "available": 16544768,
+    "required": 21001232
+  },
+  {
+    "id": "small-exact",
+    "outcome": "complete",
+    "failures": [],
+    "available": 21001232,
+    "required": 21001232,
+    "work_headroom": 2750643,
+    "total_headroom": 4585651,
+    "engine_peak": 5783552,
+    "engine_limit": 6569968,
+    "response_bytes": 1835008,
+    "held": 1835008
+  },
+  {
+    "id": "small-plus",
+    "outcome": "complete",
+    "failures": [],
+    "available": 21001233,
+    "required": 21001232,
+    "work_headroom": 2750643,
+    "total_headroom": 4585651,
+    "engine_peak": 5783552,
+    "engine_limit": 6569968,
+    "response_bytes": 1835008,
+    "held": 1835008
+  },
+  {
+    "id": "next-short",
+    "outcome": "refused",
+    "failures": [],
+    "available": 77329423,
+    "required": 77329424
+  },
+  {
+    "id": "next-exact",
+    "outcome": "complete",
+    "failures": [],
+    "available": 77329424,
+    "required": 77329424,
+    "work_headroom": 5109939,
+    "total_headroom": 12449971,
+    "engine_peak": 23134208,
+    "engine_limit": 26279920,
+    "response_bytes": 7340032,
+    "held": 7340032
+  },
+  {
+    "id": "engine-exact",
+    "outcome": "complete",
+    "failures": [],
+    "available": 22298960,
+    "required": 22298960,
+    "work_headroom": 2750643,
+    "total_headroom": 4847811,
+    "engine_peak": 7897088,
+    "engine_limit": 7897088,
+    "response_bytes": 2097168,
+    "held": 2097168
+  },
+  {
+    "id": "loose-domain",
+    "outcome": "complete",
+    "failures": [],
+    "available": 20530144,
+    "required": 20530144,
+    "work_headroom": 7141555,
+    "total_headroom": 9061555,
+    "engine_peak": 3948544,
+    "engine_limit": 6654960,
+    "response_bytes": 1697968,
+    "held": 1920000
+  },
+  {
+    "id": "unknown-domain",
+    "outcome": "complete",
+    "failures": [],
+    "available": 53054480,
+    "required": 53054480,
+    "work_headroom": 35846387,
+    "total_headroom": 44234995,
+    "engine_peak": 2916352,
+    "engine_limit": 27295728,
+    "response_bytes": 1048576,
+    "held": 8388608
+  }
+]

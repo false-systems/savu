@@ -1,0 +1,369 @@
+{
+  "schema": "sykli-contract.v1",
+  "tasks": [
+    {
+      "name": "coverage-map",
+      "run": "cargo fmt --manifest-path tools/coverage-map/Cargo.toml --check && cargo clippy --locked --offline --manifest-path tools/coverage-map/Cargo.toml --all-targets -- -D warnings && cargo test --locked --offline --manifest-path tools/coverage-map/Cargo.toml",
+      "inputs": ["rust-toolchain.toml", "tools/coverage-map/.gitignore", "tools/coverage-map/Cargo.toml", "tools/coverage-map/Cargo.lock", "tools/coverage-map/src/main.rs", "tools/coverage-map/src/schemas.rs", "tools/coverage-map/report.rs"],
+      "env": {"CARGO_BUILD_BUILD_DIR":"${worktree_cache}/coverage-map-build", "CARGO_TARGET_DIR":"${worktree_cache}/coverage-map-target"}
+    },
+    {
+      "name": "query-predictor",
+      "run": "cargo fmt --manifest-path experiments/query-predictor/Cargo.toml --check && cargo clippy --locked --offline --manifest-path experiments/query-predictor/Cargo.toml --all-targets -- -D warnings && cargo test --locked --offline --manifest-path experiments/query-predictor/Cargo.toml",
+      "inputs": ["rust-toolchain.toml", "experiments/query-predictor/.gitignore", "experiments/query-predictor/Cargo.toml", "experiments/query-predictor/Cargo.lock", "experiments/query-predictor/src/check.rs", "experiments/query-predictor/src/main.rs", "experiments/query-predictor/src/observer.rs", "experiments/query-predictor/src/predictor.rs", "experiments/query-predictor/src/runner.rs", "experiments/query-predictor/workload.json", "experiments/query-predictor/fixtures.json", "experiments/query-predictor/holdout-workload.json", "experiments/query-predictor/holdout-fixtures.json", "crates/savu/Cargo.toml", "crates/savu/src/admission.rs", "crates/savu/src/allocator.rs", "crates/savu/src/cgroup.rs", "crates/savu/src/ledger.rs", "crates/savu/src/lib.rs", "crates/savu/src/pressure.rs", "crates/savu/src/settle.rs", "crates/savu/src/snapshot.rs", "crates/savu/src/held.rs", "crates/savu/src/pressure_vectors.rs", "vectors/pressure/admission.json"],
+      "env": {"CARGO_BUILD_BUILD_DIR":"${worktree_cache}/cargo-build", "CARGO_TARGET_DIR":"${worktree_cache}/cargo-target"}
+    },
+    {
+      "name": "query-ownership",
+      "run": "cargo fmt --manifest-path experiments/query-predictor-round2/Cargo.toml --check && rustfmt --edition 2024 --check experiments/query-predictor-round2/src/trace.rs && cargo clippy --locked --offline --manifest-path experiments/query-predictor-round2/Cargo.toml --all-targets -- -D warnings && cargo test --locked --offline --manifest-path experiments/query-predictor-round2/Cargo.toml && cargo test --locked --offline --manifest-path experiments/query-predictor-round2/Cargo.toml --example growth --example overlap --example enforce && python3 -B experiments/query-predictor-round2/test_enforce.py && python3 -B experiments/query-predictor-round2/test_handoff.py && python3 -B experiments/query-predictor-round2/test_retention.py && python3 -B experiments/query-predictor-round2/test_arenas.py && python3 -B experiments/query-predictor-round2/test_overlap.py && python3 -B experiments/query-predictor-round2/test_duplicate.py && python3 -B experiments/query-predictor-round2/test_growth.py && python3 -B experiments/query-predictor-round2/test_checker.py",
+      "inputs": ["experiments/query-predictor-round2/.gitignore", "experiments/query-predictor-round2/Cargo.toml", "experiments/query-predictor-round2/Cargo.lock", "experiments/query-predictor-round2/src/main.rs", "experiments/query-predictor-round2/src/trace.rs", "experiments/query-predictor-round2/experiment.py", "experiments/query-predictor-round2/test_checker.py", "experiments/query-predictor-round2/examples/growth.rs", "experiments/query-predictor-round2/growth.py", "experiments/query-predictor-round2/v2.py", "experiments/query-predictor-round2/test_growth.py", "experiments/query-predictor-round2/examples/overlap/main.rs", "experiments/query-predictor-round2/examples/overlap/events.rs", "experiments/query-predictor-round2/overlap.py", "experiments/query-predictor-round2/test_overlap.py", "experiments/query-predictor-round2/duplicate.py", "experiments/query-predictor-round2/test_duplicate.py", "experiments/query-predictor-round2/examples/enforce/main.rs", "experiments/query-predictor-round2/examples/enforce/policy.rs", "experiments/query-predictor-round2/enforce.py", "experiments/query-predictor-round2/test_enforce.py", "experiments/query-predictor-round2/examples/enforce/handoff.rs", "experiments/query-predictor-round2/handoff.py", "experiments/query-predictor-round2/test_handoff.py", "experiments/query-predictor-round2/examples/enforce/retention.rs", "experiments/query-predictor-round2/retention.py", "experiments/query-predictor-round2/test_retention.py", "experiments/query-predictor-round2/examples/enforce/arenas.rs", "experiments/query-predictor-round2/arenas.py", "experiments/query-predictor-round2/test_arenas.py", "rust-toolchain.toml", "experiments/query-predictor/src/observer.rs", "experiments/query-predictor/src/predictor.rs", "experiments/query-predictor/src/runner.rs", "crates/savu/Cargo.toml", "crates/savu/src/admission.rs", "crates/savu/src/allocator.rs", "crates/savu/src/cgroup.rs", "crates/savu/src/ledger.rs", "crates/savu/src/lib.rs", "crates/savu/src/pressure.rs", "crates/savu/src/settle.rs", "crates/savu/src/snapshot.rs", "crates/savu/src/held.rs", "crates/savu/src/pressure_vectors.rs", "vectors/pressure/admission.json"],
+      "env": {"CARGO_BUILD_BUILD_DIR":"${worktree_cache}/cargo-build", "CARGO_TARGET_DIR":"${worktree_cache}/cargo-target"}
+    },
+    {
+      "name": "input-consumer",
+      "run": "cargo fmt --manifest-path experiments/input-consumer/Cargo.toml --check && cargo clippy --locked --offline --manifest-path experiments/input-consumer/Cargo.toml --all-targets -- -D warnings && cargo test --locked --offline --manifest-path experiments/input-consumer/Cargo.toml",
+      "inputs": ["rust-toolchain.toml", "experiments/input-consumer/.gitignore", "experiments/input-consumer/Cargo.toml", "experiments/input-consumer/Cargo.lock", "experiments/input-consumer/build.rs", "experiments/input-consumer/src/lib.rs", "experiments/input-consumer/src/main.rs", "experiments/input-consumer/src/policy.rs", "experiments/input-consumer/src/bin/check.rs", "experiments/input-consumer/src/bin/check_v2.rs", "experiments/input-consumer/src/bin/schedule.rs", "experiments/input-consumer/src/bin/fault_checks.rs", "experiments/retained-query/src/policy.rs", "experiments/retained-query/src/lib.rs", "experiments/retained-query/src/main.rs", "crates/savu/Cargo.toml", "crates/savu/src/admission.rs", "crates/savu/src/allocator.rs", "crates/savu/src/cgroup.rs", "crates/savu/src/ledger.rs", "crates/savu/src/lib.rs", "crates/savu/src/pressure.rs", "crates/savu/src/settle.rs", "crates/savu/src/snapshot.rs", "crates/savu/examples/support/string_keys.rs", "crates/savu/examples/support/gap.rs", "crates/savu/examples/support/pool_effect_readings.rs", "crates/savu/examples/support/boundary_round2_case.rs", "crates/savu/src/held.rs", "crates/savu/src/pressure_vectors.rs", "vectors/pressure/admission.json"],
+      "env": {"CARGO_BUILD_BUILD_DIR":"${worktree_cache}/cargo-build", "CARGO_TARGET_DIR":"${worktree_cache}/cargo-target"}
+    },
+    {
+      "name": "retained-query",
+      "run": "cargo fmt --manifest-path experiments/retained-query/Cargo.toml --check && cargo clippy --locked --offline --manifest-path experiments/retained-query/Cargo.toml --all-targets -- -D warnings && cargo test --locked --offline --manifest-path experiments/retained-query/Cargo.toml",
+      "inputs": ["rust-toolchain.toml", "experiments/retained-query/Cargo.toml", "experiments/retained-query/Cargo.lock", "experiments/retained-query/build.rs", "experiments/retained-query/src/lib.rs", "experiments/retained-query/src/main.rs", "experiments/retained-query/src/policy.rs", "experiments/retained-query/src/bin/check.rs", "experiments/retained-query/src/bin/schedule.rs", "crates/savu/Cargo.toml", "crates/savu/src/admission.rs", "crates/savu/src/allocator.rs", "crates/savu/src/cgroup.rs", "crates/savu/src/ledger.rs", "crates/savu/src/lib.rs", "crates/savu/src/pressure.rs", "crates/savu/src/settle.rs", "crates/savu/src/snapshot.rs", "crates/savu/examples/support/gap.rs", "crates/savu/examples/support/string_keys.rs", "crates/savu/src/held.rs", "crates/savu/examples/support/pool_effect_readings.rs", "crates/savu/examples/support/boundary_round2_case.rs", "crates/savu/src/pressure_vectors.rs", "vectors/pressure/admission.json", "docs/program-log.md"],
+      "env": {"CARGO_BUILD_BUILD_DIR":"${worktree_cache}/cargo-build", "CARGO_TARGET_DIR":"${worktree_cache}/cargo-target"}
+    },
+    {
+      "name": "program-replay",
+      "run": "cargo fmt --manifest-path docs/evidence/program-replay/Cargo.toml --check && cargo clippy --locked --offline --manifest-path docs/evidence/program-replay/Cargo.toml --all-targets -- -D warnings && cargo test --locked --offline --manifest-path docs/evidence/program-replay/Cargo.toml",
+      "inputs": ["rust-toolchain.toml", "docs/evidence/program-replay/Cargo.toml", "docs/evidence/program-replay/Cargo.lock", "docs/evidence/program-replay/replay.rs", "docs/evidence/program-replay/render.rs"],
+      "env": {
+        "CARGO_BUILD_BUILD_DIR": "${worktree_cache}/program-replay-build",
+        "CARGO_TARGET_DIR": "${worktree_cache}/program-replay-target"
+      }
+    },
+    {
+      "name": "recover-contract",
+      "run": "cd recover-contract-spec && lake build",
+      "inputs": [
+        "recover-contract-spec/.gitignore",
+        "recover-contract-spec/lean-toolchain",
+        "recover-contract-spec/lakefile.toml",
+        "recover-contract-spec/lake-manifest.json",
+        "recover-contract-spec/ReCoverContract.lean",
+        "recover-contract-spec/ReCoverContract/Arithmetic.lean",
+        "recover-contract-spec/ReCoverContract/Model.lean",
+        "recover-contract-spec/ReCoverContract/Facts.lean",
+        "recover-contract-spec/ReCoverContract/Examples.lean",
+        "recover-contract-spec/ReCoverContract/Guard.lean",
+        "recover-contract-spec/ReCoverContract/Audit.lean"
+      ]
+    },
+    {
+      "name": "peak-contract-check",
+      "run": "cd peak-contract-spec && lake build",
+      "inputs": [
+        "peak-contract-spec/.gitignore",
+        "peak-contract-spec/PeakContractV2.lean",
+        "peak-contract-spec/PeakContractV2/Model.lean",
+        "peak-contract-spec/PeakContractV2/Counterexample.lean",
+        "peak-contract-spec/PeakContractV2/Audit.lean",
+        "peak-contract-spec/lakefile.toml",
+        "peak-contract-spec/lake-manifest.json",
+        "peak-contract-spec/lean-toolchain"
+      ]
+    },
+    {
+      "name": "program-stage1-analysis",
+      "run": "cargo fmt --manifest-path docs/evidence/program-stage1/Cargo.toml --check && cargo clippy --locked --offline --manifest-path docs/evidence/program-stage1/Cargo.toml --all-targets -- -D warnings && cargo test --locked --offline --manifest-path docs/evidence/program-stage1/Cargo.toml",
+      "inputs": ["rust-toolchain.toml", "docs/evidence/program-stage1/Cargo.toml", "docs/evidence/program-stage1/Cargo.lock", "docs/evidence/program-stage1/analyze.rs"],
+      "env": {
+        "CARGO_BUILD_BUILD_DIR": "${worktree_cache}/program-stage1-build",
+        "CARGO_TARGET_DIR": "${worktree_cache}/program-stage1-target"
+      }
+    },
+    {
+      "name": "string-key-analysis",
+      "run": "cargo fmt --manifest-path docs/evidence/string-key/Cargo.toml --check && cargo clippy --locked --offline --manifest-path docs/evidence/string-key/Cargo.toml --all-targets -- -D warnings && cargo test --locked --offline --manifest-path docs/evidence/string-key/Cargo.toml && cargo run --locked --offline --manifest-path docs/evidence/string-key/Cargo.toml --bin string-source-arithmetic > /dev/null",
+      "inputs": ["rust-toolchain.toml", "docs/evidence/string-key/Cargo.toml", "docs/evidence/string-key/Cargo.lock", "docs/evidence/string-key/analyze.rs", "docs/evidence/string-key/arithmetic.rs"],
+      "env": {
+        "CARGO_BUILD_BUILD_DIR": "${worktree_cache}/string-key-build",
+        "CARGO_TARGET_DIR": "${worktree_cache}/string-key-target"
+      }
+    },
+    {
+      "name": "count-sum-analysis",
+      "run": "cargo fmt --manifest-path docs/evidence/count-sum/analysis/Cargo.toml --check && cargo clippy --locked --offline --manifest-path docs/evidence/count-sum/analysis/Cargo.toml --all-targets -- -D warnings && cargo test --locked --offline --manifest-path docs/evidence/count-sum/analysis/Cargo.toml",
+      "inputs": ["rust-toolchain.toml", "docs/evidence/count-sum/analysis/Cargo.toml", "docs/evidence/count-sum/analysis/Cargo.lock", "docs/evidence/count-sum/analysis/main.rs"],
+      "env": {
+        "CARGO_BUILD_BUILD_DIR": "${worktree_cache}/count-sum-build",
+        "CARGO_TARGET_DIR": "${worktree_cache}/count-sum-target"
+      }
+    },
+    {
+      "name": "scale-analysis",
+      "run": "cargo fmt --manifest-path docs/evidence/scale/Cargo.toml --check && cargo clippy --locked --offline --manifest-path docs/evidence/scale/Cargo.toml --all-targets -- -D warnings && cargo test --locked --offline --manifest-path docs/evidence/scale/Cargo.toml",
+      "inputs": [
+        "rust-toolchain.toml",
+        "docs/evidence/scale/Cargo.toml",
+        "docs/evidence/scale/Cargo.lock",
+        "docs/evidence/scale/analyze.rs"
+      ],
+      "env": {
+        "CARGO_BUILD_BUILD_DIR": "${worktree_cache}/scale-build",
+        "CARGO_TARGET_DIR": "${worktree_cache}/scale-target"
+      }
+    },
+    {
+      "name": "contract-model",
+      "run": "cd contract-spec && lake build",
+      "inputs": [
+        "contract-spec/.gitignore",
+        "contract-spec/CooperativeContract.lean",
+        "contract-spec/CooperativeContract/Model.lean",
+        "contract-spec/CooperativeContract/Refutation.lean",
+        "contract-spec/CooperativeContract/Audit.lean",
+        "contract-spec/ContractContinuation.lean",
+        "contract-spec/CooperativeContract/Initialized.lean",
+        "contract-spec/CooperativeContract/Counterexamples.lean",
+        "contract-spec/CooperativeContract/ContinuationAudit.lean",
+        "contract-spec/lakefile.toml",
+        "contract-spec/lake-manifest.json",
+        "contract-spec/lean-toolchain"
+      ]
+    },
+    {
+      "name": "fmt",
+      "run": "cargo fmt --check && rustfmt --edition 2024 --check crates/savu/tests/fixtures/host_memory_gap.rs",
+      "inputs": [
+        "Cargo.lock",
+        "Cargo.toml",
+        "crates/savu/Cargo.toml",
+        "crates/savu/examples/watch.rs",
+        "crates/savu/examples/flight_control.rs",
+        "crates/savu/examples/admission_boundary.rs",
+        "crates/savu/examples/program_probe.rs",
+        "crates/savu/examples/boundary_round1.rs",
+        "crates/savu/examples/boundary_round1_check.rs",
+        "crates/savu/examples/boundary_round1_check_v2.rs",
+        "crates/savu/examples/boundary_round1_schedule.rs",
+        "crates/savu/examples/boundary_round2.rs",
+        "crates/savu/examples/boundary_round2_check.rs",
+        "crates/savu/examples/boundary_round2_schedule.rs",
+        "crates/savu/examples/support/boundary_round2_case.rs",
+        "crates/savu/examples/support/pool_effect_readings.rs",
+        "crates/savu/examples/support/gap.rs",
+        "crates/savu/examples/memory_gap_report.rs",
+        "crates/savu/examples/support/string_keys.rs",
+        "crates/savu/src/admission.rs",
+        "crates/savu/src/allocator.rs",
+        "crates/savu/src/cgroup.rs",
+        "crates/savu/src/held.rs",
+        "crates/savu/src/ledger.rs",
+        "crates/savu/src/lib.rs",
+        "crates/savu/src/pressure.rs",
+        "crates/savu/src/pressure_vectors.rs",
+        "crates/savu/src/settle.rs",
+        "crates/savu/src/snapshot.rs",
+        "crates/savu/tests/admission.rs",
+        "crates/savu/tests/memory_gap.rs",
+        "crates/savu/tests/fixtures/host_memory_gap.rs",
+        "crates/savu/tests/admission_query.rs",
+        "crates/savu/tests/execution_contract.rs",
+        "crates/savu/tests/execution_contract/concurrent.rs",
+        "crates/savu/tests/allocator.rs",
+        "crates/savu/tests/common/mod.rs",
+        "crates/savu/tests/jemalloc.rs",
+        "crates/savu/tests/promises.rs",
+        "crates/savu/tests/random_ops.rs",
+        "crates/savu/tests/vectors.rs",
+        "rust-toolchain.toml",
+        "vectors/pressure/admission.json"
+      ]
+    },
+    {
+      "name": "clippy",
+      "run": "cargo clippy --workspace --all-targets --all-features -- -D warnings",
+      "after": [
+        "fmt"
+      ],
+      "inputs": [
+        "Cargo.lock",
+        "Cargo.toml",
+        "crates/savu/Cargo.toml",
+        "crates/savu/examples/watch.rs",
+        "crates/savu/examples/flight_control.rs",
+        "crates/savu/examples/admission_boundary.rs",
+        "crates/savu/examples/program_probe.rs",
+        "crates/savu/examples/boundary_round1.rs",
+        "crates/savu/examples/boundary_round1_check.rs",
+        "crates/savu/examples/boundary_round1_check_v2.rs",
+        "crates/savu/examples/boundary_round1_schedule.rs",
+        "crates/savu/examples/boundary_round2.rs",
+        "crates/savu/examples/boundary_round2_check.rs",
+        "crates/savu/examples/boundary_round2_schedule.rs",
+        "crates/savu/examples/support/boundary_round2_case.rs",
+        "crates/savu/examples/support/pool_effect_readings.rs",
+        "crates/savu/examples/support/gap.rs",
+        "crates/savu/examples/memory_gap_report.rs",
+        "crates/savu/examples/support/string_keys.rs",
+        "crates/savu/src/admission.rs",
+        "crates/savu/src/allocator.rs",
+        "crates/savu/src/cgroup.rs",
+        "crates/savu/src/held.rs",
+        "crates/savu/src/ledger.rs",
+        "crates/savu/src/lib.rs",
+        "crates/savu/src/pressure.rs",
+        "crates/savu/src/pressure_vectors.rs",
+        "crates/savu/src/settle.rs",
+        "crates/savu/src/snapshot.rs",
+        "crates/savu/tests/admission.rs",
+        "crates/savu/tests/memory_gap.rs",
+        "crates/savu/tests/admission_query.rs",
+        "crates/savu/tests/execution_contract.rs",
+        "crates/savu/tests/execution_contract/concurrent.rs",
+        "crates/savu/tests/allocator.rs",
+        "crates/savu/tests/common/mod.rs",
+        "crates/savu/tests/jemalloc.rs",
+        "crates/savu/tests/promises.rs",
+        "crates/savu/tests/random_ops.rs",
+        "crates/savu/tests/vectors.rs",
+        "rust-toolchain.toml",
+        "vectors/pressure/admission.json"
+      ],
+      "env": {
+        "CARGO_BUILD_BUILD_DIR": "${worktree_cache}/cargo-build",
+        "CARGO_TARGET_DIR": "${worktree_cache}/cargo-target"
+      }
+    },
+    {
+      "name": "test",
+      "run": "cargo test --workspace --all-features && cargo test --example flight_control --all-features && cargo test --example admission_boundary --all-features && cargo test --example memory_gap_report --all-features && cargo test --example program_probe --all-features && cargo test --example boundary_round1 --all-features && cargo test --example boundary_round1_check --all-features && cargo test --example boundary_round1_check_v2 --all-features && cargo test --example boundary_round2_check --all-features",
+      "after": [
+        "fmt"
+      ],
+      "inputs": [
+        "Cargo.lock",
+        "Cargo.toml",
+        "crates/savu/Cargo.toml",
+        "crates/savu/examples/watch.rs",
+        "crates/savu/examples/flight_control.rs",
+        "crates/savu/examples/admission_boundary.rs",
+        "crates/savu/examples/program_probe.rs",
+        "crates/savu/examples/boundary_round1.rs",
+        "crates/savu/examples/boundary_round1_check.rs",
+        "crates/savu/examples/boundary_round1_check_v2.rs",
+        "crates/savu/examples/boundary_round1_schedule.rs",
+        "crates/savu/examples/boundary_round2.rs",
+        "crates/savu/examples/boundary_round2_check.rs",
+        "crates/savu/examples/boundary_round2_schedule.rs",
+        "crates/savu/examples/support/boundary_round2_case.rs",
+        "crates/savu/examples/support/pool_effect_readings.rs",
+        "crates/savu/examples/support/gap.rs",
+        "crates/savu/examples/memory_gap_report.rs",
+        "crates/savu/examples/support/string_keys.rs",
+        "crates/savu/src/admission.rs",
+        "crates/savu/src/allocator.rs",
+        "crates/savu/src/cgroup.rs",
+        "crates/savu/src/held.rs",
+        "crates/savu/src/ledger.rs",
+        "crates/savu/src/lib.rs",
+        "crates/savu/src/pressure.rs",
+        "crates/savu/src/pressure_vectors.rs",
+        "crates/savu/src/settle.rs",
+        "crates/savu/src/snapshot.rs",
+        "crates/savu/tests/admission.rs",
+        "crates/savu/tests/memory_gap.rs",
+        "crates/savu/tests/admission_query.rs",
+        "crates/savu/tests/execution_contract.rs",
+        "crates/savu/tests/execution_contract/concurrent.rs",
+        "crates/savu/tests/allocator.rs",
+        "crates/savu/tests/common/mod.rs",
+        "crates/savu/tests/jemalloc.rs",
+        "crates/savu/tests/promises.rs",
+        "crates/savu/tests/random_ops.rs",
+        "crates/savu/tests/vectors.rs",
+        "rust-toolchain.toml",
+        "vectors/alarm.json",
+        "vectors/conservation.json",
+        "vectors/floors.json",
+        "vectors/protection.json",
+        "vectors/pressure/admission.json",
+        "vectors/revocation.json",
+        "vectors/settle.json",
+        "vectors/shared.json"
+      ],
+      "env": {
+        "CARGO_BUILD_BUILD_DIR": "${worktree_cache}/cargo-build",
+        "CARGO_TARGET_DIR": "${worktree_cache}/cargo-target"
+      }
+    },
+    {
+      "name": "lean",
+      "run": "cd spec && lake build",
+      "inputs": [
+        "spec/Main.lean",
+        "spec/PressureMain.lean",
+        "spec/Savu.lean",
+        "spec/Savu/AccountFacts.lean",
+        "spec/Savu/Axioms.lean",
+        "spec/Savu/BlockFacts.lean",
+        "spec/Savu/Examples.lean",
+        "spec/Savu/Keyed.lean",
+        "spec/Savu/Ledger.lean",
+        "spec/Savu/Lists.lean",
+        "spec/Savu/Pressure.lean",
+        "spec/Savu/PressureFacts.lean",
+        "spec/Savu/PressureVectors.lean",
+        "spec/Savu/ReclaimFacts.lean",
+        "spec/Savu/RunFacts.lean",
+        "spec/Savu/Settle.lean",
+        "spec/Savu/SettleFacts.lean",
+        "spec/Savu/StepFacts.lean",
+        "spec/Savu/Theorems.lean",
+        "spec/Savu/Vectors.lean",
+        "spec/lake-manifest.json",
+        "spec/lakefile.toml",
+        "spec/lean-toolchain"
+      ]
+    },
+    {
+      "name": "lean-vectors",
+      "run": "cd spec && lake exe savu-vectors ../vectors && lake exe savu-pressure-vectors ../vectors/pressure/admission.json",
+      "after": [
+        "lean"
+      ],
+      "inputs": [
+        "spec/Main.lean",
+        "spec/PressureMain.lean",
+        "spec/Savu.lean",
+        "spec/Savu/AccountFacts.lean",
+        "spec/Savu/Axioms.lean",
+        "spec/Savu/BlockFacts.lean",
+        "spec/Savu/Examples.lean",
+        "spec/Savu/Keyed.lean",
+        "spec/Savu/Ledger.lean",
+        "spec/Savu/Lists.lean",
+        "spec/Savu/Pressure.lean",
+        "spec/Savu/PressureFacts.lean",
+        "spec/Savu/PressureVectors.lean",
+        "spec/Savu/ReclaimFacts.lean",
+        "spec/Savu/RunFacts.lean",
+        "spec/Savu/Settle.lean",
+        "spec/Savu/SettleFacts.lean",
+        "spec/Savu/StepFacts.lean",
+        "spec/Savu/Theorems.lean",
+        "spec/Savu/Vectors.lean",
+        "spec/lake-manifest.json",
+        "spec/lakefile.toml",
+        "spec/lean-toolchain",
+        "vectors/alarm.json",
+        "vectors/conservation.json",
+        "vectors/floors.json",
+        "vectors/protection.json",
+        "vectors/pressure/admission.json",
+        "vectors/revocation.json",
+        "vectors/settle.json",
+        "vectors/shared.json"
+      ]
+    }
+  ]
+}

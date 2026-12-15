@@ -1,0 +1,25 @@
+Tue Dec 15 01:47:12 UTC 2026
+Linux 7.3.6-300.fc45.x86_64 x86_64
+rustc 1.97.1 (8bab26f4f 2026-07-14)
+glibc 2.44
+16
+Cpus_allowed_list:	0-15
+cargo build --release --jobs 7 --offline --locked --manifest-path experiments/query-predictor-round2/Cargo.toml --example enforce
+6bfbbd973d5562d4aa6fb02a217b5587bee0ec3cdac795a294310e6bb10f9aec  enforce
+MemAvailable:   18581220 kB
+user.slice
+22047428608
+max
+max 100000
+user.slice/user-1000.slice
+21778128896
+max
+max 100000
+user.slice/user-1000.slice/user@1000.service
+19927040000
+max
+max 100000
+user.slice/user-1000.slice/user@1000.service/app.slice
+19162988544
+max
+max 100000

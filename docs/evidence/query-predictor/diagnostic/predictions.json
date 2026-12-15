@@ -1,0 +1,88 @@
+{
+  "arch": "x86_64",
+  "cases": [
+    [
+      {
+        "batch_rows": 8192,
+        "budget_pct": 100,
+        "domain": 40000,
+        "id": "fixed-8192",
+        "rows": 12000000,
+        "shape": "int64_count",
+        "strict": false
+      },
+      {
+        "estimated": {
+          "allowance": 2097152,
+          "budget": 101063712,
+          "engine_pool": 2031616,
+          "group_cap": 40000,
+          "input": 96000000,
+          "overlap": 2261024,
+          "response_bound": 640000,
+          "result_capacity": 1048576,
+          "scratch": 65536,
+          "stable": 2228240,
+          "total": 101063712,
+          "work": 100423712
+        }
+      }
+    ],
+    [
+      {
+        "batch_rows": 2048,
+        "budget_pct": 100,
+        "domain": 40000,
+        "id": "fixed-2048",
+        "rows": 12000000,
+        "shape": "int64_count",
+        "strict": false
+      },
+      {
+        "estimated": {
+          "allowance": 2097152,
+          "budget": 100965408,
+          "engine_pool": 1982464,
+          "group_cap": 40000,
+          "input": 96000000,
+          "overlap": 2211872,
+          "response_bound": 640000,
+          "result_capacity": 1048576,
+          "scratch": 16384,
+          "stable": 2179088,
+          "total": 100965408,
+          "work": 100325408
+        }
+      }
+    ],
+    [
+      {
+        "batch_rows": 1024,
+        "budget_pct": 100,
+        "domain": 40000,
+        "id": "fixed-1024",
+        "rows": 12000000,
+        "shape": "int64_count",
+        "strict": false
+      },
+      {
+        "estimated": {
+          "allowance": 2097152,
+          "budget": 100949024,
+          "engine_pool": 1974272,
+          "group_cap": 40000,
+          "input": 96000000,
+          "overlap": 2203680,
+          "response_bound": 640000,
+          "result_capacity": 1048576,
+          "scratch": 8192,
+          "stable": 2170896,
+          "total": 100949024,
+          "work": 100309024
+        }
+      }
+    ]
+  ],
+  "sql": "SELECT key, COUNT(*) AS n FROM t GROUP BY key",
+  "version": "int64-count-v1"
+}

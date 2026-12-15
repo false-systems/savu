@@ -122,11 +122,78 @@ pub fn admit<T, E>(
     reservation
         .try_grow(bytes)
         .map_err(|error| AdmissionError::Reservation(Box::new(error)))?;
-    // No potentially inconsistent factory state is reused after a panic: we
-    // immediately resume unwinding, retaining any allocation in its payload.
-    match catch_unwind(AssertUnwindSafe(build)) {
-        Ok(Ok(value)) => Ok(Admitted { value, reservation }),
-        Ok(Err(value)) => Err(AdmissionError::Build(Admitted { value, reservation })),
-        Err(value) => resume_unwind(Box::new(AdmissionPanic { value, reservation })),
+    CompletionPermit { reservation }.build(build)
+}
+
+/// Reserve work and its eventual output in one fallible pool request.
+///
+/// The pool must accept the sum before `build` runs. On success, the work
+/// owns `work_bytes` and the returned permit owns `completion_bytes`. Splitting
+/// the grant neither releases capacity nor asks the pool for more. A work
+/// construction error or panic retains the entire grant, as in [`admit`].
+///
+/// Bound the two stages separately, including their overlap. Keep the work
+/// owner through the last use of its buffers, including any aliases in the
+/// output. Prepaying covers only the declared output budget. It cannot
+/// guarantee successful allocation, execution or delivery.
+///
+/// ```
+/// use std::{convert::Infallible, sync::Arc};
+/// use datafusion_execution::memory_pool::{GreedyMemoryPool, MemoryPool};
+/// use savu::admit_with_completion;
+///
+/// let pool: Arc<dyn MemoryPool> = Arc::new(GreedyMemoryPool::new(12));
+/// let (work, finish) = admit_with_completion(&pool, "request", 8, 4, || {
+///     Ok::<_, Infallible>(vec![7u8; 8])
+/// }).unwrap();
+/// assert_eq!(pool.reserved(), 12);
+/// let reply = finish.build(|| Ok::<_, Infallible>(work.get()[..4].to_vec())).unwrap();
+/// drop(work);
+/// assert_eq!(pool.reserved(), 4);
+/// drop(reply);
+/// assert_eq!(pool.reserved(), 0);
+/// ```
+pub fn admit_with_completion<T, E>(
+    pool: &Arc<dyn MemoryPool>,
+    name: impl Into<String>,
+    work_bytes: usize,
+    completion_bytes: usize,
+    build: impl FnOnce() -> Result<T, E>,
+) -> Result<(Admitted<T>, CompletionPermit), AdmissionError<E>> {
+    // On overflow the saturated sum exceeds admit's isize::MAX bound.
+    let total = work_bytes.saturating_add(completion_bytes);
+    let work = admit(pool, name, total, build)?;
+    let reservation = work.reservation.split(completion_bytes);
+    Ok((work, CompletionPermit { reservation }))
+}
+
+/// One pre-authorized construction. Dropping an unused permit returns its
+/// capacity, including when a query is cancelled before producing output.
+#[derive(Debug)]
+#[must_use = "retain the permit until completion or cancellation"]
+pub struct CompletionPermit {
+    reservation: MemoryReservation,
+}
+
+impl CompletionPermit {
+    /// Bytes available for output construction and its retained value.
+    pub fn reserved(&self) -> usize {
+        self.reservation.size()
+    }
+
+    /// Consume the permit without another admission decision. Success,
+    /// construction errors and unwinding panics retain this grant exactly
+    /// as in [`admit`]. The caller must enforce the construction bound.
+    pub fn build<T, E>(
+        self,
+        build: impl FnOnce() -> Result<T, E>,
+    ) -> Result<Admitted<T>, AdmissionError<E>> {
+        let reservation = self.reservation;
+        // Never reuse potentially inconsistent factory state after a panic.
+        match catch_unwind(AssertUnwindSafe(build)) {
+            Ok(Ok(value)) => Ok(Admitted { value, reservation }),
+            Ok(Err(value)) => Err(AdmissionError::Build(Admitted { value, reservation })),
+            Err(value) => resume_unwind(Box::new(AdmissionPanic { value, reservation })),
+        }
     }
 }

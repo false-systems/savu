@@ -26,13 +26,19 @@ datafusion-common = { version = "55.2", default-features = false }
 
 [dev-dependencies]
 serde_json = "1"
+tempfile = "3"
 futures = "=0.3.34"
 # Execute a real SQL workload against the shared admission pool in tests.
 datafusion = { version = "=55.2.0", default-features = false, features = ["sql"] }
-tokio = { version = "1", features = ["rt-multi-thread"] }
+tokio = { version = "1", features = ["rt-multi-thread", "sync", "time"] }
 # Only the integration test installs jemalloc; hosts still choose their own
 # allocator and the library gains no release dependency.
 tikv-jemallocator = "0.7"
+
+[[test]]
+name = "execution_contract"
+# Isolate process-wide allocator observations from the parallel test harness.
+harness = false
 
 [[test]]
 name = "jemalloc"

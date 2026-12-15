@@ -1,0 +1,36 @@
+{
+  "cases": [
+    {
+      "actual": "complete",
+      "estimated_bytes": 101063712,
+      "excess_pct": 2.19,
+      "expected": "complete",
+      "failures": [],
+      "id": "fixed-8192",
+      "observed_bytes": 98893962
+    },
+    {
+      "actual": "complete",
+      "estimated_bytes": 100965408,
+      "excess_pct": 0.87,
+      "expected": "complete",
+      "failures": [],
+      "id": "fixed-2048",
+      "observed_bytes": 100096218
+    },
+    {
+      "actual": "complete",
+      "estimated_bytes": 100949024,
+      "excess_pct": -0.85,
+      "expected": "complete",
+      "failures": [
+        "work",
+        "total"
+      ],
+      "id": "fixed-1024",
+      "observed_bytes": 101813674
+    }
+  ],
+  "completed": 3,
+  "failed": 1
+}

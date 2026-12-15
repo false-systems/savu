@@ -1,0 +1,65 @@
+[
+  {
+    "id": "edge",
+    "shape": "int64_count",
+    "rows": 1572900,
+    "batch_rows": 1024,
+    "domain": 65537,
+    "budget_pct": 100,
+    "strict": false
+  },
+  {
+    "id": "hot",
+    "shape": "int64_count",
+    "rows": 3145729,
+    "batch_rows": 4096,
+    "domain": 32768,
+    "budget_pct": 100,
+    "strict": false
+  },
+  {
+    "id": "sorted",
+    "shape": "int64_count",
+    "rows": 2000001,
+    "batch_rows": 8192,
+    "domain": 250001,
+    "budget_pct": 100,
+    "strict": false
+  },
+  {
+    "id": "sorted-wide",
+    "shape": "int64_count",
+    "rows": 6000123,
+    "batch_rows": 8192,
+    "domain": 800000,
+    "budget_pct": 100,
+    "strict": false
+  },
+  {
+    "id": "one-past",
+    "shape": "int64_count",
+    "rows": 8388609,
+    "batch_rows": 1024,
+    "domain": 32000,
+    "budget_pct": 100,
+    "strict": false
+  },
+  {
+    "id": "many-small",
+    "shape": "int64_count",
+    "rows": 12800001,
+    "batch_rows": 1024,
+    "domain": 40000,
+    "budget_pct": 100,
+    "strict": false
+  },
+  {
+    "id": "half-batches",
+    "shape": "int64_count",
+    "rows": 15000001,
+    "batch_rows": 2048,
+    "domain": 70001,
+    "budget_pct": 100,
+    "strict": false
+  }
+]

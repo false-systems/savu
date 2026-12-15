@@ -1,0 +1,6 @@
+{
+  "schema": "sykli-lock.v2",
+  "contracts": {
+    "sykli.json": "f41f20da5dcdb8d6228b1c67edf176a8045b6b06ea68d1f83384dba74ba84ff6"
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "fixtures": [
+    {
+      "groups": 40000,
+      "id": "fixed-8192",
+      "order": "cyclic"
+    },
+    {
+      "groups": 40000,
+      "id": "fixed-2048",
+      "order": "cyclic"
+    },
+    {
+      "groups": 40000,
+      "id": "fixed-1024",
+      "order": "cyclic"
+    }
+  ],
+  "fixtures_sha256": "f87e616abf56ceb7db1d4c4a57b471b2905ff2292a7bef5b2aeb3628a7eb56f1",
+  "isolated": true,
+  "outcomes": [
+    {
+      "id": "fixed-8192",
+      "isolation": {
+        "max": 168230912,
+        "oom_kill": 0,
+        "peak": 107388928,
+        "swap_max": 0
+      },
+      "outcome": {
+        "complete": {
+          "after_drop": 60798,
+          "allocator_peak": 98893962,
+          "elapsed_us": 6577189,
+          "engine_peak": 2031616,
+          "final_reserved": 0,
+          "kernel": {
+            "baseline": 6385664,
+            "sampled_max": 107388928,
+            "samples": 1276
+          },
+          "response_bytes": 640000,
+          "response_held": 701876,
+          "result_capacity": 1048576,
+          "result_held": 1120288,
+          "verified_groups": 40000,
+          "work_peak": 98893962
+        }
+      }
+    },
+    {
+      "id": "fixed-2048",
+      "isolation": {
+        "max": 168099840,
+        "oom_kill": 0,
+        "peak": 109481984,
+        "swap_max": 0
+      },
+      "outcome": {
+        "complete": {
+          "after_drop": 60798,
+          "allocator_peak": 100096218,
+          "elapsed_us": 9548542,
+          "engine_peak": 1982464,
+          "final_reserved": 0,
+          "kernel": {
+            "baseline": 6213632,
+            "sampled_max": 109481984,
+            "samples": 1852
+          },
+          "response_bytes": 640000,
+          "response_held": 701876,
+          "result_capacity": 1048576,
+          "result_held": 1120288,
+          "verified_groups": 40000,
+          "work_peak": 100096218
+        }
+      }
+    },
+    {
+      "id": "fixed-1024",
+      "isolation": {
+        "max": 168099840,
+        "oom_kill": 0,
+        "peak": 112218112,
+        "swap_max": 0
+      },
+      "outcome": {
+        "complete": {
+          "after_drop": 60798,
+          "allocator_peak": 101813674,
+          "elapsed_us": 13705496,
+          "engine_peak": 1974272,
+          "final_reserved": 0,
+          "kernel": {
+            "baseline": 6393856,
+            "sampled_max": 112218112,
+            "samples": 2663
+          },
+          "response_bytes": 640000,
+          "response_held": 701876,
+          "result_capacity": 1048576,
+          "result_held": 1120288,
+          "verified_groups": 40000,
+          "work_peak": 101813674
+        }
+      }
+    }
+  ],
+  "predictions_sha256": "6a097762fde7b700e838efa37b4b722818e4d7fba355ead41fcb8b43395a9cc2"
+}

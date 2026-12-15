@@ -1,0 +1,18 @@
+[
+  {"id": "strict", "groups": 100000, "order": "cyclic"},
+  {"id": "unknown", "groups": 100000, "order": "cyclic"},
+  {"id": "budget-75", "groups": 100000, "order": "cyclic"},
+  {"id": "budget-99", "groups": 100000, "order": "cyclic"},
+  {"id": "budget-100", "groups": 100000, "order": "cyclic"},
+  {"id": "budget-110", "groups": 100000, "order": "cyclic"},
+  {"id": "budget-150", "groups": 100000, "order": "cyclic"},
+  {"id": "blind-low", "groups": 10000, "order": "cyclic"},
+  {"id": "capped-low", "groups": 10000, "order": "cyclic"},
+  {"id": "capped-mid", "groups": 100000, "order": "cyclic"},
+  {"id": "capped-half", "groups": 500000, "order": "cyclic"},
+  {"id": "unique-small-batch", "groups": 1000000, "order": "cyclic"},
+  {"id": "unique", "groups": 1000000, "order": "cyclic"},
+  {"id": "unique-big-batch", "groups": 1000000, "order": "cyclic"},
+  {"id": "boundary-before", "groups": 1048576, "order": "cyclic"},
+  {"id": "boundary-after", "groups": 1048577, "order": "cyclic"}
+]

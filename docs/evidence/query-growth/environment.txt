@@ -1,0 +1,17 @@
+Mon Dec 14 21:55:30 UTC 2026
+Linux 7.3.6-300.fc45.x86_64 x86_64
+rustc 1.97.1 (8bab26f4f 2026-07-14)
+2f56f9ce14f5b1bc1594776c0bc43829834b983d02df595166d11a44c2b73710  growth
+MemAvailable:   15283460 kB
+user.slice
+23852589056
+max
+user.slice/user-1000.slice
+23827451904
+max
+user.slice/user-1000.slice/user@1000.service
+23817363456
+max
+user.slice/user-1000.slice/user@1000.service/app.slice
+23041966080
+max

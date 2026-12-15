@@ -1,0 +1,7 @@
+[
+  {"id": "sorted-loose", "groups": 37111, "order": "sorted"},
+  {"id": "hot-blind", "groups": 100003, "order": "hot"},
+  {"id": "sorted-tight", "groups": 100000, "order": "sorted"},
+  {"id": "large-half", "groups": 2000000, "order": "cyclic"},
+  {"id": "many-batches", "groups": 160000, "order": "cyclic"}
+]

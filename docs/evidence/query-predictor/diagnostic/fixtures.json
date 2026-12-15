@@ -1,0 +1,17 @@
+[
+  {
+    "id": "fixed-8192",
+    "groups": 40000,
+    "order": "cyclic"
+  },
+  {
+    "id": "fixed-2048",
+    "groups": 40000,
+    "order": "cyclic"
+  },
+  {
+    "id": "fixed-1024",
+    "groups": 40000,
+    "order": "cyclic"
+  }
+]

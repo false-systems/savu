@@ -1,0 +1,137 @@
+[
+  {
+    "id": "push-1024",
+    "failures": [],
+    "built_metadata": 229376,
+    "one_clone": 286720,
+    "callback_refs": [
+      2,
+      2
+    ],
+    "callback_saw_work_peak": true,
+    "engine_peak": 1974272,
+    "work_peak": 11017005,
+    "work_headroom": 1680627,
+    "total_headroom": 2320627
+  },
+  {
+    "id": "push-1023",
+    "failures": [],
+    "built_metadata": 229192,
+    "one_clone": 286480,
+    "callback_refs": [
+      2,
+      2
+    ],
+    "callback_saw_work_peak": true,
+    "engine_peak": 1974272,
+    "work_peak": 11008573,
+    "work_headroom": 1680867,
+    "total_headroom": 2320867
+  },
+  {
+    "id": "push-1025",
+    "failures": [],
+    "built_metadata": 270520,
+    "one_clone": 327920,
+    "callback_refs": [
+      2,
+      2
+    ],
+    "callback_saw_work_peak": true,
+    "engine_peak": 1974272,
+    "work_peak": 11066397,
+    "work_headroom": 1639427,
+    "total_headroom": 2279427
+  },
+  {
+    "id": "push-2048",
+    "failures": [],
+    "built_metadata": 458752,
+    "one_clone": 573440,
+    "callback_refs": [
+      2,
+      2
+    ],
+    "callback_saw_work_peak": true,
+    "engine_peak": 1974272,
+    "work_peak": 19692333,
+    "work_headroom": 1393907,
+    "total_headroom": 2033907
+  },
+  {
+    "id": "push-2049",
+    "failures": [],
+    "built_metadata": 540856,
+    "one_clone": 655600,
+    "callback_refs": [
+      2,
+      2
+    ],
+    "callback_saw_work_peak": true,
+    "engine_peak": 1974272,
+    "work_peak": 19782685,
+    "work_headroom": 1311747,
+    "total_headroom": 1951747
+  },
+  {
+    "id": "exact-1025",
+    "failures": [],
+    "built_metadata": 229600,
+    "one_clone": 287000,
+    "callback_refs": [
+      2,
+      2
+    ],
+    "callback_saw_work_peak": true,
+    "engine_peak": 1974272,
+    "work_peak": 11025477,
+    "work_headroom": 1680347,
+    "total_headroom": 2320347
+  },
+  {
+    "id": "hold-1025",
+    "failures": [],
+    "built_metadata": 270520,
+    "one_clone": 327920,
+    "callback_refs": [
+      3,
+      3
+    ],
+    "callback_saw_work_peak": true,
+    "engine_peak": 1974272,
+    "work_peak": 11123797,
+    "work_headroom": 1582027,
+    "total_headroom": 2222027
+  },
+  {
+    "id": "early-1025",
+    "failures": [],
+    "built_metadata": 270520,
+    "one_clone": 327920,
+    "callback_refs": [
+      2,
+      2
+    ],
+    "callback_saw_work_peak": true,
+    "engine_peak": 1974272,
+    "work_peak": 11066397,
+    "work_headroom": 1639427,
+    "total_headroom": 2279427
+  },
+  {
+    "id": "sorted-1025",
+    "failures": [],
+    "built_metadata": 270520,
+    "one_clone": 327920,
+    "callback_refs": [
+      2,
+      2
+    ],
+    "callback_saw_work_peak": true,
+    "engine_peak": 1773568,
+    "work_peak": 11127901,
+    "work_headroom": 1577923,
+    "total_headroom": 2217923
+  }
+]

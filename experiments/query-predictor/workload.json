@@ -1,0 +1,18 @@
+[
+  {"id": "strict", "shape": "int64_count", "rows": 100000, "batch_rows": 8192, "domain": null, "budget_pct": 100, "strict": true},
+  {"id": "unknown", "shape": "utf8_count", "rows": 100000, "batch_rows": 8192, "domain": null, "budget_pct": 100, "strict": false},
+  {"id": "budget-75", "shape": "int64_count", "rows": 100000, "batch_rows": 8192, "domain": null, "budget_pct": 75, "strict": false},
+  {"id": "budget-99", "shape": "int64_count", "rows": 100000, "batch_rows": 8192, "domain": null, "budget_pct": 99, "strict": false},
+  {"id": "budget-100", "shape": "int64_count", "rows": 100000, "batch_rows": 8192, "domain": null, "budget_pct": 100, "strict": false},
+  {"id": "budget-110", "shape": "int64_count", "rows": 100000, "batch_rows": 8192, "domain": null, "budget_pct": 110, "strict": false},
+  {"id": "budget-150", "shape": "int64_count", "rows": 100000, "batch_rows": 8192, "domain": null, "budget_pct": 150, "strict": false},
+  {"id": "blind-low", "shape": "int64_count", "rows": 1000000, "batch_rows": 8192, "domain": null, "budget_pct": 100, "strict": false},
+  {"id": "capped-low", "shape": "int64_count", "rows": 1000000, "batch_rows": 8192, "domain": 10000, "budget_pct": 100, "strict": false},
+  {"id": "capped-mid", "shape": "int64_count", "rows": 1000000, "batch_rows": 8192, "domain": 100000, "budget_pct": 100, "strict": false},
+  {"id": "capped-half", "shape": "int64_count", "rows": 1000000, "batch_rows": 8192, "domain": 500000, "budget_pct": 100, "strict": false},
+  {"id": "unique-small-batch", "shape": "int64_count", "rows": 1000000, "batch_rows": 1024, "domain": null, "budget_pct": 100, "strict": false},
+  {"id": "unique", "shape": "int64_count", "rows": 1000000, "batch_rows": 8192, "domain": null, "budget_pct": 100, "strict": false},
+  {"id": "unique-big-batch", "shape": "int64_count", "rows": 1000000, "batch_rows": 65536, "domain": null, "budget_pct": 100, "strict": false},
+  {"id": "boundary-before", "shape": "int64_count", "rows": 2000000, "batch_rows": 8192, "domain": 1048576, "budget_pct": 100, "strict": false},
+  {"id": "boundary-after", "shape": "int64_count", "rows": 2000000, "batch_rows": 8192, "domain": 1048577, "budget_pct": 100, "strict": false}
+]

@@ -1,0 +1,5 @@
+Mon Dec 14 18:11:50 UTC 2026
+Linux 7.3.6-300.fc45.x86_64 x86_64
+rustc 1.97.1 (8bab26f4f 2026-07-14)
+43cfcee3c835557dda81704d514473df406dc221120163d47787f498ed37c968  docs/evidence/query-predictor/freeze.sha256
+d4d0ef42a7fd3a845d0c986450cb30da6c8233dc43e59d0d8b67b19405916219  experiments/query-predictor/target/debug/savu-predict

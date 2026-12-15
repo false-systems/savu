@@ -1,0 +1,771 @@
+[
+  {
+    "job": {
+      "input": {
+        "id": "full",
+        "rows": 6000123,
+        "batch_rows": 8192,
+        "domain": 800000,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "groups": 777777,
+      "first": 8192,
+      "burst": false
+    },
+    "grant": {
+      "allowance": 2097152,
+      "budget": 98373416,
+      "engine_pool": 31522816,
+      "group_cap": 800000,
+      "input": 48000984,
+      "overlap": 35192864,
+      "response_bound": 12800000,
+      "result_capacity": 16777216,
+      "scratch": 65536,
+      "stable": 34668560,
+      "total": 98373416,
+      "work": 85573416
+    },
+    "limits": {
+      "key_bytes": 8388608,
+      "count_bytes": 12799984,
+      "result_bytes": 21188592,
+      "pool_bytes": 35934192
+    },
+    "exact": {
+      "first_two": [
+        8192,
+        8192
+      ],
+      "arrivals_sha256": "ddc2abd8a6132fb5dadbf0ffba527cc1c5663cf3a19a57e16be2bfa36c789f6b",
+      "key_bytes": 8388608,
+      "count_bytes": 8388608,
+      "reservations": [
+        425984,
+        557056,
+        786432,
+        1048576,
+        1507328,
+        2031616,
+        2949120,
+        3997696,
+        5832704,
+        7929856,
+        11599872,
+        15794176,
+        23134208,
+        31522816
+      ]
+    }
+  },
+  {
+    "job": {
+      "input": {
+        "id": "sorted",
+        "rows": 6000123,
+        "batch_rows": 8192,
+        "domain": 800000,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "groups": 777777,
+      "first": 0,
+      "burst": false
+    },
+    "grant": {
+      "allowance": 2097152,
+      "budget": 98373416,
+      "engine_pool": 31522816,
+      "group_cap": 800000,
+      "input": 48000984,
+      "overlap": 35192864,
+      "response_bound": 12800000,
+      "result_capacity": 16777216,
+      "scratch": 65536,
+      "stable": 34668560,
+      "total": 98373416,
+      "work": 85573416
+    },
+    "limits": {
+      "key_bytes": 8388608,
+      "count_bytes": 12799984,
+      "result_bytes": 21188592,
+      "pool_bytes": 35934192
+    },
+    "exact": {
+      "first_two": [
+        1062,
+        2124
+      ],
+      "arrivals_sha256": "74446cf0bcbdac06fcd5b479d7a48278a4528e2de887831db3cea630d30c2955",
+      "key_bytes": 8388608,
+      "count_bytes": 8699904,
+      "reservations": [
+        119088,
+        172640,
+        189632,
+        279744,
+        313728,
+        428416,
+        493952,
+        561920,
+        791296,
+        922368,
+        1058304,
+        1517056,
+        1779200,
+        2051072,
+        2968576,
+        3492864,
+        4036608,
+        5871616,
+        6920192,
+        8007680,
+        11677696,
+        13774848,
+        15949824,
+        23289856,
+        27484160,
+        31834112
+      ]
+    }
+  },
+  {
+    "job": {
+      "input": {
+        "id": "promote-1062",
+        "rows": 6000123,
+        "batch_rows": 8192,
+        "domain": 800000,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "groups": 777777,
+      "first": 1062,
+      "burst": false
+    },
+    "grant": {
+      "allowance": 2097152,
+      "budget": 98373416,
+      "engine_pool": 31522816,
+      "group_cap": 800000,
+      "input": 48000984,
+      "overlap": 35192864,
+      "response_bound": 12800000,
+      "result_capacity": 16777216,
+      "scratch": 65536,
+      "stable": 34668560,
+      "total": 98373416,
+      "work": 85573416
+    },
+    "limits": {
+      "key_bytes": 8388608,
+      "count_bytes": 12799984,
+      "result_bytes": 21188592,
+      "pool_bytes": 35934192
+    },
+    "exact": {
+      "first_two": [
+        1062,
+        2124
+      ],
+      "arrivals_sha256": "74446cf0bcbdac06fcd5b479d7a48278a4528e2de887831db3cea630d30c2955",
+      "key_bytes": 8388608,
+      "count_bytes": 8699904,
+      "reservations": [
+        119088,
+        172640,
+        189632,
+        279744,
+        313728,
+        428416,
+        493952,
+        561920,
+        791296,
+        922368,
+        1058304,
+        1517056,
+        1779200,
+        2051072,
+        2968576,
+        3492864,
+        4036608,
+        5871616,
+        6920192,
+        8007680,
+        11677696,
+        13774848,
+        15949824,
+        23289856,
+        27484160,
+        31834112
+      ]
+    }
+  },
+  {
+    "job": {
+      "input": {
+        "id": "promote-1063",
+        "rows": 6000123,
+        "batch_rows": 8192,
+        "domain": 800000,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "groups": 777777,
+      "first": 1063,
+      "burst": false
+    },
+    "grant": {
+      "allowance": 2097152,
+      "budget": 98373416,
+      "engine_pool": 31522816,
+      "group_cap": 800000,
+      "input": 48000984,
+      "overlap": 35192864,
+      "response_bound": 12800000,
+      "result_capacity": 16777216,
+      "scratch": 65536,
+      "stable": 34668560,
+      "total": 98373416,
+      "work": 85573416
+    },
+    "limits": {
+      "key_bytes": 8388608,
+      "count_bytes": 12799984,
+      "result_bytes": 21188592,
+      "pool_bytes": 35934192
+    },
+    "exact": {
+      "first_two": [
+        1063,
+        2124
+      ],
+      "arrivals_sha256": "3e1133763057b395a38aaf86ed7c3167f3cd084b1ae81f15dbad7057d86f8721",
+      "key_bytes": 8388608,
+      "count_bytes": 8708096,
+      "reservations": [
+        119096,
+        172656,
+        189664,
+        279776,
+        313792,
+        428480,
+        494016,
+        562048,
+        791424,
+        922496,
+        1058560,
+        1517312,
+        1779456,
+        2051584,
+        2969088,
+        3493376,
+        4037632,
+        5872640,
+        6921216,
+        8009728,
+        11679744,
+        13776896,
+        15953920,
+        23293952,
+        27488256,
+        31842304
+      ]
+    }
+  },
+  {
+    "job": {
+      "input": {
+        "id": "promote-1519",
+        "rows": 6000123,
+        "batch_rows": 8192,
+        "domain": 800000,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "groups": 777777,
+      "first": 1519,
+      "burst": false
+    },
+    "grant": {
+      "allowance": 2097152,
+      "budget": 98373416,
+      "engine_pool": 31522816,
+      "group_cap": 800000,
+      "input": 48000984,
+      "overlap": 35192864,
+      "response_bound": 12800000,
+      "result_capacity": 16777216,
+      "scratch": 65536,
+      "stable": 34668560,
+      "total": 98373416,
+      "work": 85573416
+    },
+    "limits": {
+      "key_bytes": 8388608,
+      "count_bytes": 12799984,
+      "result_bytes": 21188592,
+      "pool_bytes": 35934192
+    },
+    "exact": {
+      "first_two": [
+        1519,
+        2124
+      ],
+      "arrivals_sha256": "e2f5a2ea53d51790964cef5eb35a6f72696522fefd02d2fba4c5d6bea8e597c5",
+      "key_bytes": 8388608,
+      "count_bytes": 12443648,
+      "reservations": [
+        122744,
+        179952,
+        204256,
+        294368,
+        342976,
+        457664,
+        523200,
+        620416,
+        849792,
+        980864,
+        1175296,
+        1634048,
+        1896192,
+        2285056,
+        3202560,
+        3726848,
+        4504576,
+        6339584,
+        7388160,
+        8943616,
+        12613632,
+        14710784,
+        17821696,
+        25161728,
+        29356032,
+        35577856
+      ]
+    }
+  },
+  {
+    "job": {
+      "input": {
+        "id": "promote-1520",
+        "rows": 6000123,
+        "batch_rows": 8192,
+        "domain": 800000,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "groups": 777777,
+      "first": 1520,
+      "burst": false
+    },
+    "grant": {
+      "allowance": 2097152,
+      "budget": 98373416,
+      "engine_pool": 31522816,
+      "group_cap": 800000,
+      "input": 48000984,
+      "overlap": 35192864,
+      "response_bound": 12800000,
+      "result_capacity": 16777216,
+      "scratch": 65536,
+      "stable": 34668560,
+      "total": 98373416,
+      "work": 85573416
+    },
+    "limits": {
+      "key_bytes": 8388608,
+      "count_bytes": 12799984,
+      "result_bytes": 21188592,
+      "pool_bytes": 35934192
+    },
+    "exact": {
+      "first_two": [
+        1520,
+        2124
+      ],
+      "arrivals_sha256": "f62a7c0cd52b987ad80685c5891a1cfb9199ac5e5d0481af2fea362893c39a7f",
+      "key_bytes": 8388608,
+      "count_bytes": 6225920,
+      "reservations": [
+        122752,
+        179968,
+        204288,
+        294400,
+        343040,
+        457728,
+        523264,
+        620544,
+        849920,
+        980992,
+        1175552,
+        1634304,
+        1896448,
+        2285568,
+        3203072,
+        3727360,
+        4505600,
+        6340608,
+        7389184,
+        8945664,
+        12615680,
+        14712832,
+        17825792,
+        25165824,
+        29360128
+      ]
+    }
+  },
+  {
+    "job": {
+      "input": {
+        "id": "burst-1062",
+        "rows": 6000123,
+        "batch_rows": 8192,
+        "domain": 800000,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "groups": 777777,
+      "first": 1062,
+      "burst": true
+    },
+    "grant": {
+      "allowance": 2097152,
+      "budget": 98373416,
+      "engine_pool": 31522816,
+      "group_cap": 800000,
+      "input": 48000984,
+      "overlap": 35192864,
+      "response_bound": 12800000,
+      "result_capacity": 16777216,
+      "scratch": 65536,
+      "stable": 34668560,
+      "total": 98373416,
+      "work": 85573416
+    },
+    "limits": {
+      "key_bytes": 8388608,
+      "count_bytes": 12799984,
+      "result_bytes": 21188592,
+      "pool_bytes": 35934192
+    },
+    "exact": {
+      "first_two": [
+        1062,
+        9254
+      ],
+      "arrivals_sha256": "63844c23eca396802d1e338b8e14425060191945a294f286edb6855b0cf4f24f",
+      "key_bytes": 8388608,
+      "count_bytes": 9476096,
+      "reservations": [
+        119088,
+        500016,
+        574048,
+        803424,
+        934496,
+        1082560,
+        1541312,
+        1803456,
+        2099584,
+        3017088,
+        3541376,
+        4133632,
+        5968640,
+        7017216,
+        8201728,
+        11871744,
+        13968896,
+        16337920,
+        23677952,
+        27872256,
+        32610304
+      ]
+    }
+  },
+  {
+    "job": {
+      "input": {
+        "id": "burst-1519",
+        "rows": 6000123,
+        "batch_rows": 8192,
+        "domain": 800000,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "groups": 777777,
+      "first": 1519,
+      "burst": true
+    },
+    "grant": {
+      "allowance": 2097152,
+      "budget": 98373416,
+      "engine_pool": 31522816,
+      "group_cap": 800000,
+      "input": 48000984,
+      "overlap": 35192864,
+      "response_bound": 12800000,
+      "result_capacity": 16777216,
+      "scratch": 65536,
+      "stable": 34668560,
+      "total": 98373416,
+      "work": 85573416
+    },
+    "limits": {
+      "key_bytes": 8388608,
+      "count_bytes": 12799984,
+      "result_bytes": 21188592,
+      "pool_bytes": 35934192
+    },
+    "exact": {
+      "first_two": [
+        1519,
+        9711
+      ],
+      "arrivals_sha256": "93a2eb20f8bbad400ff358c93ece19fa74153a908223fb3ee3f616986a9e7c9f",
+      "key_bytes": 8388608,
+      "count_bytes": 9944064,
+      "reservations": [
+        122744,
+        503672,
+        581360,
+        810736,
+        941808,
+        1097184,
+        1555936,
+        1818080,
+        2128832,
+        3046336,
+        3570624,
+        4192128,
+        6027136,
+        7075712,
+        8318720,
+        11988736,
+        14085888,
+        16571904,
+        23911936,
+        28106240,
+        33078272
+      ]
+    }
+  },
+  {
+    "job": {
+      "input": {
+        "id": "holdout-narrow",
+        "rows": 1500001,
+        "batch_rows": 1024,
+        "domain": 165001,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "groups": 165001,
+      "first": 333,
+      "burst": false
+    },
+    "grant": {
+      "allowance": 2097152,
+      "budget": 25968936,
+      "engine_pool": 7872512,
+      "group_cap": 165001,
+      "input": 12000008,
+      "overlap": 8790048,
+      "response_bound": 2640016,
+      "result_capacity": 4194304,
+      "scratch": 8192,
+      "stable": 8658960,
+      "total": 25968936,
+      "work": 23328920
+    },
+    "limits": {
+      "key_bytes": 2097152,
+      "count_bytes": 2640000,
+      "result_bytes": 4737152,
+      "pool_bytes": 8415360
+    },
+    "exact": {
+      "first_two": [
+        333,
+        333
+      ],
+      "arrivals_sha256": "425f544aeff37a2e5403003fc96332a018554a2bb179375d08bc7aa8bdca7c98",
+      "key_bytes": 2097152,
+      "count_bytes": 1363968,
+      "reservations": [
+        22120,
+        24784,
+        31952,
+        36048,
+        41376,
+        55712,
+        63904,
+        74560,
+        103232,
+        119616,
+        140928,
+        198272,
+        231040,
+        273664,
+        388352,
+        453888,
+        539136,
+        768512,
+        899584,
+        1070080,
+        1528832,
+        1790976,
+        2131968,
+        3049472,
+        3573760,
+        4255744,
+        6090752,
+        7139328
+      ]
+    }
+  },
+  {
+    "job": {
+      "input": {
+        "id": "holdout-burst",
+        "rows": 2222223,
+        "batch_rows": 4096,
+        "domain": 270000,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "groups": 250123,
+      "first": 557,
+      "burst": true
+    },
+    "grant": {
+      "allowance": 2097152,
+      "budget": 41995432,
+      "engine_pool": 15761408,
+      "group_cap": 270000,
+      "input": 17777784,
+      "overlap": 17596448,
+      "response_bound": 4320000,
+      "result_capacity": 8388608,
+      "scratch": 32768,
+      "stable": 17334288,
+      "total": 41995432,
+      "work": 37675432
+    },
+    "limits": {
+      "key_bytes": 4194304,
+      "count_bytes": 4319984,
+      "result_bytes": 8514288,
+      "pool_bytes": 15887088
+    },
+    "exact": {
+      "first_two": [
+        557,
+        4653
+      ],
+      "arrivals_sha256": "f33744dd2e797755e739abc501aed37bfa906817ab333376805d28f5f81dfd2d",
+      "key_bytes": 2097152,
+      "count_bytes": 2382336,
+      "reservations": [
+        59752,
+        250216,
+        287440,
+        402128,
+        467664,
+        542112,
+        771488,
+        902560,
+        1051456,
+        1510208,
+        1772352,
+        2070144,
+        2987648,
+        3511936,
+        4107520,
+        5942528,
+        6991104,
+        8182272,
+        11852288
+      ]
+    }
+  },
+  {
+    "job": {
+      "input": {
+        "id": "holdout-wide",
+        "rows": 3456789,
+        "batch_rows": 16384,
+        "domain": 425000,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "groups": 400003,
+      "first": 3126,
+      "burst": false
+    },
+    "grant": {
+      "allowance": 2097152,
+      "budget": 54438168,
+      "engine_pool": 15859712,
+      "group_cap": 425000,
+      "input": 27654312,
+      "overlap": 17694752,
+      "response_bound": 6800000,
+      "result_capacity": 8388608,
+      "scratch": 131072,
+      "stable": 17432592,
+      "total": 54438168,
+      "work": 47638168
+    },
+    "limits": {
+      "key_bytes": 4194304,
+      "count_bytes": 6799984,
+      "result_bytes": 10994288,
+      "pool_bytes": 18465392
+    },
+    "exact": {
+      "first_two": [
+        3126,
+        3792
+      ],
+      "arrivals_sha256": "8b8ff143f544a7397af74754b723272153427346703106bc91690ddd437ba766",
+      "key_bytes": 4194304,
+      "count_bytes": 3201024,
+      "reservations": [
+        246192,
+        328544,
+        361312,
+        526016,
+        591552,
+        691584,
+        920960,
+        1052032,
+        1252096,
+        1710848,
+        1972992,
+        2373120,
+        3290624,
+        3814912,
+        4615168,
+        6450176,
+        7498752,
+        9099264,
+        12769280,
+        14866432
+      ]
+    }
+  }
+]

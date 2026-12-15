@@ -1,0 +1,17 @@
+Mon Dec 14 22:21:35 UTC 2026
+Linux 7.3.6-300.fc45.x86_64 x86_64
+rustc 1.97.1 (8bab26f4f 2026-07-14)
+d00123dff6d217906fb90a83aba93e32285cb11f5c533cc68ef6926882ea1dab  overlap
+MemAvailable:   14614884 kB
+user.slice
+21909876736
+max
+user.slice/user-1000.slice
+21883346944
+max
+user.slice/user-1000.slice/user@1000.service
+21875265536
+max
+user.slice/user-1000.slice/user@1000.service/app.slice
+21097639936
+max

@@ -1,0 +1,3842 @@
+[
+  {
+    "job": {
+      "input": {
+        "id": "shift16-1-default-0",
+        "rows": 1572864,
+        "batch_rows": 4096,
+        "domain": 196608,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "budget": 106393600,
+      "order": "eight",
+      "handoff": {
+        "sustained": {
+          "shifted": {
+            "small_before": 16
+          }
+        },
+        "larger": {
+          "id": "shift16-1-default-1",
+          "rows": 3145728,
+          "batch_rows": 8192,
+          "domain": 393216,
+          "shape": "int64_count",
+          "budget_pct": 100,
+          "strict": false
+        }
+      }
+    },
+    "grant": {
+      "budget": 106393600
+    },
+    "queries": [
+      {
+        "job": {
+          "input": {
+            "id": "shift16-1-default-0",
+            "rows": 1572864,
+            "batch_rows": 4096,
+            "domain": 196608,
+            "shape": "int64_count",
+            "budget_pct": 100,
+            "strict": false
+          },
+          "budget": 55406592,
+          "order": "eight",
+          "handoff": {
+            "concurrent": true
+          }
+        },
+        "grant": {
+          "budget": 55406592
+        },
+        "expected": "complete",
+        "plan": {
+          "group_cap": 196608,
+          "metadata": 112640,
+          "response_bound": 3145728,
+          "stable": 9732096,
+          "overlap": 9601040,
+          "work": 24557568,
+          "result_capacity": 5242864,
+          "engine_pool": 8945648,
+          "total": 27703296
+        },
+        "capacities": {
+          "key_bytes": 2097152,
+          "count_bytes": 2097152,
+          "engine_peak": 7897088
+        },
+        "repeat": 1,
+        "additional": "default"
+      },
+      {
+        "job": {
+          "input": {
+            "id": "shift16-1-default-1",
+            "rows": 3145728,
+            "batch_rows": 8192,
+            "domain": 393216,
+            "shape": "int64_count",
+            "budget_pct": 100,
+            "strict": false
+          },
+          "budget": 106393600,
+          "order": "eight",
+          "handoff": {
+            "concurrent": true
+          }
+        },
+        "grant": {
+          "budget": 106393600
+        },
+        "expected": "complete",
+        "plan": {
+          "group_cap": 393216,
+          "metadata": 112640,
+          "response_bound": 6291456,
+          "stable": 19464192,
+          "overlap": 19202064,
+          "work": 46905344,
+          "result_capacity": 10485744,
+          "engine_pool": 17891312,
+          "total": 53196800
+        },
+        "capacities": {
+          "key_bytes": 4194304,
+          "count_bytes": 4194304,
+          "engine_peak": 15794176
+        },
+        "repeat": 1,
+        "additional": "default"
+      }
+    ],
+    "pattern": "burst",
+    "repeat": 1,
+    "additional": "default",
+    "prefix": 16
+  },
+  {
+    "job": {
+      "input": {
+        "id": "shift16-1-one-0",
+        "rows": 1572864,
+        "batch_rows": 4096,
+        "domain": 196608,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "budget": 106393600,
+      "order": "eight",
+      "handoff": {
+        "sustained": {
+          "shifted": {
+            "small_before": 16
+          }
+        },
+        "larger": {
+          "id": "shift16-1-one-1",
+          "rows": 3145728,
+          "batch_rows": 8192,
+          "domain": 393216,
+          "shape": "int64_count",
+          "budget_pct": 100,
+          "strict": false
+        }
+      }
+    },
+    "grant": {
+      "budget": 106393600
+    },
+    "queries": [
+      {
+        "job": {
+          "input": {
+            "id": "shift16-1-one-0",
+            "rows": 1572864,
+            "batch_rows": 4096,
+            "domain": 196608,
+            "shape": "int64_count",
+            "budget_pct": 100,
+            "strict": false
+          },
+          "budget": 55406592,
+          "order": "eight",
+          "handoff": {
+            "concurrent": true
+          }
+        },
+        "grant": {
+          "budget": 55406592
+        },
+        "expected": "complete",
+        "plan": {
+          "group_cap": 196608,
+          "metadata": 112640,
+          "response_bound": 3145728,
+          "stable": 9732096,
+          "overlap": 9601040,
+          "work": 24557568,
+          "result_capacity": 5242864,
+          "engine_pool": 8945648,
+          "total": 27703296
+        },
+        "capacities": {
+          "key_bytes": 2097152,
+          "count_bytes": 2097152,
+          "engine_peak": 7897088
+        },
+        "repeat": 1,
+        "additional": "one"
+      },
+      {
+        "job": {
+          "input": {
+            "id": "shift16-1-one-1",
+            "rows": 3145728,
+            "batch_rows": 8192,
+            "domain": 393216,
+            "shape": "int64_count",
+            "budget_pct": 100,
+            "strict": false
+          },
+          "budget": 106393600,
+          "order": "eight",
+          "handoff": {
+            "concurrent": true
+          }
+        },
+        "grant": {
+          "budget": 106393600
+        },
+        "expected": "complete",
+        "plan": {
+          "group_cap": 393216,
+          "metadata": 112640,
+          "response_bound": 6291456,
+          "stable": 19464192,
+          "overlap": 19202064,
+          "work": 46905344,
+          "result_capacity": 10485744,
+          "engine_pool": 17891312,
+          "total": 53196800
+        },
+        "capacities": {
+          "key_bytes": 4194304,
+          "count_bytes": 4194304,
+          "engine_peak": 15794176
+        },
+        "repeat": 1,
+        "additional": "one"
+      }
+    ],
+    "pattern": "burst",
+    "repeat": 1,
+    "additional": "one",
+    "prefix": 16
+  },
+  {
+    "job": {
+      "input": {
+        "id": "shift32-1-default-0",
+        "rows": 1572864,
+        "batch_rows": 4096,
+        "domain": 196608,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "budget": 106393600,
+      "order": "eight",
+      "handoff": {
+        "sustained": {
+          "shifted": {
+            "small_before": 32
+          }
+        },
+        "larger": {
+          "id": "shift32-1-default-1",
+          "rows": 3145728,
+          "batch_rows": 8192,
+          "domain": 393216,
+          "shape": "int64_count",
+          "budget_pct": 100,
+          "strict": false
+        }
+      }
+    },
+    "grant": {
+      "budget": 106393600
+    },
+    "queries": [
+      {
+        "job": {
+          "input": {
+            "id": "shift32-1-default-0",
+            "rows": 1572864,
+            "batch_rows": 4096,
+            "domain": 196608,
+            "shape": "int64_count",
+            "budget_pct": 100,
+            "strict": false
+          },
+          "budget": 55406592,
+          "order": "eight",
+          "handoff": {
+            "concurrent": true
+          }
+        },
+        "grant": {
+          "budget": 55406592
+        },
+        "expected": "complete",
+        "plan": {
+          "group_cap": 196608,
+          "metadata": 112640,
+          "response_bound": 3145728,
+          "stable": 9732096,
+          "overlap": 9601040,
+          "work": 24557568,
+          "result_capacity": 5242864,
+          "engine_pool": 8945648,
+          "total": 27703296
+        },
+        "capacities": {
+          "key_bytes": 2097152,
+          "count_bytes": 2097152,
+          "engine_peak": 7897088
+        },
+        "repeat": 1,
+        "additional": "default"
+      },
+      {
+        "job": {
+          "input": {
+            "id": "shift32-1-default-1",
+            "rows": 3145728,
+            "batch_rows": 8192,
+            "domain": 393216,
+            "shape": "int64_count",
+            "budget_pct": 100,
+            "strict": false
+          },
+          "budget": 106393600,
+          "order": "eight",
+          "handoff": {
+            "concurrent": true
+          }
+        },
+        "grant": {
+          "budget": 106393600
+        },
+        "expected": "complete",
+        "plan": {
+          "group_cap": 393216,
+          "metadata": 112640,
+          "response_bound": 6291456,
+          "stable": 19464192,
+          "overlap": 19202064,
+          "work": 46905344,
+          "result_capacity": 10485744,
+          "engine_pool": 17891312,
+          "total": 53196800
+        },
+        "capacities": {
+          "key_bytes": 4194304,
+          "count_bytes": 4194304,
+          "engine_peak": 15794176
+        },
+        "repeat": 1,
+        "additional": "default"
+      }
+    ],
+    "pattern": "burst",
+    "repeat": 1,
+    "additional": "default",
+    "prefix": 32
+  },
+  {
+    "job": {
+      "input": {
+        "id": "shift32-1-one-0",
+        "rows": 1572864,
+        "batch_rows": 4096,
+        "domain": 196608,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "budget": 106393600,
+      "order": "eight",
+      "handoff": {
+        "sustained": {
+          "shifted": {
+            "small_before": 32
+          }
+        },
+        "larger": {
+          "id": "shift32-1-one-1",
+          "rows": 3145728,
+          "batch_rows": 8192,
+          "domain": 393216,
+          "shape": "int64_count",
+          "budget_pct": 100,
+          "strict": false
+        }
+      }
+    },
+    "grant": {
+      "budget": 106393600
+    },
+    "queries": [
+      {
+        "job": {
+          "input": {
+            "id": "shift32-1-one-0",
+            "rows": 1572864,
+            "batch_rows": 4096,
+            "domain": 196608,
+            "shape": "int64_count",
+            "budget_pct": 100,
+            "strict": false
+          },
+          "budget": 55406592,
+          "order": "eight",
+          "handoff": {
+            "concurrent": true
+          }
+        },
+        "grant": {
+          "budget": 55406592
+        },
+        "expected": "complete",
+        "plan": {
+          "group_cap": 196608,
+          "metadata": 112640,
+          "response_bound": 3145728,
+          "stable": 9732096,
+          "overlap": 9601040,
+          "work": 24557568,
+          "result_capacity": 5242864,
+          "engine_pool": 8945648,
+          "total": 27703296
+        },
+        "capacities": {
+          "key_bytes": 2097152,
+          "count_bytes": 2097152,
+          "engine_peak": 7897088
+        },
+        "repeat": 1,
+        "additional": "one"
+      },
+      {
+        "job": {
+          "input": {
+            "id": "shift32-1-one-1",
+            "rows": 3145728,
+            "batch_rows": 8192,
+            "domain": 393216,
+            "shape": "int64_count",
+            "budget_pct": 100,
+            "strict": false
+          },
+          "budget": 106393600,
+          "order": "eight",
+          "handoff": {
+            "concurrent": true
+          }
+        },
+        "grant": {
+          "budget": 106393600
+        },
+        "expected": "complete",
+        "plan": {
+          "group_cap": 393216,
+          "metadata": 112640,
+          "response_bound": 6291456,
+          "stable": 19464192,
+          "overlap": 19202064,
+          "work": 46905344,
+          "result_capacity": 10485744,
+          "engine_pool": 17891312,
+          "total": 53196800
+        },
+        "capacities": {
+          "key_bytes": 4194304,
+          "count_bytes": 4194304,
+          "engine_peak": 15794176
+        },
+        "repeat": 1,
+        "additional": "one"
+      }
+    ],
+    "pattern": "burst",
+    "repeat": 1,
+    "additional": "one",
+    "prefix": 32
+  },
+  {
+    "job": {
+      "input": {
+        "id": "shift64-1-default-0",
+        "rows": 1572864,
+        "batch_rows": 4096,
+        "domain": 196608,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "budget": 106393600,
+      "order": "eight",
+      "handoff": {
+        "sustained": {
+          "shifted": {
+            "small_before": 64
+          }
+        },
+        "larger": {
+          "id": "shift64-1-default-1",
+          "rows": 3145728,
+          "batch_rows": 8192,
+          "domain": 393216,
+          "shape": "int64_count",
+          "budget_pct": 100,
+          "strict": false
+        }
+      }
+    },
+    "grant": {
+      "budget": 106393600
+    },
+    "queries": [
+      {
+        "job": {
+          "input": {
+            "id": "shift64-1-default-0",
+            "rows": 1572864,
+            "batch_rows": 4096,
+            "domain": 196608,
+            "shape": "int64_count",
+            "budget_pct": 100,
+            "strict": false
+          },
+          "budget": 55406592,
+          "order": "eight",
+          "handoff": {
+            "concurrent": true
+          }
+        },
+        "grant": {
+          "budget": 55406592
+        },
+        "expected": "complete",
+        "plan": {
+          "group_cap": 196608,
+          "metadata": 112640,
+          "response_bound": 3145728,
+          "stable": 9732096,
+          "overlap": 9601040,
+          "work": 24557568,
+          "result_capacity": 5242864,
+          "engine_pool": 8945648,
+          "total": 27703296
+        },
+        "capacities": {
+          "key_bytes": 2097152,
+          "count_bytes": 2097152,
+          "engine_peak": 7897088
+        },
+        "repeat": 1,
+        "additional": "default"
+      },
+      {
+        "job": {
+          "input": {
+            "id": "shift64-1-default-1",
+            "rows": 3145728,
+            "batch_rows": 8192,
+            "domain": 393216,
+            "shape": "int64_count",
+            "budget_pct": 100,
+            "strict": false
+          },
+          "budget": 106393600,
+          "order": "eight",
+          "handoff": {
+            "concurrent": true
+          }
+        },
+        "grant": {
+          "budget": 106393600
+        },
+        "expected": "complete",
+        "plan": {
+          "group_cap": 393216,
+          "metadata": 112640,
+          "response_bound": 6291456,
+          "stable": 19464192,
+          "overlap": 19202064,
+          "work": 46905344,
+          "result_capacity": 10485744,
+          "engine_pool": 17891312,
+          "total": 53196800
+        },
+        "capacities": {
+          "key_bytes": 4194304,
+          "count_bytes": 4194304,
+          "engine_peak": 15794176
+        },
+        "repeat": 1,
+        "additional": "default"
+      }
+    ],
+    "pattern": "burst",
+    "repeat": 1,
+    "additional": "default",
+    "prefix": 64
+  },
+  {
+    "job": {
+      "input": {
+        "id": "shift64-1-one-0",
+        "rows": 1572864,
+        "batch_rows": 4096,
+        "domain": 196608,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "budget": 106393600,
+      "order": "eight",
+      "handoff": {
+        "sustained": {
+          "shifted": {
+            "small_before": 64
+          }
+        },
+        "larger": {
+          "id": "shift64-1-one-1",
+          "rows": 3145728,
+          "batch_rows": 8192,
+          "domain": 393216,
+          "shape": "int64_count",
+          "budget_pct": 100,
+          "strict": false
+        }
+      }
+    },
+    "grant": {
+      "budget": 106393600
+    },
+    "queries": [
+      {
+        "job": {
+          "input": {
+            "id": "shift64-1-one-0",
+            "rows": 1572864,
+            "batch_rows": 4096,
+            "domain": 196608,
+            "shape": "int64_count",
+            "budget_pct": 100,
+            "strict": false
+          },
+          "budget": 55406592,
+          "order": "eight",
+          "handoff": {
+            "concurrent": true
+          }
+        },
+        "grant": {
+          "budget": 55406592
+        },
+        "expected": "complete",
+        "plan": {
+          "group_cap": 196608,
+          "metadata": 112640,
+          "response_bound": 3145728,
+          "stable": 9732096,
+          "overlap": 9601040,
+          "work": 24557568,
+          "result_capacity": 5242864,
+          "engine_pool": 8945648,
+          "total": 27703296
+        },
+        "capacities": {
+          "key_bytes": 2097152,
+          "count_bytes": 2097152,
+          "engine_peak": 7897088
+        },
+        "repeat": 1,
+        "additional": "one"
+      },
+      {
+        "job": {
+          "input": {
+            "id": "shift64-1-one-1",
+            "rows": 3145728,
+            "batch_rows": 8192,
+            "domain": 393216,
+            "shape": "int64_count",
+            "budget_pct": 100,
+            "strict": false
+          },
+          "budget": 106393600,
+          "order": "eight",
+          "handoff": {
+            "concurrent": true
+          }
+        },
+        "grant": {
+          "budget": 106393600
+        },
+        "expected": "complete",
+        "plan": {
+          "group_cap": 393216,
+          "metadata": 112640,
+          "response_bound": 6291456,
+          "stable": 19464192,
+          "overlap": 19202064,
+          "work": 46905344,
+          "result_capacity": 10485744,
+          "engine_pool": 17891312,
+          "total": 53196800
+        },
+        "capacities": {
+          "key_bytes": 4194304,
+          "count_bytes": 4194304,
+          "engine_peak": 15794176
+        },
+        "repeat": 1,
+        "additional": "one"
+      }
+    ],
+    "pattern": "burst",
+    "repeat": 1,
+    "additional": "one",
+    "prefix": 64
+  },
+  {
+    "job": {
+      "input": {
+        "id": "shift48-1-default-0",
+        "rows": 1572864,
+        "batch_rows": 4096,
+        "domain": 196608,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "budget": 106393600,
+      "order": "eight",
+      "handoff": {
+        "sustained": {
+          "shifted": {
+            "small_before": 48
+          }
+        },
+        "larger": {
+          "id": "shift48-1-default-1",
+          "rows": 3145728,
+          "batch_rows": 8192,
+          "domain": 393216,
+          "shape": "int64_count",
+          "budget_pct": 100,
+          "strict": false
+        }
+      }
+    },
+    "grant": {
+      "budget": 106393600
+    },
+    "queries": [
+      {
+        "job": {
+          "input": {
+            "id": "shift48-1-default-0",
+            "rows": 1572864,
+            "batch_rows": 4096,
+            "domain": 196608,
+            "shape": "int64_count",
+            "budget_pct": 100,
+            "strict": false
+          },
+          "budget": 55406592,
+          "order": "eight",
+          "handoff": {
+            "concurrent": true
+          }
+        },
+        "grant": {
+          "budget": 55406592
+        },
+        "expected": "complete",
+        "plan": {
+          "group_cap": 196608,
+          "metadata": 112640,
+          "response_bound": 3145728,
+          "stable": 9732096,
+          "overlap": 9601040,
+          "work": 24557568,
+          "result_capacity": 5242864,
+          "engine_pool": 8945648,
+          "total": 27703296
+        },
+        "capacities": {
+          "key_bytes": 2097152,
+          "count_bytes": 2097152,
+          "engine_peak": 7897088
+        },
+        "repeat": 1,
+        "additional": "default"
+      },
+      {
+        "job": {
+          "input": {
+            "id": "shift48-1-default-1",
+            "rows": 3145728,
+            "batch_rows": 8192,
+            "domain": 393216,
+            "shape": "int64_count",
+            "budget_pct": 100,
+            "strict": false
+          },
+          "budget": 106393600,
+          "order": "eight",
+          "handoff": {
+            "concurrent": true
+          }
+        },
+        "grant": {
+          "budget": 106393600
+        },
+        "expected": "complete",
+        "plan": {
+          "group_cap": 393216,
+          "metadata": 112640,
+          "response_bound": 6291456,
+          "stable": 19464192,
+          "overlap": 19202064,
+          "work": 46905344,
+          "result_capacity": 10485744,
+          "engine_pool": 17891312,
+          "total": 53196800
+        },
+        "capacities": {
+          "key_bytes": 4194304,
+          "count_bytes": 4194304,
+          "engine_peak": 15794176
+        },
+        "repeat": 1,
+        "additional": "default"
+      }
+    ],
+    "pattern": "burst",
+    "repeat": 1,
+    "additional": "default",
+    "prefix": 48
+  },
+  {
+    "job": {
+      "input": {
+        "id": "shift48-1-one-0",
+        "rows": 1572864,
+        "batch_rows": 4096,
+        "domain": 196608,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "budget": 106393600,
+      "order": "eight",
+      "handoff": {
+        "sustained": {
+          "shifted": {
+            "small_before": 48
+          }
+        },
+        "larger": {
+          "id": "shift48-1-one-1",
+          "rows": 3145728,
+          "batch_rows": 8192,
+          "domain": 393216,
+          "shape": "int64_count",
+          "budget_pct": 100,
+          "strict": false
+        }
+      }
+    },
+    "grant": {
+      "budget": 106393600
+    },
+    "queries": [
+      {
+        "job": {
+          "input": {
+            "id": "shift48-1-one-0",
+            "rows": 1572864,
+            "batch_rows": 4096,
+            "domain": 196608,
+            "shape": "int64_count",
+            "budget_pct": 100,
+            "strict": false
+          },
+          "budget": 55406592,
+          "order": "eight",
+          "handoff": {
+            "concurrent": true
+          }
+        },
+        "grant": {
+          "budget": 55406592
+        },
+        "expected": "complete",
+        "plan": {
+          "group_cap": 196608,
+          "metadata": 112640,
+          "response_bound": 3145728,
+          "stable": 9732096,
+          "overlap": 9601040,
+          "work": 24557568,
+          "result_capacity": 5242864,
+          "engine_pool": 8945648,
+          "total": 27703296
+        },
+        "capacities": {
+          "key_bytes": 2097152,
+          "count_bytes": 2097152,
+          "engine_peak": 7897088
+        },
+        "repeat": 1,
+        "additional": "one"
+      },
+      {
+        "job": {
+          "input": {
+            "id": "shift48-1-one-1",
+            "rows": 3145728,
+            "batch_rows": 8192,
+            "domain": 393216,
+            "shape": "int64_count",
+            "budget_pct": 100,
+            "strict": false
+          },
+          "budget": 106393600,
+          "order": "eight",
+          "handoff": {
+            "concurrent": true
+          }
+        },
+        "grant": {
+          "budget": 106393600
+        },
+        "expected": "complete",
+        "plan": {
+          "group_cap": 393216,
+          "metadata": 112640,
+          "response_bound": 6291456,
+          "stable": 19464192,
+          "overlap": 19202064,
+          "work": 46905344,
+          "result_capacity": 10485744,
+          "engine_pool": 17891312,
+          "total": 53196800
+        },
+        "capacities": {
+          "key_bytes": 4194304,
+          "count_bytes": 4194304,
+          "engine_peak": 15794176
+        },
+        "repeat": 1,
+        "additional": "one"
+      }
+    ],
+    "pattern": "burst",
+    "repeat": 1,
+    "additional": "one",
+    "prefix": 48
+  },
+  {
+    "job": {
+      "input": {
+        "id": "shift32-2-one-0",
+        "rows": 1572864,
+        "batch_rows": 4096,
+        "domain": 196608,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "budget": 106393600,
+      "order": "eight",
+      "handoff": {
+        "sustained": {
+          "shifted": {
+            "small_before": 32
+          }
+        },
+        "larger": {
+          "id": "shift32-2-one-1",
+          "rows": 3145728,
+          "batch_rows": 8192,
+          "domain": 393216,
+          "shape": "int64_count",
+          "budget_pct": 100,
+          "strict": false
+        }
+      }
+    },
+    "grant": {
+      "budget": 106393600
+    },
+    "queries": [
+      {
+        "job": {
+          "input": {
+            "id": "shift32-2-one-0",
+            "rows": 1572864,
+            "batch_rows": 4096,
+            "domain": 196608,
+            "shape": "int64_count",
+            "budget_pct": 100,
+            "strict": false
+          },
+          "budget": 55406592,
+          "order": "eight",
+          "handoff": {
+            "concurrent": true
+          }
+        },
+        "grant": {
+          "budget": 55406592
+        },
+        "expected": "complete",
+        "plan": {
+          "group_cap": 196608,
+          "metadata": 112640,
+          "response_bound": 3145728,
+          "stable": 9732096,
+          "overlap": 9601040,
+          "work": 24557568,
+          "result_capacity": 5242864,
+          "engine_pool": 8945648,
+          "total": 27703296
+        },
+        "capacities": {
+          "key_bytes": 2097152,
+          "count_bytes": 2097152,
+          "engine_peak": 7897088
+        },
+        "repeat": 2,
+        "additional": "one"
+      },
+      {
+        "job": {
+          "input": {
+            "id": "shift32-2-one-1",
+            "rows": 3145728,
+            "batch_rows": 8192,
+            "domain": 393216,
+            "shape": "int64_count",
+            "budget_pct": 100,
+            "strict": false
+          },
+          "budget": 106393600,
+          "order": "eight",
+          "handoff": {
+            "concurrent": true
+          }
+        },
+        "grant": {
+          "budget": 106393600
+        },
+        "expected": "complete",
+        "plan": {
+          "group_cap": 393216,
+          "metadata": 112640,
+          "response_bound": 6291456,
+          "stable": 19464192,
+          "overlap": 19202064,
+          "work": 46905344,
+          "result_capacity": 10485744,
+          "engine_pool": 17891312,
+          "total": 53196800
+        },
+        "capacities": {
+          "key_bytes": 4194304,
+          "count_bytes": 4194304,
+          "engine_peak": 15794176
+        },
+        "repeat": 2,
+        "additional": "one"
+      }
+    ],
+    "pattern": "burst",
+    "repeat": 2,
+    "additional": "one",
+    "prefix": 32
+  },
+  {
+    "job": {
+      "input": {
+        "id": "shift32-2-default-0",
+        "rows": 1572864,
+        "batch_rows": 4096,
+        "domain": 196608,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "budget": 106393600,
+      "order": "eight",
+      "handoff": {
+        "sustained": {
+          "shifted": {
+            "small_before": 32
+          }
+        },
+        "larger": {
+          "id": "shift32-2-default-1",
+          "rows": 3145728,
+          "batch_rows": 8192,
+          "domain": 393216,
+          "shape": "int64_count",
+          "budget_pct": 100,
+          "strict": false
+        }
+      }
+    },
+    "grant": {
+      "budget": 106393600
+    },
+    "queries": [
+      {
+        "job": {
+          "input": {
+            "id": "shift32-2-default-0",
+            "rows": 1572864,
+            "batch_rows": 4096,
+            "domain": 196608,
+            "shape": "int64_count",
+            "budget_pct": 100,
+            "strict": false
+          },
+          "budget": 55406592,
+          "order": "eight",
+          "handoff": {
+            "concurrent": true
+          }
+        },
+        "grant": {
+          "budget": 55406592
+        },
+        "expected": "complete",
+        "plan": {
+          "group_cap": 196608,
+          "metadata": 112640,
+          "response_bound": 3145728,
+          "stable": 9732096,
+          "overlap": 9601040,
+          "work": 24557568,
+          "result_capacity": 5242864,
+          "engine_pool": 8945648,
+          "total": 27703296
+        },
+        "capacities": {
+          "key_bytes": 2097152,
+          "count_bytes": 2097152,
+          "engine_peak": 7897088
+        },
+        "repeat": 2,
+        "additional": "default"
+      },
+      {
+        "job": {
+          "input": {
+            "id": "shift32-2-default-1",
+            "rows": 3145728,
+            "batch_rows": 8192,
+            "domain": 393216,
+            "shape": "int64_count",
+            "budget_pct": 100,
+            "strict": false
+          },
+          "budget": 106393600,
+          "order": "eight",
+          "handoff": {
+            "concurrent": true
+          }
+        },
+        "grant": {
+          "budget": 106393600
+        },
+        "expected": "complete",
+        "plan": {
+          "group_cap": 393216,
+          "metadata": 112640,
+          "response_bound": 6291456,
+          "stable": 19464192,
+          "overlap": 19202064,
+          "work": 46905344,
+          "result_capacity": 10485744,
+          "engine_pool": 17891312,
+          "total": 53196800
+        },
+        "capacities": {
+          "key_bytes": 4194304,
+          "count_bytes": 4194304,
+          "engine_peak": 15794176
+        },
+        "repeat": 2,
+        "additional": "default"
+      }
+    ],
+    "pattern": "burst",
+    "repeat": 2,
+    "additional": "default",
+    "prefix": 32
+  },
+  {
+    "job": {
+      "input": {
+        "id": "shift48-2-one-0",
+        "rows": 1572864,
+        "batch_rows": 4096,
+        "domain": 196608,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "budget": 106393600,
+      "order": "eight",
+      "handoff": {
+        "sustained": {
+          "shifted": {
+            "small_before": 48
+          }
+        },
+        "larger": {
+          "id": "shift48-2-one-1",
+          "rows": 3145728,
+          "batch_rows": 8192,
+          "domain": 393216,
+          "shape": "int64_count",
+          "budget_pct": 100,
+          "strict": false
+        }
+      }
+    },
+    "grant": {
+      "budget": 106393600
+    },
+    "queries": [
+      {
+        "job": {
+          "input": {
+            "id": "shift48-2-one-0",
+            "rows": 1572864,
+            "batch_rows": 4096,
+            "domain": 196608,
+            "shape": "int64_count",
+            "budget_pct": 100,
+            "strict": false
+          },
+          "budget": 55406592,
+          "order": "eight",
+          "handoff": {
+            "concurrent": true
+          }
+        },
+        "grant": {
+          "budget": 55406592
+        },
+        "expected": "complete",
+        "plan": {
+          "group_cap": 196608,
+          "metadata": 112640,
+          "response_bound": 3145728,
+          "stable": 9732096,
+          "overlap": 9601040,
+          "work": 24557568,
+          "result_capacity": 5242864,
+          "engine_pool": 8945648,
+          "total": 27703296
+        },
+        "capacities": {
+          "key_bytes": 2097152,
+          "count_bytes": 2097152,
+          "engine_peak": 7897088
+        },
+        "repeat": 2,
+        "additional": "one"
+      },
+      {
+        "job": {
+          "input": {
+            "id": "shift48-2-one-1",
+            "rows": 3145728,
+            "batch_rows": 8192,
+            "domain": 393216,
+            "shape": "int64_count",
+            "budget_pct": 100,
+            "strict": false
+          },
+          "budget": 106393600,
+          "order": "eight",
+          "handoff": {
+            "concurrent": true
+          }
+        },
+        "grant": {
+          "budget": 106393600
+        },
+        "expected": "complete",
+        "plan": {
+          "group_cap": 393216,
+          "metadata": 112640,
+          "response_bound": 6291456,
+          "stable": 19464192,
+          "overlap": 19202064,
+          "work": 46905344,
+          "result_capacity": 10485744,
+          "engine_pool": 17891312,
+          "total": 53196800
+        },
+        "capacities": {
+          "key_bytes": 4194304,
+          "count_bytes": 4194304,
+          "engine_peak": 15794176
+        },
+        "repeat": 2,
+        "additional": "one"
+      }
+    ],
+    "pattern": "burst",
+    "repeat": 2,
+    "additional": "one",
+    "prefix": 48
+  },
+  {
+    "job": {
+      "input": {
+        "id": "shift48-2-default-0",
+        "rows": 1572864,
+        "batch_rows": 4096,
+        "domain": 196608,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "budget": 106393600,
+      "order": "eight",
+      "handoff": {
+        "sustained": {
+          "shifted": {
+            "small_before": 48
+          }
+        },
+        "larger": {
+          "id": "shift48-2-default-1",
+          "rows": 3145728,
+          "batch_rows": 8192,
+          "domain": 393216,
+          "shape": "int64_count",
+          "budget_pct": 100,
+          "strict": false
+        }
+      }
+    },
+    "grant": {
+      "budget": 106393600
+    },
+    "queries": [
+      {
+        "job": {
+          "input": {
+            "id": "shift48-2-default-0",
+            "rows": 1572864,
+            "batch_rows": 4096,
+            "domain": 196608,
+            "shape": "int64_count",
+            "budget_pct": 100,
+            "strict": false
+          },
+          "budget": 55406592,
+          "order": "eight",
+          "handoff": {
+            "concurrent": true
+          }
+        },
+        "grant": {
+          "budget": 55406592
+        },
+        "expected": "complete",
+        "plan": {
+          "group_cap": 196608,
+          "metadata": 112640,
+          "response_bound": 3145728,
+          "stable": 9732096,
+          "overlap": 9601040,
+          "work": 24557568,
+          "result_capacity": 5242864,
+          "engine_pool": 8945648,
+          "total": 27703296
+        },
+        "capacities": {
+          "key_bytes": 2097152,
+          "count_bytes": 2097152,
+          "engine_peak": 7897088
+        },
+        "repeat": 2,
+        "additional": "default"
+      },
+      {
+        "job": {
+          "input": {
+            "id": "shift48-2-default-1",
+            "rows": 3145728,
+            "batch_rows": 8192,
+            "domain": 393216,
+            "shape": "int64_count",
+            "budget_pct": 100,
+            "strict": false
+          },
+          "budget": 106393600,
+          "order": "eight",
+          "handoff": {
+            "concurrent": true
+          }
+        },
+        "grant": {
+          "budget": 106393600
+        },
+        "expected": "complete",
+        "plan": {
+          "group_cap": 393216,
+          "metadata": 112640,
+          "response_bound": 6291456,
+          "stable": 19464192,
+          "overlap": 19202064,
+          "work": 46905344,
+          "result_capacity": 10485744,
+          "engine_pool": 17891312,
+          "total": 53196800
+        },
+        "capacities": {
+          "key_bytes": 4194304,
+          "count_bytes": 4194304,
+          "engine_peak": 15794176
+        },
+        "repeat": 2,
+        "additional": "default"
+      }
+    ],
+    "pattern": "burst",
+    "repeat": 2,
+    "additional": "default",
+    "prefix": 48
+  },
+  {
+    "job": {
+      "input": {
+        "id": "shift16-2-one-0",
+        "rows": 1572864,
+        "batch_rows": 4096,
+        "domain": 196608,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "budget": 106393600,
+      "order": "eight",
+      "handoff": {
+        "sustained": {
+          "shifted": {
+            "small_before": 16
+          }
+        },
+        "larger": {
+          "id": "shift16-2-one-1",
+          "rows": 3145728,
+          "batch_rows": 8192,
+          "domain": 393216,
+          "shape": "int64_count",
+          "budget_pct": 100,
+          "strict": false
+        }
+      }
+    },
+    "grant": {
+      "budget": 106393600
+    },
+    "queries": [
+      {
+        "job": {
+          "input": {
+            "id": "shift16-2-one-0",
+            "rows": 1572864,
+            "batch_rows": 4096,
+            "domain": 196608,
+            "shape": "int64_count",
+            "budget_pct": 100,
+            "strict": false
+          },
+          "budget": 55406592,
+          "order": "eight",
+          "handoff": {
+            "concurrent": true
+          }
+        },
+        "grant": {
+          "budget": 55406592
+        },
+        "expected": "complete",
+        "plan": {
+          "group_cap": 196608,
+          "metadata": 112640,
+          "response_bound": 3145728,
+          "stable": 9732096,
+          "overlap": 9601040,
+          "work": 24557568,
+          "result_capacity": 5242864,
+          "engine_pool": 8945648,
+          "total": 27703296
+        },
+        "capacities": {
+          "key_bytes": 2097152,
+          "count_bytes": 2097152,
+          "engine_peak": 7897088
+        },
+        "repeat": 2,
+        "additional": "one"
+      },
+      {
+        "job": {
+          "input": {
+            "id": "shift16-2-one-1",
+            "rows": 3145728,
+            "batch_rows": 8192,
+            "domain": 393216,
+            "shape": "int64_count",
+            "budget_pct": 100,
+            "strict": false
+          },
+          "budget": 106393600,
+          "order": "eight",
+          "handoff": {
+            "concurrent": true
+          }
+        },
+        "grant": {
+          "budget": 106393600
+        },
+        "expected": "complete",
+        "plan": {
+          "group_cap": 393216,
+          "metadata": 112640,
+          "response_bound": 6291456,
+          "stable": 19464192,
+          "overlap": 19202064,
+          "work": 46905344,
+          "result_capacity": 10485744,
+          "engine_pool": 17891312,
+          "total": 53196800
+        },
+        "capacities": {
+          "key_bytes": 4194304,
+          "count_bytes": 4194304,
+          "engine_peak": 15794176
+        },
+        "repeat": 2,
+        "additional": "one"
+      }
+    ],
+    "pattern": "burst",
+    "repeat": 2,
+    "additional": "one",
+    "prefix": 16
+  },
+  {
+    "job": {
+      "input": {
+        "id": "shift16-2-default-0",
+        "rows": 1572864,
+        "batch_rows": 4096,
+        "domain": 196608,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "budget": 106393600,
+      "order": "eight",
+      "handoff": {
+        "sustained": {
+          "shifted": {
+            "small_before": 16
+          }
+        },
+        "larger": {
+          "id": "shift16-2-default-1",
+          "rows": 3145728,
+          "batch_rows": 8192,
+          "domain": 393216,
+          "shape": "int64_count",
+          "budget_pct": 100,
+          "strict": false
+        }
+      }
+    },
+    "grant": {
+      "budget": 106393600
+    },
+    "queries": [
+      {
+        "job": {
+          "input": {
+            "id": "shift16-2-default-0",
+            "rows": 1572864,
+            "batch_rows": 4096,
+            "domain": 196608,
+            "shape": "int64_count",
+            "budget_pct": 100,
+            "strict": false
+          },
+          "budget": 55406592,
+          "order": "eight",
+          "handoff": {
+            "concurrent": true
+          }
+        },
+        "grant": {
+          "budget": 55406592
+        },
+        "expected": "complete",
+        "plan": {
+          "group_cap": 196608,
+          "metadata": 112640,
+          "response_bound": 3145728,
+          "stable": 9732096,
+          "overlap": 9601040,
+          "work": 24557568,
+          "result_capacity": 5242864,
+          "engine_pool": 8945648,
+          "total": 27703296
+        },
+        "capacities": {
+          "key_bytes": 2097152,
+          "count_bytes": 2097152,
+          "engine_peak": 7897088
+        },
+        "repeat": 2,
+        "additional": "default"
+      },
+      {
+        "job": {
+          "input": {
+            "id": "shift16-2-default-1",
+            "rows": 3145728,
+            "batch_rows": 8192,
+            "domain": 393216,
+            "shape": "int64_count",
+            "budget_pct": 100,
+            "strict": false
+          },
+          "budget": 106393600,
+          "order": "eight",
+          "handoff": {
+            "concurrent": true
+          }
+        },
+        "grant": {
+          "budget": 106393600
+        },
+        "expected": "complete",
+        "plan": {
+          "group_cap": 393216,
+          "metadata": 112640,
+          "response_bound": 6291456,
+          "stable": 19464192,
+          "overlap": 19202064,
+          "work": 46905344,
+          "result_capacity": 10485744,
+          "engine_pool": 17891312,
+          "total": 53196800
+        },
+        "capacities": {
+          "key_bytes": 4194304,
+          "count_bytes": 4194304,
+          "engine_peak": 15794176
+        },
+        "repeat": 2,
+        "additional": "default"
+      }
+    ],
+    "pattern": "burst",
+    "repeat": 2,
+    "additional": "default",
+    "prefix": 16
+  },
+  {
+    "job": {
+      "input": {
+        "id": "shift64-2-one-0",
+        "rows": 1572864,
+        "batch_rows": 4096,
+        "domain": 196608,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "budget": 106393600,
+      "order": "eight",
+      "handoff": {
+        "sustained": {
+          "shifted": {
+            "small_before": 64
+          }
+        },
+        "larger": {
+          "id": "shift64-2-one-1",
+          "rows": 3145728,
+          "batch_rows": 8192,
+          "domain": 393216,
+          "shape": "int64_count",
+          "budget_pct": 100,
+          "strict": false
+        }
+      }
+    },
+    "grant": {
+      "budget": 106393600
+    },
+    "queries": [
+      {
+        "job": {
+          "input": {
+            "id": "shift64-2-one-0",
+            "rows": 1572864,
+            "batch_rows": 4096,
+            "domain": 196608,
+            "shape": "int64_count",
+            "budget_pct": 100,
+            "strict": false
+          },
+          "budget": 55406592,
+          "order": "eight",
+          "handoff": {
+            "concurrent": true
+          }
+        },
+        "grant": {
+          "budget": 55406592
+        },
+        "expected": "complete",
+        "plan": {
+          "group_cap": 196608,
+          "metadata": 112640,
+          "response_bound": 3145728,
+          "stable": 9732096,
+          "overlap": 9601040,
+          "work": 24557568,
+          "result_capacity": 5242864,
+          "engine_pool": 8945648,
+          "total": 27703296
+        },
+        "capacities": {
+          "key_bytes": 2097152,
+          "count_bytes": 2097152,
+          "engine_peak": 7897088
+        },
+        "repeat": 2,
+        "additional": "one"
+      },
+      {
+        "job": {
+          "input": {
+            "id": "shift64-2-one-1",
+            "rows": 3145728,
+            "batch_rows": 8192,
+            "domain": 393216,
+            "shape": "int64_count",
+            "budget_pct": 100,
+            "strict": false
+          },
+          "budget": 106393600,
+          "order": "eight",
+          "handoff": {
+            "concurrent": true
+          }
+        },
+        "grant": {
+          "budget": 106393600
+        },
+        "expected": "complete",
+        "plan": {
+          "group_cap": 393216,
+          "metadata": 112640,
+          "response_bound": 6291456,
+          "stable": 19464192,
+          "overlap": 19202064,
+          "work": 46905344,
+          "result_capacity": 10485744,
+          "engine_pool": 17891312,
+          "total": 53196800
+        },
+        "capacities": {
+          "key_bytes": 4194304,
+          "count_bytes": 4194304,
+          "engine_peak": 15794176
+        },
+        "repeat": 2,
+        "additional": "one"
+      }
+    ],
+    "pattern": "burst",
+    "repeat": 2,
+    "additional": "one",
+    "prefix": 64
+  },
+  {
+    "job": {
+      "input": {
+        "id": "shift64-2-default-0",
+        "rows": 1572864,
+        "batch_rows": 4096,
+        "domain": 196608,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "budget": 106393600,
+      "order": "eight",
+      "handoff": {
+        "sustained": {
+          "shifted": {
+            "small_before": 64
+          }
+        },
+        "larger": {
+          "id": "shift64-2-default-1",
+          "rows": 3145728,
+          "batch_rows": 8192,
+          "domain": 393216,
+          "shape": "int64_count",
+          "budget_pct": 100,
+          "strict": false
+        }
+      }
+    },
+    "grant": {
+      "budget": 106393600
+    },
+    "queries": [
+      {
+        "job": {
+          "input": {
+            "id": "shift64-2-default-0",
+            "rows": 1572864,
+            "batch_rows": 4096,
+            "domain": 196608,
+            "shape": "int64_count",
+            "budget_pct": 100,
+            "strict": false
+          },
+          "budget": 55406592,
+          "order": "eight",
+          "handoff": {
+            "concurrent": true
+          }
+        },
+        "grant": {
+          "budget": 55406592
+        },
+        "expected": "complete",
+        "plan": {
+          "group_cap": 196608,
+          "metadata": 112640,
+          "response_bound": 3145728,
+          "stable": 9732096,
+          "overlap": 9601040,
+          "work": 24557568,
+          "result_capacity": 5242864,
+          "engine_pool": 8945648,
+          "total": 27703296
+        },
+        "capacities": {
+          "key_bytes": 2097152,
+          "count_bytes": 2097152,
+          "engine_peak": 7897088
+        },
+        "repeat": 2,
+        "additional": "default"
+      },
+      {
+        "job": {
+          "input": {
+            "id": "shift64-2-default-1",
+            "rows": 3145728,
+            "batch_rows": 8192,
+            "domain": 393216,
+            "shape": "int64_count",
+            "budget_pct": 100,
+            "strict": false
+          },
+          "budget": 106393600,
+          "order": "eight",
+          "handoff": {
+            "concurrent": true
+          }
+        },
+        "grant": {
+          "budget": 106393600
+        },
+        "expected": "complete",
+        "plan": {
+          "group_cap": 393216,
+          "metadata": 112640,
+          "response_bound": 6291456,
+          "stable": 19464192,
+          "overlap": 19202064,
+          "work": 46905344,
+          "result_capacity": 10485744,
+          "engine_pool": 17891312,
+          "total": 53196800
+        },
+        "capacities": {
+          "key_bytes": 4194304,
+          "count_bytes": 4194304,
+          "engine_peak": 15794176
+        },
+        "repeat": 2,
+        "additional": "default"
+      }
+    ],
+    "pattern": "burst",
+    "repeat": 2,
+    "additional": "default",
+    "prefix": 64
+  },
+  {
+    "job": {
+      "input": {
+        "id": "shift48-3-default-0",
+        "rows": 1572864,
+        "batch_rows": 4096,
+        "domain": 196608,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "budget": 106393600,
+      "order": "eight",
+      "handoff": {
+        "sustained": {
+          "shifted": {
+            "small_before": 48
+          }
+        },
+        "larger": {
+          "id": "shift48-3-default-1",
+          "rows": 3145728,
+          "batch_rows": 8192,
+          "domain": 393216,
+          "shape": "int64_count",
+          "budget_pct": 100,
+          "strict": false
+        }
+      }
+    },
+    "grant": {
+      "budget": 106393600
+    },
+    "queries": [
+      {
+        "job": {
+          "input": {
+            "id": "shift48-3-default-0",
+            "rows": 1572864,
+            "batch_rows": 4096,
+            "domain": 196608,
+            "shape": "int64_count",
+            "budget_pct": 100,
+            "strict": false
+          },
+          "budget": 55406592,
+          "order": "eight",
+          "handoff": {
+            "concurrent": true
+          }
+        },
+        "grant": {
+          "budget": 55406592
+        },
+        "expected": "complete",
+        "plan": {
+          "group_cap": 196608,
+          "metadata": 112640,
+          "response_bound": 3145728,
+          "stable": 9732096,
+          "overlap": 9601040,
+          "work": 24557568,
+          "result_capacity": 5242864,
+          "engine_pool": 8945648,
+          "total": 27703296
+        },
+        "capacities": {
+          "key_bytes": 2097152,
+          "count_bytes": 2097152,
+          "engine_peak": 7897088
+        },
+        "repeat": 3,
+        "additional": "default"
+      },
+      {
+        "job": {
+          "input": {
+            "id": "shift48-3-default-1",
+            "rows": 3145728,
+            "batch_rows": 8192,
+            "domain": 393216,
+            "shape": "int64_count",
+            "budget_pct": 100,
+            "strict": false
+          },
+          "budget": 106393600,
+          "order": "eight",
+          "handoff": {
+            "concurrent": true
+          }
+        },
+        "grant": {
+          "budget": 106393600
+        },
+        "expected": "complete",
+        "plan": {
+          "group_cap": 393216,
+          "metadata": 112640,
+          "response_bound": 6291456,
+          "stable": 19464192,
+          "overlap": 19202064,
+          "work": 46905344,
+          "result_capacity": 10485744,
+          "engine_pool": 17891312,
+          "total": 53196800
+        },
+        "capacities": {
+          "key_bytes": 4194304,
+          "count_bytes": 4194304,
+          "engine_peak": 15794176
+        },
+        "repeat": 3,
+        "additional": "default"
+      }
+    ],
+    "pattern": "burst",
+    "repeat": 3,
+    "additional": "default",
+    "prefix": 48
+  },
+  {
+    "job": {
+      "input": {
+        "id": "shift48-3-one-0",
+        "rows": 1572864,
+        "batch_rows": 4096,
+        "domain": 196608,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "budget": 106393600,
+      "order": "eight",
+      "handoff": {
+        "sustained": {
+          "shifted": {
+            "small_before": 48
+          }
+        },
+        "larger": {
+          "id": "shift48-3-one-1",
+          "rows": 3145728,
+          "batch_rows": 8192,
+          "domain": 393216,
+          "shape": "int64_count",
+          "budget_pct": 100,
+          "strict": false
+        }
+      }
+    },
+    "grant": {
+      "budget": 106393600
+    },
+    "queries": [
+      {
+        "job": {
+          "input": {
+            "id": "shift48-3-one-0",
+            "rows": 1572864,
+            "batch_rows": 4096,
+            "domain": 196608,
+            "shape": "int64_count",
+            "budget_pct": 100,
+            "strict": false
+          },
+          "budget": 55406592,
+          "order": "eight",
+          "handoff": {
+            "concurrent": true
+          }
+        },
+        "grant": {
+          "budget": 55406592
+        },
+        "expected": "complete",
+        "plan": {
+          "group_cap": 196608,
+          "metadata": 112640,
+          "response_bound": 3145728,
+          "stable": 9732096,
+          "overlap": 9601040,
+          "work": 24557568,
+          "result_capacity": 5242864,
+          "engine_pool": 8945648,
+          "total": 27703296
+        },
+        "capacities": {
+          "key_bytes": 2097152,
+          "count_bytes": 2097152,
+          "engine_peak": 7897088
+        },
+        "repeat": 3,
+        "additional": "one"
+      },
+      {
+        "job": {
+          "input": {
+            "id": "shift48-3-one-1",
+            "rows": 3145728,
+            "batch_rows": 8192,
+            "domain": 393216,
+            "shape": "int64_count",
+            "budget_pct": 100,
+            "strict": false
+          },
+          "budget": 106393600,
+          "order": "eight",
+          "handoff": {
+            "concurrent": true
+          }
+        },
+        "grant": {
+          "budget": 106393600
+        },
+        "expected": "complete",
+        "plan": {
+          "group_cap": 393216,
+          "metadata": 112640,
+          "response_bound": 6291456,
+          "stable": 19464192,
+          "overlap": 19202064,
+          "work": 46905344,
+          "result_capacity": 10485744,
+          "engine_pool": 17891312,
+          "total": 53196800
+        },
+        "capacities": {
+          "key_bytes": 4194304,
+          "count_bytes": 4194304,
+          "engine_peak": 15794176
+        },
+        "repeat": 3,
+        "additional": "one"
+      }
+    ],
+    "pattern": "burst",
+    "repeat": 3,
+    "additional": "one",
+    "prefix": 48
+  },
+  {
+    "job": {
+      "input": {
+        "id": "shift64-3-default-0",
+        "rows": 1572864,
+        "batch_rows": 4096,
+        "domain": 196608,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "budget": 106393600,
+      "order": "eight",
+      "handoff": {
+        "sustained": {
+          "shifted": {
+            "small_before": 64
+          }
+        },
+        "larger": {
+          "id": "shift64-3-default-1",
+          "rows": 3145728,
+          "batch_rows": 8192,
+          "domain": 393216,
+          "shape": "int64_count",
+          "budget_pct": 100,
+          "strict": false
+        }
+      }
+    },
+    "grant": {
+      "budget": 106393600
+    },
+    "queries": [
+      {
+        "job": {
+          "input": {
+            "id": "shift64-3-default-0",
+            "rows": 1572864,
+            "batch_rows": 4096,
+            "domain": 196608,
+            "shape": "int64_count",
+            "budget_pct": 100,
+            "strict": false
+          },
+          "budget": 55406592,
+          "order": "eight",
+          "handoff": {
+            "concurrent": true
+          }
+        },
+        "grant": {
+          "budget": 55406592
+        },
+        "expected": "complete",
+        "plan": {
+          "group_cap": 196608,
+          "metadata": 112640,
+          "response_bound": 3145728,
+          "stable": 9732096,
+          "overlap": 9601040,
+          "work": 24557568,
+          "result_capacity": 5242864,
+          "engine_pool": 8945648,
+          "total": 27703296
+        },
+        "capacities": {
+          "key_bytes": 2097152,
+          "count_bytes": 2097152,
+          "engine_peak": 7897088
+        },
+        "repeat": 3,
+        "additional": "default"
+      },
+      {
+        "job": {
+          "input": {
+            "id": "shift64-3-default-1",
+            "rows": 3145728,
+            "batch_rows": 8192,
+            "domain": 393216,
+            "shape": "int64_count",
+            "budget_pct": 100,
+            "strict": false
+          },
+          "budget": 106393600,
+          "order": "eight",
+          "handoff": {
+            "concurrent": true
+          }
+        },
+        "grant": {
+          "budget": 106393600
+        },
+        "expected": "complete",
+        "plan": {
+          "group_cap": 393216,
+          "metadata": 112640,
+          "response_bound": 6291456,
+          "stable": 19464192,
+          "overlap": 19202064,
+          "work": 46905344,
+          "result_capacity": 10485744,
+          "engine_pool": 17891312,
+          "total": 53196800
+        },
+        "capacities": {
+          "key_bytes": 4194304,
+          "count_bytes": 4194304,
+          "engine_peak": 15794176
+        },
+        "repeat": 3,
+        "additional": "default"
+      }
+    ],
+    "pattern": "burst",
+    "repeat": 3,
+    "additional": "default",
+    "prefix": 64
+  },
+  {
+    "job": {
+      "input": {
+        "id": "shift64-3-one-0",
+        "rows": 1572864,
+        "batch_rows": 4096,
+        "domain": 196608,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "budget": 106393600,
+      "order": "eight",
+      "handoff": {
+        "sustained": {
+          "shifted": {
+            "small_before": 64
+          }
+        },
+        "larger": {
+          "id": "shift64-3-one-1",
+          "rows": 3145728,
+          "batch_rows": 8192,
+          "domain": 393216,
+          "shape": "int64_count",
+          "budget_pct": 100,
+          "strict": false
+        }
+      }
+    },
+    "grant": {
+      "budget": 106393600
+    },
+    "queries": [
+      {
+        "job": {
+          "input": {
+            "id": "shift64-3-one-0",
+            "rows": 1572864,
+            "batch_rows": 4096,
+            "domain": 196608,
+            "shape": "int64_count",
+            "budget_pct": 100,
+            "strict": false
+          },
+          "budget": 55406592,
+          "order": "eight",
+          "handoff": {
+            "concurrent": true
+          }
+        },
+        "grant": {
+          "budget": 55406592
+        },
+        "expected": "complete",
+        "plan": {
+          "group_cap": 196608,
+          "metadata": 112640,
+          "response_bound": 3145728,
+          "stable": 9732096,
+          "overlap": 9601040,
+          "work": 24557568,
+          "result_capacity": 5242864,
+          "engine_pool": 8945648,
+          "total": 27703296
+        },
+        "capacities": {
+          "key_bytes": 2097152,
+          "count_bytes": 2097152,
+          "engine_peak": 7897088
+        },
+        "repeat": 3,
+        "additional": "one"
+      },
+      {
+        "job": {
+          "input": {
+            "id": "shift64-3-one-1",
+            "rows": 3145728,
+            "batch_rows": 8192,
+            "domain": 393216,
+            "shape": "int64_count",
+            "budget_pct": 100,
+            "strict": false
+          },
+          "budget": 106393600,
+          "order": "eight",
+          "handoff": {
+            "concurrent": true
+          }
+        },
+        "grant": {
+          "budget": 106393600
+        },
+        "expected": "complete",
+        "plan": {
+          "group_cap": 393216,
+          "metadata": 112640,
+          "response_bound": 6291456,
+          "stable": 19464192,
+          "overlap": 19202064,
+          "work": 46905344,
+          "result_capacity": 10485744,
+          "engine_pool": 17891312,
+          "total": 53196800
+        },
+        "capacities": {
+          "key_bytes": 4194304,
+          "count_bytes": 4194304,
+          "engine_peak": 15794176
+        },
+        "repeat": 3,
+        "additional": "one"
+      }
+    ],
+    "pattern": "burst",
+    "repeat": 3,
+    "additional": "one",
+    "prefix": 64
+  },
+  {
+    "job": {
+      "input": {
+        "id": "shift32-3-default-0",
+        "rows": 1572864,
+        "batch_rows": 4096,
+        "domain": 196608,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "budget": 106393600,
+      "order": "eight",
+      "handoff": {
+        "sustained": {
+          "shifted": {
+            "small_before": 32
+          }
+        },
+        "larger": {
+          "id": "shift32-3-default-1",
+          "rows": 3145728,
+          "batch_rows": 8192,
+          "domain": 393216,
+          "shape": "int64_count",
+          "budget_pct": 100,
+          "strict": false
+        }
+      }
+    },
+    "grant": {
+      "budget": 106393600
+    },
+    "queries": [
+      {
+        "job": {
+          "input": {
+            "id": "shift32-3-default-0",
+            "rows": 1572864,
+            "batch_rows": 4096,
+            "domain": 196608,
+            "shape": "int64_count",
+            "budget_pct": 100,
+            "strict": false
+          },
+          "budget": 55406592,
+          "order": "eight",
+          "handoff": {
+            "concurrent": true
+          }
+        },
+        "grant": {
+          "budget": 55406592
+        },
+        "expected": "complete",
+        "plan": {
+          "group_cap": 196608,
+          "metadata": 112640,
+          "response_bound": 3145728,
+          "stable": 9732096,
+          "overlap": 9601040,
+          "work": 24557568,
+          "result_capacity": 5242864,
+          "engine_pool": 8945648,
+          "total": 27703296
+        },
+        "capacities": {
+          "key_bytes": 2097152,
+          "count_bytes": 2097152,
+          "engine_peak": 7897088
+        },
+        "repeat": 3,
+        "additional": "default"
+      },
+      {
+        "job": {
+          "input": {
+            "id": "shift32-3-default-1",
+            "rows": 3145728,
+            "batch_rows": 8192,
+            "domain": 393216,
+            "shape": "int64_count",
+            "budget_pct": 100,
+            "strict": false
+          },
+          "budget": 106393600,
+          "order": "eight",
+          "handoff": {
+            "concurrent": true
+          }
+        },
+        "grant": {
+          "budget": 106393600
+        },
+        "expected": "complete",
+        "plan": {
+          "group_cap": 393216,
+          "metadata": 112640,
+          "response_bound": 6291456,
+          "stable": 19464192,
+          "overlap": 19202064,
+          "work": 46905344,
+          "result_capacity": 10485744,
+          "engine_pool": 17891312,
+          "total": 53196800
+        },
+        "capacities": {
+          "key_bytes": 4194304,
+          "count_bytes": 4194304,
+          "engine_peak": 15794176
+        },
+        "repeat": 3,
+        "additional": "default"
+      }
+    ],
+    "pattern": "burst",
+    "repeat": 3,
+    "additional": "default",
+    "prefix": 32
+  },
+  {
+    "job": {
+      "input": {
+        "id": "shift32-3-one-0",
+        "rows": 1572864,
+        "batch_rows": 4096,
+        "domain": 196608,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "budget": 106393600,
+      "order": "eight",
+      "handoff": {
+        "sustained": {
+          "shifted": {
+            "small_before": 32
+          }
+        },
+        "larger": {
+          "id": "shift32-3-one-1",
+          "rows": 3145728,
+          "batch_rows": 8192,
+          "domain": 393216,
+          "shape": "int64_count",
+          "budget_pct": 100,
+          "strict": false
+        }
+      }
+    },
+    "grant": {
+      "budget": 106393600
+    },
+    "queries": [
+      {
+        "job": {
+          "input": {
+            "id": "shift32-3-one-0",
+            "rows": 1572864,
+            "batch_rows": 4096,
+            "domain": 196608,
+            "shape": "int64_count",
+            "budget_pct": 100,
+            "strict": false
+          },
+          "budget": 55406592,
+          "order": "eight",
+          "handoff": {
+            "concurrent": true
+          }
+        },
+        "grant": {
+          "budget": 55406592
+        },
+        "expected": "complete",
+        "plan": {
+          "group_cap": 196608,
+          "metadata": 112640,
+          "response_bound": 3145728,
+          "stable": 9732096,
+          "overlap": 9601040,
+          "work": 24557568,
+          "result_capacity": 5242864,
+          "engine_pool": 8945648,
+          "total": 27703296
+        },
+        "capacities": {
+          "key_bytes": 2097152,
+          "count_bytes": 2097152,
+          "engine_peak": 7897088
+        },
+        "repeat": 3,
+        "additional": "one"
+      },
+      {
+        "job": {
+          "input": {
+            "id": "shift32-3-one-1",
+            "rows": 3145728,
+            "batch_rows": 8192,
+            "domain": 393216,
+            "shape": "int64_count",
+            "budget_pct": 100,
+            "strict": false
+          },
+          "budget": 106393600,
+          "order": "eight",
+          "handoff": {
+            "concurrent": true
+          }
+        },
+        "grant": {
+          "budget": 106393600
+        },
+        "expected": "complete",
+        "plan": {
+          "group_cap": 393216,
+          "metadata": 112640,
+          "response_bound": 6291456,
+          "stable": 19464192,
+          "overlap": 19202064,
+          "work": 46905344,
+          "result_capacity": 10485744,
+          "engine_pool": 17891312,
+          "total": 53196800
+        },
+        "capacities": {
+          "key_bytes": 4194304,
+          "count_bytes": 4194304,
+          "engine_peak": 15794176
+        },
+        "repeat": 3,
+        "additional": "one"
+      }
+    ],
+    "pattern": "burst",
+    "repeat": 3,
+    "additional": "one",
+    "prefix": 32
+  },
+  {
+    "job": {
+      "input": {
+        "id": "shift16-3-default-0",
+        "rows": 1572864,
+        "batch_rows": 4096,
+        "domain": 196608,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "budget": 106393600,
+      "order": "eight",
+      "handoff": {
+        "sustained": {
+          "shifted": {
+            "small_before": 16
+          }
+        },
+        "larger": {
+          "id": "shift16-3-default-1",
+          "rows": 3145728,
+          "batch_rows": 8192,
+          "domain": 393216,
+          "shape": "int64_count",
+          "budget_pct": 100,
+          "strict": false
+        }
+      }
+    },
+    "grant": {
+      "budget": 106393600
+    },
+    "queries": [
+      {
+        "job": {
+          "input": {
+            "id": "shift16-3-default-0",
+            "rows": 1572864,
+            "batch_rows": 4096,
+            "domain": 196608,
+            "shape": "int64_count",
+            "budget_pct": 100,
+            "strict": false
+          },
+          "budget": 55406592,
+          "order": "eight",
+          "handoff": {
+            "concurrent": true
+          }
+        },
+        "grant": {
+          "budget": 55406592
+        },
+        "expected": "complete",
+        "plan": {
+          "group_cap": 196608,
+          "metadata": 112640,
+          "response_bound": 3145728,
+          "stable": 9732096,
+          "overlap": 9601040,
+          "work": 24557568,
+          "result_capacity": 5242864,
+          "engine_pool": 8945648,
+          "total": 27703296
+        },
+        "capacities": {
+          "key_bytes": 2097152,
+          "count_bytes": 2097152,
+          "engine_peak": 7897088
+        },
+        "repeat": 3,
+        "additional": "default"
+      },
+      {
+        "job": {
+          "input": {
+            "id": "shift16-3-default-1",
+            "rows": 3145728,
+            "batch_rows": 8192,
+            "domain": 393216,
+            "shape": "int64_count",
+            "budget_pct": 100,
+            "strict": false
+          },
+          "budget": 106393600,
+          "order": "eight",
+          "handoff": {
+            "concurrent": true
+          }
+        },
+        "grant": {
+          "budget": 106393600
+        },
+        "expected": "complete",
+        "plan": {
+          "group_cap": 393216,
+          "metadata": 112640,
+          "response_bound": 6291456,
+          "stable": 19464192,
+          "overlap": 19202064,
+          "work": 46905344,
+          "result_capacity": 10485744,
+          "engine_pool": 17891312,
+          "total": 53196800
+        },
+        "capacities": {
+          "key_bytes": 4194304,
+          "count_bytes": 4194304,
+          "engine_peak": 15794176
+        },
+        "repeat": 3,
+        "additional": "default"
+      }
+    ],
+    "pattern": "burst",
+    "repeat": 3,
+    "additional": "default",
+    "prefix": 16
+  },
+  {
+    "job": {
+      "input": {
+        "id": "shift16-3-one-0",
+        "rows": 1572864,
+        "batch_rows": 4096,
+        "domain": 196608,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "budget": 106393600,
+      "order": "eight",
+      "handoff": {
+        "sustained": {
+          "shifted": {
+            "small_before": 16
+          }
+        },
+        "larger": {
+          "id": "shift16-3-one-1",
+          "rows": 3145728,
+          "batch_rows": 8192,
+          "domain": 393216,
+          "shape": "int64_count",
+          "budget_pct": 100,
+          "strict": false
+        }
+      }
+    },
+    "grant": {
+      "budget": 106393600
+    },
+    "queries": [
+      {
+        "job": {
+          "input": {
+            "id": "shift16-3-one-0",
+            "rows": 1572864,
+            "batch_rows": 4096,
+            "domain": 196608,
+            "shape": "int64_count",
+            "budget_pct": 100,
+            "strict": false
+          },
+          "budget": 55406592,
+          "order": "eight",
+          "handoff": {
+            "concurrent": true
+          }
+        },
+        "grant": {
+          "budget": 55406592
+        },
+        "expected": "complete",
+        "plan": {
+          "group_cap": 196608,
+          "metadata": 112640,
+          "response_bound": 3145728,
+          "stable": 9732096,
+          "overlap": 9601040,
+          "work": 24557568,
+          "result_capacity": 5242864,
+          "engine_pool": 8945648,
+          "total": 27703296
+        },
+        "capacities": {
+          "key_bytes": 2097152,
+          "count_bytes": 2097152,
+          "engine_peak": 7897088
+        },
+        "repeat": 3,
+        "additional": "one"
+      },
+      {
+        "job": {
+          "input": {
+            "id": "shift16-3-one-1",
+            "rows": 3145728,
+            "batch_rows": 8192,
+            "domain": 393216,
+            "shape": "int64_count",
+            "budget_pct": 100,
+            "strict": false
+          },
+          "budget": 106393600,
+          "order": "eight",
+          "handoff": {
+            "concurrent": true
+          }
+        },
+        "grant": {
+          "budget": 106393600
+        },
+        "expected": "complete",
+        "plan": {
+          "group_cap": 393216,
+          "metadata": 112640,
+          "response_bound": 6291456,
+          "stable": 19464192,
+          "overlap": 19202064,
+          "work": 46905344,
+          "result_capacity": 10485744,
+          "engine_pool": 17891312,
+          "total": 53196800
+        },
+        "capacities": {
+          "key_bytes": 4194304,
+          "count_bytes": 4194304,
+          "engine_peak": 15794176
+        },
+        "repeat": 3,
+        "additional": "one"
+      }
+    ],
+    "pattern": "burst",
+    "repeat": 3,
+    "additional": "one",
+    "prefix": 16
+  },
+  {
+    "job": {
+      "input": {
+        "id": "shift64-4-one-0",
+        "rows": 1572864,
+        "batch_rows": 4096,
+        "domain": 196608,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "budget": 106393600,
+      "order": "eight",
+      "handoff": {
+        "sustained": {
+          "shifted": {
+            "small_before": 64
+          }
+        },
+        "larger": {
+          "id": "shift64-4-one-1",
+          "rows": 3145728,
+          "batch_rows": 8192,
+          "domain": 393216,
+          "shape": "int64_count",
+          "budget_pct": 100,
+          "strict": false
+        }
+      }
+    },
+    "grant": {
+      "budget": 106393600
+    },
+    "queries": [
+      {
+        "job": {
+          "input": {
+            "id": "shift64-4-one-0",
+            "rows": 1572864,
+            "batch_rows": 4096,
+            "domain": 196608,
+            "shape": "int64_count",
+            "budget_pct": 100,
+            "strict": false
+          },
+          "budget": 55406592,
+          "order": "eight",
+          "handoff": {
+            "concurrent": true
+          }
+        },
+        "grant": {
+          "budget": 55406592
+        },
+        "expected": "complete",
+        "plan": {
+          "group_cap": 196608,
+          "metadata": 112640,
+          "response_bound": 3145728,
+          "stable": 9732096,
+          "overlap": 9601040,
+          "work": 24557568,
+          "result_capacity": 5242864,
+          "engine_pool": 8945648,
+          "total": 27703296
+        },
+        "capacities": {
+          "key_bytes": 2097152,
+          "count_bytes": 2097152,
+          "engine_peak": 7897088
+        },
+        "repeat": 4,
+        "additional": "one"
+      },
+      {
+        "job": {
+          "input": {
+            "id": "shift64-4-one-1",
+            "rows": 3145728,
+            "batch_rows": 8192,
+            "domain": 393216,
+            "shape": "int64_count",
+            "budget_pct": 100,
+            "strict": false
+          },
+          "budget": 106393600,
+          "order": "eight",
+          "handoff": {
+            "concurrent": true
+          }
+        },
+        "grant": {
+          "budget": 106393600
+        },
+        "expected": "complete",
+        "plan": {
+          "group_cap": 393216,
+          "metadata": 112640,
+          "response_bound": 6291456,
+          "stable": 19464192,
+          "overlap": 19202064,
+          "work": 46905344,
+          "result_capacity": 10485744,
+          "engine_pool": 17891312,
+          "total": 53196800
+        },
+        "capacities": {
+          "key_bytes": 4194304,
+          "count_bytes": 4194304,
+          "engine_peak": 15794176
+        },
+        "repeat": 4,
+        "additional": "one"
+      }
+    ],
+    "pattern": "burst",
+    "repeat": 4,
+    "additional": "one",
+    "prefix": 64
+  },
+  {
+    "job": {
+      "input": {
+        "id": "shift64-4-default-0",
+        "rows": 1572864,
+        "batch_rows": 4096,
+        "domain": 196608,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "budget": 106393600,
+      "order": "eight",
+      "handoff": {
+        "sustained": {
+          "shifted": {
+            "small_before": 64
+          }
+        },
+        "larger": {
+          "id": "shift64-4-default-1",
+          "rows": 3145728,
+          "batch_rows": 8192,
+          "domain": 393216,
+          "shape": "int64_count",
+          "budget_pct": 100,
+          "strict": false
+        }
+      }
+    },
+    "grant": {
+      "budget": 106393600
+    },
+    "queries": [
+      {
+        "job": {
+          "input": {
+            "id": "shift64-4-default-0",
+            "rows": 1572864,
+            "batch_rows": 4096,
+            "domain": 196608,
+            "shape": "int64_count",
+            "budget_pct": 100,
+            "strict": false
+          },
+          "budget": 55406592,
+          "order": "eight",
+          "handoff": {
+            "concurrent": true
+          }
+        },
+        "grant": {
+          "budget": 55406592
+        },
+        "expected": "complete",
+        "plan": {
+          "group_cap": 196608,
+          "metadata": 112640,
+          "response_bound": 3145728,
+          "stable": 9732096,
+          "overlap": 9601040,
+          "work": 24557568,
+          "result_capacity": 5242864,
+          "engine_pool": 8945648,
+          "total": 27703296
+        },
+        "capacities": {
+          "key_bytes": 2097152,
+          "count_bytes": 2097152,
+          "engine_peak": 7897088
+        },
+        "repeat": 4,
+        "additional": "default"
+      },
+      {
+        "job": {
+          "input": {
+            "id": "shift64-4-default-1",
+            "rows": 3145728,
+            "batch_rows": 8192,
+            "domain": 393216,
+            "shape": "int64_count",
+            "budget_pct": 100,
+            "strict": false
+          },
+          "budget": 106393600,
+          "order": "eight",
+          "handoff": {
+            "concurrent": true
+          }
+        },
+        "grant": {
+          "budget": 106393600
+        },
+        "expected": "complete",
+        "plan": {
+          "group_cap": 393216,
+          "metadata": 112640,
+          "response_bound": 6291456,
+          "stable": 19464192,
+          "overlap": 19202064,
+          "work": 46905344,
+          "result_capacity": 10485744,
+          "engine_pool": 17891312,
+          "total": 53196800
+        },
+        "capacities": {
+          "key_bytes": 4194304,
+          "count_bytes": 4194304,
+          "engine_peak": 15794176
+        },
+        "repeat": 4,
+        "additional": "default"
+      }
+    ],
+    "pattern": "burst",
+    "repeat": 4,
+    "additional": "default",
+    "prefix": 64
+  },
+  {
+    "job": {
+      "input": {
+        "id": "shift16-4-one-0",
+        "rows": 1572864,
+        "batch_rows": 4096,
+        "domain": 196608,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "budget": 106393600,
+      "order": "eight",
+      "handoff": {
+        "sustained": {
+          "shifted": {
+            "small_before": 16
+          }
+        },
+        "larger": {
+          "id": "shift16-4-one-1",
+          "rows": 3145728,
+          "batch_rows": 8192,
+          "domain": 393216,
+          "shape": "int64_count",
+          "budget_pct": 100,
+          "strict": false
+        }
+      }
+    },
+    "grant": {
+      "budget": 106393600
+    },
+    "queries": [
+      {
+        "job": {
+          "input": {
+            "id": "shift16-4-one-0",
+            "rows": 1572864,
+            "batch_rows": 4096,
+            "domain": 196608,
+            "shape": "int64_count",
+            "budget_pct": 100,
+            "strict": false
+          },
+          "budget": 55406592,
+          "order": "eight",
+          "handoff": {
+            "concurrent": true
+          }
+        },
+        "grant": {
+          "budget": 55406592
+        },
+        "expected": "complete",
+        "plan": {
+          "group_cap": 196608,
+          "metadata": 112640,
+          "response_bound": 3145728,
+          "stable": 9732096,
+          "overlap": 9601040,
+          "work": 24557568,
+          "result_capacity": 5242864,
+          "engine_pool": 8945648,
+          "total": 27703296
+        },
+        "capacities": {
+          "key_bytes": 2097152,
+          "count_bytes": 2097152,
+          "engine_peak": 7897088
+        },
+        "repeat": 4,
+        "additional": "one"
+      },
+      {
+        "job": {
+          "input": {
+            "id": "shift16-4-one-1",
+            "rows": 3145728,
+            "batch_rows": 8192,
+            "domain": 393216,
+            "shape": "int64_count",
+            "budget_pct": 100,
+            "strict": false
+          },
+          "budget": 106393600,
+          "order": "eight",
+          "handoff": {
+            "concurrent": true
+          }
+        },
+        "grant": {
+          "budget": 106393600
+        },
+        "expected": "complete",
+        "plan": {
+          "group_cap": 393216,
+          "metadata": 112640,
+          "response_bound": 6291456,
+          "stable": 19464192,
+          "overlap": 19202064,
+          "work": 46905344,
+          "result_capacity": 10485744,
+          "engine_pool": 17891312,
+          "total": 53196800
+        },
+        "capacities": {
+          "key_bytes": 4194304,
+          "count_bytes": 4194304,
+          "engine_peak": 15794176
+        },
+        "repeat": 4,
+        "additional": "one"
+      }
+    ],
+    "pattern": "burst",
+    "repeat": 4,
+    "additional": "one",
+    "prefix": 16
+  },
+  {
+    "job": {
+      "input": {
+        "id": "shift16-4-default-0",
+        "rows": 1572864,
+        "batch_rows": 4096,
+        "domain": 196608,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "budget": 106393600,
+      "order": "eight",
+      "handoff": {
+        "sustained": {
+          "shifted": {
+            "small_before": 16
+          }
+        },
+        "larger": {
+          "id": "shift16-4-default-1",
+          "rows": 3145728,
+          "batch_rows": 8192,
+          "domain": 393216,
+          "shape": "int64_count",
+          "budget_pct": 100,
+          "strict": false
+        }
+      }
+    },
+    "grant": {
+      "budget": 106393600
+    },
+    "queries": [
+      {
+        "job": {
+          "input": {
+            "id": "shift16-4-default-0",
+            "rows": 1572864,
+            "batch_rows": 4096,
+            "domain": 196608,
+            "shape": "int64_count",
+            "budget_pct": 100,
+            "strict": false
+          },
+          "budget": 55406592,
+          "order": "eight",
+          "handoff": {
+            "concurrent": true
+          }
+        },
+        "grant": {
+          "budget": 55406592
+        },
+        "expected": "complete",
+        "plan": {
+          "group_cap": 196608,
+          "metadata": 112640,
+          "response_bound": 3145728,
+          "stable": 9732096,
+          "overlap": 9601040,
+          "work": 24557568,
+          "result_capacity": 5242864,
+          "engine_pool": 8945648,
+          "total": 27703296
+        },
+        "capacities": {
+          "key_bytes": 2097152,
+          "count_bytes": 2097152,
+          "engine_peak": 7897088
+        },
+        "repeat": 4,
+        "additional": "default"
+      },
+      {
+        "job": {
+          "input": {
+            "id": "shift16-4-default-1",
+            "rows": 3145728,
+            "batch_rows": 8192,
+            "domain": 393216,
+            "shape": "int64_count",
+            "budget_pct": 100,
+            "strict": false
+          },
+          "budget": 106393600,
+          "order": "eight",
+          "handoff": {
+            "concurrent": true
+          }
+        },
+        "grant": {
+          "budget": 106393600
+        },
+        "expected": "complete",
+        "plan": {
+          "group_cap": 393216,
+          "metadata": 112640,
+          "response_bound": 6291456,
+          "stable": 19464192,
+          "overlap": 19202064,
+          "work": 46905344,
+          "result_capacity": 10485744,
+          "engine_pool": 17891312,
+          "total": 53196800
+        },
+        "capacities": {
+          "key_bytes": 4194304,
+          "count_bytes": 4194304,
+          "engine_peak": 15794176
+        },
+        "repeat": 4,
+        "additional": "default"
+      }
+    ],
+    "pattern": "burst",
+    "repeat": 4,
+    "additional": "default",
+    "prefix": 16
+  },
+  {
+    "job": {
+      "input": {
+        "id": "shift48-4-one-0",
+        "rows": 1572864,
+        "batch_rows": 4096,
+        "domain": 196608,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "budget": 106393600,
+      "order": "eight",
+      "handoff": {
+        "sustained": {
+          "shifted": {
+            "small_before": 48
+          }
+        },
+        "larger": {
+          "id": "shift48-4-one-1",
+          "rows": 3145728,
+          "batch_rows": 8192,
+          "domain": 393216,
+          "shape": "int64_count",
+          "budget_pct": 100,
+          "strict": false
+        }
+      }
+    },
+    "grant": {
+      "budget": 106393600
+    },
+    "queries": [
+      {
+        "job": {
+          "input": {
+            "id": "shift48-4-one-0",
+            "rows": 1572864,
+            "batch_rows": 4096,
+            "domain": 196608,
+            "shape": "int64_count",
+            "budget_pct": 100,
+            "strict": false
+          },
+          "budget": 55406592,
+          "order": "eight",
+          "handoff": {
+            "concurrent": true
+          }
+        },
+        "grant": {
+          "budget": 55406592
+        },
+        "expected": "complete",
+        "plan": {
+          "group_cap": 196608,
+          "metadata": 112640,
+          "response_bound": 3145728,
+          "stable": 9732096,
+          "overlap": 9601040,
+          "work": 24557568,
+          "result_capacity": 5242864,
+          "engine_pool": 8945648,
+          "total": 27703296
+        },
+        "capacities": {
+          "key_bytes": 2097152,
+          "count_bytes": 2097152,
+          "engine_peak": 7897088
+        },
+        "repeat": 4,
+        "additional": "one"
+      },
+      {
+        "job": {
+          "input": {
+            "id": "shift48-4-one-1",
+            "rows": 3145728,
+            "batch_rows": 8192,
+            "domain": 393216,
+            "shape": "int64_count",
+            "budget_pct": 100,
+            "strict": false
+          },
+          "budget": 106393600,
+          "order": "eight",
+          "handoff": {
+            "concurrent": true
+          }
+        },
+        "grant": {
+          "budget": 106393600
+        },
+        "expected": "complete",
+        "plan": {
+          "group_cap": 393216,
+          "metadata": 112640,
+          "response_bound": 6291456,
+          "stable": 19464192,
+          "overlap": 19202064,
+          "work": 46905344,
+          "result_capacity": 10485744,
+          "engine_pool": 17891312,
+          "total": 53196800
+        },
+        "capacities": {
+          "key_bytes": 4194304,
+          "count_bytes": 4194304,
+          "engine_peak": 15794176
+        },
+        "repeat": 4,
+        "additional": "one"
+      }
+    ],
+    "pattern": "burst",
+    "repeat": 4,
+    "additional": "one",
+    "prefix": 48
+  },
+  {
+    "job": {
+      "input": {
+        "id": "shift48-4-default-0",
+        "rows": 1572864,
+        "batch_rows": 4096,
+        "domain": 196608,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "budget": 106393600,
+      "order": "eight",
+      "handoff": {
+        "sustained": {
+          "shifted": {
+            "small_before": 48
+          }
+        },
+        "larger": {
+          "id": "shift48-4-default-1",
+          "rows": 3145728,
+          "batch_rows": 8192,
+          "domain": 393216,
+          "shape": "int64_count",
+          "budget_pct": 100,
+          "strict": false
+        }
+      }
+    },
+    "grant": {
+      "budget": 106393600
+    },
+    "queries": [
+      {
+        "job": {
+          "input": {
+            "id": "shift48-4-default-0",
+            "rows": 1572864,
+            "batch_rows": 4096,
+            "domain": 196608,
+            "shape": "int64_count",
+            "budget_pct": 100,
+            "strict": false
+          },
+          "budget": 55406592,
+          "order": "eight",
+          "handoff": {
+            "concurrent": true
+          }
+        },
+        "grant": {
+          "budget": 55406592
+        },
+        "expected": "complete",
+        "plan": {
+          "group_cap": 196608,
+          "metadata": 112640,
+          "response_bound": 3145728,
+          "stable": 9732096,
+          "overlap": 9601040,
+          "work": 24557568,
+          "result_capacity": 5242864,
+          "engine_pool": 8945648,
+          "total": 27703296
+        },
+        "capacities": {
+          "key_bytes": 2097152,
+          "count_bytes": 2097152,
+          "engine_peak": 7897088
+        },
+        "repeat": 4,
+        "additional": "default"
+      },
+      {
+        "job": {
+          "input": {
+            "id": "shift48-4-default-1",
+            "rows": 3145728,
+            "batch_rows": 8192,
+            "domain": 393216,
+            "shape": "int64_count",
+            "budget_pct": 100,
+            "strict": false
+          },
+          "budget": 106393600,
+          "order": "eight",
+          "handoff": {
+            "concurrent": true
+          }
+        },
+        "grant": {
+          "budget": 106393600
+        },
+        "expected": "complete",
+        "plan": {
+          "group_cap": 393216,
+          "metadata": 112640,
+          "response_bound": 6291456,
+          "stable": 19464192,
+          "overlap": 19202064,
+          "work": 46905344,
+          "result_capacity": 10485744,
+          "engine_pool": 17891312,
+          "total": 53196800
+        },
+        "capacities": {
+          "key_bytes": 4194304,
+          "count_bytes": 4194304,
+          "engine_peak": 15794176
+        },
+        "repeat": 4,
+        "additional": "default"
+      }
+    ],
+    "pattern": "burst",
+    "repeat": 4,
+    "additional": "default",
+    "prefix": 48
+  },
+  {
+    "job": {
+      "input": {
+        "id": "shift32-4-one-0",
+        "rows": 1572864,
+        "batch_rows": 4096,
+        "domain": 196608,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "budget": 106393600,
+      "order": "eight",
+      "handoff": {
+        "sustained": {
+          "shifted": {
+            "small_before": 32
+          }
+        },
+        "larger": {
+          "id": "shift32-4-one-1",
+          "rows": 3145728,
+          "batch_rows": 8192,
+          "domain": 393216,
+          "shape": "int64_count",
+          "budget_pct": 100,
+          "strict": false
+        }
+      }
+    },
+    "grant": {
+      "budget": 106393600
+    },
+    "queries": [
+      {
+        "job": {
+          "input": {
+            "id": "shift32-4-one-0",
+            "rows": 1572864,
+            "batch_rows": 4096,
+            "domain": 196608,
+            "shape": "int64_count",
+            "budget_pct": 100,
+            "strict": false
+          },
+          "budget": 55406592,
+          "order": "eight",
+          "handoff": {
+            "concurrent": true
+          }
+        },
+        "grant": {
+          "budget": 55406592
+        },
+        "expected": "complete",
+        "plan": {
+          "group_cap": 196608,
+          "metadata": 112640,
+          "response_bound": 3145728,
+          "stable": 9732096,
+          "overlap": 9601040,
+          "work": 24557568,
+          "result_capacity": 5242864,
+          "engine_pool": 8945648,
+          "total": 27703296
+        },
+        "capacities": {
+          "key_bytes": 2097152,
+          "count_bytes": 2097152,
+          "engine_peak": 7897088
+        },
+        "repeat": 4,
+        "additional": "one"
+      },
+      {
+        "job": {
+          "input": {
+            "id": "shift32-4-one-1",
+            "rows": 3145728,
+            "batch_rows": 8192,
+            "domain": 393216,
+            "shape": "int64_count",
+            "budget_pct": 100,
+            "strict": false
+          },
+          "budget": 106393600,
+          "order": "eight",
+          "handoff": {
+            "concurrent": true
+          }
+        },
+        "grant": {
+          "budget": 106393600
+        },
+        "expected": "complete",
+        "plan": {
+          "group_cap": 393216,
+          "metadata": 112640,
+          "response_bound": 6291456,
+          "stable": 19464192,
+          "overlap": 19202064,
+          "work": 46905344,
+          "result_capacity": 10485744,
+          "engine_pool": 17891312,
+          "total": 53196800
+        },
+        "capacities": {
+          "key_bytes": 4194304,
+          "count_bytes": 4194304,
+          "engine_peak": 15794176
+        },
+        "repeat": 4,
+        "additional": "one"
+      }
+    ],
+    "pattern": "burst",
+    "repeat": 4,
+    "additional": "one",
+    "prefix": 32
+  },
+  {
+    "job": {
+      "input": {
+        "id": "shift32-4-default-0",
+        "rows": 1572864,
+        "batch_rows": 4096,
+        "domain": 196608,
+        "shape": "int64_count",
+        "budget_pct": 100,
+        "strict": false
+      },
+      "budget": 106393600,
+      "order": "eight",
+      "handoff": {
+        "sustained": {
+          "shifted": {
+            "small_before": 32
+          }
+        },
+        "larger": {
+          "id": "shift32-4-default-1",
+          "rows": 3145728,
+          "batch_rows": 8192,
+          "domain": 393216,
+          "shape": "int64_count",
+          "budget_pct": 100,
+          "strict": false
+        }
+      }
+    },
+    "grant": {
+      "budget": 106393600
+    },
+    "queries": [
+      {
+        "job": {
+          "input": {
+            "id": "shift32-4-default-0",
+            "rows": 1572864,
+            "batch_rows": 4096,
+            "domain": 196608,
+            "shape": "int64_count",
+            "budget_pct": 100,
+            "strict": false
+          },
+          "budget": 55406592,
+          "order": "eight",
+          "handoff": {
+            "concurrent": true
+          }
+        },
+        "grant": {
+          "budget": 55406592
+        },
+        "expected": "complete",
+        "plan": {
+          "group_cap": 196608,
+          "metadata": 112640,
+          "response_bound": 3145728,
+          "stable": 9732096,
+          "overlap": 9601040,
+          "work": 24557568,
+          "result_capacity": 5242864,
+          "engine_pool": 8945648,
+          "total": 27703296
+        },
+        "capacities": {
+          "key_bytes": 2097152,
+          "count_bytes": 2097152,
+          "engine_peak": 7897088
+        },
+        "repeat": 4,
+        "additional": "default"
+      },
+      {
+        "job": {
+          "input": {
+            "id": "shift32-4-default-1",
+            "rows": 3145728,
+            "batch_rows": 8192,
+            "domain": 393216,
+            "shape": "int64_count",
+            "budget_pct": 100,
+            "strict": false
+          },
+          "budget": 106393600,
+          "order": "eight",
+          "handoff": {
+            "concurrent": true
+          }
+        },
+        "grant": {
+          "budget": 106393600
+        },
+        "expected": "complete",
+        "plan": {
+          "group_cap": 393216,
+          "metadata": 112640,
+          "response_bound": 6291456,
+          "stable": 19464192,
+          "overlap": 19202064,
+          "work": 46905344,
+          "result_capacity": 10485744,
+          "engine_pool": 17891312,
+          "total": 53196800
+        },
+        "capacities": {
+          "key_bytes": 4194304,
+          "count_bytes": 4194304,
+          "engine_peak": 15794176
+        },
+        "repeat": 4,
+        "additional": "default"
+      }
+    ],
+    "pattern": "burst",
+    "repeat": 4,
+    "additional": "default",
+    "prefix": 32
+  }
+]
