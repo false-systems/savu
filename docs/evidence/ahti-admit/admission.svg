@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="492" viewBox="0 0 1040 492">
+<title>Time to dispatch and peak memory growth under three heavy-query policies and a lookup control</title>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="system-ui,sans-serif" fill="#192c40">
+<text x="26" y="35" text-anchor="start" font-size="22" font-weight="650">Ahti   /   How much does waiting buy?</text>
+<text x="26" y="61" text-anchor="start" font-size="14" font-weight="400">Each dot represents one trial. Read from top to bottom within a row for blocks 1 through 8.</text>
+<text x="167" y="104" text-anchor="start" font-size="16" font-weight="650">Time to second dispatch (s)</text>
+<line x1="167.0" y1="145" x2="167.0" y2="409" stroke="#dce4ec" stroke-width="1"/>
+<text x="167.0" y="135" text-anchor="middle" font-size="13" font-weight="400">0</text>
+<line x1="240.5" y1="145" x2="240.5" y2="409" stroke="#dce4ec" stroke-width="1"/>
+<text x="240.5" y="135" text-anchor="middle" font-size="13" font-weight="400">5</text>
+<line x1="314.0" y1="145" x2="314.0" y2="409" stroke="#dce4ec" stroke-width="1"/>
+<text x="314.0" y="135" text-anchor="middle" font-size="13" font-weight="400">10</text>
+<line x1="387.5" y1="145" x2="387.5" y2="409" stroke="#dce4ec" stroke-width="1"/>
+<text x="387.5" y="135" text-anchor="middle" font-size="13" font-weight="400">15</text>
+<line x1="461.0" y1="145" x2="461.0" y2="409" stroke="#dce4ec" stroke-width="1"/>
+<text x="461.0" y="135" text-anchor="middle" font-size="13" font-weight="400">20</text>
+<text x="545" y="135" text-anchor="end" font-size="13" font-weight="650">Median</text>
+<text x="26" y="181" text-anchor="start" font-size="15" font-weight="650">Immediate</text>
+<line x1="167" y1="176" x2="461" y2="176" stroke="#e6edf2" stroke-width="1"/>
+<circle cx="167.14" cy="155.0" r="3.7" fill="#406587"><title>Block 1, 0.009</title></circle>
+<circle cx="167.21" cy="161.0" r="3.7" fill="#406587"><title>Block 2, 0.014</title></circle>
+<circle cx="167.22" cy="167.0" r="3.7" fill="#406587"><title>Block 3, 0.015</title></circle>
+<circle cx="167.11" cy="173.0" r="3.7" fill="#406587"><title>Block 4, 0.008</title></circle>
+<circle cx="167.12" cy="179.0" r="3.7" fill="#406587"><title>Block 5, 0.008</title></circle>
+<circle cx="167.3" cy="185.0" r="3.7" fill="#406587"><title>Block 6, 0.020</title></circle>
+<circle cx="167.17" cy="191.0" r="3.7" fill="#406587"><title>Block 7, 0.012</title></circle>
+<circle cx="167.11" cy="197.0" r="3.7" fill="#406587"><title>Block 8, 0.008</title></circle>
+<text x="545" y="181" text-anchor="end" font-size="15" font-weight="650">0.011</text>
+<text x="26" y="247" text-anchor="start" font-size="15" font-weight="650">Fixed 15 s</text>
+<line x1="167" y1="242" x2="461" y2="242" stroke="#e6edf2" stroke-width="1"/>
+<circle cx="387.52" cy="221.0" r="3.7" fill="#406587"><title>Block 1, 15.001</title></circle>
+<circle cx="387.52" cy="227.0" r="3.7" fill="#406587"><title>Block 2, 15.002</title></circle>
+<circle cx="387.52" cy="233.0" r="3.7" fill="#406587"><title>Block 3, 15.001</title></circle>
+<circle cx="387.51" cy="239.0" r="3.7" fill="#406587"><title>Block 4, 15.001</title></circle>
+<circle cx="387.52" cy="245.0" r="3.7" fill="#406587"><title>Block 5, 15.001</title></circle>
+<circle cx="387.51" cy="251.0" r="3.7" fill="#406587"><title>Block 6, 15.001</title></circle>
+<circle cx="387.52" cy="257.0" r="3.7" fill="#406587"><title>Block 7, 15.002</title></circle>
+<circle cx="387.52" cy="263.0" r="3.7" fill="#406587"><title>Block 8, 15.001</title></circle>
+<text x="545" y="247" text-anchor="end" font-size="15" font-weight="650">15.001</text>
+<text x="26" y="313" text-anchor="start" font-size="15" font-weight="650">Savu</text>
+<line x1="167" y1="308" x2="461" y2="308" stroke="#e6edf2" stroke-width="1"/>
+<circle cx="361.74" cy="287.0" r="3.7" fill="#006962"><title>Block 1, 13.248</title></circle>
+<circle cx="356.85" cy="293.0" r="3.7" fill="#006962"><title>Block 2, 12.915</title></circle>
+<circle cx="383.41" cy="299.0" r="3.7" fill="#006962"><title>Block 3, 14.721</title></circle>
+<circle cx="393.1" cy="305.0" r="3.7" fill="#006962"><title>Block 4, 15.381</title></circle>
+<circle cx="380.8" cy="311.0" r="3.7" fill="#006962"><title>Block 5, 14.544</title></circle>
+<circle cx="316.69" cy="317.0" r="3.7" fill="#006962"><title>Block 6, 10.183</title></circle>
+<circle cx="411.32" cy="323.0" r="3.7" fill="#006962"><title>Block 7, 16.620</title></circle>
+<circle cx="408.72" cy="329.0" r="3.7" fill="#006962"><title>Block 8, 16.443</title></circle>
+<text x="545" y="313" text-anchor="end" font-size="15" font-weight="650">14.633</text>
+<text x="26" y="379" text-anchor="start" font-size="15" font-weight="650">Savu lookup</text>
+<line x1="167" y1="374" x2="461" y2="374" stroke="#e6edf2" stroke-width="1"/>
+<circle cx="167.17" cy="353.0" r="3.7" fill="#006962"><title>Block 1, 0.012</title></circle>
+<circle cx="167.19" cy="359.0" r="3.7" fill="#006962"><title>Block 2, 0.013</title></circle>
+<circle cx="167.25" cy="365.0" r="3.7" fill="#006962"><title>Block 3, 0.017</title></circle>
+<circle cx="167.25" cy="371.0" r="3.7" fill="#006962"><title>Block 4, 0.017</title></circle>
+<circle cx="167.18" cy="377.0" r="3.7" fill="#006962"><title>Block 5, 0.012</title></circle>
+<circle cx="167.66" cy="383.0" r="3.7" fill="#006962"><title>Block 6, 0.045</title></circle>
+<circle cx="183.0" cy="389.0" r="3.7" fill="#006962"><title>Block 7, 1.088</title></circle>
+<circle cx="167.17" cy="395.0" r="3.7" fill="#006962"><title>Block 8, 0.011</title></circle>
+<text x="545" y="379" text-anchor="end" font-size="15" font-weight="650">0.015</text>
+<text x="623" y="104" text-anchor="start" font-size="16" font-weight="650">Peak increase in cgroup charge (MiB)</text>
+<line x1="623.0" y1="145" x2="623.0" y2="409" stroke="#dce4ec" stroke-width="1"/>
+<text x="623.0" y="135" text-anchor="middle" font-size="13" font-weight="400">0</text>
+<line x1="681.8" y1="145" x2="681.8" y2="409" stroke="#dce4ec" stroke-width="1"/>
+<text x="681.8" y="135" text-anchor="middle" font-size="13" font-weight="400">100</text>
+<line x1="740.6" y1="145" x2="740.6" y2="409" stroke="#dce4ec" stroke-width="1"/>
+<text x="740.6" y="135" text-anchor="middle" font-size="13" font-weight="400">200</text>
+<line x1="799.4" y1="145" x2="799.4" y2="409" stroke="#dce4ec" stroke-width="1"/>
+<text x="799.4" y="135" text-anchor="middle" font-size="13" font-weight="400">300</text>
+<line x1="858.2" y1="145" x2="858.2" y2="409" stroke="#dce4ec" stroke-width="1"/>
+<text x="858.2" y="135" text-anchor="middle" font-size="13" font-weight="400">400</text>
+<line x1="917.0" y1="145" x2="917.0" y2="409" stroke="#dce4ec" stroke-width="1"/>
+<text x="917.0" y="135" text-anchor="middle" font-size="13" font-weight="400">500</text>
+<line x1="848.79" y1="145" x2="848.79" y2="409" stroke="#a64219" stroke-width="2"/>
+<text x="1001" y="135" text-anchor="end" font-size="13" font-weight="650">Median</text>
+<line x1="623" y1="176" x2="917" y2="176" stroke="#e6edf2" stroke-width="1"/>
+<circle cx="800.35" cy="155.0" r="3.7" fill="#406587"><title>Block 1, 301.613</title></circle>
+<circle cx="820.52" cy="161.0" r="3.7" fill="#406587"><title>Block 2, 335.922</title></circle>
+<circle cx="799.68" cy="167.0" r="3.7" fill="#406587"><title>Block 3, 300.477</title></circle>
+<circle cx="880.67" cy="173.0" r="3.7" fill="#406587"><title>Block 4, 438.211</title></circle>
+<circle cx="867.47" cy="179.0" r="3.7" fill="#406587"><title>Block 5, 415.766</title></circle>
+<circle cx="867.73" cy="185.0" r="3.7" fill="#406587"><title>Block 6, 416.203</title></circle>
+<circle cx="824.6" cy="191.0" r="3.7" fill="#406587"><title>Block 7, 342.859</title></circle>
+<circle cx="861.83" cy="197.0" r="3.7" fill="#406587"><title>Block 8, 406.176</title></circle>
+<text x="1001" y="181" text-anchor="end" font-size="15" font-weight="650">374.5</text>
+<line x1="623" y1="242" x2="917" y2="242" stroke="#e6edf2" stroke-width="1"/>
+<circle cx="791.81" cy="221.0" r="3.7" fill="#406587"><title>Block 1, 287.086</title></circle>
+<circle cx="779.94" cy="227.0" r="3.7" fill="#406587"><title>Block 2, 266.898</title></circle>
+<circle cx="785.12" cy="233.0" r="3.7" fill="#406587"><title>Block 3, 275.719</title></circle>
+<circle cx="835.63" cy="239.0" r="3.7" fill="#406587"><title>Block 4, 361.613</title></circle>
+<circle cx="837.92" cy="245.0" r="3.7" fill="#406587"><title>Block 5, 365.504</title></circle>
+<circle cx="842.99" cy="251.0" r="3.7" fill="#406587"><title>Block 6, 374.133</title></circle>
+<circle cx="786.52" cy="257.0" r="3.7" fill="#406587"><title>Block 7, 278.094</title></circle>
+<circle cx="795.2" cy="263.0" r="3.7" fill="#406587"><title>Block 8, 292.859</title></circle>
+<text x="1001" y="247" text-anchor="end" font-size="15" font-weight="650">290.0</text>
+<line x1="623" y1="308" x2="917" y2="308" stroke="#e6edf2" stroke-width="1"/>
+<circle cx="759.22" cy="287.0" r="3.7" fill="#006962"><title>Block 1, 231.660</title></circle>
+<circle cx="789.2" cy="293.0" r="3.7" fill="#006962"><title>Block 2, 282.656</title></circle>
+<circle cx="813.53" cy="299.0" r="3.7" fill="#006962"><title>Block 3, 324.027</title></circle>
+<circle cx="835.51" cy="305.0" r="3.7" fill="#006962"><title>Block 4, 361.414</title></circle>
+<circle cx="785.06" cy="311.0" r="3.7" fill="#006962"><title>Block 5, 275.617</title></circle>
+<circle cx="825.12" cy="317.0" r="3.7" fill="#006962"><title>Block 6, 343.742</title></circle>
+<circle cx="820.54" cy="323.0" r="3.7" fill="#006962"><title>Block 7, 335.953</title></circle>
+<circle cx="798.55" cy="329.0" r="3.7" fill="#006962"><title>Block 8, 298.562</title></circle>
+<text x="1001" y="313" text-anchor="end" font-size="15" font-weight="650">311.3</text>
+<line x1="623" y1="374" x2="917" y2="374" stroke="#e6edf2" stroke-width="1"/>
+<circle cx="782.65" cy="353.0" r="3.7" fill="#006962"><title>Block 1, 271.520</title></circle>
+<circle cx="776.59" cy="359.0" r="3.7" fill="#006962"><title>Block 2, 261.207</title></circle>
+<circle cx="775.06" cy="365.0" r="3.7" fill="#006962"><title>Block 3, 258.598</title></circle>
+<circle cx="770.65" cy="371.0" r="3.7" fill="#006962"><title>Block 4, 251.102</title></circle>
+<circle cx="827.95" cy="377.0" r="3.7" fill="#006962"><title>Block 5, 348.551</title></circle>
+<circle cx="768.98" cy="383.0" r="3.7" fill="#006962"><title>Block 6, 248.270</title></circle>
+<circle cx="848.49" cy="389.0" r="3.7" fill="#006962"><title>Block 7, 383.484</title></circle>
+<circle cx="800.49" cy="395.0" r="3.7" fill="#006962"><title>Block 8, 301.852</title></circle>
+<text x="1001" y="379" text-anchor="end" font-size="15" font-weight="650">266.4</text>
+<text x="26" y="443" text-anchor="start" font-size="14" font-weight="400">All pairs start with a heavy query. Only the last row follows it with a small lookup.</text>
+<text x="26" y="468" text-anchor="start" font-size="14" font-weight="400">Growth covers both requests and the gap between them. The orange line marks the experimental 384 MiB budget.</text>
+</g></svg>

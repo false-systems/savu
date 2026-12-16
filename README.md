@@ -5,7 +5,38 @@ much memory DataFusion reports, how much the allocator sees, and how much Linux
 charges. A guarded query can still be OOM-killed before requesting a reservation.
 
 It is a Rust library for programs built on DataFusion and Arrow. Its first user
-is Ahti.
+is Ahti. The [local Ahti experiment](docs/ahti-local-result.md) measures
+overlapping SQL, gRPC appends and paused HTTP readers on a real server.
+The [launcher](experiments/ahti-local/README.md) runs it on loopback.
+The [plain Ahti comparison](docs/ahti-compare-result.md) repeats those
+workloads with and without Savu and measures both servers from Linux.
+The [sampler-off experiment](docs/ahti-counter-result.md) keeps the
+allocation counter and collection probes active to isolate the extra
+cost of periodic sampling and trace output.
+The [release comparison](docs/ahti-release-result.md) measures the
+allocation counter alone, then adds collection probes and sampling.
+The [sampling interval study](docs/ahti-interval-result.md) compares
+CPU time and peak coverage for waits from 5 to 100 ms.
+The [adaptive sampler study](docs/ahti-adaptive-result.md) tests
+admission wakeups, burst traffic, idle gaps and retained responses.
+The [plain Ahti scale test](docs/ahti-scale-result.md) follows four
+writers through 100 million records and measures how reads behave
+during write stalls.
+The [memory recovery test](docs/ahti-creep-result.md) follows jemalloc
+and Linux after repeated query refusals at a fixed one million rows.
+The [paired query test](docs/ahti-delay-result.md) measures how a
+0–15 second wait changes memory growth and the second query's peak.
+The [Ahti admission experiment](docs/ahti-admit-result.md) compares
+Savu's live headroom checks with immediate dispatch and a fixed wait.
+The [four-client queue study](docs/ahti-queue-result.md) compares
+verified answers per second, waiting time and memory growth under
+immediate dispatch, fixed concurrency and Savu admission.
+The [reuse experiment](docs/ahti-reuse-result.md) tests whether
+jemalloc and query-pool measurements can shorten the queue for
+heavy and mixed workloads.
+The [size-only queue comparison](docs/ahti-size-result.md) pins
+Ahti and its clients to separate cores and measures what live
+memory checks add to a queue based on query sizes.
 
 The next goal is memory admission: helping the host refuse or reclaim work
 before it exhausts its memory budget, with local authority on every node.
@@ -75,6 +106,10 @@ By then the small worker had released its work and still held its reply.
 [Holding the small worker's work](docs/query-work-hold-result.md)
 through batch 224 removed the persistent gap at 447 batches and
 moved it to the last batch at 448. Peak memory did not consistently fall.
+The [two- and four-worker forecasts](docs/query-wave-result.md) tracked
+extra live Rust bytes closely but missed Linux charge changes. In a
+separate test, a fresh reading plus the expected table growth predicted
+the next charge within 1 MiB in all 72 services with coordinated peers.
 
 **Memory flight control for DataFusion.** One embedded Rust crate, one shared
 admission authority, three views of memory. Run the [flight-control

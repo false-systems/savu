@@ -1,0 +1,20 @@
+{
+  "revision": "466d43e554fe025bc9008cddc428d3420beab291",
+  "profile": {
+    "lto": "thin",
+    "codegen-units": 1,
+    "strip": "symbols"
+  },
+  "rustc": "rustc 1.97.1 (8bab26f4f 2026-07-14)",
+  "lock": "b91c4968b5659cd0b4937fbcca33fb1ca79d36f428762cc2e450a638a7f37d31",
+  "markers": [
+    "allocation",
+    "collection",
+    "sampling"
+  ],
+  "sampler": "f7d30e9c5b8c5381479d8d9310f7e6efa3ccf6825acb05a35a391273f4a7acfe",
+  "engine": "0cef92c46e9555d2ac8a258a8c112beb7015b62719b9b6057d8d8b85022b05cd",
+  "policy": "5568ee334d04763398f5f2ea562a873088fb0acad21a2ce9b4c48b52524f88cf",
+  "server": "d98958601344edc561e804512b3b2a99b4cdcac6e888aca53245ab9653678696",
+  "client": "11fbdd70511d5d65754036cb69de80a5cd11fa3da7ae40254ba6178e243238d6"
+}

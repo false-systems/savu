@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="494" viewBox="0 0 1040 494">
+<title>Anonymous memory of the Ahti server during paired distinct counts</title>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="system-ui,sans-serif" fill="#192c40">
+<text x="26" y="35" text-anchor="start" font-weight="650" font-size="22">Ahti   /   How much memory does the second query need?</text>
+<text x="26" y="61" text-anchor="start" font-weight="400" font-size="14">Six pairs per delay at one million rows. Each query ended at the 256 MiB query pool limit.</text>
+<text x="26" y="105" text-anchor="start" font-weight="650" font-size="15">Delay</text>
+<text x="112" y="105" text-anchor="start" font-weight="650" font-size="16">Second query, median levels (MiB)</text>
+<text x="607" y="105" text-anchor="start" font-weight="650" font-size="16">Second peak minus first peak (MiB)</text>
+<line x1="112" y1="148" x2="112" y2="423" stroke="#dce4ec" stroke-width="1"/>
+<text x="112" y="137" text-anchor="middle" font-weight="400" font-size="13">0</text>
+<line x1="188" y1="148" x2="188" y2="423" stroke="#dce4ec" stroke-width="1"/>
+<text x="188" y="137" text-anchor="middle" font-weight="400" font-size="13">100</text>
+<line x1="264" y1="148" x2="264" y2="423" stroke="#dce4ec" stroke-width="1"/>
+<text x="264" y="137" text-anchor="middle" font-weight="400" font-size="13">200</text>
+<line x1="340" y1="148" x2="340" y2="423" stroke="#dce4ec" stroke-width="1"/>
+<text x="340" y="137" text-anchor="middle" font-weight="400" font-size="13">300</text>
+<line x1="416" y1="148" x2="416" y2="423" stroke="#dce4ec" stroke-width="1"/>
+<text x="416" y="137" text-anchor="middle" font-weight="400" font-size="13">400</text>
+<line x1="492" y1="148" x2="492" y2="423" stroke="#dce4ec" stroke-width="1"/>
+<text x="492" y="137" text-anchor="middle" font-weight="400" font-size="13">500</text>
+<line x1="619" y1="148" x2="619" y2="423" stroke="#dce4ec" stroke-width="1"/>
+<text x="619" y="137" text-anchor="middle" font-weight="400" font-size="13">-100</text>
+<line x1="699" y1="148" x2="699" y2="423" stroke="#dce4ec" stroke-width="1"/>
+<text x="699" y="137" text-anchor="middle" font-weight="400" font-size="13">-50</text>
+<line x1="779" y1="148" x2="779" y2="423" stroke="#72869a" stroke-width="2"/>
+<text x="779" y="137" text-anchor="middle" font-weight="400" font-size="13">0</text>
+<line x1="859" y1="148" x2="859" y2="423" stroke="#dce4ec" stroke-width="1"/>
+<text x="859" y="137" text-anchor="middle" font-weight="400" font-size="13">50</text>
+<line x1="939" y1="148" x2="939" y2="423" stroke="#dce4ec" stroke-width="1"/>
+<text x="939" y="137" text-anchor="middle" font-weight="400" font-size="13">100</text>
+<text x="1016" y="137" text-anchor="end" font-weight="650" font-size="13">Median</text>
+<text x="27" y="177" text-anchor="start" font-weight="650" font-size="15">0 s</text>
+<line x1="112" y1="172" x2="397.25079999999997" y2="172" stroke="#23657d" stroke-width="16"/>
+<line x1="397.25079999999997" y1="172" x2="450.17796000000004" y2="172" stroke="#e6994e" stroke-width="16"/>
+<text x="459.17796000000004" y="177" text-anchor="start" font-weight="650" font-size="14">445</text>
+<line x1="619" y1="172" x2="939" y2="172" stroke="#edf1f5" stroke-width="1"/>
+<circle cx="842.33" cy="159.5" r="4" fill="#23657d"><title>Block 1, +39.6 MiB</title></circle>
+<circle cx="902.46" cy="164.5" r="4" fill="#23657d"><title>Block 2, +77.2 MiB</title></circle>
+<circle cx="874.76" cy="169.5" r="4" fill="#23657d"><title>Block 3, +59.8 MiB</title></circle>
+<circle cx="851.24" cy="174.5" r="4" fill="#23657d"><title>Block 4, +45.1 MiB</title></circle>
+<circle cx="897.39" cy="179.5" r="4" fill="#23657d"><title>Block 5, +74.0 MiB</title></circle>
+<circle cx="903.92" cy="184.5" r="4" fill="#23657d"><title>Block 6, +78.1 MiB</title></circle>
+<text x="1016" y="177" text-anchor="end" font-weight="650" font-size="14">+66.9</text>
+<text x="27" y="223" text-anchor="start" font-weight="650" font-size="15">1 s</text>
+<line x1="112" y1="218" x2="400.18972" y2="218" stroke="#23657d" stroke-width="16"/>
+<line x1="400.18972" y1="218" x2="445.85356" y2="218" stroke="#e6994e" stroke-width="16"/>
+<text x="454.85356" y="223" text-anchor="start" font-weight="650" font-size="14">439</text>
+<line x1="619" y1="218" x2="939" y2="218" stroke="#edf1f5" stroke-width="1"/>
+<circle cx="846.89" cy="205.5" r="4" fill="#23657d"><title>Block 1, +42.4 MiB</title></circle>
+<circle cx="905.86" cy="210.5" r="4" fill="#23657d"><title>Block 2, +79.3 MiB</title></circle>
+<circle cx="891.73" cy="215.5" r="4" fill="#23657d"><title>Block 3, +70.5 MiB</title></circle>
+<circle cx="841.72" cy="220.5" r="4" fill="#23657d"><title>Block 4, +39.2 MiB</title></circle>
+<circle cx="856.61" cy="225.5" r="4" fill="#23657d"><title>Block 5, +48.5 MiB</title></circle>
+<circle cx="855.26" cy="230.5" r="4" fill="#23657d"><title>Block 6, +47.7 MiB</title></circle>
+<text x="1016" y="223" text-anchor="end" font-weight="650" font-size="14">+48.1</text>
+<text x="27" y="269" text-anchor="start" font-weight="650" font-size="15">2 s</text>
+<line x1="112" y1="264" x2="379.05412" y2="264" stroke="#23657d" stroke-width="16"/>
+<line x1="379.05412" y1="264" x2="449.43088" y2="264" stroke="#e6994e" stroke-width="16"/>
+<text x="458.43088" y="269" text-anchor="start" font-weight="650" font-size="14">444</text>
+<line x1="619" y1="264" x2="939" y2="264" stroke="#edf1f5" stroke-width="1"/>
+<circle cx="874.77" cy="251.5" r="4" fill="#23657d"><title>Block 1, +59.9 MiB</title></circle>
+<circle cx="905.24" cy="256.5" r="4" fill="#23657d"><title>Block 2, +78.9 MiB</title></circle>
+<circle cx="806.64" cy="261.5" r="4" fill="#23657d"><title>Block 3, +17.3 MiB</title></circle>
+<circle cx="862.26" cy="266.5" r="4" fill="#23657d"><title>Block 4, +52.0 MiB</title></circle>
+<circle cx="921.19" cy="271.5" r="4" fill="#23657d"><title>Block 5, +88.9 MiB</title></circle>
+<circle cx="835.54" cy="276.5" r="4" fill="#23657d"><title>Block 6, +35.3 MiB</title></circle>
+<text x="1016" y="269" text-anchor="end" font-weight="650" font-size="14">+55.9</text>
+<text x="27" y="315" text-anchor="start" font-weight="650" font-size="15">5 s</text>
+<line x1="112" y1="310" x2="351.45928" y2="310" stroke="#23657d" stroke-width="16"/>
+<line x1="351.45928" y1="310" x2="420.15492" y2="310" stroke="#e6994e" stroke-width="16"/>
+<text x="429.15492" y="315" text-anchor="start" font-weight="650" font-size="14">405</text>
+<line x1="619" y1="310" x2="939" y2="310" stroke="#edf1f5" stroke-width="1"/>
+<circle cx="843.44" cy="297.5" r="4" fill="#23657d"><title>Block 1, +40.3 MiB</title></circle>
+<circle cx="785.23" cy="302.5" r="4" fill="#23657d"><title>Block 2, +3.9 MiB</title></circle>
+<circle cx="776.03" cy="307.5" r="4" fill="#23657d"><title>Block 3, -1.9 MiB</title></circle>
+<circle cx="812.44" cy="312.5" r="4" fill="#23657d"><title>Block 4, +20.9 MiB</title></circle>
+<circle cx="831.39" cy="317.5" r="4" fill="#23657d"><title>Block 5, +32.7 MiB</title></circle>
+<circle cx="858.40" cy="322.5" r="4" fill="#23657d"><title>Block 6, +49.6 MiB</title></circle>
+<text x="1016" y="315" text-anchor="end" font-weight="650" font-size="14">+26.8</text>
+<text x="27" y="361" text-anchor="start" font-weight="650" font-size="15">10 s</text>
+<line x1="112" y1="356" x2="211.57747999999998" y2="356" stroke="#23657d" stroke-width="16"/>
+<line x1="211.57747999999998" y1="356" x2="406.03716000000003" y2="356" stroke="#e6994e" stroke-width="16"/>
+<text x="415.03716000000003" y="361" text-anchor="start" font-weight="650" font-size="14">387</text>
+<line x1="619" y1="356" x2="939" y2="356" stroke="#edf1f5" stroke-width="1"/>
+<circle cx="775.78" cy="343.5" r="4" fill="#23657d"><title>Block 1, -2.0 MiB</title></circle>
+<circle cx="744.21" cy="348.5" r="4" fill="#23657d"><title>Block 2, -21.7 MiB</title></circle>
+<circle cx="759.74" cy="353.5" r="4" fill="#23657d"><title>Block 3, -12.0 MiB</title></circle>
+<circle cx="747.95" cy="358.5" r="4" fill="#23657d"><title>Block 4, -19.4 MiB</title></circle>
+<circle cx="765.28" cy="363.5" r="4" fill="#23657d"><title>Block 5, -8.6 MiB</title></circle>
+<circle cx="828.37" cy="368.5" r="4" fill="#23657d"><title>Block 6, +30.9 MiB</title></circle>
+<text x="1016" y="361" text-anchor="end" font-weight="650" font-size="14">-10.3</text>
+<text x="27" y="407" text-anchor="start" font-weight="650" font-size="15">15 s</text>
+<line x1="112" y1="402" x2="170.80348" y2="402" stroke="#23657d" stroke-width="16"/>
+<line x1="170.80348" y1="402" x2="408.0732" y2="402" stroke="#e6994e" stroke-width="16"/>
+<text x="417.0732" y="407" text-anchor="start" font-weight="650" font-size="14">390</text>
+<line x1="619" y1="402" x2="939" y2="402" stroke="#edf1f5" stroke-width="1"/>
+<circle cx="728.56" cy="389.5" r="4" fill="#23657d"><title>Block 1, -31.5 MiB</title></circle>
+<circle cx="776.01" cy="394.5" r="4" fill="#23657d"><title>Block 2, -1.9 MiB</title></circle>
+<circle cx="784.00" cy="399.5" r="4" fill="#23657d"><title>Block 3, +3.1 MiB</title></circle>
+<circle cx="854.17" cy="404.5" r="4" fill="#23657d"><title>Block 4, +47.0 MiB</title></circle>
+<circle cx="735.24" cy="409.5" r="4" fill="#23657d"><title>Block 5, -27.4 MiB</title></circle>
+<circle cx="776.31" cy="414.5" r="4" fill="#23657d"><title>Block 6, -1.7 MiB</title></circle>
+<text x="1016" y="407" text-anchor="end" font-weight="650" font-size="14">-1.8</text>
+<line x1="26" y1="453" x2="49" y2="453" stroke="#23657d" stroke-width="13"/>
+<text x="58" y="458" text-anchor="start" font-weight="400" font-size="13">At start</text>
+<line x1="135" y1="453" x2="158" y2="453" stroke="#e6994e" stroke-width="13"/>
+<text x="167" y="458" text-anchor="start" font-weight="400" font-size="13">From median start to median sampled peak</text>
+<text x="607" y="458" text-anchor="start" font-weight="400" font-size="13">Each dot is one pair. Positive means a higher second peak.</text>
+</g></svg>

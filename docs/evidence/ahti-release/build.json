@@ -1,0 +1,42 @@
+{
+  "revision": "466d43e554fe025bc9008cddc428d3420beab291",
+  "profile": {
+    "lto": "thin",
+    "codegen-units": 1,
+    "strip": "symbols"
+  },
+  "rustc": "rustc 1.97.1 (8bab26f4f 2026-07-14)",
+  "plain_lock": "74646c201d019470749128d2ec1c48281e139aefe1e3e966551c672e49213ae2",
+  "instrumented_lock": "b91c4968b5659cd0b4937fbcca33fb1ca79d36f428762cc2e450a638a7f37d31",
+  "markers": {
+    "plain": [],
+    "allocator": [
+      "allocation"
+    ],
+    "probes": [
+      "allocation",
+      "collection",
+      "sampling"
+    ]
+  },
+  "hashes": {
+    "plain": "eb9981cc92009686bcbfa1503d2cfa2b0d5d831e7ac236ad79b9122606061915",
+    "allocator": "4b02c8082a67165333a2d48a0723ada40545c8087586c57fe764570f60478a03",
+    "probes": "63d5587d78e7ec986e1e731360d0a9edc74931bf2c72c130ba3f5c623f4269e3",
+    "savu_load": "11fbdd70511d5d65754036cb69de80a5cd11fa3da7ae40254ba6178e243238d6"
+  },
+  "sizes": {
+    "plain": {
+      "file_bytes": 116555960,
+      "text_bytes": 90480144
+    },
+    "allocator": {
+      "file_bytes": 139799608,
+      "text_bytes": 113235920
+    },
+    "probes": {
+      "file_bytes": 139847000,
+      "text_bytes": 113277968
+    }
+  }
+}

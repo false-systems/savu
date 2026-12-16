@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1150" height="760" viewBox="0 0 1150 760" role="img" aria-labelledby="title description">
+<title id="title">Extra memory while peers hold work</title>
+<desc id="description">Predicted buffer cost and measured Linux current charge differences in three passes. At 448 batches the observed cost exceeds predictions. At 896 it nearly disappears for both worker counts.</desc>
+<rect width="1150" height="760" fill="white"/>
+<text x="35" y="45" text-anchor="start" font-family="DejaVu Sans" font-size="30" fill="#183550" font-weight="700">What did it cost to hold peer work?</text>
+<text x="35" y="80" text-anchor="start" font-family="DejaVu Sans" font-size="19" fill="#183550" font-weight="400">Change in current cgroup charge after the final batch, hold minus release (MB)</text>
+<line x1="35" x2="72" y1="113" y2="113" stroke="#b24414" stroke-width="4"/>
+<text x="86" y="119" text-anchor="start" font-family="DejaVu Sans" font-size="17" fill="#183550" font-weight="700">Predicted buffer cost</text>
+<circle cx="350" cy="113" r="5" fill="#156ba0" stroke="white" stroke-width="1"/>
+<circle cx="363" cy="113" r="5" fill="#156ba0" stroke="white" stroke-width="1"/>
+<circle cx="376" cy="113" r="5" fill="#156ba0" stroke="white" stroke-width="1"/>
+<text x="391" y="119" text-anchor="start" font-family="DejaVu Sans" font-size="17" fill="#183550" font-weight="700">Linux measurements from three passes</text>
+<text x="1115" y="119" text-anchor="end" font-family="DejaVu Sans" font-size="16" fill="#445f73" font-weight="400">Scales differ by panel</text>
+<text x="35" y="160" text-anchor="start" font-family="DejaVu Sans" font-size="20" fill="#183550" font-weight="700">2 workers</text>
+<text x="1110" y="160" text-anchor="end" font-family="DejaVu Sans" font-size="16" fill="#445f73" font-weight="400">One small peer</text>
+<rect x="84" y="174" width="326" height="194" fill="#f3f7fa"/>
+<rect x="429" y="174" width="326" height="194" fill="#f3f7fa"/>
+<rect x="774" y="174" width="326" height="194" fill="#f3f7fa"/>
+<line x1="84" x2="1100" y1="350.0" y2="350.0" stroke="#849daf" stroke-width="1"/>
+<text x="69" y="355.0" text-anchor="end" font-family="DejaVu Sans" font-size="15" fill="#445f73" font-weight="400">0</text>
+<line x1="84" x2="1100" y1="315.6" y2="315.6" stroke="#d3e2ea" stroke-width="1"/>
+<text x="69" y="320.6" text-anchor="end" font-family="DejaVu Sans" font-size="15" fill="#445f73" font-weight="400">5</text>
+<line x1="84" x2="1100" y1="281.2" y2="281.2" stroke="#d3e2ea" stroke-width="1"/>
+<text x="69" y="286.2" text-anchor="end" font-family="DejaVu Sans" font-size="15" fill="#445f73" font-weight="400">10</text>
+<line x1="84" x2="1100" y1="246.8" y2="246.8" stroke="#d3e2ea" stroke-width="1"/>
+<text x="69" y="251.8" text-anchor="end" font-family="DejaVu Sans" font-size="15" fill="#445f73" font-weight="400">15</text>
+<line x1="84" x2="1100" y1="212.4" y2="212.4" stroke="#d3e2ea" stroke-width="1"/>
+<text x="69" y="217.4" text-anchor="end" font-family="DejaVu Sans" font-size="15" fill="#445f73" font-weight="400">20</text>
+<line x1="84" x2="1100" y1="178.0" y2="178.0" stroke="#d3e2ea" stroke-width="1"/>
+<text x="69" y="183.0" text-anchor="end" font-family="DejaVu Sans" font-size="15" fill="#445f73" font-weight="400">25</text>
+<line x1="112" x2="180" y1="335.57" y2="335.57" stroke="#b24414" stroke-width="4"/>
+<circle cx="134" cy="355.41" r="5" fill="#156ba0" stroke="white" stroke-width="1"/>
+<circle cx="146" cy="307.95" r="5" fill="#156ba0" stroke="white" stroke-width="1"/>
+<circle cx="158" cy="353.72" r="5" fill="#156ba0" stroke="white" stroke-width="1"/>
+<text x="146" y="393" text-anchor="middle" font-family="DejaVu Sans" font-size="17" fill="#183550" font-weight="400">223</text>
+<line x1="213" x2="281" y1="335.57" y2="335.57" stroke="#b24414" stroke-width="4"/>
+<circle cx="235" cy="290.57" r="5" fill="#156ba0" stroke="white" stroke-width="1"/>
+<circle cx="247" cy="276.53" r="5" fill="#156ba0" stroke="white" stroke-width="1"/>
+<circle cx="259" cy="281.18" r="5" fill="#156ba0" stroke="white" stroke-width="1"/>
+<text x="247" y="393" text-anchor="middle" font-family="DejaVu Sans" font-size="17" fill="#183550" font-weight="700">224</text>
+<line x1="314" x2="382" y1="335.57" y2="335.57" stroke="#b24414" stroke-width="4"/>
+<circle cx="336" cy="349.55" r="5" fill="#156ba0" stroke="white" stroke-width="1"/>
+<circle cx="348" cy="292.79" r="5" fill="#156ba0" stroke="white" stroke-width="1"/>
+<circle cx="360" cy="352.65" r="5" fill="#156ba0" stroke="white" stroke-width="1"/>
+<text x="348" y="393" text-anchor="middle" font-family="DejaVu Sans" font-size="17" fill="#183550" font-weight="400">225</text>
+<line x1="457" x2="525" y1="321.14" y2="321.14" stroke="#b24414" stroke-width="4"/>
+<circle cx="479" cy="274.76" r="5" fill="#156ba0" stroke="white" stroke-width="1"/>
+<circle cx="491" cy="276.56" r="5" fill="#156ba0" stroke="white" stroke-width="1"/>
+<circle cx="503" cy="277.38" r="5" fill="#156ba0" stroke="white" stroke-width="1"/>
+<text x="491" y="393" text-anchor="middle" font-family="DejaVu Sans" font-size="17" fill="#183550" font-weight="400">447</text>
+<line x1="558" x2="626" y1="321.14" y2="321.14" stroke="#b24414" stroke-width="4"/>
+<circle cx="580" cy="216.23" r="5" fill="#156ba0" stroke="white" stroke-width="1"/>
+<circle cx="592" cy="215.44" r="5" fill="#156ba0" stroke="white" stroke-width="1"/>
+<circle cx="604" cy="213.41" r="5" fill="#156ba0" stroke="white" stroke-width="1"/>
+<text x="592" y="393" text-anchor="middle" font-family="DejaVu Sans" font-size="17" fill="#183550" font-weight="700">448</text>
+<line x1="659" x2="727" y1="321.14" y2="321.14" stroke="#b24414" stroke-width="4"/>
+<circle cx="681" cy="214.93" r="5" fill="#156ba0" stroke="white" stroke-width="1"/>
+<circle cx="693" cy="214.71" r="5" fill="#156ba0" stroke="white" stroke-width="1"/>
+<circle cx="705" cy="215.69" r="5" fill="#156ba0" stroke="white" stroke-width="1"/>
+<text x="693" y="393" text-anchor="middle" font-family="DejaVu Sans" font-size="17" fill="#183550" font-weight="400">449</text>
+<line x1="802" x2="870" y1="292.29" y2="292.29" stroke="#b24414" stroke-width="4"/>
+<circle cx="824" cy="348.39" r="5" fill="#156ba0" stroke="white" stroke-width="1"/>
+<circle cx="836" cy="349.44" r="5" fill="#156ba0" stroke="white" stroke-width="1"/>
+<circle cx="848" cy="348.87" r="5" fill="#156ba0" stroke="white" stroke-width="1"/>
+<text x="836" y="393" text-anchor="middle" font-family="DejaVu Sans" font-size="17" fill="#183550" font-weight="400">895</text>
+<line x1="903" x2="971" y1="292.29" y2="292.29" stroke="#b24414" stroke-width="4"/>
+<circle cx="925" cy="349.8" r="5" fill="#156ba0" stroke="white" stroke-width="1"/>
+<circle cx="937" cy="349.89" r="5" fill="#156ba0" stroke="white" stroke-width="1"/>
+<circle cx="949" cy="351.97" r="5" fill="#156ba0" stroke="white" stroke-width="1"/>
+<text x="937" y="393" text-anchor="middle" font-family="DejaVu Sans" font-size="17" fill="#183550" font-weight="700">896</text>
+<line x1="1004" x2="1072" y1="292.29" y2="292.29" stroke="#b24414" stroke-width="4"/>
+<circle cx="1026" cy="351.83" r="5" fill="#156ba0" stroke="white" stroke-width="1"/>
+<circle cx="1038" cy="350.34" r="5" fill="#156ba0" stroke="white" stroke-width="1"/>
+<circle cx="1050" cy="348.08" r="5" fill="#156ba0" stroke="white" stroke-width="1"/>
+<text x="1038" y="393" text-anchor="middle" font-family="DejaVu Sans" font-size="17" fill="#183550" font-weight="400">897</text>
+<text x="35" y="431" text-anchor="start" font-family="DejaVu Sans" font-size="20" fill="#183550" font-weight="700">4 workers</text>
+<text x="1110" y="431" text-anchor="end" font-family="DejaVu Sans" font-size="16" fill="#445f73" font-weight="400">Three small peers</text>
+<rect x="84" y="445" width="326" height="194" fill="#f3f7fa"/>
+<rect x="429" y="445" width="326" height="194" fill="#f3f7fa"/>
+<rect x="774" y="445" width="326" height="194" fill="#f3f7fa"/>
+<line x1="84" x2="1100" y1="621.0" y2="621.0" stroke="#849daf" stroke-width="1"/>
+<text x="69" y="626.0" text-anchor="end" font-family="DejaVu Sans" font-size="15" fill="#445f73" font-weight="400">0</text>
+<line x1="84" x2="1100" y1="578.0" y2="578.0" stroke="#d3e2ea" stroke-width="1"/>
+<text x="69" y="583.0" text-anchor="end" font-family="DejaVu Sans" font-size="15" fill="#445f73" font-weight="400">15</text>
+<line x1="84" x2="1100" y1="535.0" y2="535.0" stroke="#d3e2ea" stroke-width="1"/>
+<text x="69" y="540.0" text-anchor="end" font-family="DejaVu Sans" font-size="15" fill="#445f73" font-weight="400">30</text>
+<line x1="84" x2="1100" y1="492.0" y2="492.0" stroke="#d3e2ea" stroke-width="1"/>
+<text x="69" y="497.0" text-anchor="end" font-family="DejaVu Sans" font-size="15" fill="#445f73" font-weight="400">45</text>
+<line x1="84" x2="1100" y1="449.0" y2="449.0" stroke="#d3e2ea" stroke-width="1"/>
+<text x="69" y="454.0" text-anchor="end" font-family="DejaVu Sans" font-size="15" fill="#445f73" font-weight="400">60</text>
+<line x1="112" x2="180" y1="602.96" y2="602.96" stroke="#b24414" stroke-width="4"/>
+<circle cx="134" cy="620.52" r="5" fill="#156ba0" stroke="white" stroke-width="1"/>
+<circle cx="146" cy="570.15" r="5" fill="#156ba0" stroke="white" stroke-width="1"/>
+<circle cx="158" cy="604.14" r="5" fill="#156ba0" stroke="white" stroke-width="1"/>
+<text x="146" y="664" text-anchor="middle" font-family="DejaVu Sans" font-size="17" fill="#183550" font-weight="400">223</text>
+<line x1="213" x2="281" y1="602.96" y2="602.96" stroke="#b24414" stroke-width="4"/>
+<circle cx="235" cy="568.28" r="5" fill="#156ba0" stroke="white" stroke-width="1"/>
+<circle cx="247" cy="561.72" r="5" fill="#156ba0" stroke="white" stroke-width="1"/>
+<circle cx="259" cy="564.22" r="5" fill="#156ba0" stroke="white" stroke-width="1"/>
+<text x="247" y="664" text-anchor="middle" font-family="DejaVu Sans" font-size="17" fill="#183550" font-weight="700">224</text>
+<line x1="314" x2="382" y1="602.96" y2="602.96" stroke="#b24414" stroke-width="4"/>
+<circle cx="336" cy="568.41" r="5" fill="#156ba0" stroke="white" stroke-width="1"/>
+<circle cx="348" cy="534.98" r="5" fill="#156ba0" stroke="white" stroke-width="1"/>
+<circle cx="360" cy="571.58" r="5" fill="#156ba0" stroke="white" stroke-width="1"/>
+<text x="348" y="664" text-anchor="middle" font-family="DejaVu Sans" font-size="17" fill="#183550" font-weight="400">225</text>
+<line x1="457" x2="525" y1="584.93" y2="584.93" stroke="#b24414" stroke-width="4"/>
+<circle cx="479" cy="529.44" r="5" fill="#156ba0" stroke="white" stroke-width="1"/>
+<circle cx="491" cy="530.15" r="5" fill="#156ba0" stroke="white" stroke-width="1"/>
+<circle cx="503" cy="529.13" r="5" fill="#156ba0" stroke="white" stroke-width="1"/>
+<text x="491" y="664" text-anchor="middle" font-family="DejaVu Sans" font-size="17" fill="#183550" font-weight="400">447</text>
+<line x1="558" x2="626" y1="584.93" y2="584.93" stroke="#b24414" stroke-width="4"/>
+<circle cx="580" cy="454.43" r="5" fill="#156ba0" stroke="white" stroke-width="1"/>
+<circle cx="592" cy="453.38" r="5" fill="#156ba0" stroke="white" stroke-width="1"/>
+<circle cx="604" cy="452.69" r="5" fill="#156ba0" stroke="white" stroke-width="1"/>
+<text x="592" y="664" text-anchor="middle" font-family="DejaVu Sans" font-size="17" fill="#183550" font-weight="700">448</text>
+<line x1="659" x2="727" y1="584.93" y2="584.93" stroke="#b24414" stroke-width="4"/>
+<circle cx="681" cy="453.77" r="5" fill="#156ba0" stroke="white" stroke-width="1"/>
+<circle cx="693" cy="454.02" r="5" fill="#156ba0" stroke="white" stroke-width="1"/>
+<circle cx="705" cy="453.33" r="5" fill="#156ba0" stroke="white" stroke-width="1"/>
+<text x="693" y="664" text-anchor="middle" font-family="DejaVu Sans" font-size="17" fill="#183550" font-weight="400">449</text>
+<line x1="802" x2="870" y1="548.86" y2="548.86" stroke="#b24414" stroke-width="4"/>
+<circle cx="824" cy="621.61" r="5" fill="#156ba0" stroke="white" stroke-width="1"/>
+<circle cx="836" cy="553.12" r="5" fill="#156ba0" stroke="white" stroke-width="1"/>
+<circle cx="848" cy="552.25" r="5" fill="#156ba0" stroke="white" stroke-width="1"/>
+<text x="836" y="664" text-anchor="middle" font-family="DejaVu Sans" font-size="17" fill="#183550" font-weight="400">895</text>
+<line x1="903" x2="971" y1="548.86" y2="548.86" stroke="#b24414" stroke-width="4"/>
+<circle cx="925" cy="619.54" r="5" fill="#156ba0" stroke="white" stroke-width="1"/>
+<circle cx="937" cy="621.04" r="5" fill="#156ba0" stroke="white" stroke-width="1"/>
+<circle cx="949" cy="620.31" r="5" fill="#156ba0" stroke="white" stroke-width="1"/>
+<text x="937" y="664" text-anchor="middle" font-family="DejaVu Sans" font-size="17" fill="#183550" font-weight="700">896</text>
+<line x1="1004" x2="1072" y1="548.86" y2="548.86" stroke="#b24414" stroke-width="4"/>
+<circle cx="1026" cy="621.23" r="5" fill="#156ba0" stroke="white" stroke-width="1"/>
+<circle cx="1038" cy="620.85" r="5" fill="#156ba0" stroke="white" stroke-width="1"/>
+<circle cx="1050" cy="619.65" r="5" fill="#156ba0" stroke="white" stroke-width="1"/>
+<text x="1038" y="664" text-anchor="middle" font-family="DejaVu Sans" font-size="17" fill="#183550" font-weight="400">897</text>
+<text x="590" y="705" text-anchor="middle" font-family="DejaVu Sans" font-size="18" fill="#183550" font-weight="700">Batches per query</text>
+<text x="35" y="741" text-anchor="start" font-family="DejaVu Sans" font-size="16" fill="#445f73" font-weight="400">The forecast tracked live Rust bytes within 4,452 bytes in every pair. Linux charge followed a different pattern.</text>
+</svg>

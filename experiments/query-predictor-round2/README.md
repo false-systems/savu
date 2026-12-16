@@ -636,7 +636,7 @@ Replay from the repository root with Python 3.10+ and GNU sha256sum.
 ```sh
 d=experiments/query-predictor-round2
 e=docs/evidence/query-work-hold
-sha256sum --check "$e/freeze.sha256"
+sed -f "$d/before_wave.sed" "$e/freeze.sha256" | sha256sum --check -
 python3 -B "$d/work_hold.py" check "$e/predictions.json" "$e/observations.jsonl" | cmp - "$e/report.json"
 python3 -B "$d/work_hold.py" compare "$e/report.json" | cmp - "$e/comparisons.json"
 PYTHONPATH="$d" python3 -B "$e/sensitivity.py" | cmp - "$e/sensitivity.txt"
@@ -656,4 +656,47 @@ for pass in 1 2 3; do
 done
 python3 -B "$d/work_hold.py" check "$out/predictions.json" "$out/observations.jsonl" > "$out/report.json"
 python3 -B "$d/work_hold.py" compare "$out/report.json"
+```
+
+## Forecasting overlap across workers
+
+The [wave results](../../docs/query-wave-result.md) compare a model
+frozen before execution with a separate forecast at the start of the
+last large batch. The two sets of measurements use the same release
+binary. The pilot records are excluded. Both replay paths check the
+worker digest against their frozen predictions. The baseline directory
+holds previous source and gate inputs for the work hold study.
+
+Replay the saved results from the repository root with GNU sha256sum
+and Python 3.10 or later.
+
+```sh
+d=experiments/query-predictor-round2
+e=docs/evidence/query-wave
+c="$e/checkpoint"
+sed 's@  sykli\.@  docs/evidence/ahti-local/baseline/sykli.@' "$e/freeze.sha256" | sha256sum --check -
+sha256sum --check "$e/checkpoint/freeze.sha256"
+python3 -B "$d/wave.py" check "$e/predictions.json" "$e/observations.jsonl" | cmp - "$e/report.json"
+python3 -B "$d/wave.py" compare "$e/report.json" | cmp - "$e/comparisons.json"
+PYTHONPATH="$d" python3 -B "$c/study.py" check "$c/predictions.json" "$c/observations.jsonl" | cmp - "$c/report.json"
+```
+
+For fresh measurements use native x86-64 Linux, glibc and the systemd
+user manager as in the other studies. Use an empty directory for each
+new series. The following commands run 108 primary services and 72
+separate checkpoint services. Both schedules include three passes.
+Each run creates a new file and flushes every observation.
+
+```sh
+cargo build --locked --release --manifest-path "$d/Cargo.toml" --example enforce
+bin="${CARGO_TARGET_DIR:-$d/target}/release/examples/enforce"
+out=$(mktemp -d)
+python3 -B "$d/wave.py" predict "$bin" > "$out/predictions.json"
+python3 -B "$d/wave.py" run "$bin" "$out/predictions.json" "$out/observations.jsonl"
+python3 -B "$d/wave.py" check "$out/predictions.json" "$out/observations.jsonl" > "$out/report.json"
+python3 -B "$d/wave.py" compare "$out/report.json" > "$out/comparisons.json"
+out=$(mktemp -d)
+PYTHONPATH="$d" python3 -B "$c/study.py" predict "$bin" > "$out/predictions.json"
+PYTHONPATH="$d" python3 -B "$c/study.py" run "$out/predictions.json" "$out/observations.jsonl" "$bin"
+PYTHONPATH="$d" python3 -B "$c/study.py" check "$out/predictions.json" "$out/observations.jsonl" > "$out/report.json"
 ```

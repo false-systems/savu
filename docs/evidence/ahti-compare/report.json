@@ -1,0 +1,779 @@
+{
+  "summary": {
+    "single": {
+      "ms": {
+        "plain": 935.7529340000001,
+        "savu": 892.532555,
+        "paired_delta": -80.05706150000003,
+        "paired_pct": -4.959781103587762,
+        "increases": 3
+      },
+      "cpu_ms": {
+        "plain": 1757.415,
+        "savu": 1898.0735,
+        "paired_delta": 339.91599999999994,
+        "paired_pct": 20.71081448382467,
+        "increases": 5
+      },
+      "current_mb": {
+        "plain": 207.58528,
+        "savu": 202.053632,
+        "paired_delta": -4.145151999999996,
+        "paired_pct": -2.0587798763437117,
+        "increases": 1
+      },
+      "anon_mb": {
+        "plain": 146.11660799999999,
+        "savu": 141.481984,
+        "paired_delta": -5.941247999999987,
+        "paired_pct": -4.075697805956267,
+        "increases": 1
+      },
+      "settled_mb": {
+        "plain": 204.967936,
+        "savu": 198.559744,
+        "paired_delta": -5.595135999999997,
+        "paired_pct": -2.7452021570596323,
+        "increases": 2
+      }
+    },
+    "double": {
+      "ms": {
+        "plain": 1133.3447885,
+        "savu": 1305.0379994999998,
+        "paired_delta": 139.20950100000005,
+        "paired_pct": 12.972644984328504,
+        "increases": 4
+      },
+      "cpu_ms": {
+        "plain": 3305.984,
+        "savu": 3823.241,
+        "paired_delta": 510.3565000000001,
+        "paired_pct": 18.68565276728443,
+        "increases": 4
+      },
+      "current_mb": {
+        "plain": 245.315584,
+        "savu": 235.268096,
+        "paired_delta": -3.1334400000000073,
+        "paired_pct": -1.2696150008931433,
+        "increases": 1
+      },
+      "anon_mb": {
+        "plain": 185.93996800000002,
+        "savu": 173.420544,
+        "paired_delta": -5.693439999999995,
+        "paired_pct": -3.1381773356892966,
+        "increases": 1
+      },
+      "settled_mb": {
+        "plain": 245.44665600000002,
+        "savu": 227.627008,
+        "paired_delta": -5.49888,
+        "paired_pct": -2.3195556895150777,
+        "increases": 2
+      }
+    },
+    "slow": {
+      "ms": {
+        "plain": 2745.1695025,
+        "savu": 2570.4224365,
+        "paired_delta": -135.85258950000002,
+        "paired_pct": -4.66699963856692,
+        "increases": 2
+      },
+      "cpu_ms": {
+        "plain": 3103.4465,
+        "savu": 4129.4625,
+        "paired_delta": 1160.058,
+        "paired_pct": 38.98211225367755,
+        "increases": 5
+      },
+      "current_mb": {
+        "plain": 257.558528,
+        "savu": 246.13683200000003,
+        "paired_delta": 4.706304000000017,
+        "paired_pct": 1.9677102055303461,
+        "increases": 4
+      },
+      "anon_mb": {
+        "plain": 196.1984,
+        "savu": 182.278144,
+        "paired_delta": 2.9655039999999957,
+        "paired_pct": 1.6605721488256422,
+        "increases": 4
+      },
+      "settled_mb": {
+        "plain": 254.871552,
+        "savu": 237.223936,
+        "paired_delta": 2.2548479999999955,
+        "paired_pct": 1.0931868966567317,
+        "increases": 3
+      }
+    },
+    "ingest": {
+      "ms": {
+        "plain": 2691.6566105,
+        "savu": 2715.606283,
+        "paired_delta": -6.362043000000085,
+        "paired_pct": -0.002916929773719268,
+        "increases": 3
+      },
+      "cpu_ms": {
+        "plain": 4245.9535,
+        "savu": 5364.9495,
+        "paired_delta": 1141.5019999999997,
+        "paired_pct": 31.31791220430518,
+        "increases": 5
+      },
+      "current_mb": {
+        "plain": 271.458304,
+        "savu": 229.505024,
+        "paired_delta": 11.442176000000003,
+        "paired_pct": 5.437803661183251,
+        "increases": 4
+      },
+      "anon_mb": {
+        "plain": 207.16134399999999,
+        "savu": 168.09984,
+        "paired_delta": 8.605695999999995,
+        "paired_pct": 5.57096642506197,
+        "increases": 4
+      },
+      "settled_mb": {
+        "plain": 222.552064,
+        "savu": 208.093184,
+        "paired_delta": -9.922560000000004,
+        "paired_pct": -3.834942862336577,
+        "increases": 1
+      }
+    },
+    "fixed": {
+      "ms": {
+        "plain": 1175.9101025,
+        "savu": 1552.661887,
+        "paired_delta": 416.61669099999995,
+        "paired_pct": 37.24225183715392,
+        "increases": 6
+      },
+      "cpu_ms": {
+        "plain": 2935.5425,
+        "savu": 4615.1195,
+        "paired_delta": 1797.983,
+        "paired_pct": 65.34508721091662,
+        "increases": 6
+      },
+      "current_mb": {
+        "plain": 386.61529599999994,
+        "savu": 359.768064,
+        "paired_delta": -32.33791999999997,
+        "paired_pct": -8.118576631242897,
+        "increases": 2
+      },
+      "anon_mb": {
+        "plain": 319.45727999999997,
+        "savu": 290.13606400000003,
+        "paired_delta": -34.32038399999999,
+        "paired_pct": -10.400168004555995,
+        "increases": 2
+      },
+      "settled_mb": {
+        "plain": 346.23488,
+        "savu": 317.25772800000004,
+        "paired_delta": -51.45600000000002,
+        "paired_pct": -14.24168783685479,
+        "increases": 2
+      }
+    }
+  },
+  "runs": [
+    {
+      "block": 1,
+      "arm": "plain",
+      "peak_mb": 443.158528,
+      "samples": 4994,
+      "series_cpu_ms": 55727.259,
+      "series_ms": 43463.672327,
+      "total_ms": 24461.74932,
+      "cpu_ms": 41471.033,
+      "windows": [
+        {
+          "mode": "single",
+          "repeat": 1,
+          "ms": 748.995327,
+          "cpu_ms": 1263.024,
+          "current_mb": 196.018176,
+          "anon_mb": 139.132928,
+          "settled_mb": 195.825664
+        },
+        {
+          "mode": "double",
+          "repeat": 1,
+          "ms": 1061.902367,
+          "cpu_ms": 3077.745,
+          "current_mb": 223.854592,
+          "anon_mb": 166.608896,
+          "settled_mb": 223.608832
+        },
+        {
+          "mode": "slow",
+          "repeat": 1,
+          "ms": 2327.701434,
+          "cpu_ms": 2488.907,
+          "current_mb": 233.8816,
+          "anon_mb": 174.280704,
+          "settled_mb": 217.862144
+        },
+        {
+          "mode": "ingest",
+          "repeat": 1,
+          "ms": 2595.044667,
+          "cpu_ms": 3140.494,
+          "current_mb": 216.612864,
+          "anon_mb": 157.5936,
+          "settled_mb": 198.422528
+        },
+        {
+          "mode": "single",
+          "repeat": 2,
+          "ms": 730.173791,
+          "cpu_ms": 1307.727,
+          "current_mb": 205.651968,
+          "anon_mb": 144.908288,
+          "settled_mb": 192.454656
+        },
+        {
+          "mode": "double",
+          "repeat": 2,
+          "ms": 972.072111,
+          "cpu_ms": 2687.998,
+          "current_mb": 234.766336,
+          "anon_mb": 174.739456,
+          "settled_mb": 229.056512
+        },
+        {
+          "mode": "slow",
+          "repeat": 2,
+          "ms": 2538.400048,
+          "cpu_ms": 2757.18,
+          "current_mb": 243.294208,
+          "anon_mb": 181.260288,
+          "settled_mb": 240.836608
+        },
+        {
+          "mode": "ingest",
+          "repeat": 2,
+          "ms": 2587.167199,
+          "cpu_ms": 3076.112,
+          "current_mb": 240.300032,
+          "anon_mb": 178.806784,
+          "settled_mb": 193.667072
+        },
+        {
+          "mode": "single",
+          "repeat": 3,
+          "ms": 885.844857,
+          "cpu_ms": 1543.745,
+          "current_mb": 209.518592,
+          "anon_mb": 146.812928,
+          "settled_mb": 209.395712
+        },
+        {
+          "mode": "double",
+          "repeat": 3,
+          "ms": 1047.822272,
+          "cpu_ms": 2881.258,
+          "current_mb": 253.05088,
+          "anon_mb": 189.673472,
+          "settled_mb": 253.05088
+        },
+        {
+          "mode": "slow",
+          "repeat": 3,
+          "ms": 2695.600861,
+          "cpu_ms": 2968.967,
+          "current_mb": 271.822848,
+          "anon_mb": 206.385152,
+          "settled_mb": 268.906496
+        },
+        {
+          "mode": "ingest",
+          "repeat": 3,
+          "ms": 2788.268554,
+          "cpu_ms": 5467.786,
+          "current_mb": 302.616576,
+          "anon_mb": 235.515904,
+          "settled_mb": 297.742336
+        },
+        {
+          "mode": "fixed",
+          "repeat": 1,
+          "ms": 1163.080029,
+          "cpu_ms": 2949.849,
+          "current_mb": 443.158528,
+          "anon_mb": 373.981184,
+          "settled_mb": 400.654336
+        },
+        {
+          "mode": "fixed",
+          "repeat": 2,
+          "ms": 1126.767564,
+          "cpu_ms": 2880.129,
+          "current_mb": 434.978816,
+          "anon_mb": 366.727168,
+          "settled_mb": 405.97504
+        },
+        {
+          "mode": "fixed",
+          "repeat": 3,
+          "ms": 1192.908239,
+          "cpu_ms": 2980.112,
+          "current_mb": 412.164096,
+          "anon_mb": 344.4736,
+          "settled_mb": 370.917376
+        }
+      ]
+    },
+    {
+      "block": 1,
+      "arm": "savu",
+      "peak_mb": 369.664,
+      "samples": 5337,
+      "series_cpu_ms": 80399.98,
+      "series_ms": 46441.709076,
+      "total_ms": 26585.755063,
+      "cpu_ms": 58556.7,
+      "windows": [
+        {
+          "mode": "single",
+          "repeat": 1,
+          "ms": 776.061075,
+          "cpu_ms": 1675.781,
+          "current_mb": 199.122944,
+          "anon_mb": 140.877824,
+          "settled_mb": 198.08256
+        },
+        {
+          "mode": "double",
+          "repeat": 1,
+          "ms": 1349.396216,
+          "cpu_ms": 3205.46,
+          "current_mb": 222.63808,
+          "anon_mb": 162.869248,
+          "settled_mb": 217.976832
+        },
+        {
+          "mode": "slow",
+          "repeat": 1,
+          "ms": 2452.401528,
+          "cpu_ms": 3679.691,
+          "current_mb": 237.907968,
+          "anon_mb": 176.500736,
+          "settled_mb": 227.663872
+        },
+        {
+          "mode": "ingest",
+          "repeat": 1,
+          "ms": 2723.422128,
+          "cpu_ms": 4374.503,
+          "current_mb": 224.088064,
+          "anon_mb": 164.7616,
+          "settled_mb": 195.93216
+        },
+        {
+          "mode": "single",
+          "repeat": 2,
+          "ms": 851.733753,
+          "cpu_ms": 1804.383,
+          "current_mb": 204.230656,
+          "anon_mb": 142.086144,
+          "settled_mb": 199.036928
+        },
+        {
+          "mode": "double",
+          "repeat": 2,
+          "ms": 1114.788824,
+          "cpu_ms": 3580.996,
+          "current_mb": 233.746432,
+          "anon_mb": 171.638784,
+          "settled_mb": 230.182912
+        },
+        {
+          "mode": "slow",
+          "repeat": 2,
+          "ms": 2479.045131,
+          "cpu_ms": 3928.929,
+          "current_mb": 248.680448,
+          "anon_mb": 184.971264,
+          "settled_mb": 233.811968
+        },
+        {
+          "mode": "ingest",
+          "repeat": 2,
+          "ms": 3136.512793,
+          "cpu_ms": 5186.949,
+          "current_mb": 219.365376,
+          "anon_mb": 156.762112,
+          "settled_mb": 188.100608
+        },
+        {
+          "mode": "single",
+          "repeat": 3,
+          "ms": 933.331357,
+          "cpu_ms": 1991.764,
+          "current_mb": 209.186816,
+          "anon_mb": 143.785984,
+          "settled_mb": 205.144064
+        },
+        {
+          "mode": "double",
+          "repeat": 3,
+          "ms": 1269.5865,
+          "cpu_ms": 4065.486,
+          "current_mb": 248.000512,
+          "anon_mb": 182.02624,
+          "settled_mb": 247.68512
+        },
+        {
+          "mode": "slow",
+          "repeat": 3,
+          "ms": 3364.070897,
+          "cpu_ms": 8708.353,
+          "current_mb": 342.941696,
+          "anon_mb": 273.743872,
+          "settled_mb": 323.301376
+        },
+        {
+          "mode": "ingest",
+          "repeat": 3,
+          "ms": 2277.503452,
+          "cpu_ms": 4851.026,
+          "current_mb": 340.967424,
+          "anon_mb": 271.773696,
+          "settled_mb": 283.46368
+        },
+        {
+          "mode": "fixed",
+          "repeat": 1,
+          "ms": 1317.796601,
+          "cpu_ms": 3924.381,
+          "current_mb": 369.664,
+          "anon_mb": 299.864064,
+          "settled_mb": 343.048192
+        },
+        {
+          "mode": "fixed",
+          "repeat": 2,
+          "ms": 1258.199883,
+          "cpu_ms": 3780.062,
+          "current_mb": 360.022016,
+          "anon_mb": 289.25952,
+          "settled_mb": 313.942016
+        },
+        {
+          "mode": "fixed",
+          "repeat": 3,
+          "ms": 1281.904925,
+          "cpu_ms": 3798.936,
+          "current_mb": 357.965824,
+          "anon_mb": 287.371264,
+          "settled_mb": 311.27552
+        }
+      ]
+    },
+    {
+      "block": 2,
+      "arm": "savu",
+      "peak_mb": 395.984896,
+      "samples": 5709,
+      "series_cpu_ms": 93493.719,
+      "series_ms": 50685.85239,
+      "total_ms": 28912.389823,
+      "cpu_ms": 66904.129,
+      "windows": [
+        {
+          "mode": "single",
+          "repeat": 1,
+          "ms": 727.481491,
+          "cpu_ms": 1497.568,
+          "current_mb": 193.601536,
+          "anon_mb": 136.564736,
+          "settled_mb": 193.601536
+        },
+        {
+          "mode": "double",
+          "repeat": 1,
+          "ms": 1340.489499,
+          "cpu_ms": 3072.75,
+          "current_mb": 211.550208,
+          "anon_mb": 153.939968,
+          "settled_mb": 208.658432
+        },
+        {
+          "mode": "slow",
+          "repeat": 1,
+          "ms": 2321.168902,
+          "cpu_ms": 3401.354,
+          "current_mb": 231.030784,
+          "anon_mb": 170.151936,
+          "settled_mb": 223.535104
+        },
+        {
+          "mode": "ingest",
+          "repeat": 1,
+          "ms": 2618.644252,
+          "cpu_ms": 5542.95,
+          "current_mb": 222.949376,
+          "anon_mb": 162.36544,
+          "settled_mb": 201.66656
+        },
+        {
+          "mode": "single",
+          "repeat": 2,
+          "ms": 1195.939392,
+          "cpu_ms": 2630.064,
+          "current_mb": 199.876608,
+          "anon_mb": 138.26048,
+          "settled_mb": 194.146304
+        },
+        {
+          "mode": "double",
+          "repeat": 2,
+          "ms": 1248.723859,
+          "cpu_ms": 4145.787,
+          "current_mb": 236.78976,
+          "anon_mb": 175.202304,
+          "settled_mb": 225.071104
+        },
+        {
+          "mode": "slow",
+          "repeat": 2,
+          "ms": 2661.799742,
+          "cpu_ms": 4329.996,
+          "current_mb": 243.593216,
+          "anon_mb": 179.585024,
+          "settled_mb": 240.635904
+        },
+        {
+          "mode": "ingest",
+          "repeat": 2,
+          "ms": 2707.790438,
+          "cpu_ms": 5562.225,
+          "current_mb": 234.921984,
+          "anon_mb": 171.43808,
+          "settled_mb": 214.519808
+        },
+        {
+          "mode": "single",
+          "repeat": 3,
+          "ms": 1050.719925,
+          "cpu_ms": 2420.895,
+          "current_mb": 219.906048,
+          "anon_mb": 154.390528,
+          "settled_mb": 226.185216
+        },
+        {
+          "mode": "double",
+          "repeat": 3,
+          "ms": 1556.734526,
+          "cpu_ms": 6673.035,
+          "current_mb": 315.584512,
+          "anon_mb": 250.007552,
+          "settled_mb": 315.899904
+        },
+        {
+          "mode": "slow",
+          "repeat": 3,
+          "ms": 2823.081452,
+          "cpu_ms": 4386.293,
+          "current_mb": 395.866112,
+          "anon_mb": 327.08608,
+          "settled_mb": 368.68096
+        },
+        {
+          "mode": "ingest",
+          "repeat": 3,
+          "ms": 2845.108632,
+          "cpu_ms": 5788.811,
+          "current_mb": 355.938304,
+          "anon_mb": 288.985088,
+          "settled_mb": 235.56096
+        },
+        {
+          "mode": "fixed",
+          "repeat": 1,
+          "ms": 1959.906643,
+          "cpu_ms": 5999.654,
+          "current_mb": 359.514112,
+          "anon_mb": 291.012608,
+          "settled_mb": 359.407616
+        },
+        {
+          "mode": "fixed",
+          "repeat": 2,
+          "ms": 2067.273897,
+          "cpu_ms": 6146.889,
+          "current_mb": 364.019712,
+          "anon_mb": 297.484288,
+          "settled_mb": 320.57344
+        },
+        {
+          "mode": "fixed",
+          "repeat": 3,
+          "ms": 1787.527173,
+          "cpu_ms": 5305.858,
+          "current_mb": 328.880128,
+          "anon_mb": 261.648384,
+          "settled_mb": 275.890176
+        }
+      ]
+    },
+    {
+      "block": 2,
+      "arm": "plain",
+      "peak_mb": 361.230336,
+      "samples": 5696,
+      "series_cpu_ms": 70650.96,
+      "series_ms": 50959.440599,
+      "total_ms": 30707.165308,
+      "cpu_ms": 53931.38,
+      "windows": [
+        {
+          "mode": "single",
+          "repeat": 1,
+          "ms": 985.661011,
+          "cpu_ms": 1971.085,
+          "current_mb": 200.470528,
+          "anon_mb": 145.420288,
+          "settled_mb": 200.54016
+        },
+        {
+          "mode": "double",
+          "repeat": 1,
+          "ms": 1204.78721,
+          "cpu_ms": 3534.223,
+          "current_mb": 237.580288,
+          "anon_mb": 182.206464,
+          "settled_mb": 237.842432
+        },
+        {
+          "mode": "slow",
+          "repeat": 1,
+          "ms": 2794.738144,
+          "cpu_ms": 3252.215,
+          "current_mb": 241.21344,
+          "anon_mb": 186.011648,
+          "settled_mb": 228.827136
+        },
+        {
+          "mode": "ingest",
+          "repeat": 1,
+          "ms": 3690.651409,
+          "cpu_ms": 4493.955,
+          "current_mb": 207.540224,
+          "anon_mb": 152.322048,
+          "settled_mb": 184.221696
+        },
+        {
+          "mode": "single",
+          "repeat": 2,
+          "ms": 1383.119263,
+          "cpu_ms": 2449.945,
+          "current_mb": 229.625856,
+          "anon_mb": 171.188224,
+          "settled_mb": 224.268288
+        },
+        {
+          "mode": "double",
+          "repeat": 2,
+          "ms": 1674.245903,
+          "cpu_ms": 6089.682,
+          "current_mb": 304.123904,
+          "anon_mb": 244.830208,
+          "settled_mb": 303.702016
+        },
+        {
+          "mode": "slow",
+          "repeat": 2,
+          "ms": 3649.957569,
+          "cpu_ms": 5247.376,
+          "current_mb": 360.747008,
+          "anon_mb": 299.077632,
+          "settled_mb": 354.471936
+        },
+        {
+          "mode": "ingest",
+          "repeat": 2,
+          "ms": 2848.891985,
+          "cpu_ms": 4562.662,
+          "current_mb": 328.081408,
+          "anon_mb": 267.169792,
+          "settled_mb": 246.6816
+        },
+        {
+          "mode": "single",
+          "repeat": 3,
+          "ms": 1656.25599,
+          "cpu_ms": 2153.82,
+          "current_mb": 234.090496,
+          "anon_mb": 171.266048,
+          "settled_mb": 234.35264
+        },
+        {
+          "mode": "double",
+          "repeat": 3,
+          "ms": 2035.370006,
+          "cpu_ms": 4385.03,
+          "current_mb": 290.537472,
+          "anon_mb": 227.934208,
+          "settled_mb": 290.52928
+        },
+        {
+          "mode": "slow",
+          "repeat": 3,
+          "ms": 3035.431714,
+          "cpu_ms": 3237.926,
+          "current_mb": 322.879488,
+          "anon_mb": 257.511424,
+          "settled_mb": 285.556736
+        },
+        {
+          "mode": "ingest",
+          "repeat": 3,
+          "ms": 2255.017524,
+          "cpu_ms": 3997.952,
+          "current_mb": 308.928512,
+          "anon_mb": 245.460992,
+          "settled_mb": 256.786432
+        },
+        {
+          "mode": "fixed",
+          "repeat": 1,
+          "ms": 1188.740176,
+          "cpu_ms": 2948.272,
+          "current_mb": 342.536192,
+          "anon_mb": 276.185088,
+          "settled_mb": 321.552384
+        },
+        {
+          "mode": "fixed",
+          "repeat": 2,
+          "ms": 1195.287041,
+          "cpu_ms": 2922.813,
+          "current_mb": 361.066496,
+          "anon_mb": 294.44096,
+          "settled_mb": 312.0128
+        },
+        {
+          "mode": "fixed",
+          "repeat": 3,
+          "ms": 1109.010363,
+          "cpu_ms": 2684.424,
+          "current_mb": 339.357696,
+          "anon_mb": 273.186816,
+          "settled_mb": 321.196032
+        }
+      ]
+    }
+  ]
+}

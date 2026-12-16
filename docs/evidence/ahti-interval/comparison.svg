@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="482" viewBox="0 0 1000 482">
+<title>Ahti release sampler CPU and peak visibility by requested delay</title>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="system-ui,sans-serif" fill="#192c40">
+<text x="24" y="35" text-anchor="start" font-weight="650" font-size="23">Ahti   /   Sampling cost and peak visibility</text>
+<text x="24" y="63" text-anchor="start" font-weight="400" font-size="14">Each setting ran 90 requests or request groups across six fresh servers. CPU includes the gaps between windows.</text>
+<text x="24" y="116" text-anchor="start" font-weight="650" font-size="15">Wait</text>
+<text x="119" y="116" text-anchor="start" font-weight="650" font-size="15">Sampler CPU seconds per server</text>
+<text x="496" y="116" text-anchor="start" font-weight="650" font-size="15">Windows by peak coverage</text>
+<rect x="496.00" y="132" width="13.00" height="13" fill="#006b62"/>
+<text x="516" y="144" text-anchor="start" font-weight="400" font-size="13">Within 5%</text>
+<rect x="635.00" y="132" width="13.00" height="13" fill="#df9834"/>
+<text x="655" y="144" text-anchor="start" font-weight="400" font-size="13">Below 95%</text>
+<rect x="790.00" y="132" width="13.00" height="13" fill="#b13e27"/>
+<text x="810" y="144" text-anchor="start" font-weight="400" font-size="13">No sample</text>
+<text x="24" y="187" text-anchor="start" font-weight="650" font-size="15">5 ms</text>
+<rect x="119.00" y="172" width="250.00" height="20" fill="#eeebfa"/>
+<rect x="119.00" y="172" width="250.00" height="20" fill="#5944ab"/>
+<text x="382" y="187" text-anchor="start" font-weight="400" font-size="14">2.175 s</text>
+<rect x="496.00" y="172" width="342.00" height="20" fill="#006b62"/>
+<rect x="838.00" y="172" width="0.00" height="20" fill="#df9834"/>
+<rect x="838.00" y="172" width="0.00" height="20" fill="#b13e27"/>
+<text x="857" y="187" text-anchor="start" font-weight="650" font-size="14">90  /  0  /  0</text>
+<text x="24" y="237" text-anchor="start" font-weight="650" font-size="15">10 ms</text>
+<rect x="119.00" y="222" width="250.00" height="20" fill="#eeebfa"/>
+<rect x="119.00" y="222" width="165.69" height="20" fill="#5944ab"/>
+<text x="382" y="237" text-anchor="start" font-weight="400" font-size="14">1.441 s</text>
+<rect x="496.00" y="222" width="342.00" height="20" fill="#006b62"/>
+<rect x="838.00" y="222" width="0.00" height="20" fill="#df9834"/>
+<rect x="838.00" y="222" width="0.00" height="20" fill="#b13e27"/>
+<text x="857" y="237" text-anchor="start" font-weight="650" font-size="14">90  /  0  /  0</text>
+<text x="24" y="287" text-anchor="start" font-weight="650" font-size="15">25 ms</text>
+<rect x="119.00" y="272" width="250.00" height="20" fill="#eeebfa"/>
+<rect x="119.00" y="272" width="71.58" height="20" fill="#5944ab"/>
+<text x="382" y="287" text-anchor="start" font-weight="400" font-size="14">0.623 s</text>
+<rect x="496.00" y="272" width="300.20" height="20" fill="#006b62"/>
+<rect x="796.20" y="272" width="41.80" height="20" fill="#df9834"/>
+<rect x="838.00" y="272" width="0.00" height="20" fill="#b13e27"/>
+<text x="857" y="287" text-anchor="start" font-weight="650" font-size="14">79  /  11  /  0</text>
+<text x="24" y="337" text-anchor="start" font-weight="650" font-size="15">50 ms</text>
+<rect x="119.00" y="322" width="250.00" height="20" fill="#eeebfa"/>
+<rect x="119.00" y="322" width="40.46" height="20" fill="#5944ab"/>
+<text x="382" y="337" text-anchor="start" font-weight="400" font-size="14">0.352 s</text>
+<rect x="496.00" y="322" width="285.00" height="20" fill="#006b62"/>
+<rect x="781.00" y="322" width="57.00" height="20" fill="#df9834"/>
+<rect x="838.00" y="322" width="0.00" height="20" fill="#b13e27"/>
+<text x="857" y="337" text-anchor="start" font-weight="650" font-size="14">75  /  15  /  0</text>
+<text x="24" y="387" text-anchor="start" font-weight="650" font-size="15">100 ms</text>
+<rect x="119.00" y="372" width="250.00" height="20" fill="#eeebfa"/>
+<rect x="119.00" y="372" width="21.47" height="20" fill="#5944ab"/>
+<text x="382" y="387" text-anchor="start" font-weight="400" font-size="14">0.187 s</text>
+<rect x="496.00" y="372" width="254.60" height="20" fill="#006b62"/>
+<rect x="750.60" y="372" width="64.60" height="20" fill="#df9834"/>
+<rect x="815.20" y="372" width="22.80" height="20" fill="#b13e27"/>
+<text x="857" y="387" text-anchor="start" font-weight="650" font-size="14">67  /  17  /  6</text>
+<text x="24" y="432" text-anchor="start" font-weight="400" font-size="13">Counts at right follow the legend. Coverage compares the highest complete sample with the Linux peak for that window.</text>
+<text x="24" y="457" text-anchor="start" font-weight="400" font-size="13">The wait begins after each read. Actual start-to-start intervals are longer.</text>
+</g></svg>

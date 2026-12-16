@@ -1,0 +1,190 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="542" viewBox="0 0 1000 542">
+<title>Ahti release builds, changes in server CPU and client time by block</title>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="system-ui,sans-serif" fill="#192c40">
+<text x="24" y="35" text-anchor="start" font-weight="650" font-size="22">Ahti release builds   /   Change in time by block</text>
+<text x="24" y="61" text-anchor="start" font-weight="400" font-size="14">Each block runs four fresh servers. The last column compares the sums across all four blocks.</text>
+<text x="24" y="100" text-anchor="start" font-weight="650" font-size="17">Server CPU time</text>
+<text x="333" y="100" text-anchor="middle" font-weight="650" font-size="14">Block 1</text>
+<text x="475" y="100" text-anchor="middle" font-weight="650" font-size="14">Block 2</text>
+<text x="617" y="100" text-anchor="middle" font-weight="650" font-size="14">Block 3</text>
+<text x="759" y="100" text-anchor="middle" font-weight="650" font-size="14">Block 4</text>
+<text x="901" y="100" text-anchor="middle" font-weight="650" font-size="14">All blocks</text>
+<text x="24" y="136" text-anchor="start" font-weight="400" font-size="14">Allocation counter vs plain</text>
+<text x="333" y="131" text-anchor="middle" font-weight="400" font-size="14">-3.9%</text>
+<path d="M272 140h122" stroke="#d7dfe8" stroke-width="2"/>
+<path d="M333 140h-5.65" stroke="#006962" stroke-width="6"/>
+<path d="M333 135v10" stroke="#657989"/>
+<text x="475" y="131" text-anchor="middle" font-weight="400" font-size="14">+2.8%</text>
+<path d="M414 140h122" stroke="#d7dfe8" stroke-width="2"/>
+<path d="M475 140h4.06" stroke="#bc4816" stroke-width="6"/>
+<path d="M475 135v10" stroke="#657989"/>
+<text x="617" y="131" text-anchor="middle" font-weight="400" font-size="14">-4.1%</text>
+<path d="M556 140h122" stroke="#d7dfe8" stroke-width="2"/>
+<path d="M617 140h-5.82" stroke="#006962" stroke-width="6"/>
+<path d="M617 135v10" stroke="#657989"/>
+<text x="759" y="131" text-anchor="middle" font-weight="400" font-size="14">+11.5%</text>
+<path d="M698 140h122" stroke="#d7dfe8" stroke-width="2"/>
+<path d="M759 140h16.51" stroke="#bc4816" stroke-width="6"/>
+<path d="M759 135v10" stroke="#657989"/>
+<text x="901" y="131" text-anchor="middle" font-weight="650" font-size="14">+1.4%</text>
+<path d="M840 140h122" stroke="#d7dfe8" stroke-width="2"/>
+<path d="M901 140h1.99" stroke="#bc4816" stroke-width="6"/>
+<path d="M901 135v10" stroke="#657989"/>
+<text x="24" y="176" text-anchor="start" font-weight="400" font-size="14">Add collection probes</text>
+<text x="333" y="171" text-anchor="middle" font-weight="400" font-size="14">-0.9%</text>
+<path d="M272 180h122" stroke="#d7dfe8" stroke-width="2"/>
+<path d="M333 180h-1.35" stroke="#006962" stroke-width="6"/>
+<path d="M333 175v10" stroke="#657989"/>
+<text x="475" y="171" text-anchor="middle" font-weight="400" font-size="14">+1.3%</text>
+<path d="M414 180h122" stroke="#d7dfe8" stroke-width="2"/>
+<path d="M475 180h1.87" stroke="#bc4816" stroke-width="6"/>
+<path d="M475 175v10" stroke="#657989"/>
+<text x="617" y="171" text-anchor="middle" font-weight="400" font-size="14">-2.7%</text>
+<path d="M556 180h122" stroke="#d7dfe8" stroke-width="2"/>
+<path d="M617 180h-3.86" stroke="#006962" stroke-width="6"/>
+<path d="M617 175v10" stroke="#657989"/>
+<text x="759" y="171" text-anchor="middle" font-weight="400" font-size="14">-5.2%</text>
+<path d="M698 180h122" stroke="#d7dfe8" stroke-width="2"/>
+<path d="M759 180h-7.53" stroke="#006962" stroke-width="6"/>
+<path d="M759 175v10" stroke="#657989"/>
+<text x="901" y="171" text-anchor="middle" font-weight="650" font-size="14">-2.0%</text>
+<path d="M840 180h122" stroke="#d7dfe8" stroke-width="2"/>
+<path d="M901 180h-2.92" stroke="#006962" stroke-width="6"/>
+<path d="M901 175v10" stroke="#657989"/>
+<text x="24" y="216" text-anchor="start" font-weight="400" font-size="14">Switch on sampler</text>
+<text x="333" y="211" text-anchor="middle" font-weight="400" font-size="14">+24.1%</text>
+<path d="M272 220h122" stroke="#d7dfe8" stroke-width="2"/>
+<path d="M333 220h34.63" stroke="#bc4816" stroke-width="6"/>
+<path d="M333 215v10" stroke="#657989"/>
+<text x="475" y="211" text-anchor="middle" font-weight="400" font-size="14">+36.8%</text>
+<path d="M414 220h122" stroke="#d7dfe8" stroke-width="2"/>
+<path d="M475 220h52.82" stroke="#bc4816" stroke-width="6"/>
+<path d="M475 215v10" stroke="#657989"/>
+<text x="617" y="211" text-anchor="middle" font-weight="400" font-size="14">+23.5%</text>
+<path d="M556 220h122" stroke="#d7dfe8" stroke-width="2"/>
+<path d="M617 220h33.77" stroke="#bc4816" stroke-width="6"/>
+<path d="M617 215v10" stroke="#657989"/>
+<text x="759" y="211" text-anchor="middle" font-weight="400" font-size="14">+23.0%</text>
+<path d="M698 220h122" stroke="#d7dfe8" stroke-width="2"/>
+<path d="M759 220h32.97" stroke="#bc4816" stroke-width="6"/>
+<path d="M759 215v10" stroke="#657989"/>
+<text x="901" y="211" text-anchor="middle" font-weight="650" font-size="14">+26.7%</text>
+<path d="M840 220h122" stroke="#d7dfe8" stroke-width="2"/>
+<path d="M901 220h38.35" stroke="#bc4816" stroke-width="6"/>
+<path d="M901 215v10" stroke="#657989"/>
+<rect x="14" y="230" width="970" height="39" fill="#eff3f7"/>
+<text x="24" y="256" text-anchor="start" font-weight="650" font-size="14">Full observer vs plain</text>
+<text x="333" y="251" text-anchor="middle" font-weight="400" font-size="14">+18.1%</text>
+<path d="M272 260h122" stroke="#d7dfe8" stroke-width="2"/>
+<path d="M333 260h26.01" stroke="#bc4816" stroke-width="6"/>
+<path d="M333 255v10" stroke="#657989"/>
+<text x="475" y="251" text-anchor="middle" font-weight="400" font-size="14">+42.5%</text>
+<path d="M414 260h122" stroke="#d7dfe8" stroke-width="2"/>
+<path d="M475 260h61.0" stroke="#bc4816" stroke-width="6"/>
+<path d="M475 255v10" stroke="#657989"/>
+<text x="617" y="251" text-anchor="middle" font-weight="400" font-size="14">+15.3%</text>
+<path d="M556 260h122" stroke="#d7dfe8" stroke-width="2"/>
+<path d="M617 260h22.01" stroke="#bc4816" stroke-width="6"/>
+<path d="M617 255v10" stroke="#657989"/>
+<text x="759" y="251" text-anchor="middle" font-weight="400" font-size="14">+29.9%</text>
+<path d="M698 260h122" stroke="#d7dfe8" stroke-width="2"/>
+<path d="M759 260h42.94" stroke="#bc4816" stroke-width="6"/>
+<path d="M759 255v10" stroke="#657989"/>
+<text x="901" y="251" text-anchor="middle" font-weight="650" font-size="14">+25.9%</text>
+<path d="M840 260h122" stroke="#d7dfe8" stroke-width="2"/>
+<path d="M901 260h37.12" stroke="#bc4816" stroke-width="6"/>
+<path d="M901 255v10" stroke="#657989"/>
+<text x="24" y="308" text-anchor="start" font-weight="650" font-size="17">Client elapsed time</text>
+<text x="333" y="308" text-anchor="middle" font-weight="650" font-size="14">Block 1</text>
+<text x="475" y="308" text-anchor="middle" font-weight="650" font-size="14">Block 2</text>
+<text x="617" y="308" text-anchor="middle" font-weight="650" font-size="14">Block 3</text>
+<text x="759" y="308" text-anchor="middle" font-weight="650" font-size="14">Block 4</text>
+<text x="901" y="308" text-anchor="middle" font-weight="650" font-size="14">All blocks</text>
+<text x="24" y="344" text-anchor="start" font-weight="400" font-size="14">Allocation counter vs plain</text>
+<text x="333" y="339" text-anchor="middle" font-weight="400" font-size="14">-1.7%</text>
+<path d="M272 348h122" stroke="#d7dfe8" stroke-width="2"/>
+<path d="M333 348h-2.45" stroke="#006962" stroke-width="6"/>
+<path d="M333 343v10" stroke="#657989"/>
+<text x="475" y="339" text-anchor="middle" font-weight="400" font-size="14">+1.8%</text>
+<path d="M414 348h122" stroke="#d7dfe8" stroke-width="2"/>
+<path d="M475 348h2.57" stroke="#bc4816" stroke-width="6"/>
+<path d="M475 343v10" stroke="#657989"/>
+<text x="617" y="339" text-anchor="middle" font-weight="400" font-size="14">-5.1%</text>
+<path d="M556 348h122" stroke="#d7dfe8" stroke-width="2"/>
+<path d="M617 348h-7.33" stroke="#006962" stroke-width="6"/>
+<path d="M617 343v10" stroke="#657989"/>
+<text x="759" y="339" text-anchor="middle" font-weight="400" font-size="14">+7.8%</text>
+<path d="M698 348h122" stroke="#d7dfe8" stroke-width="2"/>
+<path d="M759 348h11.18" stroke="#bc4816" stroke-width="6"/>
+<path d="M759 343v10" stroke="#657989"/>
+<text x="901" y="339" text-anchor="middle" font-weight="650" font-size="14">+0.6%</text>
+<path d="M840 348h122" stroke="#d7dfe8" stroke-width="2"/>
+<path d="M901 348h0.88" stroke="#bc4816" stroke-width="6"/>
+<path d="M901 343v10" stroke="#657989"/>
+<text x="24" y="384" text-anchor="start" font-weight="400" font-size="14">Add collection probes</text>
+<text x="333" y="379" text-anchor="middle" font-weight="400" font-size="14">-1.5%</text>
+<path d="M272 388h122" stroke="#d7dfe8" stroke-width="2"/>
+<path d="M333 388h-2.1" stroke="#006962" stroke-width="6"/>
+<path d="M333 383v10" stroke="#657989"/>
+<text x="475" y="379" text-anchor="middle" font-weight="400" font-size="14">+0.4%</text>
+<path d="M414 388h122" stroke="#d7dfe8" stroke-width="2"/>
+<path d="M475 388h0.58" stroke="#bc4816" stroke-width="6"/>
+<path d="M475 383v10" stroke="#657989"/>
+<text x="617" y="379" text-anchor="middle" font-weight="400" font-size="14">-1.1%</text>
+<path d="M556 388h122" stroke="#d7dfe8" stroke-width="2"/>
+<path d="M617 388h-1.63" stroke="#006962" stroke-width="6"/>
+<path d="M617 383v10" stroke="#657989"/>
+<text x="759" y="379" text-anchor="middle" font-weight="400" font-size="14">-6.9%</text>
+<path d="M698 388h122" stroke="#d7dfe8" stroke-width="2"/>
+<path d="M759 388h-9.88" stroke="#006962" stroke-width="6"/>
+<path d="M759 383v10" stroke="#657989"/>
+<text x="901" y="379" text-anchor="middle" font-weight="650" font-size="14">-2.4%</text>
+<path d="M840 388h122" stroke="#d7dfe8" stroke-width="2"/>
+<path d="M901 388h-3.44" stroke="#006962" stroke-width="6"/>
+<path d="M901 383v10" stroke="#657989"/>
+<text x="24" y="424" text-anchor="start" font-weight="400" font-size="14">Switch on sampler</text>
+<text x="333" y="419" text-anchor="middle" font-weight="400" font-size="14">-0.4%</text>
+<path d="M272 428h122" stroke="#d7dfe8" stroke-width="2"/>
+<path d="M333 428h-0.59" stroke="#006962" stroke-width="6"/>
+<path d="M333 423v10" stroke="#657989"/>
+<text x="475" y="419" text-anchor="middle" font-weight="400" font-size="14">+4.3%</text>
+<path d="M414 428h122" stroke="#d7dfe8" stroke-width="2"/>
+<path d="M475 428h6.2" stroke="#bc4816" stroke-width="6"/>
+<path d="M475 423v10" stroke="#657989"/>
+<text x="617" y="419" text-anchor="middle" font-weight="400" font-size="14">+0.5%</text>
+<path d="M556 428h122" stroke="#d7dfe8" stroke-width="2"/>
+<path d="M617 428h0.75" stroke="#bc4816" stroke-width="6"/>
+<path d="M617 423v10" stroke="#657989"/>
+<text x="759" y="419" text-anchor="middle" font-weight="400" font-size="14">-3.8%</text>
+<path d="M698 428h122" stroke="#d7dfe8" stroke-width="2"/>
+<path d="M759 428h-5.44" stroke="#006962" stroke-width="6"/>
+<path d="M759 423v10" stroke="#657989"/>
+<text x="901" y="419" text-anchor="middle" font-weight="650" font-size="14">+0.1%</text>
+<path d="M840 428h122" stroke="#d7dfe8" stroke-width="2"/>
+<path d="M901 428h0.16" stroke="#bc4816" stroke-width="6"/>
+<path d="M901 423v10" stroke="#657989"/>
+<rect x="14" y="438" width="970" height="39" fill="#eff3f7"/>
+<text x="24" y="464" text-anchor="start" font-weight="650" font-size="14">Full observer vs plain</text>
+<text x="333" y="459" text-anchor="middle" font-weight="400" font-size="14">-3.6%</text>
+<path d="M272 468h122" stroke="#d7dfe8" stroke-width="2"/>
+<path d="M333 468h-5.1" stroke="#006962" stroke-width="6"/>
+<path d="M333 463v10" stroke="#657989"/>
+<text x="475" y="459" text-anchor="middle" font-weight="400" font-size="14">+6.6%</text>
+<path d="M414 468h122" stroke="#d7dfe8" stroke-width="2"/>
+<path d="M475 468h9.5" stroke="#bc4816" stroke-width="6"/>
+<path d="M475 463v10" stroke="#657989"/>
+<text x="617" y="459" text-anchor="middle" font-weight="400" font-size="14">-5.7%</text>
+<path d="M556 468h122" stroke="#d7dfe8" stroke-width="2"/>
+<path d="M617 468h-8.17" stroke="#006962" stroke-width="6"/>
+<path d="M617 463v10" stroke="#657989"/>
+<text x="759" y="459" text-anchor="middle" font-weight="400" font-size="14">-3.4%</text>
+<path d="M698 468h122" stroke="#d7dfe8" stroke-width="2"/>
+<path d="M759 468h-4.92" stroke="#006962" stroke-width="6"/>
+<path d="M759 463v10" stroke="#657989"/>
+<text x="901" y="459" text-anchor="middle" font-weight="650" font-size="14">-1.7%</text>
+<path d="M840 468h122" stroke="#d7dfe8" stroke-width="2"/>
+<path d="M901 468h-2.44" stroke="#006962" stroke-width="6"/>
+<path d="M901 463v10" stroke="#657989"/>
+<text x="24" y="516" text-anchor="start" font-weight="400" font-size="14">Orange means more time. Green means less time. Each step compares with the preceding configuration.</text>
+</g></svg>

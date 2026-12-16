@@ -1,0 +1,5 @@
+{"fixed": true, "server_sha256": "97c53af2cf02ddb30d16b383837c645b9bf4592d42dad34cfa393343cbf89c27", "load_sha256": "11fbdd70511d5d65754036cb69de80a5cd11fa3da7ae40254ba6178e243238d6", "initial": 77824, "limit": 1073741824, "swap": 0}
+{"mode": "double", "rows": 77824, "start_ns": 1797347280415199684, "results": [77824, 77824], "end_ns": 1797347281615963482, "settled_ns": 1797347281816075309, "after": 77824, "repeat": 1}
+{"mode": "double", "rows": 77824, "start_ns": 1797347282574640005, "results": [77824, 77824], "end_ns": 1797347283779470671, "settled_ns": 1797347283979560113, "after": 77824, "repeat": 2}
+{"mode": "double", "rows": 77824, "start_ns": 1797347284768998990, "results": [77824, 77824], "end_ns": 1797347285873239671, "settled_ns": 1797347286073397642, "after": 77824, "repeat": 3}
+{"events": {"low": 0, "high": 0, "max": 0, "oom": 0, "oom_kill": 0, "oom_group_kill": 0, "sock_throttled": 1}, "ready": true}

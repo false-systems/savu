@@ -1,0 +1,246 @@
+{
+  "block": 1,
+  "arm": "savu",
+  "server": "97c53af2cf02ddb30d16b383837c645b9bf4592d42dad34cfa393343cbf89c27",
+  "client": "11fbdd70511d5d65754036cb69de80a5cd11fa3da7ae40254ba6178e243238d6",
+  "limit": 1073741824,
+  "swap": 0,
+  "events": [
+    {
+      "mode": "single",
+      "rows": 65536,
+      "start_ns": 1797348363341898170,
+      "results": [
+        65536
+      ],
+      "end_ns": 1797348364117959245,
+      "settled_ns": 1797348364318050797,
+      "after": 65536,
+      "repeat": 1,
+      "fixed": false,
+      "probe_samples": 86
+    },
+    {
+      "mode": "double",
+      "rows": 65536,
+      "start_ns": 1797348365104924843,
+      "results": [
+        65536,
+        65536
+      ],
+      "end_ns": 1797348366454321059,
+      "settled_ns": 1797348366654404840,
+      "after": 65536,
+      "repeat": 1,
+      "fixed": false,
+      "probe_samples": 152
+    },
+    {
+      "mode": "slow",
+      "rows": 65536,
+      "start_ns": 1797348367413621198,
+      "pause_ns": 1797348368661267555,
+      "results": [
+        65536
+      ],
+      "resume_ns": 1797348369748983974,
+      "delivered": 32768,
+      "end_ns": 1797348369866022726,
+      "settled_ns": 1797348370066106783,
+      "after": 65536,
+      "repeat": 1,
+      "fixed": false,
+      "probe_samples": 274
+    },
+    {
+      "mode": "ingest",
+      "rows": 65536,
+      "start_ns": 1797348370830622683,
+      "results": [
+        65536
+      ],
+      "end_ns": 1797348373554044811,
+      "settled_ns": 1797348373754130228,
+      "after": 69632,
+      "repeat": 1,
+      "fixed": false,
+      "probe_samples": 305
+    },
+    {
+      "mode": "single",
+      "rows": 69632,
+      "start_ns": 1797348374657722936,
+      "results": [
+        69632
+      ],
+      "end_ns": 1797348375509456689,
+      "settled_ns": 1797348375709537443,
+      "after": 69632,
+      "repeat": 2,
+      "fixed": false,
+      "probe_samples": 95
+    },
+    {
+      "mode": "double",
+      "rows": 69632,
+      "start_ns": 1797348376567847597,
+      "results": [
+        69632,
+        69632
+      ],
+      "end_ns": 1797348377682636421,
+      "settled_ns": 1797348377882725277,
+      "after": 69632,
+      "repeat": 2,
+      "fixed": false,
+      "probe_samples": 118
+    },
+    {
+      "mode": "slow",
+      "rows": 69632,
+      "start_ns": 1797348378711732540,
+      "pause_ns": 1797348379938398684,
+      "results": [
+        69632
+      ],
+      "resume_ns": 1797348381082605005,
+      "delivered": 32768,
+      "end_ns": 1797348381190777671,
+      "settled_ns": 1797348381390943624,
+      "after": 69632,
+      "repeat": 2,
+      "fixed": false,
+      "probe_samples": 275
+    },
+    {
+      "mode": "ingest",
+      "rows": 69632,
+      "start_ns": 1797348382236059864,
+      "results": [
+        69632
+      ],
+      "end_ns": 1797348385372572657,
+      "settled_ns": 1797348385572649563,
+      "after": 73728,
+      "repeat": 2,
+      "fixed": false,
+      "probe_samples": 337
+    },
+    {
+      "mode": "single",
+      "rows": 73728,
+      "start_ns": 1797348386509206910,
+      "results": [
+        73728
+      ],
+      "end_ns": 1797348387442538267,
+      "settled_ns": 1797348387642642232,
+      "after": 73728,
+      "repeat": 3,
+      "fixed": false,
+      "probe_samples": 101
+    },
+    {
+      "mode": "double",
+      "rows": 73728,
+      "start_ns": 1797348388600498924,
+      "results": [
+        73728,
+        73728
+      ],
+      "end_ns": 1797348389870085424,
+      "settled_ns": 1797348390070171088,
+      "after": 73728,
+      "repeat": 3,
+      "fixed": false,
+      "probe_samples": 129
+    },
+    {
+      "mode": "slow",
+      "rows": 73728,
+      "start_ns": 1797348390989654715,
+      "pause_ns": 1797348392989564197,
+      "results": [
+        73728
+      ],
+      "resume_ns": 1797348394247926017,
+      "delivered": 32768,
+      "end_ns": 1797348394353725612,
+      "settled_ns": 1797348394553817756,
+      "after": 73728,
+      "repeat": 3,
+      "fixed": false,
+      "probe_samples": 334
+    },
+    {
+      "mode": "ingest",
+      "rows": 73728,
+      "start_ns": 1797348395542126699,
+      "results": [
+        73728
+      ],
+      "end_ns": 1797348397819630151,
+      "settled_ns": 1797348398019719060,
+      "after": 77824,
+      "repeat": 3,
+      "fixed": false,
+      "probe_samples": 241
+    },
+    {
+      "mode": "double",
+      "rows": 77824,
+      "start_ns": 1797348401109256275,
+      "results": [
+        77824,
+        77824
+      ],
+      "end_ns": 1797348402427052876,
+      "settled_ns": 1797348402627135260,
+      "after": 77824,
+      "repeat": 1,
+      "fixed": true,
+      "probe_samples": 144
+    },
+    {
+      "mode": "double",
+      "rows": 77824,
+      "start_ns": 1797348403434129811,
+      "results": [
+        77824,
+        77824
+      ],
+      "end_ns": 1797348404692329694,
+      "settled_ns": 1797348404892417550,
+      "after": 77824,
+      "repeat": 2,
+      "fixed": true,
+      "probe_samples": 134
+    },
+    {
+      "mode": "double",
+      "rows": 77824,
+      "start_ns": 1797348405697994355,
+      "results": [
+        77824,
+        77824
+      ],
+      "end_ns": 1797348406979899280,
+      "settled_ns": 1797348407179976228,
+      "after": 77824,
+      "repeat": 3,
+      "fixed": true,
+      "probe_samples": 141
+    }
+  ],
+  "distinct_ids": 77824,
+  "ready": true,
+  "memory_events": {
+    "low": 0,
+    "high": 0,
+    "max": 0,
+    "oom": 0,
+    "oom_kill": 0,
+    "oom_group_kill": 0,
+    "sock_throttled": 0
+  }
+}

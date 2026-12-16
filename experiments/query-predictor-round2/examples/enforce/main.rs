@@ -13,6 +13,7 @@ mod policy;
 #[path = "../../../query-predictor/src/predictor.rs"]
 mod predictor;
 mod retention;
+mod wave;
 
 use datafusion::execution::memory_pool::{GreedyMemoryPool, MemoryLimit, MemoryPool};
 use policy::Plan;
@@ -41,6 +42,7 @@ struct Job {
 #[derive(Deserialize)]
 #[serde(untagged)]
 enum Scenario {
+    Wave(wave::Setup),
     Race(handoff::Setup),
     Retention(retention::Setup),
     Pair(parallel::Setup),
@@ -386,6 +388,7 @@ fn main() -> Result<()> {
                 return Err("unexpected isolation".into());
             }
             let mut result = match &job.handoff {
+                Some(Scenario::Wave(setup)) => wave::run(&job, setup)?,
                 Some(Scenario::Race(setup)) => handoff::run(&job, setup)?,
                 Some(Scenario::Retention(setup)) => retention::run(&job, setup)?,
                 Some(Scenario::Pair(setup)) => parallel::run(&job, setup)?,

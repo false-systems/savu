@@ -1,0 +1,900 @@
+{
+  "build": {
+    "client": "52d367638481c166e1b2123a83a627a49bfbd0460e4ac1cc4924d28c24b01823",
+    "cpus": 16,
+    "limit": 6442450944,
+    "linux": "7.3.6-300.fc45.x86_64",
+    "revision": "466d43e554fe025bc9008cddc428d3420beab291",
+    "server": "eb9981cc92009686bcbfa1503d2cfa2b0d5d831e7ac236ad79b9122606061915",
+    "start_utc": "2026-12-16T02:06:29Z",
+    "swap": 0
+  },
+  "no_retry": {
+    "acknowledged": 19081856,
+    "completed": [
+      {
+        "added": 999488,
+        "backoff": null,
+        "batch": {
+          "max_ms": 392.972,
+          "n": 980,
+          "p50_ms": 109.245,
+          "p95_ms": 147.044,
+          "p99_ms": 234.906
+        },
+        "checkpoint_windows": {
+          "completion": {
+            "gaps_over_1s": 0,
+            "intervals": 0,
+            "max_gap_ms": 0,
+            "seconds": 0.0
+          },
+          "other": {
+            "gaps_over_1s": 0,
+            "intervals": 2,
+            "max_gap_ms": 231.101,
+            "seconds": 28.594408
+          }
+        },
+        "count_verified": true,
+        "counts": {
+          "failed": {
+            "n": 0
+          },
+          "status": {
+            "200": 74
+          },
+          "success": {
+            "max_ms": 1400.334,
+            "n": 74,
+            "p50_ms": 804.209,
+            "p95_ms": 1168.449
+          }
+        },
+        "distinct": {
+          "failed": {
+            "max_ms": 711.191,
+            "n": 1
+          },
+          "status": {
+            "507": 1
+          },
+          "success": {
+            "n": 0
+          }
+        },
+        "during_append": {
+          "failed": {
+            "n": 0
+          },
+          "status": {
+            "200": 29
+          },
+          "success": {
+            "max_ms": 71.384,
+            "n": 29,
+            "p50_ms": 32.163,
+            "p95_ms": 70.948
+          }
+        },
+        "isolated_ms": [
+          593.9,
+          14.846,
+          12.215,
+          11.711
+        ],
+        "isolated_status": [
+          200,
+          200,
+          200,
+          200
+        ],
+        "load_seconds": 28.491,
+        "loading": {
+          "end_mib": 919.0,
+          "host_busy_pct": 60.48,
+          "peak_to_date_mib": 970.4,
+          "server_cpu_s": 43.862
+        },
+        "longest_pause": {
+          "acknowledged": 92672,
+          "gauges": {
+            "cold_files": [],
+            "hot_bytes": [],
+            "hot_records": []
+          },
+          "lookups_started": {
+            "failed": {
+              "n": 0
+            },
+            "status": {
+              "200": 1
+            },
+            "success": {
+              "max_ms": 10.343,
+              "n": 1
+            }
+          },
+          "refusals": 0,
+          "samples": 0,
+          "seconds": 0.231101
+        },
+        "memory_events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0,
+          "sock_throttled": 0
+        },
+        "peak_to_date_mib": 1022.9,
+        "phase_us_per_row": {
+          "hot_commit": 7.321,
+          "identity_index": 15.715,
+          "validate": 7.493,
+          "wal_fsync": 23.472
+        },
+        "points": {
+          "failed": {
+            "max_ms": 12.104,
+            "n": 21,
+            "p50_ms": 4.413,
+            "p95_ms": 11.837
+          },
+          "status": {
+            "200": 3268,
+            "429": 21
+          },
+          "success": {
+            "max_ms": 339.424,
+            "n": 3268,
+            "p50_ms": 47.16,
+            "p95_ms": 120.736,
+            "p99_ms": 160.451
+          }
+        },
+        "post_probe_point_ms": 17.743,
+        "read_seconds": 60.781,
+        "reading": {
+          "end_mib": 107.8,
+          "host_busy_pct": 83.8,
+          "peak_to_date_mib": 1022.9,
+          "server_cpu_s": 196.072
+        },
+        "rows_per_second": 35080.7,
+        "server_errors": {
+          "distinct": {
+            "memory_limit": 1
+          },
+          "loading": {},
+          "reading": {
+            "busy": 21
+          },
+          "recovery": {},
+          "verification": {}
+        },
+        "storage": {
+          "cold_bytes": 8400177,
+          "cold_files": 12,
+          "hot_records": 118848,
+          "wal_bytes": 745738697
+        },
+        "successful_qps": 54.984,
+        "target": 1000000
+      },
+      {
+        "added": 9000000,
+        "backoff": null,
+        "batch": {
+          "max_ms": 8024.478,
+          "n": 8792,
+          "p50_ms": 142.888,
+          "p95_ms": 316.712,
+          "p99_ms": 459.174
+        },
+        "checkpoint_windows": {
+          "completion": {
+            "gaps_over_1s": 3,
+            "intervals": 3,
+            "max_gap_ms": 7846.752,
+            "seconds": 60.276911
+          },
+          "other": {
+            "gaps_over_1s": 0,
+            "intervals": 17,
+            "max_gap_ms": 710.369,
+            "seconds": 322.086204
+          }
+        },
+        "count_verified": true,
+        "counts": {
+          "failed": {
+            "n": 0
+          },
+          "status": {
+            "200": 10
+          },
+          "success": {
+            "max_ms": 7159.385,
+            "n": 10,
+            "p50_ms": 6538.354
+          }
+        },
+        "distinct": {
+          "failed": {
+            "max_ms": 469.502,
+            "n": 1
+          },
+          "status": {
+            "507": 1
+          },
+          "success": {
+            "n": 0
+          }
+        },
+        "during_append": {
+          "failed": {
+            "n": 0
+          },
+          "status": {
+            "200": 383
+          },
+          "success": {
+            "max_ms": 377.866,
+            "n": 383,
+            "p50_ms": 93.831,
+            "p95_ms": 205.255,
+            "p99_ms": 289.485
+          }
+        },
+        "isolated_ms": [
+          6570.867,
+          56.242,
+          96.156,
+          80.771
+        ],
+        "isolated_status": [
+          200,
+          200,
+          200,
+          200
+        ],
+        "load_seconds": 382.254,
+        "loading": {
+          "end_mib": 1898.0,
+          "host_busy_pct": 80.83,
+          "peak_to_date_mib": 3081.6,
+          "server_cpu_s": 520.403
+        },
+        "longest_pause": {
+          "acknowledged": 1752640,
+          "gauges": {
+            "cold_files": [
+              20
+            ],
+            "hot_bytes": [
+              243491344
+            ],
+            "hot_records": [
+              342016
+            ]
+          },
+          "lookups_started": {
+            "failed": {
+              "n": 0
+            },
+            "status": {
+              "200": 8
+            },
+            "success": {
+              "max_ms": 267.403,
+              "n": 8,
+              "p50_ms": 65.368
+            }
+          },
+          "refusals": 0,
+          "samples": 1,
+          "seconds": 7.846752
+        },
+        "memory_events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0,
+          "sock_throttled": 0
+        },
+        "peak_to_date_mib": 3081.6,
+        "phase_us_per_row": {
+          "hot_commit": 9.581,
+          "identity_index": 23.439,
+          "validate": 11.305,
+          "wal_fsync": 37.897
+        },
+        "points": {
+          "failed": {
+            "max_ms": 3.714,
+            "n": 4,
+            "p50_ms": 2.338
+          },
+          "status": {
+            "200": 1635,
+            "429": 4
+          },
+          "success": {
+            "max_ms": 305.128,
+            "n": 1635,
+            "p50_ms": 106.147,
+            "p95_ms": 164.819,
+            "p99_ms": 201.292
+          }
+        },
+        "post_probe_point_ms": 79.562,
+        "read_seconds": 65.153,
+        "reading": {
+          "end_mib": 175.2,
+          "host_busy_pct": 66.1,
+          "peak_to_date_mib": 3081.6,
+          "server_cpu_s": 262.718
+        },
+        "rows_per_second": 23544.5,
+        "server_errors": {
+          "distinct": {
+            "memory_limit": 1
+          },
+          "loading": {},
+          "reading": {
+            "busy": 4
+          },
+          "recovery": {},
+          "verification": {}
+        },
+        "storage": {
+          "cold_bytes": 97649959,
+          "cold_files": 150,
+          "hot_records": 67648,
+          "wal_bytes": 2614127240
+        },
+        "successful_qps": 25.248,
+        "target": 10000000
+      }
+    ],
+    "hot_tier_refusals": 4,
+    "last_sample_accepted": 18619008,
+    "start_utc": "2026-12-16T01:50:34Z"
+  },
+  "stages": [
+    {
+      "added": 999488,
+      "backoff": {
+        "affected_batches": 0,
+        "refusals": 0,
+        "rows_in_refused_attempts": 0,
+        "writer_sleep_ms": 0
+      },
+      "batch": {
+        "max_ms": 250.903,
+        "n": 980,
+        "p50_ms": 84.571,
+        "p95_ms": 105.793,
+        "p99_ms": 192.186
+      },
+      "checkpoint_windows": {
+        "completion": {
+          "gaps_over_1s": 0,
+          "intervals": 0,
+          "max_gap_ms": 0,
+          "seconds": 0.0
+        },
+        "other": {
+          "gaps_over_1s": 0,
+          "intervals": 2,
+          "max_gap_ms": 208.221,
+          "seconds": 22.15605
+        }
+      },
+      "count_verified": true,
+      "counts": {
+        "failed": {
+          "n": 0
+        },
+        "status": {
+          "200": 86
+        },
+        "success": {
+          "max_ms": 977.694,
+          "n": 86,
+          "p50_ms": 670.598,
+          "p95_ms": 903.607
+        }
+      },
+      "distinct": {
+        "failed": {
+          "max_ms": 552.407,
+          "n": 1
+        },
+        "status": {
+          "507": 1
+        },
+        "success": {
+          "n": 0
+        }
+      },
+      "during_append": {
+        "failed": {
+          "n": 0
+        },
+        "status": {
+          "200": 23
+        },
+        "success": {
+          "max_ms": 55.293,
+          "n": 23,
+          "p50_ms": 24.188,
+          "p95_ms": 51.089
+        }
+      },
+      "isolated_ms": [
+        550.979,
+        13.985,
+        10.507,
+        9.09
+      ],
+      "isolated_status": [
+        200,
+        200,
+        200,
+        200
+      ],
+      "load_seconds": 22.095,
+      "loading": {
+        "end_mib": 1111.1,
+        "host_busy_pct": 34.11,
+        "peak_to_date_mib": 1138.5,
+        "server_cpu_s": 35.688
+      },
+      "longest_pause": {
+        "acknowledged": 642560,
+        "gauges": {
+          "cold_files": [],
+          "hot_bytes": [],
+          "hot_records": []
+        },
+        "lookups_started": {
+          "failed": {
+            "n": 0
+          },
+          "status": {
+            "200": 1
+          },
+          "success": {
+            "max_ms": 55.293,
+            "n": 1
+          }
+        },
+        "refusals": 0,
+        "samples": 0,
+        "seconds": 0.208221
+      },
+      "memory_events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0,
+        "sock_throttled": 0
+      },
+      "peak_to_date_mib": 1217.5,
+      "phase_us_per_row": {
+        "hot_commit": 6.206,
+        "identity_index": 12.88,
+        "validate": 6.312,
+        "wal_fsync": 19.616
+      },
+      "points": {
+        "failed": {
+          "max_ms": 6.033,
+          "n": 16,
+          "p50_ms": 3.145
+        },
+        "status": {
+          "200": 4179,
+          "429": 16
+        },
+        "success": {
+          "max_ms": 157.952,
+          "n": 4179,
+          "p50_ms": 40.666,
+          "p95_ms": 75.08,
+          "p99_ms": 97.382
+        }
+      },
+      "post_probe_point_ms": 14.525,
+      "read_seconds": 60.516,
+      "reading": {
+        "end_mib": 844.4,
+        "host_busy_pct": 74.23,
+        "peak_to_date_mib": 1138.5,
+        "server_cpu_s": 228.37
+      },
+      "rows_per_second": 45236.3,
+      "server_errors": {
+        "distinct": {
+          "memory_limit": 1
+        },
+        "loading": {},
+        "reading": {
+          "busy": 16
+        },
+        "recovery": {},
+        "verification": {}
+      },
+      "storage": {
+        "cold_bytes": 9240509,
+        "cold_files": 13,
+        "hot_records": 42048,
+        "wal_bytes": 745738697
+      },
+      "successful_qps": 70.477,
+      "target": 1000000
+    },
+    {
+      "added": 9000000,
+      "backoff": {
+        "affected_batches": 4,
+        "refusals": 20,
+        "rows_in_refused_attempts": 20480,
+        "writer_sleep_ms": 31000
+      },
+      "batch": {
+        "max_ms": 7578.102,
+        "n": 8792,
+        "p50_ms": 122.816,
+        "p95_ms": 199.624,
+        "p99_ms": 307.474
+      },
+      "checkpoint_windows": {
+        "completion": {
+          "gaps_over_1s": 3,
+          "intervals": 3,
+          "max_gap_ms": 14099.191,
+          "seconds": 52.444153
+        },
+        "other": {
+          "gaps_over_1s": 0,
+          "intervals": 13,
+          "max_gap_ms": 401.07,
+          "seconds": 260.927792
+        }
+      },
+      "count_verified": true,
+      "counts": {
+        "failed": {
+          "n": 0
+        },
+        "status": {
+          "200": 9
+        },
+        "success": {
+          "max_ms": 8853.89,
+          "n": 9,
+          "p50_ms": 6962.234
+        }
+      },
+      "distinct": {
+        "failed": {
+          "max_ms": 606.254,
+          "n": 1
+        },
+        "status": {
+          "507": 1
+        },
+        "success": {
+          "n": 0
+        }
+      },
+      "during_append": {
+        "failed": {
+          "n": 0
+        },
+        "status": {
+          "200": 314
+        },
+        "success": {
+          "max_ms": 939.248,
+          "n": 314,
+          "p50_ms": 84.92,
+          "p95_ms": 171.224,
+          "p99_ms": 230.223
+        }
+      },
+      "isolated_ms": [
+        8454.719,
+        102.044,
+        159.272,
+        111.372
+      ],
+      "isolated_status": [
+        200,
+        200,
+        200,
+        200
+      ],
+      "load_seconds": 313.318,
+      "loading": {
+        "end_mib": 1289.4,
+        "host_busy_pct": 69.18,
+        "peak_to_date_mib": 3337.4,
+        "server_cpu_s": 507.71
+      },
+      "longest_pause": {
+        "acknowledged": 6605376,
+        "gauges": {
+          "cold_files": [],
+          "hot_bytes": [],
+          "hot_records": []
+        },
+        "lookups_started": {
+          "failed": {
+            "n": 0
+          },
+          "status": {
+            "200": 15
+          },
+          "success": {
+            "max_ms": 160.279,
+            "n": 15,
+            "p50_ms": 107.054
+          }
+        },
+        "refusals": 20,
+        "samples": 0,
+        "seconds": 14.099191
+      },
+      "memory_events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0,
+        "sock_throttled": 67
+      },
+      "peak_to_date_mib": 3337.4,
+      "phase_us_per_row": {
+        "hot_commit": 7.804,
+        "identity_index": 17.988,
+        "validate": 8.624,
+        "wal_fsync": 29.821
+      },
+      "points": {
+        "failed": {
+          "max_ms": 15.684,
+          "n": 11,
+          "p50_ms": 4.58
+        },
+        "status": {
+          "200": 1526,
+          "429": 11
+        },
+        "success": {
+          "max_ms": 310.738,
+          "n": 1526,
+          "p50_ms": 112.303,
+          "p95_ms": 191.309,
+          "p99_ms": 232.451
+        }
+      },
+      "post_probe_point_ms": 58.799,
+      "read_seconds": 63.669,
+      "reading": {
+        "end_mib": 196.1,
+        "host_busy_pct": 76.56,
+        "peak_to_date_mib": 3337.4,
+        "server_cpu_s": 232.842
+      },
+      "rows_per_second": 28724.8,
+      "server_errors": {
+        "distinct": {
+          "memory_limit": 1
+        },
+        "loading": {},
+        "reading": {
+          "busy": 11
+        },
+        "recovery": {},
+        "verification": {}
+      },
+      "storage": {
+        "cold_bytes": 96811613,
+        "cold_files": 137,
+        "hot_records": 151616,
+        "wal_bytes": 605059720
+      },
+      "successful_qps": 24.109,
+      "target": 10000000
+    },
+    {
+      "added": 90000000,
+      "backoff": {
+        "affected_batches": 12,
+        "refusals": 148,
+        "rows_in_refused_attempts": 151552,
+        "writer_sleep_ms": 553000
+      },
+      "batch": {
+        "max_ms": 22815.204,
+        "n": 87892,
+        "p50_ms": 136.649,
+        "p95_ms": 338.628,
+        "p99_ms": 500.367
+      },
+      "checkpoint_windows": {
+        "completion": {
+          "gaps_over_1s": 33,
+          "intervals": 34,
+          "max_gap_ms": 22534.89,
+          "seconds": 671.697879
+        },
+        "other": {
+          "gaps_over_1s": 11,
+          "intervals": 166,
+          "max_gap_ms": 134197.491,
+          "seconds": 3333.8749
+        }
+      },
+      "count_verified": true,
+      "counts": {
+        "failed": {
+          "n": 0
+        },
+        "status": {
+          "200": 2
+        },
+        "success": {
+          "max_ms": 56135.663,
+          "n": 2,
+          "p50_ms": 54601.137
+        }
+      },
+      "distinct": {
+        "failed": {
+          "max_ms": 425.864,
+          "n": 1
+        },
+        "status": {
+          "507": 1
+        },
+        "success": {
+          "n": 0
+        }
+      },
+      "during_append": {
+        "failed": {
+          "n": 0
+        },
+        "status": {
+          "200": 3906
+        },
+        "success": {
+          "max_ms": 2573.662,
+          "n": 3906,
+          "p50_ms": 485.439,
+          "p95_ms": 1124.497,
+          "p99_ms": 1698.523
+        }
+      },
+      "isolated_ms": [
+        59556.901,
+        433.124,
+        630.11,
+        398.13
+      ],
+      "isolated_status": [
+        200,
+        200,
+        200,
+        200
+      ],
+      "load_seconds": 4005.552,
+      "loading": {
+        "end_mib": 1445.7,
+        "host_busy_pct": 75.79,
+        "peak_to_date_mib": 4398.1,
+        "server_cpu_s": 6879.725
+      },
+      "longest_pause": {
+        "acknowledged": 77481600,
+        "gauges": {
+          "cold_files": [
+            1131
+          ],
+          "hot_bytes": [
+            538013808
+          ],
+          "hot_records": [
+            755712
+          ]
+        },
+        "lookups_started": {
+          "failed": {
+            "n": 0
+          },
+          "status": {
+            "200": 130
+          },
+          "success": {
+            "max_ms": 1698.825,
+            "n": 130,
+            "p50_ms": 634.118,
+            "p95_ms": 1322.354,
+            "p99_ms": 1621.466
+          }
+        },
+        "refusals": 120,
+        "samples": 6,
+        "seconds": 134.197491
+      },
+      "memory_events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0,
+        "sock_throttled": 1101
+      },
+      "peak_to_date_mib": 4398.1,
+      "phase_us_per_row": {
+        "hot_commit": 9.296,
+        "identity_index": 23.545,
+        "validate": 10.93,
+        "wal_fsync": 39.758
+      },
+      "points": {
+        "failed": {
+          "n": 0
+        },
+        "status": {
+          "200": 301
+        },
+        "success": {
+          "max_ms": 922.544,
+          "n": 301,
+          "p50_ms": 609.778,
+          "p95_ms": 751.831,
+          "p99_ms": 827.772
+        }
+      },
+      "post_probe_point_ms": 469.784,
+      "read_seconds": 110.737,
+      "reading": {
+        "end_mib": 1058.9,
+        "host_busy_pct": 42.13,
+        "peak_to_date_mib": 4398.1,
+        "server_cpu_s": 295.582
+      },
+      "rows_per_second": 22468.8,
+      "server_errors": {
+        "distinct": {
+          "memory_limit": 1
+        },
+        "loading": {},
+        "reading": {},
+        "recovery": {},
+        "verification": {}
+      },
+      "storage": {
+        "cold_bytes": 956676665,
+        "cold_files": 1456,
+        "hot_records": 25216,
+        "wal_bytes": 668129544
+      },
+      "successful_qps": 2.736,
+      "target": 100000000
+    }
+  ]
+}

@@ -88,6 +88,8 @@ pub(crate) struct Trace {
     #[serde(skip)]
     peak: File,
     #[serde(skip)]
+    wave: Option<crate::wave::Boundary>,
+    #[serde(skip)]
     release: Option<Release>,
     marks: Mutex<Vec<Mark>>,
 }
@@ -114,12 +116,17 @@ impl Trace {
                 }
             }
         };
-        Ok([Self::new(a)?, Self::new(b)?])
+        Ok([Self::new(a, None)?, Self::new(b, None)?])
     }
 
-    fn new(release: Option<Release>) -> Result<Arc<Self>> {
+    pub fn wave(boundary: crate::wave::Boundary) -> Result<Arc<Self>> {
+        Self::new(None, Some(boundary))
+    }
+
+    fn new(release: Option<Release>, wave: Option<crate::wave::Boundary>) -> Result<Arc<Self>> {
         let path = savu::cgroup::read().map_err(|e| format!("{e:?}"))?.cgroup;
         Ok(Arc::new(Self {
+            wave,
             release,
             clock: OnceLock::new(),
             current: File::open(path.join("memory.current"))?,
@@ -162,7 +169,11 @@ impl Trace {
     }
 
     pub fn stage(&self, name: &'static str) -> io::Result<()> {
-        self.record(name, 0, 0)
+        self.record(name, 0, 0)?;
+        if let Some(wave) = &self.wave {
+            wave.stage(name)?;
+        }
+        Ok(())
     }
 }
 
@@ -268,8 +279,16 @@ impl Stream for Observed {
         let next = std::task::ready!(self.input.as_mut().poll_next(cx));
         // At end of input the last batch has been consumed but output has not
         // been requested. Never count another boundary for a pending poll.
-        self.trace
-            .record("batch", self.delivered, self.pool.reserved())?;
+        if let Some(wave) = &self.trace.wave {
+            if wave.before_sample(self.delivered)? {
+                self.trace
+                    .record("batch", self.delivered, self.pool.reserved())?;
+                wave.after_sample(self.delivered)?;
+            }
+        } else {
+            self.trace
+                .record("batch", self.delivered, self.pool.reserved())?;
+        }
         if let Some(release) = &self.trace.release {
             release.completed(self.delivered)?;
         }

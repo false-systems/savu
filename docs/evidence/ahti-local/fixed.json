@@ -1,0 +1,96 @@
+{
+  "initial": 77824,
+  "final": 77824,
+  "samples": 770,
+  "peak": 498610176,
+  "highest_current_sample": {
+    "start_ns": 1797347283546616092,
+    "end_ns": 1797347283549962157,
+    "slots": 2,
+    "collecting": 2,
+    "appends": 0,
+    "pool": 50442559,
+    "limit": 268435456,
+    "rust": 96063348,
+    "bound": 589824,
+    "allocated": 99904504,
+    "resident": 417280000,
+    "held": 310931456,
+    "current": 498348032,
+    "peak": 498348032,
+    "charge": 335273984,
+    "debt": 239210636
+  },
+  "unconfirmed": [],
+  "phases": [
+    {
+      "repeat": 1,
+      "mode": "double",
+      "samples": 135,
+      "overlap": 128,
+      "paused_min_pool": null,
+      "two_slots": 133,
+      "maxima": {
+        "pool": 84445364,
+        "rust": 158454583,
+        "bound": 589824,
+        "allocated": 174826048,
+        "resident": 368300032,
+        "current": 447451136,
+        "debt": 267399164,
+        "held": 340144128,
+        "slots": 2,
+        "collecting": 2,
+        "appends": 0
+      },
+      "settled_current": 447209472,
+      "settled_pool": 0
+    },
+    {
+      "repeat": 2,
+      "mode": "double",
+      "samples": 128,
+      "overlap": 109,
+      "paused_min_pool": null,
+      "two_slots": 111,
+      "maxima": {
+        "pool": 51922185,
+        "rust": 133134866,
+        "bound": 589824,
+        "allocated": 140053000,
+        "resident": 418852864,
+        "current": 498348032,
+        "debt": 304078247,
+        "held": 360001536,
+        "slots": 2,
+        "collecting": 2,
+        "appends": 0
+      },
+      "settled_current": 454676480,
+      "settled_pool": 0
+    },
+    {
+      "repeat": 3,
+      "mode": "double",
+      "samples": 130,
+      "overlap": 117,
+      "paused_min_pool": null,
+      "two_slots": 121,
+      "maxima": {
+        "pool": 84445364,
+        "rust": 154129191,
+        "bound": 589824,
+        "allocated": 174950336,
+        "resident": 385732608,
+        "current": 484106240,
+        "debt": 281444149,
+        "held": 331898880,
+        "slots": 2,
+        "collecting": 2,
+        "appends": 0
+      },
+      "settled_current": 460259328,
+      "settled_pool": 0
+    }
+  ]
+}

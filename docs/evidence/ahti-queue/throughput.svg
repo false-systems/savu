@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="445" viewBox="0 0 1060 445">
+<title>Verified answers, successful requests, queue delay and peak charge by dispatch policy</title>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="system-ui,sans-serif" fill="#192c40">
+<text x="26" y="35" text-anchor="start" font-weight="650" font-size="22">Ahti   /   Four clients sharing the same query pool</text>
+<text x="26" y="61" text-anchor="start" font-weight="400" font-size="14">Each policy received 128 requests in eight bursts. Throughput counts only correct answers and includes queue time.</text>
+<text x="186" y="106" text-anchor="start" font-weight="650" font-size="15">Correct answers</text>
+<text x="26" y="154" text-anchor="start" font-weight="650" font-size="16">Immediate</text>
+<rect x="186" y="143" width="125" height="12" fill="#e7eef4"/>
+<rect x="186" y="143" width="68.36" height="12" fill="#41678c"/>
+<text x="376" y="154" text-anchor="end" font-weight="650" font-size="14">70</text>
+<text x="26" y="213" text-anchor="start" font-weight="650" font-size="16">One slot</text>
+<rect x="186" y="202" width="125" height="12" fill="#e7eef4"/>
+<rect x="186" y="202" width="125.00" height="12" fill="#41678c"/>
+<text x="376" y="213" text-anchor="end" font-weight="650" font-size="14">128</text>
+<text x="26" y="272" text-anchor="start" font-weight="650" font-size="16">Two slots</text>
+<rect x="186" y="261" width="125" height="12" fill="#e7eef4"/>
+<rect x="186" y="261" width="113.28" height="12" fill="#41678c"/>
+<text x="376" y="272" text-anchor="end" font-weight="650" font-size="14">116</text>
+<text x="26" y="331" text-anchor="start" font-weight="650" font-size="16">Savu FIFO</text>
+<rect x="186" y="320" width="125" height="12" fill="#e7eef4"/>
+<rect x="186" y="320" width="124.02" height="12" fill="#006962"/>
+<text x="376" y="331" text-anchor="end" font-weight="650" font-size="14">127</text>
+<text x="404" y="106" text-anchor="start" font-weight="650" font-size="15">Answers / second</text>
+<rect x="404" y="143" width="125" height="12" fill="#e7eef4"/>
+<rect x="404" y="143" width="125.00" height="12" fill="#41678c"/>
+<text x="594" y="154" text-anchor="end" font-weight="650" font-size="14">9.67</text>
+<rect x="404" y="202" width="125" height="12" fill="#e7eef4"/>
+<rect x="404" y="202" width="73.08" height="12" fill="#41678c"/>
+<text x="594" y="213" text-anchor="end" font-weight="650" font-size="14">5.65</text>
+<rect x="404" y="261" width="125" height="12" fill="#e7eef4"/>
+<rect x="404" y="261" width="123.00" height="12" fill="#41678c"/>
+<text x="594" y="272" text-anchor="end" font-weight="650" font-size="14">9.51</text>
+<rect x="404" y="320" width="125" height="12" fill="#e7eef4"/>
+<rect x="404" y="320" width="26.45" height="12" fill="#006962"/>
+<text x="594" y="331" text-anchor="end" font-weight="650" font-size="14">2.05</text>
+<text x="622" y="106" text-anchor="start" font-weight="650" font-size="15">Queue p95 (ms)</text>
+<rect x="622" y="143" width="125" height="12" fill="#e7eef4"/>
+<rect x="622" y="143" width="0.00" height="12" fill="#41678c"/>
+<text x="812" y="154" text-anchor="end" font-weight="650" font-size="14">0.1</text>
+<rect x="622" y="202" width="125" height="12" fill="#e7eef4"/>
+<rect x="622" y="202" width="15.13" height="12" fill="#41678c"/>
+<text x="812" y="213" text-anchor="end" font-weight="650" font-size="14">615.1</text>
+<rect x="622" y="261" width="125" height="12" fill="#e7eef4"/>
+<rect x="622" y="261" width="6.43" height="12" fill="#41678c"/>
+<text x="812" y="272" text-anchor="end" font-weight="650" font-size="14">261.5</text>
+<rect x="622" y="320" width="125" height="12" fill="#e7eef4"/>
+<rect x="622" y="320" width="125.00" height="12" fill="#006962"/>
+<text x="812" y="331" text-anchor="end" font-weight="650" font-size="14">5,082.0</text>
+<text x="840" y="106" text-anchor="start" font-weight="650" font-size="15">Peak growth (MiB)</text>
+<rect x="840" y="143" width="125" height="12" fill="#e7eef4"/>
+<rect x="840" y="143" width="125.00" height="12" fill="#41678c"/>
+<text x="1030" y="154" text-anchor="end" font-weight="650" font-size="14">587.3</text>
+<path d="M948.97 138v22" stroke="#ad481d" stroke-width="2"/>
+<rect x="840" y="202" width="125" height="12" fill="#e7eef4"/>
+<rect x="840" y="202" width="69.47" height="12" fill="#41678c"/>
+<text x="1030" y="213" text-anchor="end" font-weight="650" font-size="14">326.4</text>
+<path d="M948.97 197v22" stroke="#ad481d" stroke-width="2"/>
+<rect x="840" y="261" width="125" height="12" fill="#e7eef4"/>
+<rect x="840" y="261" width="96.00" height="12" fill="#41678c"/>
+<text x="1030" y="272" text-anchor="end" font-weight="650" font-size="14">451.0</text>
+<path d="M948.97 256v22" stroke="#ad481d" stroke-width="2"/>
+<rect x="840" y="320" width="125" height="12" fill="#e7eef4"/>
+<rect x="840" y="320" width="70.20" height="12" fill="#006962"/>
+<text x="1030" y="331" text-anchor="end" font-weight="650" font-size="14">329.8</text>
+<path d="M948.97 315v22" stroke="#ad481d" stroke-width="2"/>
+<text x="26" y="387" text-anchor="start" font-weight="400" font-size="14">Queue delay runs from arrival to dispatch. Peak growth is the median of each burst’s largest sampled rise in cgroup charge.</text>
+<text x="26" y="413" text-anchor="start" font-weight="400" font-size="14">The orange marker shows the 512 MiB experimental growth budget. The kernel limit stayed at 6 GiB.</text>
+</g></svg>

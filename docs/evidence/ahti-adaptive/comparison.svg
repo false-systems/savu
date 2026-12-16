@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="596" viewBox="0 0 960 596">
+<title>Ahti memory peak misses by workload and sampling policy</title>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="system-ui,sans-serif">
+<text x="24" y="34" text-anchor="start" fill="#192c40" font-size="23" font-weight="650">Ahti   /   Missed peaks by workload</text>
+<text x="24" y="60" text-anchor="start" fill="#192c40" font-size="14" font-weight="400">Each cell counts misses in 18 windows. A miss means no complete reading or a reading below 95% of the kernel peak.</text>
+<text x="278" y="101" text-anchor="middle" fill="#192c40" font-size="16" font-weight="650">5 ms</text>
+<text x="23" y="133" text-anchor="start" fill="#192c40" font-size="14" font-weight="400">Row count</text>
+<rect x="208" y="110" width="140" height="35" rx="3" fill="#d9efe8"/>
+<text x="278" y="133" text-anchor="middle" fill="#192c40" font-size="16" font-weight="650">0</text>
+<text x="23" y="173" text-anchor="start" fill="#192c40" font-size="14" font-weight="400">Distinct count</text>
+<rect x="208" y="150" width="140" height="35" rx="3" fill="#d9efe8"/>
+<text x="278" y="173" text-anchor="middle" fill="#192c40" font-size="16" font-weight="650">0</text>
+<text x="23" y="213" text-anchor="start" fill="#192c40" font-size="14" font-weight="400">Staggered pair</text>
+<rect x="208" y="190" width="140" height="35" rx="3" fill="#d9efe8"/>
+<text x="278" y="213" text-anchor="middle" fill="#192c40" font-size="16" font-weight="650">0</text>
+<text x="23" y="253" text-anchor="start" fill="#192c40" font-size="14" font-weight="400">Three counts</text>
+<rect x="208" y="230" width="140" height="35" rx="3" fill="#d9efe8"/>
+<text x="278" y="253" text-anchor="middle" fill="#192c40" font-size="16" font-weight="650">0</text>
+<text x="23" y="293" text-anchor="start" fill="#192c40" font-size="14" font-weight="400">Paused reader + count</text>
+<rect x="208" y="270" width="140" height="35" rx="3" fill="#d9efe8"/>
+<text x="278" y="293" text-anchor="middle" fill="#192c40" font-size="16" font-weight="650">0</text>
+<text x="23" y="333" text-anchor="start" fill="#192c40" font-size="14" font-weight="400">Append + count</text>
+<rect x="208" y="310" width="140" height="35" rx="3" fill="#d9efe8"/>
+<text x="278" y="333" text-anchor="middle" fill="#192c40" font-size="16" font-weight="650">0</text>
+<text x="23" y="373" text-anchor="start" fill="#192c40" font-size="14" font-weight="400">Append alone</text>
+<rect x="208" y="350" width="140" height="35" rx="3" fill="#d9efe8"/>
+<text x="278" y="373" text-anchor="middle" fill="#192c40" font-size="16" font-weight="650">0</text>
+<text x="23" y="413" text-anchor="start" fill="#192c40" font-size="14" font-weight="400">Three paused readers</text>
+<rect x="208" y="390" width="140" height="35" rx="3" fill="#d9efe8"/>
+<text x="278" y="413" text-anchor="middle" fill="#192c40" font-size="16" font-weight="650">0</text>
+<text x="23" y="458" text-anchor="start" fill="#192c40" font-size="14" font-weight="650">Misses / 144</text>
+<text x="278" y="458" text-anchor="middle" fill="#192c40" font-size="15" font-weight="650">0</text>
+<text x="23" y="486" text-anchor="start" fill="#192c40" font-size="14" font-weight="400">Of which empty</text>
+<text x="278" y="486" text-anchor="middle" fill="#192c40" font-size="15" font-weight="400">0</text>
+<text x="23" y="514" text-anchor="start" fill="#192c40" font-size="14" font-weight="400">Sampler CPU (s)</text>
+<text x="278" y="514" text-anchor="middle" fill="#192c40" font-size="15" font-weight="400">25.95</text>
+<text x="23" y="542" text-anchor="start" fill="#192c40" font-size="14" font-weight="400">Server CPU (s)</text>
+<text x="278" y="542" text-anchor="middle" fill="#192c40" font-size="15" font-weight="400">64.38</text>
+<text x="424" y="101" text-anchor="middle" fill="#192c40" font-size="16" font-weight="650">10 ms</text>
+<rect x="354" y="110" width="140" height="35" rx="3" fill="#d9efe8"/>
+<text x="424" y="133" text-anchor="middle" fill="#192c40" font-size="16" font-weight="650">0</text>
+<rect x="354" y="150" width="140" height="35" rx="3" fill="#ffe9ca"/>
+<text x="424" y="173" text-anchor="middle" fill="#192c40" font-size="16" font-weight="650">2</text>
+<rect x="354" y="190" width="140" height="35" rx="3" fill="#d9efe8"/>
+<text x="424" y="213" text-anchor="middle" fill="#192c40" font-size="16" font-weight="650">0</text>
+<rect x="354" y="230" width="140" height="35" rx="3" fill="#d9efe8"/>
+<text x="424" y="253" text-anchor="middle" fill="#192c40" font-size="16" font-weight="650">0</text>
+<rect x="354" y="270" width="140" height="35" rx="3" fill="#d9efe8"/>
+<text x="424" y="293" text-anchor="middle" fill="#192c40" font-size="16" font-weight="650">0</text>
+<rect x="354" y="310" width="140" height="35" rx="3" fill="#d9efe8"/>
+<text x="424" y="333" text-anchor="middle" fill="#192c40" font-size="16" font-weight="650">0</text>
+<rect x="354" y="350" width="140" height="35" rx="3" fill="#d9efe8"/>
+<text x="424" y="373" text-anchor="middle" fill="#192c40" font-size="16" font-weight="650">0</text>
+<rect x="354" y="390" width="140" height="35" rx="3" fill="#d9efe8"/>
+<text x="424" y="413" text-anchor="middle" fill="#192c40" font-size="16" font-weight="650">0</text>
+<text x="424" y="458" text-anchor="middle" fill="#192c40" font-size="15" font-weight="650">2</text>
+<text x="424" y="486" text-anchor="middle" fill="#192c40" font-size="15" font-weight="400">0</text>
+<text x="424" y="514" text-anchor="middle" fill="#192c40" font-size="15" font-weight="400">14.70</text>
+<text x="424" y="542" text-anchor="middle" fill="#192c40" font-size="15" font-weight="400">50.79</text>
+<text x="570" y="101" text-anchor="middle" fill="#192c40" font-size="16" font-weight="650">Adaptive</text>
+<rect x="500" y="110" width="140" height="35" rx="3" fill="#d9efe8"/>
+<text x="570" y="133" text-anchor="middle" fill="#192c40" font-size="16" font-weight="650">0</text>
+<rect x="500" y="150" width="140" height="35" rx="3" fill="#ffe9ca"/>
+<text x="570" y="173" text-anchor="middle" fill="#192c40" font-size="16" font-weight="650">2</text>
+<rect x="500" y="190" width="140" height="35" rx="3" fill="#d9efe8"/>
+<text x="570" y="213" text-anchor="middle" fill="#192c40" font-size="16" font-weight="650">0</text>
+<rect x="500" y="230" width="140" height="35" rx="3" fill="#d9efe8"/>
+<text x="570" y="253" text-anchor="middle" fill="#192c40" font-size="16" font-weight="650">0</text>
+<rect x="500" y="270" width="140" height="35" rx="3" fill="#d9efe8"/>
+<text x="570" y="293" text-anchor="middle" fill="#192c40" font-size="16" font-weight="650">0</text>
+<rect x="500" y="310" width="140" height="35" rx="3" fill="#d9efe8"/>
+<text x="570" y="333" text-anchor="middle" fill="#192c40" font-size="16" font-weight="650">0</text>
+<rect x="500" y="350" width="140" height="35" rx="3" fill="#d9efe8"/>
+<text x="570" y="373" text-anchor="middle" fill="#192c40" font-size="16" font-weight="650">0</text>
+<rect x="500" y="390" width="140" height="35" rx="3" fill="#d9efe8"/>
+<text x="570" y="413" text-anchor="middle" fill="#192c40" font-size="16" font-weight="650">0</text>
+<text x="570" y="458" text-anchor="middle" fill="#192c40" font-size="15" font-weight="650">2</text>
+<text x="570" y="486" text-anchor="middle" fill="#192c40" font-size="15" font-weight="400">0</text>
+<text x="570" y="514" text-anchor="middle" fill="#192c40" font-size="15" font-weight="400">9.12</text>
+<text x="570" y="542" text-anchor="middle" fill="#192c40" font-size="15" font-weight="400">47.38</text>
+<text x="716" y="101" text-anchor="middle" fill="#192c40" font-size="16" font-weight="650">25 ms</text>
+<rect x="646" y="110" width="140" height="35" rx="3" fill="#d9efe8"/>
+<text x="716" y="133" text-anchor="middle" fill="#192c40" font-size="16" font-weight="650">0</text>
+<rect x="646" y="150" width="140" height="35" rx="3" fill="#f9c2a6"/>
+<text x="716" y="173" text-anchor="middle" fill="#192c40" font-size="16" font-weight="650">8</text>
+<rect x="646" y="190" width="140" height="35" rx="3" fill="#ffe9ca"/>
+<text x="716" y="213" text-anchor="middle" fill="#192c40" font-size="16" font-weight="650">1</text>
+<rect x="646" y="230" width="140" height="35" rx="3" fill="#ffe9ca"/>
+<text x="716" y="253" text-anchor="middle" fill="#192c40" font-size="16" font-weight="650">1</text>
+<rect x="646" y="270" width="140" height="35" rx="3" fill="#ffe9ca"/>
+<text x="716" y="293" text-anchor="middle" fill="#192c40" font-size="16" font-weight="650">1</text>
+<rect x="646" y="310" width="140" height="35" rx="3" fill="#d9efe8"/>
+<text x="716" y="333" text-anchor="middle" fill="#192c40" font-size="16" font-weight="650">0</text>
+<rect x="646" y="350" width="140" height="35" rx="3" fill="#d9efe8"/>
+<text x="716" y="373" text-anchor="middle" fill="#192c40" font-size="16" font-weight="650">0</text>
+<rect x="646" y="390" width="140" height="35" rx="3" fill="#d9efe8"/>
+<text x="716" y="413" text-anchor="middle" fill="#192c40" font-size="16" font-weight="650">0</text>
+<text x="716" y="458" text-anchor="middle" fill="#192c40" font-size="15" font-weight="650">11</text>
+<text x="716" y="486" text-anchor="middle" fill="#192c40" font-size="15" font-weight="400">0</text>
+<text x="716" y="514" text-anchor="middle" fill="#192c40" font-size="15" font-weight="400">6.46</text>
+<text x="716" y="542" text-anchor="middle" fill="#192c40" font-size="15" font-weight="400">41.51</text>
+<text x="862" y="101" text-anchor="middle" fill="#192c40" font-size="16" font-weight="650">50 ms</text>
+<rect x="792" y="110" width="140" height="35" rx="3" fill="#ffe9ca"/>
+<text x="862" y="133" text-anchor="middle" fill="#192c40" font-size="16" font-weight="650">1</text>
+<rect x="792" y="150" width="140" height="35" rx="3" fill="#f9c2a6"/>
+<text x="862" y="173" text-anchor="middle" fill="#192c40" font-size="16" font-weight="650">7</text>
+<rect x="792" y="190" width="140" height="35" rx="3" fill="#ffe9ca"/>
+<text x="862" y="213" text-anchor="middle" fill="#192c40" font-size="16" font-weight="650">1</text>
+<rect x="792" y="230" width="140" height="35" rx="3" fill="#f9c2a6"/>
+<text x="862" y="253" text-anchor="middle" fill="#192c40" font-size="16" font-weight="650">7</text>
+<rect x="792" y="270" width="140" height="35" rx="3" fill="#d9efe8"/>
+<text x="862" y="293" text-anchor="middle" fill="#192c40" font-size="16" font-weight="650">0</text>
+<rect x="792" y="310" width="140" height="35" rx="3" fill="#d9efe8"/>
+<text x="862" y="333" text-anchor="middle" fill="#192c40" font-size="16" font-weight="650">0</text>
+<rect x="792" y="350" width="140" height="35" rx="3" fill="#d9efe8"/>
+<text x="862" y="373" text-anchor="middle" fill="#192c40" font-size="16" font-weight="650">0</text>
+<rect x="792" y="390" width="140" height="35" rx="3" fill="#d9efe8"/>
+<text x="862" y="413" text-anchor="middle" fill="#192c40" font-size="16" font-weight="650">0</text>
+<text x="862" y="458" text-anchor="middle" fill="#192c40" font-size="15" font-weight="650">16</text>
+<text x="862" y="486" text-anchor="middle" fill="#192c40" font-size="15" font-weight="400">1</text>
+<text x="862" y="514" text-anchor="middle" fill="#192c40" font-size="15" font-weight="400">3.84</text>
+<text x="862" y="542" text-anchor="middle" fill="#192c40" font-size="15" font-weight="400">42.68</text>
+<text x="24" y="578" text-anchor="start" fill="#192c40" font-size="13" font-weight="400">CPU totals cover six servers per policy. The sampler thread is included in server CPU. The off control is in the report.</text>
+</g></svg>

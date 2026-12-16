@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="590" viewBox="0 0 1040 590">
+<title>Size-only FIFO minus reuse-aware Savu by matched CPU-controlled block</title>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="DejaVu Sans,sans-serif">
+<text x="26" y="39" text-anchor="start" font-weight="700" font-size="23" fill="#172e46">What changes when only query size governs admission?</text>
+<text x="26" y="68" text-anchor="start" font-weight="400" font-size="14" fill="#172e46">Each row subtracts reuse-aware Savu from the size-only queue in the same block. Each burst has 16 requests.</text>
+<rect x="20" y="90" width="494" height="50" rx="4" fill="#ecf1f6"/>
+<text x="32" y="122" text-anchor="start" font-weight="700" font-size="18" fill="#172e46">Heavy only</text>
+<text x="32" y="172" text-anchor="start" font-weight="700" font-size="14" fill="#172e46">Block</text>
+<text x="47" y="206" text-anchor="middle" font-weight="600" font-size="14" fill="#172e46">1</text>
+<text x="47" y="245" text-anchor="middle" font-weight="600" font-size="14" fill="#172e46">2</text>
+<text x="47" y="284" text-anchor="middle" font-weight="600" font-size="14" fill="#172e46">3</text>
+<text x="47" y="323" text-anchor="middle" font-weight="600" font-size="14" fill="#172e46">4</text>
+<text x="47" y="362" text-anchor="middle" font-weight="600" font-size="14" fill="#172e46">5</text>
+<text x="47" y="401" text-anchor="middle" font-weight="600" font-size="14" fill="#172e46">6</text>
+<text x="47" y="440" text-anchor="middle" font-weight="600" font-size="14" fill="#172e46">7</text>
+<text x="105" y="440" text-anchor="start" font-weight="400" font-size="14" fill="#172e46">No qualifying pair</text>
+<text x="47" y="479" text-anchor="middle" font-weight="600" font-size="14" fill="#172e46">8</text>
+<text x="186" y="172" text-anchor="middle" font-weight="700" font-size="14" fill="#172e46">Answers / sec</text>
+<path d="M166 186v30" stroke="#9cabb8" stroke-width="1"/>
+<rect x="166.00" y="195" width="26.28" height="12" fill="#006c63"/>
+<text x="291" y="206" text-anchor="end" font-weight="600" font-size="14" fill="#006c63">+0.21</text>
+<path d="M166 225v30" stroke="#9cabb8" stroke-width="1"/>
+<rect x="166.00" y="234" width="29.41" height="12" fill="#006c63"/>
+<text x="291" y="245" text-anchor="end" font-weight="600" font-size="14" fill="#006c63">+0.23</text>
+<path d="M166 264v30" stroke="#9cabb8" stroke-width="1"/>
+<rect x="166.00" y="273" width="34.53" height="12" fill="#006c63"/>
+<text x="291" y="284" text-anchor="end" font-weight="600" font-size="14" fill="#006c63">+0.27</text>
+<path d="M166 303v30" stroke="#9cabb8" stroke-width="1"/>
+<rect x="166.00" y="312" width="25.58" height="12" fill="#006c63"/>
+<text x="291" y="323" text-anchor="end" font-weight="600" font-size="14" fill="#006c63">+0.20</text>
+<path d="M166 342v30" stroke="#9cabb8" stroke-width="1"/>
+<rect x="166.00" y="351" width="28.98" height="12" fill="#006c63"/>
+<text x="291" y="362" text-anchor="end" font-weight="600" font-size="14" fill="#006c63">+0.23</text>
+<path d="M166 381v30" stroke="#9cabb8" stroke-width="1"/>
+<rect x="166.00" y="390" width="37.48" height="12" fill="#006c63"/>
+<text x="291" y="401" text-anchor="end" font-weight="600" font-size="14" fill="#006c63">+0.29</text>
+<path d="M166 459v30" stroke="#9cabb8" stroke-width="1"/>
+<rect x="166.00" y="468" width="25.38" height="12" fill="#006c63"/>
+<text x="291" y="479" text-anchor="end" font-weight="600" font-size="14" fill="#006c63">+0.20</text>
+<text x="393" y="172" text-anchor="middle" font-weight="700" font-size="14" fill="#172e46">Peak rise (MiB)</text>
+<path d="M373 186v30" stroke="#9cabb8" stroke-width="1"/>
+<rect x="369.79" y="195" width="3.21" height="12" fill="#006c63"/>
+<text x="498" y="206" text-anchor="end" font-weight="600" font-size="14" fill="#006c63">-2.2</text>
+<path d="M373 225v30" stroke="#9cabb8" stroke-width="1"/>
+<rect x="373.00" y="234" width="41.54" height="12" fill="#a14518"/>
+<text x="498" y="245" text-anchor="end" font-weight="600" font-size="14" fill="#a14518">+28.6</text>
+<path d="M373 264v30" stroke="#9cabb8" stroke-width="1"/>
+<rect x="370.70" y="273" width="2.30" height="12" fill="#006c63"/>
+<text x="498" y="284" text-anchor="end" font-weight="600" font-size="14" fill="#006c63">-1.6</text>
+<path d="M373 303v30" stroke="#9cabb8" stroke-width="1"/>
+<rect x="373.00" y="312" width="17.59" height="12" fill="#a14518"/>
+<text x="498" y="323" text-anchor="end" font-weight="600" font-size="14" fill="#a14518">+12.1</text>
+<path d="M373 342v30" stroke="#9cabb8" stroke-width="1"/>
+<rect x="363.23" y="351" width="9.77" height="12" fill="#006c63"/>
+<text x="498" y="362" text-anchor="end" font-weight="600" font-size="14" fill="#006c63">-6.7</text>
+<path d="M373 381v30" stroke="#9cabb8" stroke-width="1"/>
+<rect x="373.00" y="390" width="10.72" height="12" fill="#a14518"/>
+<text x="498" y="401" text-anchor="end" font-weight="600" font-size="14" fill="#a14518">+7.4</text>
+<path d="M373 459v30" stroke="#9cabb8" stroke-width="1"/>
+<rect x="373.00" y="468" width="31.30" height="12" fill="#a14518"/>
+<text x="498" y="479" text-anchor="end" font-weight="600" font-size="14" fill="#a14518">+21.5</text>
+<rect x="526" y="90" width="494" height="50" rx="4" fill="#ecf1f6"/>
+<text x="538" y="122" text-anchor="start" font-weight="700" font-size="18" fill="#172e46">Heavy and small</text>
+<text x="538" y="172" text-anchor="start" font-weight="700" font-size="14" fill="#172e46">Block</text>
+<text x="553" y="206" text-anchor="middle" font-weight="600" font-size="14" fill="#172e46">1</text>
+<text x="553" y="245" text-anchor="middle" font-weight="600" font-size="14" fill="#172e46">2</text>
+<text x="553" y="284" text-anchor="middle" font-weight="600" font-size="14" fill="#172e46">3</text>
+<text x="553" y="323" text-anchor="middle" font-weight="600" font-size="14" fill="#172e46">4</text>
+<text x="553" y="362" text-anchor="middle" font-weight="600" font-size="14" fill="#172e46">5</text>
+<text x="553" y="401" text-anchor="middle" font-weight="600" font-size="14" fill="#172e46">6</text>
+<text x="553" y="440" text-anchor="middle" font-weight="600" font-size="14" fill="#172e46">7</text>
+<text x="611" y="440" text-anchor="start" font-weight="400" font-size="14" fill="#172e46">No qualifying pair</text>
+<text x="553" y="479" text-anchor="middle" font-weight="600" font-size="14" fill="#172e46">8</text>
+<text x="611" y="479" text-anchor="start" font-weight="400" font-size="14" fill="#172e46">No qualifying pair</text>
+<text x="692" y="172" text-anchor="middle" font-weight="700" font-size="14" fill="#172e46">Answers / sec</text>
+<path d="M672 186v30" stroke="#9cabb8" stroke-width="1"/>
+<rect x="672.00" y="195" width="14.53" height="12" fill="#006c63"/>
+<text x="797" y="206" text-anchor="end" font-weight="600" font-size="14" fill="#006c63">+0.11</text>
+<path d="M672 225v30" stroke="#9cabb8" stroke-width="1"/>
+<rect x="672.00" y="234" width="46.05" height="12" fill="#006c63"/>
+<text x="797" y="245" text-anchor="end" font-weight="600" font-size="14" fill="#006c63">+0.36</text>
+<path d="M672 264v30" stroke="#9cabb8" stroke-width="1"/>
+<rect x="669.81" y="273" width="2.19" height="12" fill="#a14518"/>
+<text x="797" y="284" text-anchor="end" font-weight="600" font-size="14" fill="#a14518">-0.02</text>
+<path d="M672 303v30" stroke="#9cabb8" stroke-width="1"/>
+<rect x="672.00" y="312" width="56.00" height="12" fill="#006c63"/>
+<text x="797" y="323" text-anchor="end" font-weight="600" font-size="14" fill="#006c63">+0.44</text>
+<path d="M672 342v30" stroke="#9cabb8" stroke-width="1"/>
+<rect x="672.00" y="351" width="16.97" height="12" fill="#006c63"/>
+<text x="797" y="362" text-anchor="end" font-weight="600" font-size="14" fill="#006c63">+0.13</text>
+<path d="M672 381v30" stroke="#9cabb8" stroke-width="1"/>
+<rect x="652.00" y="390" width="20.00" height="12" fill="#a14518"/>
+<text x="797" y="401" text-anchor="end" font-weight="600" font-size="14" fill="#a14518">-0.16</text>
+<text x="899" y="172" text-anchor="middle" font-weight="700" font-size="14" fill="#172e46">Peak rise (MiB)</text>
+<path d="M879 186v30" stroke="#9cabb8" stroke-width="1"/>
+<rect x="823.00" y="195" width="56.00" height="12" fill="#006c63"/>
+<text x="1004" y="206" text-anchor="end" font-weight="600" font-size="14" fill="#006c63">-38.5</text>
+<path d="M879 225v30" stroke="#9cabb8" stroke-width="1"/>
+<rect x="837.60" y="234" width="41.40" height="12" fill="#006c63"/>
+<text x="1004" y="245" text-anchor="end" font-weight="600" font-size="14" fill="#006c63">-28.5</text>
+<path d="M879 264v30" stroke="#9cabb8" stroke-width="1"/>
+<rect x="824.10" y="273" width="54.90" height="12" fill="#006c63"/>
+<text x="1004" y="284" text-anchor="end" font-weight="600" font-size="14" fill="#006c63">-37.7</text>
+<path d="M879 303v30" stroke="#9cabb8" stroke-width="1"/>
+<rect x="879.00" y="312" width="33.52" height="12" fill="#a14518"/>
+<text x="1004" y="323" text-anchor="end" font-weight="600" font-size="14" fill="#a14518">+23.0</text>
+<path d="M879 342v30" stroke="#9cabb8" stroke-width="1"/>
+<rect x="879.00" y="351" width="36.57" height="12" fill="#a14518"/>
+<text x="1004" y="362" text-anchor="end" font-weight="600" font-size="14" fill="#a14518">+25.1</text>
+<path d="M879 381v30" stroke="#9cabb8" stroke-width="1"/>
+<rect x="879.00" y="390" width="20.42" height="12" fill="#a14518"/>
+<text x="1004" y="401" text-anchor="end" font-weight="600" font-size="14" fill="#a14518">+14.0</text>
+<text x="26" y="526" text-anchor="start" font-weight="600" font-size="14" fill="#172e46">Green favors size-only. It means more correct answers per second or a smaller rise in cgroup memory.</text>
+<text x="26" y="555" text-anchor="start" font-weight="400" font-size="14" fill="#172e46">Only pairs meeting the CPU criteria appear here. Each column uses the same scale across both workloads.</text>
+</g></svg>

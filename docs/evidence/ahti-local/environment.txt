@@ -1,0 +1,11 @@
+Ahti archive 466d43e554fe025bc9008cddc428d3420beab291
+Savu library deb1f177feca04b29b2a3d7cf9002dcdaaa10709
+Linux 7.3.6-300.fc45.x86_64 x86_64
+rustc 1.97.1 (8bab26f4f 2026-07-14)
+Python 3.15.2
+DataFusion 55.3.0, Arrow 59.3.3, tikv-jemallocator 0.7.0
+Cargo dev profile, debug=0, 4 Tokio workers, no spill
+1 GiB cgroup, zero swap, 256 MiB query pool, four query slots
+97c53af2cf02ddb30d16b383837c645b9bf4592d42dad34cfa393343cbf89c27  ahti
+11fbdd70511d5d65754036cb69de80a5cd11fa3da7ae40254ba6178e243238d6  savu_load
+b91c4968b5659cd0b4937fbcca33fb1ca79d36f428762cc2e450a638a7f37d31  instrumented.lock

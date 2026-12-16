@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="460" viewBox="0 0 960 460">
+<title>Highest sampled memory.current during each client window, MB</title>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="system-ui,sans-serif" fill="#192c40" font-size="14">
+<text x="26" y="34" text-anchor="start" font-size="21">Ahti   /   Peak memory.current per window (MB)</text>
+<path d="M515,21 H547" stroke="#006d77" stroke-width="2"/>
+<text x="555" y="26" text-anchor="start" font-size="14">Plain, block 1</text>
+<path d="M724,21 H756" stroke="#b23b13" stroke-width="2"/>
+<text x="764" y="26" text-anchor="start" font-size="14">With Savu, block 1</text>
+<path d="M515,44 H547" stroke="#b23b13" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="555" y="49" text-anchor="start" font-size="14">With Savu, block 2</text>
+<path d="M724,44 H756" stroke="#006d77" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="764" y="49" text-anchor="start" font-size="14">Plain, block 2</text>
+<text x="176.0" y="87" text-anchor="middle" font-size="14">Pass 1</text>
+<rect x="292" y="66" width="232" height="344" fill="#eef3f6"/>
+<text x="408.0" y="87" text-anchor="middle" font-size="14">Pass 2</text>
+<text x="640.0" y="87" text-anchor="middle" font-size="14">Pass 3</text>
+<rect x="756" y="66" width="174" height="344" fill="#eef3f6"/>
+<text x="843.0" y="87" text-anchor="middle" font-size="14">Fixed size</text>
+<path d="M60,375.0 H930" stroke="#dee5ea" stroke-width="2"/>
+<text x="51" y="380.0" text-anchor="end" font-size="14">0</text>
+<path d="M60,321.0 H930" stroke="#dee5ea" stroke-width="2"/>
+<text x="51" y="326.0" text-anchor="end" font-size="14">100</text>
+<path d="M60,267.0 H930" stroke="#dee5ea" stroke-width="2"/>
+<text x="51" y="272.0" text-anchor="end" font-size="14">200</text>
+<path d="M60,213.0 H930" stroke="#dee5ea" stroke-width="2"/>
+<text x="51" y="218.0" text-anchor="end" font-size="14">300</text>
+<path d="M60,159.0 H930" stroke="#dee5ea" stroke-width="2"/>
+<text x="51" y="164.0" text-anchor="end" font-size="14">400</text>
+<path d="M60,105.0 H930" stroke="#dee5ea" stroke-width="2"/>
+<text x="51" y="110.0" text-anchor="end" font-size="14">500</text>
+<text x="89" y="399" text-anchor="middle" font-size="14">One</text>
+<text x="147" y="399" text-anchor="middle" font-size="14">Pair</text>
+<text x="205" y="399" text-anchor="middle" font-size="14">Pause</text>
+<text x="263" y="399" text-anchor="middle" font-size="14">Write</text>
+<text x="321" y="399" text-anchor="middle" font-size="14">One</text>
+<text x="379" y="399" text-anchor="middle" font-size="14">Pair</text>
+<text x="437" y="399" text-anchor="middle" font-size="14">Pause</text>
+<text x="495" y="399" text-anchor="middle" font-size="14">Write</text>
+<text x="553" y="399" text-anchor="middle" font-size="14">One</text>
+<text x="611" y="399" text-anchor="middle" font-size="14">Pair</text>
+<text x="669" y="399" text-anchor="middle" font-size="14">Pause</text>
+<text x="727" y="399" text-anchor="middle" font-size="14">Write</text>
+<text x="785" y="399" text-anchor="middle" font-size="14">Pair</text>
+<text x="843" y="399" text-anchor="middle" font-size="14">Pair</text>
+<text x="901" y="399" text-anchor="middle" font-size="14">Pair</text>
+<polyline points="89,269.15 147,254.12 205,248.7 263,258.03 321,263.95 379,248.23 437,243.62 495,245.24 553,261.86 611,238.35 669,228.22 727,211.59 785,135.69 843,140.11 901,152.43" fill="none" stroke="#006d77" stroke-width="2.5"/>
+<circle cx="89" cy="269.15" r="3" stroke="#006d77" stroke-width="2" fill="#006d77"/>
+<circle cx="147" cy="254.12" r="3" stroke="#006d77" stroke-width="2" fill="#006d77"/>
+<circle cx="205" cy="248.7" r="3" stroke="#006d77" stroke-width="2" fill="#006d77"/>
+<circle cx="263" cy="258.03" r="3" stroke="#006d77" stroke-width="2" fill="#006d77"/>
+<circle cx="321" cy="263.95" r="3" stroke="#006d77" stroke-width="2" fill="#006d77"/>
+<circle cx="379" cy="248.23" r="3" stroke="#006d77" stroke-width="2" fill="#006d77"/>
+<circle cx="437" cy="243.62" r="3" stroke="#006d77" stroke-width="2" fill="#006d77"/>
+<circle cx="495" cy="245.24" r="3" stroke="#006d77" stroke-width="2" fill="#006d77"/>
+<circle cx="553" cy="261.86" r="3" stroke="#006d77" stroke-width="2" fill="#006d77"/>
+<circle cx="611" cy="238.35" r="3" stroke="#006d77" stroke-width="2" fill="#006d77"/>
+<circle cx="669" cy="228.22" r="3" stroke="#006d77" stroke-width="2" fill="#006d77"/>
+<circle cx="727" cy="211.59" r="3" stroke="#006d77" stroke-width="2" fill="#006d77"/>
+<circle cx="785" cy="135.69" r="3" stroke="#006d77" stroke-width="2" fill="#006d77"/>
+<circle cx="843" cy="140.11" r="3" stroke="#006d77" stroke-width="2" fill="#006d77"/>
+<circle cx="901" cy="152.43" r="3" stroke="#006d77" stroke-width="2" fill="#006d77"/>
+<polyline points="89,267.47 147,254.78 205,246.53 263,253.99 321,264.72 379,248.78 437,240.71 495,256.54 553,262.04 611,241.08 669,189.81 727,190.88 785,175.38 843,180.59 901,181.7" fill="none" stroke="#b23b13" stroke-width="2.5"/>
+<circle cx="89" cy="267.47" r="3" stroke="#b23b13" stroke-width="2" fill="#b23b13"/>
+<circle cx="147" cy="254.78" r="3" stroke="#b23b13" stroke-width="2" fill="#b23b13"/>
+<circle cx="205" cy="246.53" r="3" stroke="#b23b13" stroke-width="2" fill="#b23b13"/>
+<circle cx="263" cy="253.99" r="3" stroke="#b23b13" stroke-width="2" fill="#b23b13"/>
+<circle cx="321" cy="264.72" r="3" stroke="#b23b13" stroke-width="2" fill="#b23b13"/>
+<circle cx="379" cy="248.78" r="3" stroke="#b23b13" stroke-width="2" fill="#b23b13"/>
+<circle cx="437" cy="240.71" r="3" stroke="#b23b13" stroke-width="2" fill="#b23b13"/>
+<circle cx="495" cy="256.54" r="3" stroke="#b23b13" stroke-width="2" fill="#b23b13"/>
+<circle cx="553" cy="262.04" r="3" stroke="#b23b13" stroke-width="2" fill="#b23b13"/>
+<circle cx="611" cy="241.08" r="3" stroke="#b23b13" stroke-width="2" fill="#b23b13"/>
+<circle cx="669" cy="189.81" r="3" stroke="#b23b13" stroke-width="2" fill="#b23b13"/>
+<circle cx="727" cy="190.88" r="3" stroke="#b23b13" stroke-width="2" fill="#b23b13"/>
+<circle cx="785" cy="175.38" r="3" stroke="#b23b13" stroke-width="2" fill="#b23b13"/>
+<circle cx="843" cy="180.59" r="3" stroke="#b23b13" stroke-width="2" fill="#b23b13"/>
+<circle cx="901" cy="181.7" r="3" stroke="#b23b13" stroke-width="2" fill="#b23b13"/>
+<polyline points="89,270.46 147,260.76 205,250.24 263,254.61 321,267.07 379,247.13 437,243.46 495,248.14 553,256.25 611,204.58 669,161.23 727,182.79 785,180.86 843,178.43 901,197.4" fill="none" stroke="#b23b13" stroke-width="2.5" stroke-dasharray="6 4"/>
+<circle cx="89" cy="270.46" r="3" stroke="#b23b13" stroke-width="2" fill="white"/>
+<circle cx="147" cy="260.76" r="3" stroke="#b23b13" stroke-width="2" fill="white"/>
+<circle cx="205" cy="250.24" r="3" stroke="#b23b13" stroke-width="2" fill="white"/>
+<circle cx="263" cy="254.61" r="3" stroke="#b23b13" stroke-width="2" fill="white"/>
+<circle cx="321" cy="267.07" r="3" stroke="#b23b13" stroke-width="2" fill="white"/>
+<circle cx="379" cy="247.13" r="3" stroke="#b23b13" stroke-width="2" fill="white"/>
+<circle cx="437" cy="243.46" r="3" stroke="#b23b13" stroke-width="2" fill="white"/>
+<circle cx="495" cy="248.14" r="3" stroke="#b23b13" stroke-width="2" fill="white"/>
+<circle cx="553" cy="256.25" r="3" stroke="#b23b13" stroke-width="2" fill="white"/>
+<circle cx="611" cy="204.58" r="3" stroke="#b23b13" stroke-width="2" fill="white"/>
+<circle cx="669" cy="161.23" r="3" stroke="#b23b13" stroke-width="2" fill="white"/>
+<circle cx="727" cy="182.79" r="3" stroke="#b23b13" stroke-width="2" fill="white"/>
+<circle cx="785" cy="180.86" r="3" stroke="#b23b13" stroke-width="2" fill="white"/>
+<circle cx="843" cy="178.43" r="3" stroke="#b23b13" stroke-width="2" fill="white"/>
+<circle cx="901" cy="197.4" r="3" stroke="#b23b13" stroke-width="2" fill="white"/>
+<polyline points="89,266.75 147,246.71 205,244.74 263,262.93 321,251.0 379,210.77 437,180.2 495,197.84 553,248.59 611,218.11 669,200.65 727,208.18 785,190.03 843,180.02 901,191.75" fill="none" stroke="#006d77" stroke-width="2.5" stroke-dasharray="6 4"/>
+<circle cx="89" cy="266.75" r="3" stroke="#006d77" stroke-width="2" fill="white"/>
+<circle cx="147" cy="246.71" r="3" stroke="#006d77" stroke-width="2" fill="white"/>
+<circle cx="205" cy="244.74" r="3" stroke="#006d77" stroke-width="2" fill="white"/>
+<circle cx="263" cy="262.93" r="3" stroke="#006d77" stroke-width="2" fill="white"/>
+<circle cx="321" cy="251.0" r="3" stroke="#006d77" stroke-width="2" fill="white"/>
+<circle cx="379" cy="210.77" r="3" stroke="#006d77" stroke-width="2" fill="white"/>
+<circle cx="437" cy="180.2" r="3" stroke="#006d77" stroke-width="2" fill="white"/>
+<circle cx="495" cy="197.84" r="3" stroke="#006d77" stroke-width="2" fill="white"/>
+<circle cx="553" cy="248.59" r="3" stroke="#006d77" stroke-width="2" fill="white"/>
+<circle cx="611" cy="218.11" r="3" stroke="#006d77" stroke-width="2" fill="white"/>
+<circle cx="669" cy="200.65" r="3" stroke="#006d77" stroke-width="2" fill="white"/>
+<circle cx="727" cy="208.18" r="3" stroke="#006d77" stroke-width="2" fill="white"/>
+<circle cx="785" cy="190.03" r="3" stroke="#006d77" stroke-width="2" fill="white"/>
+<circle cx="843" cy="180.02" r="3" stroke="#006d77" stroke-width="2" fill="white"/>
+<circle cx="901" cy="191.75" r="3" stroke="#006d77" stroke-width="2" fill="white"/>
+<text x="26" y="442" text-anchor="start" font-size="14">One and Pair count distinct payloads. Pause adds a stalled reader. Write adds concurrent gRPC appends.</text>
+</g></svg>
