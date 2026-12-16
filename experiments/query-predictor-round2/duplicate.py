@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 import sys
 
-from experiment import cli, emit, validate
+from experiment import cli, emit, read_attempts, validate
 from growth import exact, limits, pool, power
 from overlap import blind, check as old_check, old_buckets, revise, table
 from v2 import estimate
@@ -100,10 +100,8 @@ def check(case, out):
 
 def replay(root):
     """Retrospective analysis only. Never change the original verdict."""
-    cases = json.loads((root / "predictions.json").read_text())
-    lines = (root / "observations.jsonl").read_text().splitlines()[1:]
-    return [validate(model(c["job"], c["v2"]), json.loads(line), check)
-            for c, line in zip(cases, lines, strict=True)]
+    attempts = read_attempts(root / "predictions.json", root / "observations.jsonl")
+    return [validate(model(c["job"], c["v2"]), record, check) for c, record in attempts]
 
 
 if __name__ == "__main__":

@@ -2,6 +2,7 @@
 import hashlib
 import json
 from pathlib import Path
+import re
 import subprocess
 import sys
 
@@ -123,19 +124,58 @@ def validate(case, record, checker):
         return dict(id=case["job"]["input"]["id"], failures=[str(err)], invalid=True)
 
 
+def legacy_worker(path):
+    """The original list-only schedules pinned the worker in environment.txt."""
+    directory = Path(path).parent
+    if directory.name == "v2" and directory.parent.name == "query-predictor-round2":
+        directory = directory.parent  # The holdout shared the ownership worker.
+    environment = directory / "environment.txt"
+    if not environment.is_file():
+        raise ValueError("missing worker environment for legacy predictions")
+    hashes = re.findall(r"^([0-9a-f]{64})  (?:savu-ownership|growth|overlap|enforce)$",
+                        environment.read_text(), re.MULTILINE)
+    if len(hashes) != 1:
+        raise ValueError("expected one worker digest in environment.txt")
+    return hashes[0]
+
+
+def read_plan(path, binary=None):
+    raw = Path(path).read_bytes()
+    plan = json.loads(raw)
+    if isinstance(plan, list):
+        cases, worker = plan, legacy_worker(path)
+    elif isinstance(plan, dict):
+        cases, worker = plan.get("cases"), plan.get("binary_sha256")
+    else:
+        raise ValueError("invalid predictions")
+    if (not isinstance(cases, list) or not cases or not isinstance(worker, str)
+            or not re.fullmatch("[0-9a-f]{64}", worker)):
+        raise ValueError("invalid predictions or worker digest")
+    if binary is not None and digest(Path(binary).read_bytes()) != worker:
+        raise ValueError("wrong worker for predictions")
+    return cases, dict(predictions_sha256=digest(raw), binary_sha256=worker)
+
+
+def read_attempts(path, observations):
+    cases, expected = read_plan(path)
+    header, *attempts = map(json.loads, Path(observations).read_text().splitlines())
+    if header != expected or len(cases) != len(attempts):
+        raise ValueError("wrong worker, predictions or incomplete schedule")
+    return zip(cases, attempts, strict=True)
+
+
 def cli(predict, checker):
     command, *args = sys.argv[1:]
     if command == "predict":
-        emit(predict(*args))
+        emit(dict(binary_sha256=digest(Path(args[0]).read_bytes()), cases=predict(*args)))
         return
     if command == "run":
         binary, path, *fixtures = args
-        raw = Path(path).read_bytes()
-        if json.loads(raw) != predict(binary, *fixtures):
+        cases, header = read_plan(path, binary)
+        if cases != predict(binary, *fixtures):
             raise ValueError("predictions changed")
-        print(json.dumps(dict(predictions_sha256=digest(raw),
-                              binary_sha256=digest(Path(binary).read_bytes()))), flush=True)
-        for index, case in enumerate(json.loads(raw)):
+        print(json.dumps(header), flush=True)
+        for index, case in enumerate(cases):
             print(case["job"]["input"]["id"], file=sys.stderr)
             record = invoke(binary, case)
             print(json.dumps(record), flush=True)
@@ -145,12 +185,7 @@ def cli(predict, checker):
         return
     if command == "check":
         path, observations = args
-        raw = Path(path).read_bytes()
-        header, *attempts = map(json.loads, Path(observations).read_text().splitlines())
-        cases = json.loads(raw)
-        if not cases or len(cases) != len(attempts) or header["predictions_sha256"] != digest(raw):
-            raise ValueError("wrong predictions or incomplete schedule")
-        results = [validate(c, r, checker) for c, r in zip(cases, attempts)]
+        results = [validate(c, r, checker) for c, r in read_attempts(path, observations)]
         emit(results)
         if any(r["failures"] for r in results):
             raise SystemExit(1)

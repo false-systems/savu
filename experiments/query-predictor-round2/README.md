@@ -14,13 +14,15 @@ From the repository root, use Python 3.10+ and GNU sha256sum. The offline
 checks do not require Rust, SQL or a running user service manager.
 For earlier studies, before_phases.sed redirects the remaining old
 manifest, worker and gate paths to the copies saved before adding
-batch tracing. It preserves the expected hashes.
+batch tracing. The final before_replay.sed step selects the checker
+sources archived before worker verification changed. Both substitutions
+preserve the original hashes.
 
 ```sh
 d=experiments/query-predictor-round2
 e=docs/evidence/query-predictor-round2
 v="$e/v2"
-sed 's@  sykli\.@  docs/evidence/query-growth/baseline/sykli.@' "$e/freeze.sha256" | sed -f "$d/before_phases.sed" | sha256sum --check -
+sed 's@  sykli\.@  docs/evidence/query-growth/baseline/sykli.@' "$e/freeze.sha256" | sed -f "$d/before_phases.sed" | sed -f "$d/before_replay.sed" | sha256sum --check -
 sha256sum --check "$v/freeze.sha256"
 python3 -B "$d/experiment.py" check "$e/predictions.json" "$e/observations.jsonl"
 python3 -B "$d/v2.py" check "$v/predictions.json" "$v/observations.jsonl"
@@ -29,7 +31,16 @@ python3 -B "$d/v2.py" check "$v/predictions.json" "$v/observations.jsonl"
 The first checker exits 0. The v2 checker prints all seven rows and exits
 1 because sorted-wide missed two forecasts. Each JSONL file starts with the
 prediction and binary digests, followed by ordered raw worker records.
-Digests detect changes and do not authenticate the experiment.
+New prediction files contain `cases` and `binary_sha256`. The runner
+checks the executable before starting the schedule. Replay checks
+both digests before evaluating any record. Keep the prediction file
+with the observations.
+
+For old list-only predictions, keep the frozen `environment.txt`
+beside the predictions. The v2 holdout shares the environment in
+its parent ownership directory. A missing or ambiguous worker hash
+stops replay. These checks detect mismatches. They cannot authenticate
+who produced a matching set of files.
 
 ## Make a forecast
 
@@ -89,7 +100,7 @@ Replay the frozen results from the repository root with these commands.
 ```sh
 d=experiments/query-predictor-round2
 e=docs/evidence/query-growth
-sed 's@  sykli\.@  docs/evidence/query-overlap/baseline/sykli.@' "$e/freeze.sha256" | sed -f "$d/before_phases.sed" | sha256sum --check -
+sed 's@  sykli\.@  docs/evidence/query-overlap/baseline/sykli.@' "$e/freeze.sha256" | sed -f "$d/before_phases.sed" | sed -f "$d/before_replay.sed" | sha256sum --check -
 python3 -B "$d/growth.py" limits 6000123 8192 800000
 python3 -B "$d/growth.py" check "$e/predictions.json" "$e/observations.jsonl"
 ```
@@ -127,8 +138,8 @@ analysis and the prospective follow-up have distinct inputs.
 d=experiments/query-predictor-round2
 e=docs/evidence/query-overlap
 v="$e/duplicate"
-sed 's@  sykli\.@  docs/evidence/query-overlap/duplicate/baseline/sykli.@' "$e/freeze.sha256" | sed -f "$d/before_phases.sed" | sha256sum --check -
-sed 's@  sykli\.@  docs/evidence/query-enforcement/baseline/sykli.@' "$v/freeze.sha256" | sed -f "$d/before_phases.sed" | sha256sum --check -
+sed 's@  sykli\.@  docs/evidence/query-overlap/duplicate/baseline/sykli.@' "$e/freeze.sha256" | sed -f "$d/before_phases.sed" | sed -f "$d/before_replay.sed" | sha256sum --check -
+sed 's@  sykli\.@  docs/evidence/query-enforcement/baseline/sykli.@' "$v/freeze.sha256" | sed -f "$d/before_phases.sed" | sed -f "$d/before_replay.sed" | sha256sum --check -
 python3 -B "$d/overlap.py" check "$e/predictions.json" "$e/observations.jsonl"
 python3 -B "$d/duplicate.py" retrospective "$e"
 python3 -B "$d/duplicate.py" check "$v/predictions.json" "$v/observations.jsonl"
@@ -178,7 +189,7 @@ d=experiments/query-predictor-round2
 e=docs/evidence/query-enforcement
 sed -e 's@  sykli\.@  docs/evidence/query-handoff/baseline/sykli.@' \
     -e 's@  experiments/query-predictor-round2/examples/enforce/main.rs$@  docs/evidence/query-handoff/baseline/main.rs.txt@' \
-    "$e/freeze.sha256" | sed -f "$d/before_phases.sed" | sha256sum --check -
+    "$e/freeze.sha256" | sed -f "$d/before_phases.sed" | sed -f "$d/before_replay.sed" | sha256sum --check -
 python3 -B "$d/enforce.py" check "$e/predictions.json" "$e/observations.jsonl"
 ```
 
@@ -216,7 +227,7 @@ d=experiments/query-predictor-round2
 e=docs/evidence/query-handoff
 sed -e 's@  sykli\.@  docs/evidence/query-retention/baseline/sykli.@' \
     -e 's@  experiments/query-predictor-round2/examples/enforce/main.rs$@  docs/evidence/query-retention/baseline/main.rs.txt@' \
-    "$e/freeze.sha256" | sed -f "$d/before_phases.sed" | sha256sum --check -
+    "$e/freeze.sha256" | sed -f "$d/before_phases.sed" | sed -f "$d/before_replay.sed" | sha256sum --check -
 python3 -B "$d/handoff.py" check "$e/predictions.json" "$e/observations.jsonl"
 ```
 
@@ -247,7 +258,7 @@ d=experiments/query-predictor-round2
 e=docs/evidence/query-retention
 sed -e 's@  sykli\.@  docs/evidence/query-arenas/baseline/sykli.@' \
     -e 's@  experiments/query-predictor-round2/examples/enforce/main.rs$@  docs/evidence/query-arenas/baseline/main.rs.txt@' \
-    "$e/freeze.sha256" | sed -f "$d/before_phases.sed" | sha256sum --check -
+    "$e/freeze.sha256" | sed -f "$d/before_phases.sed" | sed -f "$d/before_replay.sed" | sha256sum --check -
 python3 -B "$d/retention.py" check "$e/predictions.json" "$e/observations.jsonl" | cmp - "$e/report.json"
 python3 -B "$d/retention.py" compare "$e/report.json"
 ```
@@ -282,7 +293,7 @@ d=experiments/query-predictor-round2
 e=docs/evidence/query-arenas
 sed -e 's@  sykli\.@  docs/evidence/query-parallel/baseline/sykli.@' \
     -e 's@  experiments/query-predictor-round2/examples/enforce/main.rs$@  docs/evidence/query-parallel/baseline/main.rs.txt@' \
-    "$e/freeze.sha256" | sed -f "$d/before_phases.sed" | sha256sum --check -
+    "$e/freeze.sha256" | sed -f "$d/before_phases.sed" | sed -f "$d/before_replay.sed" | sha256sum --check -
 python3 -B "$d/arenas.py" check "$e/predictions.json" "$e/observations.jsonl" | cmp - "$e/report.json"
 python3 -B "$d/arenas.py" compare "$e/report.json"
 ```
@@ -316,7 +327,7 @@ e=docs/evidence/query-parallel
 sed -e 's@  sykli\.@  docs/evidence/query-sustained/baseline/sykli.@' \
     -e 's@  experiments/query-predictor-round2/examples/enforce/\(main\|parallel\).rs$@  docs/evidence/query-sustained/baseline/\1.rs.txt@' \
     -e 's@  experiments/query-predictor-round2/parallel.py$@  docs/evidence/query-sustained/baseline/parallel.py.txt@' \
-    "$e/freeze.sha256" | sed -f "$d/before_phases.sed" | sha256sum --check -
+    "$e/freeze.sha256" | sed -f "$d/before_phases.sed" | sed -f "$d/before_replay.sed" | sha256sum --check -
 python3 -B "$d/parallel.py" check "$e/predictions.json" "$e/observations.jsonl" | cmp - "$e/report.json"
 python3 -B "$d/parallel.py" compare "$e/report.json"
 ```
@@ -353,7 +364,7 @@ sed -e 's@  experiments/query-predictor-round2/\(parallel\|sustained\|test_susta
   -e 's@  sykli\.@  docs/evidence/query-burst-position/baseline/sykli.@' \
   -e 's@  experiments/query-predictor-round2/examples/enforce/sustained.rs$@  docs/evidence/query-burst-position/baseline/sustained.rs.txt@' \
   -e 's@  experiments/query-predictor-round2/examples/enforce/parallel.rs$@  docs/evidence/query-single-worker/baseline/parallel.rs.txt@' \
-  "$e/freeze.sha256" | sed -f "$d/before_phases.sed" | sha256sum --check -
+  "$e/freeze.sha256" | sed -f "$d/before_phases.sed" | sed -f "$d/before_replay.sed" | sha256sum --check -
 python3 -B "$d/sustained.py" check "$e/predictions.json" "$e/observations.jsonl" | cmp - "$e/report.json"
 python3 -B "$d/sustained.py" compare "$e/report.json"
 ```
@@ -390,7 +401,7 @@ sed -e 's@  experiments/query-predictor-round2/sustained.py$@  docs/evidence/que
   -e 's@  experiments/query-predictor-round2/examples/enforce/sustained.rs$@  docs/evidence/query-burst-position/baseline/sustained.rs.txt@' \
   -e 's@  experiments/query-predictor-round2/examples/enforce/parallel.rs$@  docs/evidence/query-single-worker/baseline/parallel.rs.txt@' \
   -e 's@  experiments/query-predictor-round2/parallel.py$@  docs/evidence/query-single-worker/baseline/parallel.py.txt@' \
-  "$e/freeze.sha256" | sed -f "$d/before_phases.sed" | sha256sum --check -
+  "$e/freeze.sha256" | sed -f "$d/before_phases.sed" | sed -f "$d/before_replay.sed" | sha256sum --check -
 python3 -B "$d/sustained.py" --repeat check "$e/predictions.json" "$e/observations.jsonl" | cmp - "$e/report.json"
 python3 -B "$d/sustained.py" --repeat compare "$e/report.json"
 ```
@@ -426,7 +437,7 @@ sed -e 's@  sykli\.@  docs/evidence/query-burst-length/baseline/sykli.@' \
   -e 's@  experiments/query-predictor-round2/examples/enforce/sustained.rs$@  docs/evidence/query-burst-length/baseline/sustained.rs.txt@' \
   -e 's@  experiments/query-predictor-round2/examples/enforce/parallel.rs$@  docs/evidence/query-single-worker/baseline/parallel.rs.txt@' \
   -e 's@  experiments/query-predictor-round2/\(parallel\|sustained\).py$@  docs/evidence/query-single-worker/baseline/\1.py.txt@' \
-  "$e/freeze.sha256" | sed -f "$d/before_phases.sed" | sha256sum --check -
+  "$e/freeze.sha256" | sed -f "$d/before_phases.sed" | sed -f "$d/before_replay.sed" | sha256sum --check -
 python3 -B "$d/burst_position.py" check "$e/predictions.json" "$e/observations.jsonl" | cmp - "$e/report.json"
 python3 -B "$d/burst_position.py" compare "$e/report.json" | cmp - "$e/comparisons.json"
 ```
@@ -460,7 +471,7 @@ e=docs/evidence/query-burst-length
 sed -e 's@  sykli\.@  docs/evidence/query-single-worker/baseline/sykli.@' \
   -e 's@  experiments/query-predictor-round2/examples/enforce/\(parallel\|sustained\).rs$@  docs/evidence/query-single-worker/baseline/\1.rs.txt@' \
   -e 's@  experiments/query-predictor-round2/\(parallel\|sustained\|burst_length\).py$@  docs/evidence/query-single-worker/baseline/\1.py.txt@' \
-  "$e/freeze.sha256" | sed -f "$d/before_phases.sed" | sha256sum --check -
+  "$e/freeze.sha256" | sed -f "$d/before_phases.sed" | sed -f "$d/before_replay.sed" | sha256sum --check -
 python3 -B "$d/burst_length.py" check "$e/predictions.json" "$e/observations.jsonl" | cmp - "$e/report.json"
 python3 -B "$d/burst_length.py" compare "$e/report.json" | cmp - "$e/comparisons.json"
 ```
@@ -498,7 +509,7 @@ sed -e 's@  experiments/query-predictor-round2/burst_length.py$@  docs/evidence/
   -e 's@  experiments/query-predictor-round2/examples/enforce/sustained.rs$@  docs/evidence/query-release-order/baseline/sustained.rs.txt@' \
   -e 's@  experiments/query-predictor-round2/\(parallel\|sustained\|single_worker\).py$@  docs/evidence/query-release-order/baseline/\1.py.txt@' \
   -e 's@  sykli\.@  docs/evidence/query-release-order/baseline/sykli.@' \
-  "$e/freeze.sha256" | sed -f "$d/before_phases.sed" | sha256sum --check -
+  "$e/freeze.sha256" | sed -f "$d/before_phases.sed" | sed -f "$d/before_replay.sed" | sha256sum --check -
 python3 -B "$d/single_worker.py" check "$e/predictions.json" "$e/observations.jsonl" | cmp - "$e/report.json"
 python3 -B "$d/single_worker.py" compare "$e/report.json" | cmp - "$e/comparisons.json"
 ```
@@ -533,7 +544,7 @@ e=docs/evidence/query-release-order
 sed -e 's@  experiments/query-predictor-round2/examples/enforce/sustained.rs$@  docs/evidence/query-release-repeat/baseline/sustained.rs.txt@' \
   -e 's@  experiments/query-predictor-round2/\(single_worker\|release_order\).py$@  docs/evidence/query-release-repeat/baseline/\1.py.txt@' \
   -e 's@  sykli\.@  docs/evidence/query-release-repeat/baseline/sykli.@' \
-  "$e/freeze.sha256" | sed -f "$d/before_phases.sed" | sha256sum --check -
+  "$e/freeze.sha256" | sed -f "$d/before_phases.sed" | sed -f "$d/before_replay.sed" | sha256sum --check -
 python3 -B "$d/release_order.py" check "$e/predictions.json" "$e/observations.jsonl" | cmp - "$e/report.json"
 python3 -B "$d/release_order.py" compare "$e/report.json" | cmp - "$e/comparisons.json"
 ```
@@ -567,9 +578,9 @@ Replay the saved results from the repository root in Bash.
 ```bash
 d=experiments/query-predictor-round2
 e=docs/evidence/query-release-repeat
-sed -f "$d/before_phases.sed" "$e/freeze.sha256" | sha256sum --check -
+sed -f "$d/before_phases.sed" "$e/freeze.sha256" | sed -f "$d/before_replay.sed" | sha256sum --check -
 head -n 52 "$e/observations.jsonl" | sha256sum | cut -d' ' -f1 | cmp - <(head -1 "$e/continuation.sha256" | cut -d' ' -f1)
-tail -2 "$e/continuation.sha256" | sed -f "$d/before_phases.sed" | sha256sum --check -
+tail -2 "$e/continuation.sha256" | sed -f "$d/before_phases.sed" | sed -f "$d/before_replay.sed" | sha256sum --check -
 python3 -B "$d/release_repeat.py" check "$e/predictions.json" "$e/observations.jsonl" | cmp - "$e/report.json"
 python3 -B "$d/release_repeat.py" compare "$e/report.json" | cmp - "$e/comparisons.json"
 ```
@@ -599,7 +610,7 @@ Replay the saved results from the repository root.
 ```sh
 d=experiments/query-predictor-round2
 e=docs/evidence/query-execution-phases
-sed -f "$d/before_work_hold.sed" "$e/freeze.sha256" | sha256sum --check -
+sed -f "$d/before_work_hold.sed" "$e/freeze.sha256" | sed -f "$d/before_replay.sed" | sha256sum --check -
 python3 -B "$d/execution_phases.py" check "$e/predictions.json" "$e/observations.jsonl" | cmp - "$e/report.json"
 python3 -B "$d/execution_phases.py" compare "$e/report.json" | cmp - "$e/comparisons.json"
 python3 -B "$e/work_release.py" | cmp - "$e/work_release.json"
@@ -636,7 +647,7 @@ Replay from the repository root with Python 3.10+ and GNU sha256sum.
 ```sh
 d=experiments/query-predictor-round2
 e=docs/evidence/query-work-hold
-sed -f "$d/before_wave.sed" "$e/freeze.sha256" | sha256sum --check -
+sed -f "$d/before_wave.sed" "$e/freeze.sha256" | sed -f "$d/before_replay.sed" | sha256sum --check -
 python3 -B "$d/work_hold.py" check "$e/predictions.json" "$e/observations.jsonl" | cmp - "$e/report.json"
 python3 -B "$d/work_hold.py" compare "$e/report.json" | cmp - "$e/comparisons.json"
 PYTHONPATH="$d" python3 -B "$e/sensitivity.py" | cmp - "$e/sensitivity.txt"
@@ -674,7 +685,7 @@ and Python 3.10 or later.
 d=experiments/query-predictor-round2
 e=docs/evidence/query-wave
 c="$e/checkpoint"
-sed 's@  sykli\.@  docs/evidence/ahti-local/baseline/sykli.@' "$e/freeze.sha256" | sha256sum --check -
+sed 's@  sykli\.@  docs/evidence/ahti-local/baseline/sykli.@' "$e/freeze.sha256" | sed -f "$d/before_replay.sed" | sha256sum --check -
 sha256sum --check "$e/checkpoint/freeze.sha256"
 python3 -B "$d/wave.py" check "$e/predictions.json" "$e/observations.jsonl" | cmp - "$e/report.json"
 python3 -B "$d/wave.py" compare "$e/report.json" | cmp - "$e/comparisons.json"

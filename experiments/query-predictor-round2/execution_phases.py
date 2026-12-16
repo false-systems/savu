@@ -4,7 +4,7 @@ from pathlib import Path
 from statistics import median
 import sys
 
-from experiment import cli, emit, forecast, digest, invoke, validate
+from experiment import cli, emit, forecast, invoke, read_plan, validate
 from growth import power
 from release_order import ARMS, ORDERS, STOP, fixture
 from release_repeat import check as check_held, dimensions, separation
@@ -139,12 +139,10 @@ def compare(rows):
 
 def run_pass(binary, path, observations, repeat, *, make_cases=schedule, inspect=check):
     """Bound each invocation to one pass, without replacing earlier records."""
-    raw = Path(path).read_bytes()
-    cases = json.loads(raw)
+    cases, header = read_plan(path, binary)
     n = int(repeat)
     if n not in PASSES or cases != make_cases(binary):
         raise ValueError("wrong pass or changed schedule")
-    header = dict(predictions_sha256=digest(raw), binary_sha256=digest(Path(binary).read_bytes()))
     output = Path(observations)
     if n > 1:
         prior, *done = map(json.loads, output.read_bytes().splitlines())

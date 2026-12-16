@@ -3,10 +3,30 @@ import gzip
 import json
 from pathlib import Path
 import sys
+from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 from evaluate import trial
 from policy import HEAVY, SMALL, MIB, decide
+from probes import read_probe
+
+
+class ProbeTests(unittest.TestCase):
+    def test_baseline_cursor_preserves_next_record(self):
+        baseline = b"1,2," + b"0,"*13 + b"0\n"
+        following = b"3,4," + b"0,"*13 + b"0\n"
+        with TemporaryDirectory() as tmp, patch("probes.time.time_ns", return_value=5):
+            path = Path(tmp)/"memory.csv"
+            for split in (0, 3, len(following)-1):
+                with self.subTest(split=split):
+                    path.write_bytes(baseline*100 + following[:split])
+                    probe, _, offset = read_probe(path)
+                    self.assertEqual(probe[:2], [1, 2])
+                    with path.open("ab") as f:
+                        f.write(following[split:])
+                    self.assertEqual(path.read_bytes()[offset:], following)
+                    self.assertEqual(read_probe(path)[0][:2], [3, 4])
 
 
 class PolicyTests(unittest.TestCase):

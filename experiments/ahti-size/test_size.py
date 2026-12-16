@@ -1,16 +1,29 @@
 """Negative replay tests and checks of the CPU interference filter."""
 from collections import Counter
+from contextlib import redirect_stdout
 import gzip
+from io import StringIO
 import json
 from pathlib import Path
 import sys
 import unittest
 
-from analyze import assess
 from design import BLOCKS, background, schedule
+from plot import draw
+from analyze import assess
 
 
 class CpuTests(unittest.TestCase):
+    def test_filtered_panels(self):
+        for remaining in ((), ("heavy",), ("mixed",)):
+            with self.subTest(remaining=remaining):
+                panels = {mix: dict(size_minus_reuse=[dict(block=1, qps=1, growth_mib=2)])
+                          for mix in remaining}
+                with redirect_stdout(StringIO()) as svg:
+                    draw(dict(panels=panels))
+                self.assertEqual(svg.getvalue().count("No qualifying pair"),
+                                 2*BLOCKS-len(remaining))
+
     def test_schedule(self):
         plan = list(schedule())
         self.assertEqual(len(plan), 2*BLOCKS)

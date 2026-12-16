@@ -54,9 +54,8 @@ def trial(group, pool, channel, arm, block, mix):
         job = jobs[i]
         enqueue(job["client"], job["iteration"]+1, now())
 
-    baseline_probe, baseline_wall = read_probe(local.TRACE)
+    baseline_probe, baseline_wall, offset = read_probe(local.TRACE)
     baseline = [baseline_probe[11], point(group)[2]]
-    offset = local.TRACE.stat().st_size
     released_ns = 0
     before = snapshot()
     window = command("begin")
@@ -93,7 +92,7 @@ def trial(group, pool, channel, arm, block, mix):
                 if guarded:
                     live = [jobs[j]["rows"] for j in active.values()]
                     fresh = released_ns if not live and arm in ("credit", "reuse") else 0
-                    probe, wall = read_probe(local.TRACE, fresh)
+                    probe, wall, _ = read_probe(local.TRACE, fresh)
                     at, current, anon, _ = point(group)
                     amount = decide(arm, jobs[i]["rows"], live, baseline, probe, anon)
                     decisions.append([at, wall, probe, current, anon, amount])

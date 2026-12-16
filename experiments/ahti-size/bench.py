@@ -73,9 +73,8 @@ def size_trial(group, pool, channel, block, mix):
         job = jobs[i]
         enqueue(job["client"], job["iteration"]+1, now())
 
-    baseline_probe, baseline_wall = read_probe(local.TRACE)
+    baseline_probe, baseline_wall, offset = read_probe(local.TRACE)
     baseline = [baseline_probe[11], point(group)[2]]
-    offset = local.TRACE.stat().st_size
     before = dict(scale.snapshot(group), at=now())
     channel.write(b"begin\n")
     mode, initial_charge, allowance = channel.readline().split()

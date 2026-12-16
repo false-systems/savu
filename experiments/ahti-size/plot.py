@@ -22,7 +22,8 @@ def draw(result):
     specs = [("qps","Answers / sec",2), ("growth_mib","Peak rise (MiB)",1)]
     for j,(mix,title) in enumerate([("heavy","Heavy only"), ("mixed","Heavy and small")]):
         x = 20+506*j
-        pairs = {d["block"]:d for d in panels[mix]["size_minus_reuse"]}
+        deltas = panels[mix]["size_minus_reuse"] if mix in panels else []
+        pairs = {d["block"]:d for d in deltas}
         print(f'<rect x="{x}" y="90" width="494" height="50" rx="4" fill="#ecf1f6"/>')
         label(x+12,122,title,18,700)
         label(x+12,172,"Block",14,700)
@@ -33,7 +34,8 @@ def draw(result):
                 label(x+85,y,"No qualifying pair")
         for i,(key,name,digits) in enumerate(specs):
             center = x+146+207*i
-            peak = max(abs(d[key]) for p in panels.values() for d in p["size_minus_reuse"]) or 1
+            peak = max((abs(d[key]) for p in panels.values() for d in p["size_minus_reuse"]),
+                       default=0) or 1
             label(center+20,172,name,14,700,"middle")
             for block,d in pairs.items():
                 v = d[key]
