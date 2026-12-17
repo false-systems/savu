@@ -121,9 +121,11 @@ def trial(r):
     growth = max(r["loaded"][1], max(s[1] for s in samples))-initial
     over = [s for s in samples if s[1] > initial+WINDOW]
     elapsed = (finish-start)/1e6
-    # A client with no dispatch by the cutoff has only a lower bound on its wait.
+    # A reply during drain cannot enqueue another closed-loop request.
+    cutoff = start + HORIZON
     queued = [start if i < CLIENTS else jobs[i-CLIENTS]["done"]
-              for i in range(len(jobs), min(JOBS,len(jobs)+CLIENTS))]
+              for i in range(len(jobs), min(JOBS,len(jobs)+CLIENTS))
+              if i < CLIENTS or jobs[i-CLIENTS]["done"] < cutoff]
     queue_ms = [(j["dispatch"]-j["queued"])/1000 for j in jobs]
     extra = {}
     if len(r["moves"]) == 2:
@@ -147,7 +149,7 @@ def trial(r):
     return dict(block=r["block"], case=r["case"], arm=r["arm"], seconds=elapsed,
                 correct=codes.count(200), errors=len(codes)-codes.count(200), unstarted=JOBS-len(jobs),
                 queued=len(queued), unoffered=JOBS-len(jobs)-len(queued),
-                oldest_pending_ms=(finish-min(queued))/1000 if queued else None,
+                oldest_pending_ms=(cutoff-min(queued))/1000 if queued else None,
                 rate=codes.count(200)/elapsed, growth_mib=growth/MIB, crossed=growth>WINDOW,
                 first_over_ms=(over[0][0]-start)/1000 if over else None,
                 waits=waits, discounted=discounts, pool=pool, competing_pct=competition,

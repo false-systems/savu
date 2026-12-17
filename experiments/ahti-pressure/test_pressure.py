@@ -6,7 +6,7 @@ from pathlib import Path
 import sys
 import unittest
 
-from plan import ARMS, MIB, SCENARIOS, schedule
+from plan import ARMS, HORIZON, MIB, SCENARIOS, schedule
 from replay import trial
 
 
@@ -26,6 +26,15 @@ class EvidenceTests(unittest.TestCase):
             r = next(r for r in map(json.loads,f) if r["case"] == case and r["arm"] == arm)
         trial(r)
         return r
+
+    def test_drain_cannot_enqueue_or_extend_waits(self):
+        r = self.row("baseline", "physical")
+        cutoff = r["start"] + HORIZON
+        self.assertEqual(len(r["jobs"]), 8)
+        self.assertGreater(r["jobs"][-1]["done"], cutoff)
+        result, _ = trial(r)
+        self.assertEqual((result["queued"], result["unoffered"]), (3, 5))
+        self.assertEqual(result["oldest_pending_ms"], (cutoff-r["jobs"][4]["done"])/1000)
 
     def test_pressure_not_touched(self):
         r = self.row("light", "size")

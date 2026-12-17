@@ -33,9 +33,9 @@ A call already in progress could finish.
 | Release 384 MiB during execution | 48 · 3/3 | 22 · 0/3 | 30 · 0/3 |
 
 All 416 dispatched queries returned the correct distinct count of
-131,072. Of the 448 planned calls that did not start, 171 were queued
-when their bursts ended. The other 277 would have been submitted by
-those clients after earlier replies. Counting only successful calls
+131,072. Of the 448 planned calls that did not start, 150 were queued
+at the five-second cutoff. The other 298 were never submitted. This
+includes 21 whose preceding calls finished during drain. Counting only successful calls
 would hide the cost of deferral.
 
 * **At 128 MiB**, size-only stayed within budget on every run. The

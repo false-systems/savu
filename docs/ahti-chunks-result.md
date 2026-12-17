@@ -37,7 +37,8 @@ is the longest wait in each burst.
 ## Where the overlap came from
 
 At startup, SQL received its 224 MiB permit first. The guard reported
-288 MiB available on each refusal of the large request. A 128 MiB
+288 MiB available on the first refusal of the large request in each
+startup burst. Later readings fell as low as zero. A 128 MiB
 request fit alongside SQL, bringing outstanding permits to 352 MiB.
 Ahti recorded 9, 12, 8 and 11 collection samples inside the first
 mapping intervals. Each interval overlapped a SQL request for about
