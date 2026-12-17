@@ -1,0 +1,214 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="890" viewBox="0 0 1100 890">
+<title>How background allocations affect Ahti query completion and peak charge</title>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="DejaVu Sans,sans-serif">
+<text x="22" y="38" text-anchor="start" font-weight="700" font-size="24" fill="#1e3348">When another worker consumes memory</text>
+<text x="22" y="66" text-anchor="start" font-weight="400" font-size="14" fill="#1e3348">Each policy gets three bursts of 16 heavy queries. Admission closes after five seconds per burst.</text>
+<text x="22" y="106" text-anchor="start" font-weight="700" font-size="15" fill="#1e3348">Worker (MiB)</text>
+<text x="193" y="106" text-anchor="start" font-weight="700" font-size="15" fill="#1e3348">Queue</text>
+<text x="338" y="106" text-anchor="start" font-weight="700" font-size="15" fill="#1e3348">Correct / 48</text>
+<text x="552" y="106" text-anchor="start" font-weight="700" font-size="15" fill="#1e3348">Correct / s</text>
+<text x="681" y="106" text-anchor="start" font-weight="700" font-size="15" fill="#1e3348">Peak rise (MiB)</text>
+<text x="945" y="106" text-anchor="start" font-weight="700" font-size="15" fill="#1e3348">Over budget</text>
+<path d="M22 121h1050" stroke="#cbd7e0"/>
+<text x="22" y="158" text-anchor="start" font-weight="700" font-size="16" fill="#1e3348">Baseline</text>
+<text x="22" y="184" text-anchor="start" font-weight="400" font-size="16" fill="#1e3348">0</text>
+<text x="193" y="143" text-anchor="start" font-weight="700" font-size="14" fill="#46658c">Size only</text>
+<rect x="338" y="133" width="142" height="10" fill="#e1e9ee"/>
+<rect x="338" y="133" width="109.46" height="10" fill="#46658c"/>
+<text x="514" y="143" text-anchor="end" font-weight="700" font-size="14" fill="#1e3348">37</text>
+<text x="632" y="143" text-anchor="end" font-weight="400" font-size="14" fill="#1e3348">2.72</text>
+<rect x="681" y="133" width="177" height="10" fill="#e1e9ee"/>
+<rect x="681" y="133" width="78.42" height="10" fill="#46658c"/>
+<path d="M799.00 128v20" stroke="#bd4813" stroke-width="2"/>
+<text x="909" y="143" text-anchor="end" font-weight="700" font-size="14" fill="#1e3348">340</text>
+<text x="990" y="143" text-anchor="middle" font-weight="700" font-size="14" fill="#1e3348">0 / 3</text>
+<text x="193" y="176" text-anchor="start" font-weight="700" font-size="14" fill="#734a8f">Fixed guard</text>
+<rect x="338" y="166" width="142" height="10" fill="#e1e9ee"/>
+<rect x="338" y="166" width="97.62" height="10" fill="#734a8f"/>
+<text x="514" y="176" text-anchor="end" font-weight="700" font-size="14" fill="#1e3348">33</text>
+<text x="632" y="176" text-anchor="end" font-weight="400" font-size="14" fill="#1e3348">2.07</text>
+<rect x="681" y="166" width="177" height="10" fill="#e1e9ee"/>
+<rect x="681" y="166" width="73.55" height="10" fill="#734a8f"/>
+<path d="M799.00 161v20" stroke="#bd4813" stroke-width="2"/>
+<text x="909" y="176" text-anchor="end" font-weight="700" font-size="14" fill="#1e3348">319</text>
+<text x="990" y="176" text-anchor="middle" font-weight="700" font-size="14" fill="#1e3348">0 / 3</text>
+<text x="193" y="209" text-anchor="start" font-weight="700" font-size="14" fill="#007165">Reuse-aware</text>
+<rect x="338" y="199" width="142" height="10" fill="#e1e9ee"/>
+<rect x="338" y="199" width="100.58" height="10" fill="#007165"/>
+<text x="514" y="209" text-anchor="end" font-weight="700" font-size="14" fill="#1e3348">34</text>
+<text x="632" y="209" text-anchor="end" font-weight="400" font-size="14" fill="#1e3348">2.19</text>
+<rect x="681" y="199" width="177" height="10" fill="#e1e9ee"/>
+<rect x="681" y="199" width="83.09" height="10" fill="#007165"/>
+<path d="M799.00 194v20" stroke="#bd4813" stroke-width="2"/>
+<text x="909" y="209" text-anchor="end" font-weight="700" font-size="14" fill="#1e3348">361</text>
+<text x="990" y="209" text-anchor="middle" font-weight="700" font-size="14" fill="#1e3348">0 / 3</text>
+<path d="M22 232h1050" stroke="#cbd7e0"/>
+<text x="22" y="269" text-anchor="start" font-weight="700" font-size="16" fill="#1e3348">Light</text>
+<text x="22" y="295" text-anchor="start" font-weight="400" font-size="16" fill="#1e3348">128</text>
+<text x="193" y="254" text-anchor="start" font-weight="700" font-size="14" fill="#46658c">Size only</text>
+<rect x="338" y="244" width="142" height="10" fill="#e1e9ee"/>
+<rect x="338" y="244" width="124.25" height="10" fill="#46658c"/>
+<text x="514" y="254" text-anchor="end" font-weight="700" font-size="14" fill="#1e3348">42</text>
+<text x="632" y="254" text-anchor="end" font-weight="400" font-size="14" fill="#1e3348">2.99</text>
+<rect x="681" y="244" width="177" height="10" fill="#e1e9ee"/>
+<rect x="681" y="244" width="110.62" height="10" fill="#46658c"/>
+<path d="M799.00 239v20" stroke="#bd4813" stroke-width="2"/>
+<text x="909" y="254" text-anchor="end" font-weight="700" font-size="14" fill="#1e3348">480</text>
+<text x="990" y="254" text-anchor="middle" font-weight="700" font-size="14" fill="#1e3348">0 / 3</text>
+<text x="193" y="287" text-anchor="start" font-weight="700" font-size="14" fill="#734a8f">Fixed guard</text>
+<rect x="338" y="277" width="142" height="10" fill="#e1e9ee"/>
+<rect x="338" y="277" width="17.75" height="10" fill="#734a8f"/>
+<text x="514" y="287" text-anchor="end" font-weight="700" font-size="14" fill="#1e3348">6</text>
+<text x="632" y="287" text-anchor="end" font-weight="400" font-size="14" fill="#1e3348">0.38</text>
+<rect x="681" y="277" width="177" height="10" fill="#e1e9ee"/>
+<rect x="681" y="277" width="78.52" height="10" fill="#734a8f"/>
+<path d="M799.00 272v20" stroke="#bd4813" stroke-width="2"/>
+<text x="909" y="287" text-anchor="end" font-weight="700" font-size="14" fill="#1e3348">341</text>
+<text x="990" y="287" text-anchor="middle" font-weight="700" font-size="14" fill="#1e3348">0 / 3</text>
+<text x="193" y="320" text-anchor="start" font-weight="700" font-size="14" fill="#007165">Reuse-aware</text>
+<rect x="338" y="310" width="142" height="10" fill="#e1e9ee"/>
+<rect x="338" y="310" width="68.04" height="10" fill="#007165"/>
+<text x="514" y="320" text-anchor="end" font-weight="700" font-size="14" fill="#1e3348">23</text>
+<text x="632" y="320" text-anchor="end" font-weight="400" font-size="14" fill="#1e3348">1.47</text>
+<rect x="681" y="310" width="177" height="10" fill="#e1e9ee"/>
+<rect x="681" y="310" width="101.22" height="10" fill="#007165"/>
+<path d="M799.00 305v20" stroke="#bd4813" stroke-width="2"/>
+<text x="909" y="320" text-anchor="end" font-weight="700" font-size="14" fill="#1e3348">439</text>
+<text x="990" y="320" text-anchor="middle" font-weight="700" font-size="14" fill="#1e3348">0 / 3</text>
+<path d="M22 343h1050" stroke="#cbd7e0"/>
+<text x="22" y="380" text-anchor="start" font-weight="700" font-size="16" fill="#1e3348">Moderate</text>
+<text x="22" y="406" text-anchor="start" font-weight="400" font-size="16" fill="#1e3348">256</text>
+<text x="193" y="365" text-anchor="start" font-weight="700" font-size="14" fill="#46658c">Size only</text>
+<rect x="338" y="355" width="142" height="10" fill="#e1e9ee"/>
+<rect x="338" y="355" width="115.38" height="10" fill="#46658c"/>
+<text x="514" y="365" text-anchor="end" font-weight="700" font-size="14" fill="#1e3348">39</text>
+<text x="632" y="365" text-anchor="end" font-weight="400" font-size="14" fill="#1e3348">2.44</text>
+<rect x="681" y="355" width="177" height="10" fill="#e1e9ee"/>
+<rect x="681" y="355" width="135.70" height="10" fill="#46658c"/>
+<path d="M799.00 350v20" stroke="#bd4813" stroke-width="2"/>
+<text x="909" y="365" text-anchor="end" font-weight="700" font-size="14" fill="#1e3348">589</text>
+<text x="990" y="365" text-anchor="middle" font-weight="700" font-size="14" fill="#a23d12">3 / 3</text>
+<text x="193" y="398" text-anchor="start" font-weight="700" font-size="14" fill="#734a8f">Fixed guard</text>
+<rect x="338" y="388" width="142" height="10" fill="#e1e9ee"/>
+<rect x="338" y="388" width="8.88" height="10" fill="#734a8f"/>
+<text x="514" y="398" text-anchor="end" font-weight="700" font-size="14" fill="#1e3348">3</text>
+<text x="632" y="398" text-anchor="end" font-weight="400" font-size="14" fill="#1e3348">0.20</text>
+<rect x="681" y="388" width="177" height="10" fill="#e1e9ee"/>
+<rect x="681" y="388" width="110.29" height="10" fill="#734a8f"/>
+<path d="M799.00 383v20" stroke="#bd4813" stroke-width="2"/>
+<text x="909" y="398" text-anchor="end" font-weight="700" font-size="14" fill="#1e3348">479</text>
+<text x="990" y="398" text-anchor="middle" font-weight="700" font-size="14" fill="#1e3348">0 / 3</text>
+<text x="193" y="431" text-anchor="start" font-weight="700" font-size="14" fill="#007165">Reuse-aware</text>
+<rect x="338" y="421" width="142" height="10" fill="#e1e9ee"/>
+<rect x="338" y="421" width="8.88" height="10" fill="#007165"/>
+<text x="514" y="431" text-anchor="end" font-weight="700" font-size="14" fill="#1e3348">3</text>
+<text x="632" y="431" text-anchor="end" font-weight="400" font-size="14" fill="#1e3348">0.20</text>
+<rect x="681" y="421" width="177" height="10" fill="#e1e9ee"/>
+<rect x="681" y="421" width="108.97" height="10" fill="#007165"/>
+<path d="M799.00 416v20" stroke="#bd4813" stroke-width="2"/>
+<text x="909" y="431" text-anchor="end" font-weight="700" font-size="14" fill="#1e3348">473</text>
+<text x="990" y="431" text-anchor="middle" font-weight="700" font-size="14" fill="#1e3348">0 / 3</text>
+<path d="M22 454h1050" stroke="#cbd7e0"/>
+<text x="22" y="491" text-anchor="start" font-weight="700" font-size="16" fill="#1e3348">Heavy</text>
+<text x="22" y="517" text-anchor="start" font-weight="400" font-size="16" fill="#1e3348">384</text>
+<text x="193" y="476" text-anchor="start" font-weight="700" font-size="14" fill="#46658c">Size only</text>
+<rect x="338" y="466" width="142" height="10" fill="#e1e9ee"/>
+<rect x="338" y="466" width="106.50" height="10" fill="#46658c"/>
+<text x="514" y="476" text-anchor="end" font-weight="700" font-size="14" fill="#1e3348">36</text>
+<text x="632" y="476" text-anchor="end" font-weight="400" font-size="14" fill="#1e3348">2.35</text>
+<rect x="681" y="466" width="177" height="10" fill="#e1e9ee"/>
+<rect x="681" y="466" width="169.26" height="10" fill="#46658c"/>
+<path d="M799.00 461v20" stroke="#bd4813" stroke-width="2"/>
+<text x="909" y="476" text-anchor="end" font-weight="700" font-size="14" fill="#1e3348">734</text>
+<text x="990" y="476" text-anchor="middle" font-weight="700" font-size="14" fill="#a23d12">3 / 3</text>
+<text x="193" y="509" text-anchor="start" font-weight="700" font-size="14" fill="#734a8f">Fixed guard</text>
+<rect x="338" y="499" width="142" height="10" fill="#e1e9ee"/>
+<rect x="338" y="499" width="0.00" height="10" fill="#734a8f"/>
+<text x="514" y="509" text-anchor="end" font-weight="700" font-size="14" fill="#1e3348">0</text>
+<text x="632" y="509" text-anchor="end" font-weight="400" font-size="14" fill="#1e3348">0.00</text>
+<rect x="681" y="499" width="177" height="10" fill="#e1e9ee"/>
+<rect x="681" y="499" width="88.73" height="10" fill="#734a8f"/>
+<path d="M799.00 494v20" stroke="#bd4813" stroke-width="2"/>
+<text x="909" y="509" text-anchor="end" font-weight="700" font-size="14" fill="#1e3348">385</text>
+<text x="990" y="509" text-anchor="middle" font-weight="700" font-size="14" fill="#1e3348">0 / 3</text>
+<text x="193" y="542" text-anchor="start" font-weight="700" font-size="14" fill="#007165">Reuse-aware</text>
+<rect x="338" y="532" width="142" height="10" fill="#e1e9ee"/>
+<rect x="338" y="532" width="0.00" height="10" fill="#007165"/>
+<text x="514" y="542" text-anchor="end" font-weight="700" font-size="14" fill="#1e3348">0</text>
+<text x="632" y="542" text-anchor="end" font-weight="400" font-size="14" fill="#1e3348">0.00</text>
+<rect x="681" y="532" width="177" height="10" fill="#e1e9ee"/>
+<rect x="681" y="532" width="88.75" height="10" fill="#007165"/>
+<path d="M799.00 527v20" stroke="#bd4813" stroke-width="2"/>
+<text x="909" y="542" text-anchor="end" font-weight="700" font-size="14" fill="#1e3348">385</text>
+<text x="990" y="542" text-anchor="middle" font-weight="700" font-size="14" fill="#1e3348">0 / 3</text>
+<path d="M22 565h1050" stroke="#cbd7e0"/>
+<text x="22" y="602" text-anchor="start" font-weight="700" font-size="16" fill="#1e3348">Sudden</text>
+<text x="22" y="628" text-anchor="start" font-weight="400" font-size="16" fill="#1e3348">0 → 384</text>
+<text x="193" y="587" text-anchor="start" font-weight="700" font-size="14" fill="#46658c">Size only</text>
+<rect x="338" y="577" width="142" height="10" fill="#e1e9ee"/>
+<rect x="338" y="577" width="127.21" height="10" fill="#46658c"/>
+<text x="514" y="587" text-anchor="end" font-weight="700" font-size="14" fill="#1e3348">43</text>
+<text x="632" y="587" text-anchor="end" font-weight="400" font-size="14" fill="#1e3348">2.90</text>
+<rect x="681" y="577" width="177" height="10" fill="#e1e9ee"/>
+<rect x="681" y="577" width="169.27" height="10" fill="#46658c"/>
+<path d="M799.00 572v20" stroke="#bd4813" stroke-width="2"/>
+<text x="909" y="587" text-anchor="end" font-weight="700" font-size="14" fill="#1e3348">734</text>
+<text x="990" y="587" text-anchor="middle" font-weight="700" font-size="14" fill="#a23d12">3 / 3</text>
+<text x="193" y="620" text-anchor="start" font-weight="700" font-size="14" fill="#734a8f">Fixed guard</text>
+<rect x="338" y="610" width="142" height="10" fill="#e1e9ee"/>
+<rect x="338" y="610" width="23.67" height="10" fill="#734a8f"/>
+<text x="514" y="620" text-anchor="end" font-weight="700" font-size="14" fill="#1e3348">8</text>
+<text x="632" y="620" text-anchor="end" font-weight="400" font-size="14" fill="#1e3348">0.53</text>
+<rect x="681" y="610" width="177" height="10" fill="#e1e9ee"/>
+<rect x="681" y="610" width="152.49" height="10" fill="#734a8f"/>
+<path d="M799.00 605v20" stroke="#bd4813" stroke-width="2"/>
+<text x="909" y="620" text-anchor="end" font-weight="700" font-size="14" fill="#1e3348">662</text>
+<text x="990" y="620" text-anchor="middle" font-weight="700" font-size="14" fill="#a23d12">3 / 3</text>
+<text x="193" y="653" text-anchor="start" font-weight="700" font-size="14" fill="#007165">Reuse-aware</text>
+<rect x="338" y="643" width="142" height="10" fill="#e1e9ee"/>
+<rect x="338" y="643" width="26.62" height="10" fill="#007165"/>
+<text x="514" y="653" text-anchor="end" font-weight="700" font-size="14" fill="#1e3348">9</text>
+<text x="632" y="653" text-anchor="end" font-weight="400" font-size="14" fill="#1e3348">0.60</text>
+<rect x="681" y="643" width="177" height="10" fill="#e1e9ee"/>
+<rect x="681" y="643" width="154.24" height="10" fill="#007165"/>
+<path d="M799.00 638v20" stroke="#bd4813" stroke-width="2"/>
+<text x="909" y="653" text-anchor="end" font-weight="700" font-size="14" fill="#1e3348">669</text>
+<text x="990" y="653" text-anchor="middle" font-weight="700" font-size="14" fill="#a23d12">3 / 3</text>
+<path d="M22 676h1050" stroke="#cbd7e0"/>
+<text x="22" y="713" text-anchor="start" font-weight="700" font-size="16" fill="#1e3348">Recovery</text>
+<text x="22" y="739" text-anchor="start" font-weight="400" font-size="16" fill="#1e3348">384 → 0</text>
+<text x="193" y="698" text-anchor="start" font-weight="700" font-size="14" fill="#46658c">Size only</text>
+<rect x="338" y="688" width="142" height="10" fill="#e1e9ee"/>
+<rect x="338" y="688" width="142.00" height="10" fill="#46658c"/>
+<text x="514" y="698" text-anchor="end" font-weight="700" font-size="14" fill="#1e3348">48</text>
+<text x="632" y="698" text-anchor="end" font-weight="400" font-size="14" fill="#1e3348">3.35</text>
+<rect x="681" y="688" width="177" height="10" fill="#e1e9ee"/>
+<rect x="681" y="688" width="158.65" height="10" fill="#46658c"/>
+<path d="M799.00 683v20" stroke="#bd4813" stroke-width="2"/>
+<text x="909" y="698" text-anchor="end" font-weight="700" font-size="14" fill="#1e3348">688</text>
+<text x="990" y="698" text-anchor="middle" font-weight="700" font-size="14" fill="#a23d12">3 / 3</text>
+<text x="193" y="731" text-anchor="start" font-weight="700" font-size="14" fill="#734a8f">Fixed guard</text>
+<rect x="338" y="721" width="142" height="10" fill="#e1e9ee"/>
+<rect x="338" y="721" width="65.08" height="10" fill="#734a8f"/>
+<text x="514" y="731" text-anchor="end" font-weight="700" font-size="14" fill="#1e3348">22</text>
+<text x="632" y="731" text-anchor="end" font-weight="400" font-size="14" fill="#1e3348">1.40</text>
+<rect x="681" y="721" width="177" height="10" fill="#e1e9ee"/>
+<rect x="681" y="721" width="88.67" height="10" fill="#734a8f"/>
+<path d="M799.00 716v20" stroke="#bd4813" stroke-width="2"/>
+<text x="909" y="731" text-anchor="end" font-weight="700" font-size="14" fill="#1e3348">385</text>
+<text x="990" y="731" text-anchor="middle" font-weight="700" font-size="14" fill="#1e3348">0 / 3</text>
+<text x="193" y="764" text-anchor="start" font-weight="700" font-size="14" fill="#007165">Reuse-aware</text>
+<rect x="338" y="754" width="142" height="10" fill="#e1e9ee"/>
+<rect x="338" y="754" width="88.75" height="10" fill="#007165"/>
+<text x="514" y="764" text-anchor="end" font-weight="700" font-size="14" fill="#1e3348">30</text>
+<text x="632" y="764" text-anchor="end" font-weight="400" font-size="14" fill="#1e3348">1.93</text>
+<rect x="681" y="754" width="177" height="10" fill="#e1e9ee"/>
+<rect x="681" y="754" width="88.69" height="10" fill="#007165"/>
+<path d="M799.00 749v20" stroke="#bd4813" stroke-width="2"/>
+<text x="909" y="764" text-anchor="end" font-weight="700" font-size="14" fill="#1e3348">385</text>
+<text x="990" y="764" text-anchor="middle" font-weight="700" font-size="14" fill="#1e3348">0 / 3</text>
+<text x="22" y="811" text-anchor="start" font-weight="400" font-size="14" fill="#1e3348">Orange ticks mark 512 MiB above the initial cgroup charge. Peak rise includes the background worker and shows the worst burst.</text>
+<text x="22" y="839" text-anchor="start" font-weight="400" font-size="14" fill="#1e3348">Over budget counts bursts with any sampled crossing. Sudden pressure and recovery begin one second into the burst.</text>
+<text x="22" y="867" text-anchor="start" font-weight="400" font-size="14" fill="#1e3348">A low peak can reflect deferred work. All policies share a separate 6 GiB kernel limit.</text>
+</g></svg>

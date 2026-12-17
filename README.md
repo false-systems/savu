@@ -1,11 +1,63 @@
 # Savu
 
-**Experimental cooperative admission, not an OOM shield.** Savu compares how
-much memory DataFusion reports, how much the allocator sees, and how much Linux
-charges. A guarded query can still be OOM-killed before requesting a reservation.
+**Can we afford to start this request while keeping the memory promises
+we've already made?** Savu is an embedded Rust library that helps a host
+answer that question before it admits new work.
 
-It is a Rust library for programs built on DataFusion and Arrow. Its first user
-is Ahti. The [local Ahti experiment](docs/ahti-local-result.md) measures
+Today Savu targets DataFusion and Arrow. Ahti is its first host. Savu
+compares what DataFusion reserves, what the allocator sees and what Linux
+charges. **Admission is experimental.** An operator can allocate before
+requesting a reservation, so a guarded query can still be OOM-killed.
+
+## Where Savu is headed
+
+The goal is a memory admission library that other execution engines can
+embed. A database running a query and a storage worker starting compaction
+could use the same accounting rules. Each host would decide whether to
+queue, retry or refuse work when memory is tight.
+
+The proposed design separates three responsibilities.
+
+| Layer | Responsibility |
+|---|---|
+| Engine integrations | Translate engine operations into requests to reserve, grow and release memory. DataFusion is the first integration. |
+| Savu core | Track outstanding promises in the ledger and decide whether a new request fits the budget. |
+| Memory measurements | Report physical headroom and allocator usage from sources such as Linux cgroups and jemalloc. |
+
+The current crate depends directly on DataFusion. The goal is for the
+core to depend on neither DataFusion nor Ahti, so a new engine can supply
+its own integration without changing the ledger.
+
+## When another worker consumes memory
+
+In the [size-only queue comparison](docs/ahti-size-result.md), a queue
+using only query sizes returned every correct answer and ran 4.7% faster
+than reuse-aware Savu on heavy queries. Neither queue crossed the
+512 MiB experimental growth budget in the samples.
+
+The [background pressure experiment](docs/ahti-pressure-result.md) kept
+query sizes fixed and added a second memory user in Ahti's cgroup. With
+256 MiB already held, each guard admitted just one query per burst and
+stayed within budget. The size-only queue crossed the budget in all three
+bursts. When the worker began allocating 384 MiB during execution, every
+policy crossed the budget. A guard can defer the next query, but it
+cannot stop an independent worker from allocating.
+
+When [both workers used the same guard](docs/ahti-coop-result.md),
+all six cooperative bursts finished within the sampled growth budget.
+The independent worker crossed it in all three controls. Even with
+priority, the worker waited 3.8–7.5 seconds after the last SQL permit
+returned before Savu observed enough room for its 384 MiB request.
+
+[Splitting 384 MiB into three 128 MiB allocations](docs/ahti-chunks-result.md)
+let SQL collection overlap the first allocation in all four simultaneous
+starts. When the worker arrived one second later, the two sides took
+turns. Smaller grants shortened the time to finish both workloads in
+all eight matched pairs, but increased the longest SQL queue wait.
+
+## Ahti experiments
+
+The [local Ahti experiment](docs/ahti-local-result.md) measures
 overlapping SQL, gRPC appends and paused HTTP readers on a real server.
 The [launcher](experiments/ahti-local/README.md) runs it on loopback.
 The [plain Ahti comparison](docs/ahti-compare-result.md) repeats those
@@ -34,18 +86,14 @@ immediate dispatch, fixed concurrency and Savu admission.
 The [reuse experiment](docs/ahti-reuse-result.md) tests whether
 jemalloc and query-pool measurements can shorten the queue for
 heavy and mixed workloads.
-The [size-only queue comparison](docs/ahti-size-result.md) pins
-Ahti and its clients to separate cores and measures what live
-memory checks add to a queue based on query sizes.
 
-The next goal is memory admission: helping the host refuse or reclaim work
-before it exhausts its memory budget, with local authority on every node.
-[Memory admission and multi-node boundaries](docs/memory-admission.md) defines
-that goal, the host's responsibilities and the required acceptance tests.
-The first primitive, `admit`, shares a finite DataFusion pool with application
-values. `PressureGuard` and `PressurePool` add cooperative physical-growth
-admission. Reclaim and multi-node coordination remain proposed, not capabilities
-or OOM guarantees of the current library.
+## Admission and query memory
+
+Today `admit` shares a finite DataFusion pool with application values.
+`PressureGuard` and `PressurePool` add cooperative admission for physical
+growth. [Memory admission and multi-node boundaries](docs/memory-admission.md)
+describes the host's responsibilities and the acceptance tests for proposed
+features such as reclaim and multi-node coordination.
 
 [What would make a query safe to admit?](docs/query-memory-roadmap.md)
 follows one query that exceeded its grant despite an accurate pool forecast.
