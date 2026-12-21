@@ -2,6 +2,7 @@
 import gzip
 import hashlib
 import json
+from math import fsum
 from pathlib import Path
 import sys
 from unittest.mock import patch
@@ -207,7 +208,7 @@ def study(folder, store):
 def summary(ws):
     return dict(n=len(ws), over_cap=sum((w["gap_mib"] or 0) > CAP/MIB for w in ws),
                 initial_grants=sum(w["gap_mib"] is None for w in ws),
-                mean_busy_pct=sum(w["busy_pct"] for w in ws)/len(ws) if ws else None,
+                mean_busy_pct=fsum(w["busy_pct"] for w in ws)/len(ws) if ws else None,
                 grants=sum(w["grant"] for w in ws),
                 finished=sum(w["finished"] for w in ws),
                 trimmed=sum(w["trim_mib"] > 0 for w in ws),

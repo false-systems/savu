@@ -239,6 +239,38 @@ mod tests {
     }
 
     #[test]
+    fn one_return_wakes_both_waiters_with_different_sizes() {
+        let guard = guard();
+        let held = guard.reserve_with(70, || sample(0)).unwrap();
+        let (tx, rx) = mpsc::channel();
+        let threads = [40, 50].map(|bytes| {
+            let waiter = guard.clone();
+            let mut ready = Some(tx.clone());
+            std::thread::spawn(move || {
+                waiter
+                    .reserve_until_with(bytes, deadline(), policy(), no_release, || {
+                        if let Some(tx) = ready.take() {
+                            tx.send(()).unwrap();
+                        }
+                        sample(0)
+                    })
+                    .unwrap()
+            })
+        });
+        // Both first observations run under the lock with only 20 bytes free.
+        for _ in 0..2 {
+            rx.recv_timeout(Duration::from_secs(5)).unwrap();
+        }
+        drop(held);
+        // Keep both permits live so no second notification can mask a missed wake.
+        let grants = threads.map(|thread| thread.join().unwrap());
+        assert_eq!(grants.each_ref().map(GrowthPermit::bytes), [40, 50]);
+        assert_eq!(guard.pending().unwrap(), 90);
+        drop(grants);
+        assert_eq!(guard.pending().unwrap(), 0);
+    }
+
+    #[test]
     fn final_permit_return_rechecks_the_new_shortage_then_reads_again() {
         let guard = guard();
         let first = guard.reserve_with(10, || sample(0)).unwrap();
