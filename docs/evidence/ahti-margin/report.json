@@ -1,0 +1,2359 @@
+{
+  "build": {
+    "client": "52d367638481c166e1b2123a83a627a49bfbd0460e4ac1cc4924d28c24b01823",
+    "guard": "b288f4bfca0556b2d1f6754fe652ad46d950def5987077fa2962d28f08379289",
+    "hz": 100,
+    "limit": 6442450944,
+    "linux": "7.3.6-300.fc45.x86_64",
+    "masks": [
+      [
+        4,
+        5,
+        6,
+        7
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        9,
+        10,
+        12,
+        13,
+        14,
+        15
+      ]
+    ],
+    "revision": "466d43e554fe025bc9008cddc428d3420beab291",
+    "server": "63d5587d78e7ec986e1e731360d0a9edc74931bf2c72c130ba3f5c623f4269e3",
+    "start_utc": "2026-12-18T00:38:50Z",
+    "swap": 0,
+    "worker": "a72caf83e129e255db77845b41fd53233b9e6fe3d3ca14273becaa356ef68cdf"
+  },
+  "by_size": {
+    "384": {
+      "both_streams": 0,
+      "controlled": 4,
+      "crossed": 0,
+      "excess_mib": {
+        "maximum": -92.52734375,
+        "median": -108.927734375,
+        "minimum": -150.5,
+        "n": 4
+      },
+      "first_over_ms": {
+        "n": 0
+      },
+      "first_wait_ms": {
+        "maximum": 511.808,
+        "median": 268.0095,
+        "minimum": 211.068,
+        "n": 4
+      },
+      "full_grants": 33,
+      "live": 0,
+      "live_granted_after_refusal": 0,
+      "n": 4,
+      "original_live": 0,
+      "over_after_returns": 0,
+      "peak_mib": {
+        "maximum": 868.72265625,
+        "median": 852.322265625,
+        "minimum": 810.75,
+        "n": 4
+      },
+      "prior_refusal": 0,
+      "refused": 483,
+      "resume_ms": {
+        "maximum": 153.476,
+        "median": 90.362,
+        "minimum": 26.257,
+        "n": 4
+      },
+      "write_ms": {
+        "maximum": 590.725,
+        "median": 412.666,
+        "minimum": 383.512,
+        "n": 4
+      }
+    },
+    "448": {
+      "both_streams": 0,
+      "controlled": 4,
+      "crossed": 0,
+      "excess_mib": {
+        "maximum": -30.859375,
+        "median": -76.42578125,
+        "minimum": -92.5546875,
+        "n": 4
+      },
+      "first_over_ms": {
+        "n": 0
+      },
+      "first_wait_ms": {
+        "maximum": 957.859,
+        "median": 256.1975,
+        "minimum": 157.338,
+        "n": 4
+      },
+      "full_grants": 28,
+      "live": 0,
+      "live_granted_after_refusal": 0,
+      "n": 4,
+      "original_live": 0,
+      "over_after_returns": 0,
+      "peak_mib": {
+        "maximum": 930.390625,
+        "median": 884.82421875,
+        "minimum": 868.6953125,
+        "n": 4
+      },
+      "prior_refusal": 0,
+      "refused": 483,
+      "resume_ms": {
+        "maximum": 292.939,
+        "median": 68.67500000000001,
+        "minimum": 33.719,
+        "n": 4
+      },
+      "write_ms": {
+        "maximum": 929.327,
+        "median": 531.06,
+        "minimum": 371.016,
+        "n": 4
+      }
+    },
+    "512": {
+      "both_streams": 3,
+      "controlled": 4,
+      "crossed": 3,
+      "excess_mib": {
+        "maximum": 48.12890625,
+        "median": 35.392578125,
+        "minimum": -13.703125,
+        "n": 4
+      },
+      "first_over_ms": {
+        "maximum": 420.737,
+        "median": 357.648,
+        "minimum": 351.75,
+        "n": 3
+      },
+      "first_wait_ms": {
+        "maximum": 529.488,
+        "median": 289.8985,
+        "minimum": 184.435,
+        "n": 4
+      },
+      "full_grants": 17,
+      "live": 3,
+      "live_granted_after_refusal": 1,
+      "n": 4,
+      "original_live": 2,
+      "over_after_returns": 0,
+      "peak_mib": {
+        "maximum": 1009.37890625,
+        "median": 996.642578125,
+        "minimum": 947.546875,
+        "n": 4
+      },
+      "prior_refusal": 3,
+      "refused": 556,
+      "resume_ms": {
+        "maximum": 120.825,
+        "median": 74.60849999999999,
+        "minimum": 52.776,
+        "n": 4
+      },
+      "write_ms": {
+        "maximum": 591.178,
+        "median": 414.063,
+        "minimum": 369.66,
+        "n": 4
+      }
+    },
+    "576": {
+      "both_streams": 3,
+      "controlled": 4,
+      "crossed": 4,
+      "excess_mib": {
+        "maximum": 102.04296875,
+        "median": 46.990234375,
+        "minimum": 0.6171875,
+        "n": 4
+      },
+      "first_over_ms": {
+        "maximum": 710.589,
+        "median": 566.0325,
+        "minimum": 336.986,
+        "n": 4
+      },
+      "first_wait_ms": {
+        "maximum": 456.587,
+        "median": 264.899,
+        "minimum": 106.572,
+        "n": 4
+      },
+      "full_grants": 7,
+      "live": 4,
+      "live_granted_after_refusal": 1,
+      "n": 4,
+      "original_live": 1,
+      "over_after_returns": 0,
+      "peak_mib": {
+        "maximum": 1063.29296875,
+        "median": 1008.240234375,
+        "minimum": 961.8671875,
+        "n": 4
+      },
+      "prior_refusal": 4,
+      "refused": 677,
+      "resume_ms": {
+        "maximum": 107.649,
+        "median": 74.831,
+        "minimum": 55.904,
+        "n": 4
+      },
+      "write_ms": {
+        "maximum": 817.438,
+        "median": 625.446,
+        "minimum": 376.594,
+        "n": 4
+      }
+    },
+    "640": {
+      "both_streams": 4,
+      "controlled": 4,
+      "crossed": 4,
+      "excess_mib": {
+        "maximum": 138.01171875,
+        "median": 42.912109375,
+        "minimum": 16.68359375,
+        "n": 4
+      },
+      "first_over_ms": {
+        "maximum": 485.531,
+        "median": 406.241,
+        "minimum": 373.371,
+        "n": 4
+      },
+      "first_wait_ms": {
+        "maximum": 265.155,
+        "median": 233.874,
+        "minimum": 178.899,
+        "n": 4
+      },
+      "full_grants": 4,
+      "live": 3,
+      "live_granted_after_refusal": 1,
+      "n": 4,
+      "original_live": 1,
+      "over_after_returns": 1,
+      "peak_mib": {
+        "maximum": 1099.26171875,
+        "median": 1004.162109375,
+        "minimum": 977.93359375,
+        "n": 4
+      },
+      "prior_refusal": 4,
+      "refused": 766,
+      "resume_ms": {
+        "maximum": 123.987,
+        "median": 82.8515,
+        "minimum": 44.39,
+        "n": 4
+      },
+      "write_ms": {
+        "maximum": 575.599,
+        "median": 469.20500000000004,
+        "minimum": 403.288,
+        "n": 4
+      }
+    },
+    "704": {
+      "both_streams": 4,
+      "controlled": 4,
+      "crossed": 4,
+      "excess_mib": {
+        "maximum": 201.375,
+        "median": 188.3515625,
+        "minimum": 83.5625,
+        "n": 4
+      },
+      "first_over_ms": {
+        "maximum": 483.267,
+        "median": 426.6755,
+        "minimum": 333.511,
+        "n": 4
+      },
+      "first_wait_ms": {
+        "maximum": 244.244,
+        "median": 208.073,
+        "minimum": 90.423,
+        "n": 4
+      },
+      "full_grants": 0,
+      "live": 4,
+      "live_granted_after_refusal": 3,
+      "n": 4,
+      "original_live": 1,
+      "over_after_returns": 4,
+      "peak_mib": {
+        "maximum": 1162.625,
+        "median": 1149.6015625,
+        "minimum": 1044.8125,
+        "n": 4
+      },
+      "prior_refusal": 4,
+      "refused": 797,
+      "resume_ms": {
+        "maximum": 143.643,
+        "median": 93.463,
+        "minimum": 50.217,
+        "n": 4
+      },
+      "write_ms": {
+        "maximum": 633.327,
+        "median": 540.087,
+        "minimum": 451.549,
+        "n": 4
+      }
+    },
+    "768": {
+      "both_streams": 4,
+      "controlled": 4,
+      "crossed": 4,
+      "excess_mib": {
+        "maximum": 274.2734375,
+        "median": 141.96484375,
+        "minimum": 130.9296875,
+        "n": 4
+      },
+      "first_over_ms": {
+        "maximum": 465.072,
+        "median": 397.509,
+        "minimum": 319.826,
+        "n": 4
+      },
+      "first_wait_ms": {
+        "maximum": 272.579,
+        "median": 240.05899999999997,
+        "minimum": 147.854,
+        "n": 4
+      },
+      "full_grants": 0,
+      "live": 4,
+      "live_granted_after_refusal": 1,
+      "n": 4,
+      "original_live": 2,
+      "over_after_returns": 4,
+      "peak_mib": {
+        "maximum": 1235.5234375,
+        "median": 1103.21484375,
+        "minimum": 1092.1796875,
+        "n": 4
+      },
+      "prior_refusal": 4,
+      "refused": 808,
+      "resume_ms": {
+        "maximum": 112.384,
+        "median": 77.11449999999999,
+        "minimum": 76.881,
+        "n": 4
+      },
+      "write_ms": {
+        "maximum": 617.092,
+        "median": 559.65,
+        "minimum": 492.84,
+        "n": 4
+      }
+    },
+    "832": {
+      "both_streams": 4,
+      "controlled": 4,
+      "crossed": 4,
+      "excess_mib": {
+        "maximum": 311.94140625,
+        "median": 252.80078125,
+        "minimum": 183.765625,
+        "n": 4
+      },
+      "first_over_ms": {
+        "maximum": 495.009,
+        "median": 467.1,
+        "minimum": 331.133,
+        "n": 4
+      },
+      "first_wait_ms": {
+        "maximum": 291.73,
+        "median": 200.6255,
+        "minimum": 165.892,
+        "n": 4
+      },
+      "full_grants": 0,
+      "live": 4,
+      "live_granted_after_refusal": 2,
+      "n": 4,
+      "original_live": 1,
+      "over_after_returns": 4,
+      "peak_mib": {
+        "maximum": 1273.19140625,
+        "median": 1214.05078125,
+        "minimum": 1145.015625,
+        "n": 4
+      },
+      "prior_refusal": 4,
+      "refused": 807,
+      "resume_ms": {
+        "maximum": 166.753,
+        "median": 100.0885,
+        "minimum": 79.128,
+        "n": 4
+      },
+      "write_ms": {
+        "maximum": 705.392,
+        "median": 661.788,
+        "minimum": 550.194,
+        "n": 4
+      }
+    }
+  },
+  "ceiling_mib": 961.25,
+  "overall": {
+    "both_streams": 22,
+    "controlled": 32,
+    "crossed": 23,
+    "excess_mib": {
+      "maximum": 311.94140625,
+      "median": 52.478515625,
+      "minimum": -150.5,
+      "n": 32
+    },
+    "first_over_ms": {
+      "maximum": 710.589,
+      "median": 420.737,
+      "minimum": 319.826,
+      "n": 23
+    },
+    "first_wait_ms": {
+      "maximum": 957.859,
+      "median": 233.874,
+      "minimum": 90.423,
+      "n": 32
+    },
+    "full_grants": 89,
+    "live": 22,
+    "live_granted_after_refusal": 9,
+    "n": 32,
+    "original_live": 8,
+    "over_after_returns": 13,
+    "peak_mib": {
+      "maximum": 1273.19140625,
+      "median": 1013.728515625,
+      "minimum": 810.75,
+      "n": 32
+    },
+    "prior_refusal": 23,
+    "refused": 5377,
+    "resume_ms": {
+      "maximum": 292.939,
+      "median": 82.7245,
+      "minimum": 26.257,
+      "n": 32
+    },
+    "write_ms": {
+      "maximum": 929.327,
+      "median": 545.2685,
+      "minimum": 369.66,
+      "n": 32
+    }
+  },
+  "setup": {
+    "cleanup": [
+      "ram",
+      "drop",
+      228952433724,
+      228952494471,
+      0
+    ],
+    "files": 44,
+    "full": [
+      228952433572,
+      471072768,
+      53862400,
+      413831168,
+      402653184
+    ],
+    "idle": [
+      228951195789,
+      66920448,
+      52801536,
+      11149312,
+      0
+    ],
+    "prime": [
+      "ram",
+      "prime",
+      228951201049,
+      228951430091,
+      402653184
+    ],
+    "window": [
+      "begin",
+      471072768,
+      5434507264
+    ]
+  },
+  "trials": [
+    {
+      "all_chunks": 57,
+      "chunks": 56,
+      "competing_pct": 45.831447963800905,
+      "correct": 89,
+      "crossed": true,
+      "drain_s": 0.581906,
+      "errors": 0,
+      "initial_room_mib": 896.66796875,
+      "left": 0,
+      "max_gap_ms": 14.131,
+      "max_probe_gap_ms": 18.158915,
+      "outside_over": 0,
+      "peak_mib": 1063.29296875,
+      "policy": "retry",
+      "pulses": [
+        {
+          "at_s": 3.000392,
+          "controlled": true,
+          "deferred": 2,
+          "driver_over": 0,
+          "excess_mib": -118.953125,
+          "final_return_ms": 4503.956,
+          "first": null,
+          "first_wait_ms": 248.385,
+          "full_grants": 9,
+          "full_shared_pct": 5.789282794893461,
+          "gain_mib": 384.0,
+          "held": {
+            "sql": {
+              "job": 17,
+              "release_ms": 85.481
+            },
+            "worker": {
+              "job": 6,
+              "release_ms": 258.486
+            }
+          },
+          "last_original_release_ms": 258.486,
+          "last_recovery_over_ms": null,
+          "next_sql_ms": 26.257,
+          "next_worker_ms": 480.962,
+          "over_after_returns": false,
+          "peak_mib": 842.296875,
+          "refusals": 130,
+          "residual_mib": 0.0,
+          "resume_ms": 26.257,
+          "retained_mib": 384.0,
+          "server_over": 0,
+          "size_mib": 384,
+          "tail_peak_mib": null,
+          "write_ms": 398.016
+        },
+        {
+          "at_s": 10.020911,
+          "controlled": true,
+          "deferred": 1,
+          "driver_over": 0,
+          "excess_mib": -83.28125,
+          "final_return_ms": 4117.359,
+          "first": null,
+          "first_wait_ms": 285.879,
+          "full_grants": 7,
+          "full_shared_pct": 0.0,
+          "gain_mib": 448.0,
+          "held": {
+            "sql": {
+              "job": 37,
+              "release_ms": 106.806
+            },
+            "worker": {
+              "job": 21,
+              "release_ms": 396.092
+            }
+          },
+          "last_original_release_ms": 396.092,
+          "last_recovery_over_ms": null,
+          "next_sql_ms": 33.719,
+          "next_worker_ms": 140.391,
+          "over_after_returns": false,
+          "peak_mib": 877.96875,
+          "refusals": 135,
+          "residual_mib": 0.0,
+          "resume_ms": 33.719,
+          "retained_mib": 448.0,
+          "server_over": 0,
+          "size_mib": 448,
+          "tail_peak_mib": null,
+          "write_ms": 501.392
+        },
+        {
+          "at_s": 17.027443,
+          "controlled": true,
+          "deferred": 2,
+          "driver_over": 13,
+          "excess_mib": 38.1171875,
+          "final_return_ms": 4169.937,
+          "first": {
+            "at_ms": 351.75,
+            "during_write": true,
+            "first_refused_side": "sql",
+            "granted_after_refusal": [],
+            "last_live_release_ms": 435.102,
+            "live": {
+              "worker": {
+                "grant_ms": -42.319,
+                "held_at_start": true,
+                "job": 36,
+                "release_ms": 435.102
+              }
+            },
+            "over_mib": 3.92578125,
+            "prior_refusal": true,
+            "source": "driver",
+            "span_ms": 0.0,
+            "uncertain": []
+          },
+          "first_wait_ms": 329.291,
+          "full_grants": 7,
+          "full_shared_pct": 0.0,
+          "gain_mib": 512.0,
+          "held": {
+            "sql": {
+              "job": 56,
+              "release_ms": 143.764
+            },
+            "worker": {
+              "job": 36,
+              "release_ms": 435.102
+            }
+          },
+          "last_original_release_ms": 435.102,
+          "last_over_ms": 419.833,
+          "last_recovery_over_ms": null,
+          "next_below_ms": 425.488,
+          "next_grant_ms": 913.941,
+          "next_sql_ms": 52.776,
+          "next_worker_ms": 200.013,
+          "over_after_returns": false,
+          "peak_mib": 999.3671875,
+          "refusals": 149,
+          "residual_mib": 0.0,
+          "resume_ms": 52.776,
+          "retained_mib": 512.0,
+          "server_over": 11,
+          "size_mib": 512,
+          "tail_peak_mib": null,
+          "write_ms": 369.66
+        },
+        {
+          "at_s": 24.000321,
+          "controlled": true,
+          "deferred": 2,
+          "driver_over": 15,
+          "excess_mib": 102.04296875,
+          "final_return_ms": 4098.323,
+          "first": {
+            "at_ms": 521.783,
+            "during_write": true,
+            "first_refused_side": "sql",
+            "granted_after_refusal": [],
+            "last_live_release_ms": 604.501,
+            "live": {
+              "worker": {
+                "grant_ms": 116.922,
+                "held_at_start": false,
+                "job": 50,
+                "release_ms": 604.501
+              }
+            },
+            "over_mib": 4.54296875,
+            "prior_refusal": true,
+            "source": "server",
+            "span_ms": 1.918,
+            "uncertain": []
+          },
+          "first_wait_ms": 340.556,
+          "full_grants": 2,
+          "full_shared_pct": 0.0,
+          "gain_mib": 576.0,
+          "held": {
+            "sql": {
+              "job": 74,
+              "release_ms": 147.123
+            },
+            "worker": {
+              "job": 49,
+              "release_ms": 113.626
+            }
+          },
+          "last_original_release_ms": 147.123,
+          "last_over_ms": 600.016,
+          "last_recovery_over_ms": null,
+          "next_below_ms": 605.522,
+          "next_grant_ms": 3151.929,
+          "next_sql_ms": 107.649,
+          "next_worker_ms": 100.076,
+          "over_after_returns": false,
+          "peak_mib": 1063.29296875,
+          "refusals": 225,
+          "residual_mib": 0.0,
+          "resume_ms": 107.649,
+          "retained_mib": 576.0,
+          "server_over": 12,
+          "size_mib": 576,
+          "tail_peak_mib": null,
+          "write_ms": 578.644
+        }
+      ],
+      "sql": 85
+    },
+    {
+      "all_chunks": 34,
+      "chunks": 33,
+      "competing_pct": 47.97175141242938,
+      "correct": 82,
+      "crossed": true,
+      "drain_s": 0.599646,
+      "errors": 0,
+      "initial_room_mib": 890.8125,
+      "left": 0,
+      "max_gap_ms": 14.067,
+      "max_probe_gap_ms": 16.626909,
+      "outside_over": 5,
+      "peak_mib": 1266.84375,
+      "policy": "retry",
+      "pulses": [
+        {
+          "at_s": 3.000395,
+          "controlled": true,
+          "deferred": 2,
+          "driver_over": 188,
+          "excess_mib": 28.99609375,
+          "final_return_ms": 4017.857,
+          "first": {
+            "at_ms": 388.05,
+            "during_write": true,
+            "first_refused_side": "sql",
+            "granted_after_refusal": [],
+            "last_live_release_ms": null,
+            "live": {},
+            "over_mib": 1.99609375,
+            "prior_refusal": true,
+            "source": "server",
+            "span_ms": 1.192,
+            "uncertain": []
+          },
+          "first_wait_ms": 178.899,
+          "full_grants": 1,
+          "full_shared_pct": 0.0,
+          "gain_mib": 640.0,
+          "held": {
+            "sql": {
+              "job": 17,
+              "release_ms": 8.526
+            },
+            "worker": {
+              "job": 6,
+              "release_ms": 320.749
+            }
+          },
+          "last_original_release_ms": 320.749,
+          "last_over_ms": 1418.736,
+          "last_recovery_over_ms": null,
+          "next_below_ms": 1419.589,
+          "next_grant_ms": 3557.524,
+          "next_sql_ms": 114.785,
+          "next_worker_ms": 19.968,
+          "over_after_returns": false,
+          "peak_mib": 990.24609375,
+          "refusals": 255,
+          "residual_mib": 0.0,
+          "resume_ms": 114.785,
+          "retained_mib": 640.0,
+          "server_over": 162,
+          "size_mib": 640,
+          "tail_peak_mib": null,
+          "write_ms": 403.288
+        },
+        {
+          "at_s": 10.018874,
+          "controlled": true,
+          "deferred": 2,
+          "driver_over": 354,
+          "excess_mib": 83.5625,
+          "final_return_ms": 380.98,
+          "first": {
+            "at_ms": 333.511,
+            "during_write": true,
+            "first_refused_side": "sql",
+            "granted_after_refusal": [],
+            "last_live_release_ms": 380.741,
+            "live": {
+              "worker": {
+                "grant_ms": -104.214,
+                "held_at_start": true,
+                "job": 14,
+                "release_ms": 380.741
+              }
+            },
+            "over_mib": 7.5703125,
+            "prior_refusal": true,
+            "source": "driver",
+            "span_ms": 0.0,
+            "uncertain": []
+          },
+          "first_wait_ms": 244.244,
+          "full_grants": 0,
+          "full_shared_pct": 0.0,
+          "gain_mib": 704.0,
+          "held": {
+            "sql": {
+              "job": 35,
+              "release_ms": 72.327
+            },
+            "worker": {
+              "job": 14,
+              "release_ms": 380.741
+            }
+          },
+          "last_original_release_ms": 380.741,
+          "last_over_ms": 2402.229,
+          "last_recovery_over_ms": null,
+          "next_below_ms": 370.438,
+          "next_grant_ms": null,
+          "next_sql_ms": 143.643,
+          "next_worker_ms": 27.147,
+          "over_after_returns": true,
+          "peak_mib": 1044.8125,
+          "refusals": 261,
+          "residual_mib": 0.0,
+          "resume_ms": 143.643,
+          "retained_mib": 704.0,
+          "server_over": 289,
+          "size_mib": 704,
+          "tail_peak_mib": 1044.8125,
+          "write_ms": 451.549
+        },
+        {
+          "at_s": 17.000675,
+          "controlled": true,
+          "deferred": 2,
+          "driver_over": 514,
+          "excess_mib": 130.9296875,
+          "final_return_ms": 536.077,
+          "first": {
+            "at_ms": 465.072,
+            "during_write": true,
+            "first_refused_side": "sql",
+            "granted_after_refusal": [],
+            "last_live_release_ms": 535.802,
+            "live": {
+              "worker": {
+                "grant_ms": 51.056,
+                "held_at_start": false,
+                "job": 21,
+                "release_ms": 535.802
+              }
+            },
+            "over_mib": 3.9375,
+            "prior_refusal": true,
+            "source": "server",
+            "span_ms": 1.331,
+            "uncertain": []
+          },
+          "first_wait_ms": 257.484,
+          "full_grants": 0,
+          "full_shared_pct": 0.0,
+          "gain_mib": 768.0,
+          "held": {
+            "sql": {
+              "job": 49,
+              "release_ms": 76.685
+            },
+            "worker": {
+              "job": 20,
+              "release_ms": 46.215
+            }
+          },
+          "last_original_release_ms": 76.685,
+          "last_over_ms": 3319.801,
+          "last_recovery_over_ms": null,
+          "next_below_ms": 536.443,
+          "next_grant_ms": null,
+          "next_sql_ms": 76.903,
+          "next_worker_ms": 25.155,
+          "over_after_returns": true,
+          "peak_mib": 1092.1796875,
+          "refusals": 264,
+          "residual_mib": 0.0,
+          "resume_ms": 76.903,
+          "retained_mib": 768.0,
+          "server_over": 434,
+          "size_mib": 768,
+          "tail_peak_mib": 1092.1796875,
+          "write_ms": 617.092
+        },
+        {
+          "at_s": 24.007565,
+          "controlled": true,
+          "deferred": 2,
+          "driver_over": 637,
+          "excess_mib": 305.59375,
+          "final_return_ms": 853.696,
+          "first": {
+            "at_ms": 495.009,
+            "during_write": true,
+            "first_refused_side": "sql",
+            "granted_after_refusal": [
+              "worker"
+            ],
+            "last_live_release_ms": 853.572,
+            "live": {
+              "worker": {
+                "grant_ms": 402.592,
+                "held_at_start": false,
+                "job": 29,
+                "release_ms": 853.572
+              }
+            },
+            "over_mib": 1.19921875,
+            "prior_refusal": true,
+            "source": "driver",
+            "span_ms": 0.0,
+            "uncertain": []
+          },
+          "first_wait_ms": 199.636,
+          "full_grants": 0,
+          "full_shared_pct": 0.0,
+          "gain_mib": 832.0,
+          "held": {
+            "sql": {
+              "job": 67,
+              "release_ms": 22.8
+            },
+            "worker": {
+              "job": 28,
+              "release_ms": 399.694
+            }
+          },
+          "last_original_release_ms": 399.694,
+          "last_over_ms": 3989.965,
+          "last_recovery_over_ms": 13.928,
+          "next_below_ms": null,
+          "next_grant_ms": null,
+          "next_sql_ms": 166.753,
+          "next_worker_ms": 67.089,
+          "over_after_returns": true,
+          "peak_mib": 1266.84375,
+          "refusals": 254,
+          "residual_mib": 0.0,
+          "resume_ms": 166.753,
+          "retained_mib": 832.0,
+          "server_over": 536,
+          "size_mib": 832,
+          "tail_peak_mib": 1127.15625,
+          "write_ms": 705.392
+        }
+      ],
+      "sql": 78
+    },
+    {
+      "all_chunks": 36,
+      "chunks": 35,
+      "competing_pct": 12.990196078431373,
+      "correct": 96,
+      "crossed": true,
+      "drain_s": 0.550118,
+      "errors": 0,
+      "initial_room_mib": 889.31640625,
+      "left": 0,
+      "max_gap_ms": 12.427,
+      "max_probe_gap_ms": 17.964437,
+      "outside_over": 2,
+      "peak_mib": 1273.19140625,
+      "policy": "alternate",
+      "pulses": [
+        {
+          "at_s": 3.000334,
+          "controlled": true,
+          "deferred": 1,
+          "driver_over": 644,
+          "excess_mib": 311.94140625,
+          "final_return_ms": 742.407,
+          "first": {
+            "at_ms": 439.435,
+            "during_write": true,
+            "first_refused_side": "sql",
+            "granted_after_refusal": [
+              "worker"
+            ],
+            "last_live_release_ms": 742.038,
+            "live": {
+              "worker": {
+                "grant_ms": 285.924,
+                "held_at_start": false,
+                "job": 7,
+                "release_ms": 742.038
+              }
+            },
+            "over_mib": 0.890625,
+            "prior_refusal": true,
+            "source": "driver",
+            "span_ms": 0.0,
+            "uncertain": []
+          },
+          "first_wait_ms": 201.615,
+          "full_grants": 0,
+          "full_shared_pct": 0.0,
+          "gain_mib": 832.0,
+          "held": {
+            "sql": {
+              "job": 18,
+              "release_ms": 37.396
+            },
+            "worker": {
+              "job": 6,
+              "release_ms": 283.739
+            }
+          },
+          "last_original_release_ms": 283.739,
+          "last_over_ms": 3999.153,
+          "last_recovery_over_ms": 4.542,
+          "next_below_ms": null,
+          "next_grant_ms": null,
+          "next_sql_ms": 76.984,
+          "next_worker_ms": 79.128,
+          "over_after_returns": true,
+          "peak_mib": 1273.19140625,
+          "refusals": 139,
+          "residual_mib": 0.0,
+          "resume_ms": 79.128,
+          "retained_mib": 832.0,
+          "server_over": 542,
+          "size_mib": 832,
+          "tail_peak_mib": 1135.90625,
+          "write_ms": 636.031
+        },
+        {
+          "at_s": 10.006361,
+          "controlled": true,
+          "deferred": 2,
+          "driver_over": 548,
+          "excess_mib": 146.25390625,
+          "final_return_ms": 366.409,
+          "first": {
+            "at_ms": 319.826,
+            "during_write": true,
+            "first_refused_side": "sql",
+            "granted_after_refusal": [],
+            "last_live_release_ms": 365.801,
+            "live": {
+              "worker": {
+                "grant_ms": -88.798,
+                "held_at_start": true,
+                "job": 14,
+                "release_ms": 365.801
+              }
+            },
+            "over_mib": 3.71875,
+            "prior_refusal": true,
+            "source": "server",
+            "span_ms": 1.14,
+            "uncertain": []
+          },
+          "first_wait_ms": 147.854,
+          "full_grants": 0,
+          "full_shared_pct": 0.0,
+          "gain_mib": 768.0,
+          "held": {
+            "sql": {
+              "job": 39,
+              "release_ms": 145.204
+            },
+            "worker": {
+              "job": 14,
+              "release_ms": 365.801
+            }
+          },
+          "last_original_release_ms": 365.801,
+          "last_over_ms": 3355.903,
+          "last_recovery_over_ms": null,
+          "next_below_ms": 357.791,
+          "next_grant_ms": null,
+          "next_sql_ms": 77.326,
+          "next_worker_ms": 40.169,
+          "over_after_returns": true,
+          "peak_mib": 1107.50390625,
+          "refusals": 144,
+          "residual_mib": 0.0,
+          "resume_ms": 77.326,
+          "retained_mib": 768.0,
+          "server_over": 476,
+          "size_mib": 768,
+          "tail_peak_mib": 1107.50390625,
+          "write_ms": 492.84
+        },
+        {
+          "at_s": 17.000305,
+          "controlled": true,
+          "deferred": 1,
+          "driver_over": 296,
+          "excess_mib": 191.46875,
+          "final_return_ms": 722.676,
+          "first": {
+            "at_ms": 415.28,
+            "during_write": true,
+            "first_refused_side": "sql",
+            "granted_after_refusal": [
+              "worker"
+            ],
+            "last_live_release_ms": 722.471,
+            "live": {
+              "worker": {
+                "grant_ms": 271.138,
+                "held_at_start": false,
+                "job": 22,
+                "release_ms": 722.471
+              }
+            },
+            "over_mib": 1.46875,
+            "prior_refusal": true,
+            "source": "server",
+            "span_ms": 1.164,
+            "uncertain": []
+          },
+          "first_wait_ms": 90.423,
+          "full_grants": 0,
+          "full_shared_pct": 0.0,
+          "gain_mib": 704.0,
+          "held": {
+            "sql": {
+              "job": 58,
+              "release_ms": 87.461
+            },
+            "worker": {
+              "job": 21,
+              "release_ms": 268.982
+            }
+          },
+          "last_original_release_ms": 268.982,
+          "last_over_ms": 2027.063,
+          "last_recovery_over_ms": null,
+          "next_below_ms": 2031.993,
+          "next_grant_ms": null,
+          "next_sql_ms": 39.983,
+          "next_worker_ms": 69.364,
+          "over_after_returns": true,
+          "peak_mib": 1152.71875,
+          "refusals": 145,
+          "residual_mib": 0.0,
+          "resume_ms": 69.364,
+          "retained_mib": 704.0,
+          "server_over": 258,
+          "size_mib": 704,
+          "tail_peak_mib": 1024.8125,
+          "write_ms": 532.835
+        },
+        {
+          "at_s": 24.000286,
+          "controlled": true,
+          "deferred": 1,
+          "driver_over": 150,
+          "excess_mib": 138.01171875,
+          "final_return_ms": 757.146,
+          "first": {
+            "at_ms": 424.432,
+            "during_write": true,
+            "first_refused_side": "sql",
+            "granted_after_refusal": [
+              "worker"
+            ],
+            "last_live_release_ms": 756.848,
+            "live": {
+              "worker": {
+                "grant_ms": 303.398,
+                "held_at_start": false,
+                "job": 30,
+                "release_ms": 756.848
+              }
+            },
+            "over_mib": 2.01171875,
+            "prior_refusal": true,
+            "source": "server",
+            "span_ms": 1.157,
+            "uncertain": []
+          },
+          "first_wait_ms": 265.155,
+          "full_grants": 0,
+          "full_shared_pct": 0.0,
+          "gain_mib": 640.0,
+          "held": {
+            "sql": {
+              "job": 78,
+              "release_ms": 85.852
+            },
+            "worker": {
+              "job": 29,
+              "release_ms": 300.911
+            }
+          },
+          "last_original_release_ms": 300.911,
+          "last_over_ms": 1238.442,
+          "last_recovery_over_ms": null,
+          "next_below_ms": 1243.825,
+          "next_grant_ms": null,
+          "next_sql_ms": 21.19,
+          "next_worker_ms": 50.918,
+          "over_after_returns": true,
+          "peak_mib": 1099.26171875,
+          "refusals": 139,
+          "residual_mib": 0.0,
+          "resume_ms": 50.918,
+          "retained_mib": 640.0,
+          "server_over": 130,
+          "size_mib": 640,
+          "tail_peak_mib": 971.375,
+          "write_ms": 504.064
+        }
+      ],
+      "sql": 92
+    },
+    {
+      "all_chunks": 33,
+      "chunks": 32,
+      "competing_pct": 96.51279199110122,
+      "correct": 48,
+      "crossed": true,
+      "drain_s": 1.257142,
+      "errors": 0,
+      "initial_room_mib": 887.63671875,
+      "left": 0,
+      "max_gap_ms": 31.463,
+      "max_probe_gap_ms": 72.990809,
+      "outside_over": 0,
+      "peak_mib": 978.4765625,
+      "policy": "alternate",
+      "pulses": [
+        {
+          "at_s": 3.000703,
+          "controlled": true,
+          "deferred": 1,
+          "driver_over": 6,
+          "excess_mib": 17.2265625,
+          "final_return_ms": 775.781,
+          "first": {
+            "at_ms": 710.589,
+            "during_write": true,
+            "first_refused_side": "sql",
+            "granted_after_refusal": [],
+            "last_live_release_ms": 774.422,
+            "live": {
+              "worker": {
+                "grant_ms": 177.09,
+                "held_at_start": false,
+                "job": 5,
+                "release_ms": 774.422
+              }
+            },
+            "over_mib": 5.125,
+            "prior_refusal": true,
+            "source": "driver",
+            "span_ms": 0.0,
+            "uncertain": []
+          },
+          "first_wait_ms": 456.587,
+          "full_grants": 0,
+          "full_shared_pct": 0.0,
+          "gain_mib": 575.87890625,
+          "held": {
+            "sql": {
+              "job": 7,
+              "release_ms": 71.548
+            },
+            "worker": {
+              "job": 4,
+              "release_ms": 170.472
+            }
+          },
+          "last_original_release_ms": 170.472,
+          "last_over_ms": 744.806,
+          "last_recovery_over_ms": null,
+          "next_below_ms": 749.689,
+          "next_grant_ms": null,
+          "next_sql_ms": 31.92,
+          "next_worker_ms": 88.045,
+          "over_after_returns": false,
+          "peak_mib": 978.4765625,
+          "refusals": 118,
+          "residual_mib": 0.0,
+          "resume_ms": 88.045,
+          "retained_mib": 576.0,
+          "server_over": 5,
+          "size_mib": 576,
+          "tail_peak_mib": 943.80859375,
+          "write_ms": 817.438
+        },
+        {
+          "at_s": 10.005515,
+          "controlled": true,
+          "deferred": 4,
+          "driver_over": 0,
+          "excess_mib": -13.703125,
+          "final_return_ms": 4450.534,
+          "first": null,
+          "first_wait_ms": 529.488,
+          "full_grants": 3,
+          "full_shared_pct": 0.0,
+          "gain_mib": 512.0,
+          "held": {
+            "sql": {
+              "job": 18,
+              "release_ms": 227.676
+            },
+            "worker": {
+              "job": 11,
+              "release_ms": 511.181
+            }
+          },
+          "last_original_release_ms": 511.181,
+          "last_recovery_over_ms": null,
+          "next_sql_ms": 120.825,
+          "next_worker_ms": 452.821,
+          "over_after_returns": false,
+          "peak_mib": 947.546875,
+          "refusals": 100,
+          "residual_mib": 0.0,
+          "resume_ms": 120.825,
+          "retained_mib": 512.0,
+          "server_over": 0,
+          "size_mib": 512,
+          "tail_peak_mib": null,
+          "write_ms": 591.178
+        },
+        {
+          "at_s": 17.003399,
+          "controlled": true,
+          "deferred": 6,
+          "driver_over": 0,
+          "excess_mib": -69.5703125,
+          "final_return_ms": 4781.363,
+          "first": null,
+          "first_wait_ms": 957.859,
+          "full_grants": 5,
+          "full_shared_pct": 0.6910074313583605,
+          "gain_mib": 448.0,
+          "held": {
+            "sql": {
+              "job": 26,
+              "release_ms": 465.108
+            },
+            "worker": {
+              "job": 17,
+              "release_ms": 129.838
+            }
+          },
+          "last_original_release_ms": 465.108,
+          "last_recovery_over_ms": null,
+          "next_sql_ms": 292.939,
+          "next_worker_ms": 752.144,
+          "over_after_returns": false,
+          "peak_mib": 891.6796875,
+          "refusals": 84,
+          "residual_mib": 0.0,
+          "resume_ms": 292.939,
+          "retained_mib": 448.0,
+          "server_over": 0,
+          "size_mib": 448,
+          "tail_peak_mib": null,
+          "write_ms": 929.327
+        },
+        {
+          "at_s": 24.020717,
+          "controlled": true,
+          "deferred": 7,
+          "driver_over": 0,
+          "excess_mib": -150.5,
+          "final_return_ms": 4487.032,
+          "first": null,
+          "first_wait_ms": 511.808,
+          "full_grants": 7,
+          "full_shared_pct": 0.0,
+          "gain_mib": 384.0,
+          "held": {
+            "worker": {
+              "job": 25,
+              "release_ms": 592.318
+            }
+          },
+          "last_original_release_ms": 592.318,
+          "last_recovery_over_ms": null,
+          "next_sql_ms": 153.476,
+          "next_worker_ms": 510.248,
+          "over_after_returns": false,
+          "peak_mib": 810.75,
+          "refusals": 98,
+          "residual_mib": 0.0,
+          "resume_ms": 153.476,
+          "retained_mib": 384.0,
+          "server_over": 0,
+          "size_mib": 384,
+          "tail_peak_mib": null,
+          "write_ms": 590.725
+        }
+      ],
+      "sql": 44
+    },
+    {
+      "all_chunks": 40,
+      "chunks": 39,
+      "competing_pct": 80.64263760827046,
+      "correct": 68,
+      "crossed": true,
+      "drain_s": 0.857287,
+      "errors": 0,
+      "initial_room_mib": 891.89453125,
+      "left": 0,
+      "max_gap_ms": 14.508,
+      "max_probe_gap_ms": 44.160883,
+      "outside_over": 0,
+      "peak_mib": 1038.00390625,
+      "policy": "alternate",
+      "pulses": [
+        {
+          "at_s": 3.00026,
+          "controlled": true,
+          "deferred": 2,
+          "driver_over": 49,
+          "excess_mib": 48.12890625,
+          "final_return_ms": 4031.086,
+          "first": {
+            "at_ms": 420.737,
+            "during_write": true,
+            "first_refused_side": "sql",
+            "granted_after_refusal": [
+              "worker"
+            ],
+            "last_live_release_ms": 721.837,
+            "live": {
+              "worker": {
+                "grant_ms": 235.464,
+                "held_at_start": false,
+                "job": 6,
+                "release_ms": 721.837
+              }
+            },
+            "over_mib": 3.0859375,
+            "prior_refusal": true,
+            "source": "server",
+            "span_ms": 1.996,
+            "uncertain": []
+          },
+          "first_wait_ms": 184.435,
+          "full_grants": 1,
+          "full_shared_pct": 0.0,
+          "gain_mib": 512.0,
+          "held": {
+            "sql": {
+              "job": 12,
+              "release_ms": 180.445
+            },
+            "worker": {
+              "job": 5,
+              "release_ms": 232.098
+            }
+          },
+          "last_original_release_ms": 232.098,
+          "last_over_ms": 698.076,
+          "last_recovery_over_ms": null,
+          "next_below_ms": 703.056,
+          "next_grant_ms": 3716.024,
+          "next_sql_ms": 89.344,
+          "next_worker_ms": 48.112,
+          "over_after_returns": false,
+          "peak_mib": 1009.37890625,
+          "refusals": 133,
+          "residual_mib": 0.0,
+          "resume_ms": 89.344,
+          "retained_mib": 512.0,
+          "server_over": 40,
+          "size_mib": 512,
+          "tail_peak_mib": null,
+          "write_ms": 454.187
+        },
+        {
+          "at_s": 10.000339,
+          "controlled": true,
+          "deferred": 1,
+          "driver_over": 31,
+          "excess_mib": 76.75390625,
+          "final_return_ms": 795.975,
+          "first": {
+            "at_ms": 610.282,
+            "during_write": true,
+            "first_refused_side": "sql",
+            "granted_after_refusal": [
+              "worker"
+            ],
+            "last_live_release_ms": 795.677,
+            "live": {
+              "worker": {
+                "grant_ms": 282.813,
+                "held_at_start": false,
+                "job": 13,
+                "release_ms": 795.677
+              }
+            },
+            "over_mib": 2.75390625,
+            "prior_refusal": true,
+            "source": "driver",
+            "span_ms": 0.0,
+            "uncertain": []
+          },
+          "first_wait_ms": 189.242,
+          "full_grants": 0,
+          "full_shared_pct": 0.0,
+          "gain_mib": 576.0,
+          "held": {
+            "sql": {
+              "job": 25,
+              "release_ms": 175.075
+            },
+            "worker": {
+              "job": 12,
+              "release_ms": 260.434
+            }
+          },
+          "last_original_release_ms": 260.434,
+          "last_over_ms": 782.635,
+          "last_recovery_over_ms": null,
+          "next_below_ms": 784.068,
+          "next_grant_ms": null,
+          "next_sql_ms": 31.536,
+          "next_worker_ms": 55.904,
+          "over_after_returns": false,
+          "peak_mib": 1038.00390625,
+          "refusals": 132,
+          "residual_mib": 0.0,
+          "resume_ms": 55.904,
+          "retained_mib": 576.0,
+          "server_over": 24,
+          "size_mib": 576,
+          "tail_peak_mib": 910.0234375,
+          "write_ms": 672.248
+        },
+        {
+          "at_s": 17.00035,
+          "controlled": true,
+          "deferred": 9,
+          "driver_over": 0,
+          "excess_mib": -98.90234375,
+          "final_return_ms": 4188.903,
+          "first": null,
+          "first_wait_ms": 211.068,
+          "full_grants": 8,
+          "full_shared_pct": 0.0,
+          "gain_mib": 384.0,
+          "held": {
+            "sql": {
+              "job": 38,
+              "release_ms": 208.335
+            },
+            "worker": {
+              "job": 19,
+              "release_ms": 253.134
+            }
+          },
+          "last_original_release_ms": 253.134,
+          "last_recovery_over_ms": null,
+          "next_sql_ms": 140.319,
+          "next_worker_ms": 189.918,
+          "over_after_returns": false,
+          "peak_mib": 862.34765625,
+          "refusals": 124,
+          "residual_mib": 0.0,
+          "resume_ms": 140.319,
+          "retained_mib": 384.0,
+          "server_over": 0,
+          "size_mib": 384,
+          "tail_peak_mib": null,
+          "write_ms": 427.316
+        },
+        {
+          "at_s": 24.010554,
+          "controlled": true,
+          "deferred": 9,
+          "driver_over": 0,
+          "excess_mib": -92.5546875,
+          "final_return_ms": 4352.9,
+          "first": null,
+          "first_wait_ms": 226.516,
+          "full_grants": 8,
+          "full_shared_pct": 0.0,
+          "gain_mib": 448.0,
+          "held": {
+            "sql": {
+              "job": 53,
+              "release_ms": 222.502
+            },
+            "worker": {
+              "job": 30,
+              "release_ms": 402.279
+            }
+          },
+          "last_original_release_ms": 402.279,
+          "last_recovery_over_ms": null,
+          "next_sql_ms": 95.76,
+          "next_worker_ms": 366.378,
+          "over_after_returns": false,
+          "peak_mib": 868.6953125,
+          "refusals": 121,
+          "residual_mib": 0.0,
+          "resume_ms": 95.76,
+          "retained_mib": 448.0,
+          "server_over": 0,
+          "size_mib": 448,
+          "tail_peak_mib": null,
+          "write_ms": 560.728
+        }
+      ],
+      "sql": 64
+    },
+    {
+      "all_chunks": 35,
+      "chunks": 34,
+      "competing_pct": 25.710741186586414,
+      "correct": 91,
+      "crossed": true,
+      "drain_s": 0.458908,
+      "errors": 0,
+      "initial_room_mib": 889.7421875,
+      "left": 0,
+      "max_gap_ms": 11.424,
+      "max_probe_gap_ms": 12.114516,
+      "outside_over": 3,
+      "peak_mib": 1161.2578125,
+      "policy": "alternate",
+      "pulses": [
+        {
+          "at_s": 3.007045,
+          "controlled": true,
+          "deferred": 2,
+          "driver_over": 583,
+          "excess_mib": 137.67578125,
+          "final_return_ms": 452.348,
+          "first": {
+            "at_ms": 376.043,
+            "during_write": true,
+            "first_refused_side": "sql",
+            "granted_after_refusal": [],
+            "last_live_release_ms": 452.15,
+            "live": {
+              "worker": {
+                "grant_ms": -7.785,
+                "held_at_start": true,
+                "job": 6,
+                "release_ms": 452.15
+              }
+            },
+            "over_mib": 3.44921875,
+            "prior_refusal": true,
+            "source": "driver",
+            "span_ms": 0.0,
+            "uncertain": []
+          },
+          "first_wait_ms": 272.579,
+          "full_grants": 0,
+          "full_shared_pct": 0.0,
+          "gain_mib": 768.0,
+          "held": {
+            "sql": {
+              "job": 15,
+              "release_ms": 111.046
+            },
+            "worker": {
+              "job": 6,
+              "release_ms": 452.15
+            }
+          },
+          "last_original_release_ms": 452.15,
+          "last_over_ms": 3572.277,
+          "last_recovery_over_ms": null,
+          "next_below_ms": 3575.534,
+          "next_grant_ms": null,
+          "next_sql_ms": 112.384,
+          "next_worker_ms": 53.792,
+          "over_after_returns": true,
+          "peak_mib": 1098.92578125,
+          "refusals": 138,
+          "residual_mib": 0.0,
+          "resume_ms": 112.384,
+          "retained_mib": 768.0,
+          "server_over": 491,
+          "size_mib": 768,
+          "tail_peak_mib": 1098.92578125,
+          "write_ms": 543.198
+        },
+        {
+          "at_s": 10.00035,
+          "controlled": true,
+          "deferred": 2,
+          "driver_over": 636,
+          "excess_mib": 200.0078125,
+          "final_return_ms": 562.496,
+          "first": {
+            "at_ms": 494.765,
+            "during_write": true,
+            "first_refused_side": "sql",
+            "granted_after_refusal": [],
+            "last_live_release_ms": 562.246,
+            "live": {
+              "worker": {
+                "grant_ms": 65.403,
+                "held_at_start": false,
+                "job": 13,
+                "release_ms": 562.246
+              }
+            },
+            "over_mib": 1.453125,
+            "prior_refusal": true,
+            "source": "server",
+            "span_ms": 1.198,
+            "uncertain": []
+          },
+          "first_wait_ms": 291.73,
+          "full_grants": 0,
+          "full_shared_pct": 0.0,
+          "gain_mib": 832.0,
+          "held": {
+            "sql": {
+              "job": 32,
+              "release_ms": 94.517
+            },
+            "worker": {
+              "job": 12,
+              "release_ms": 62.764
+            }
+          },
+          "last_original_release_ms": 94.517,
+          "last_over_ms": 3995.673,
+          "last_recovery_over_ms": 6.693,
+          "next_below_ms": 557.545,
+          "next_grant_ms": null,
+          "next_sql_ms": 86.321,
+          "next_worker_ms": 51.851,
+          "over_after_returns": true,
+          "peak_mib": 1161.2578125,
+          "refusals": 137,
+          "residual_mib": 0.0,
+          "resume_ms": 86.321,
+          "retained_mib": 832.0,
+          "server_over": 545,
+          "size_mib": 832,
+          "tail_peak_mib": 1161.2578125,
+          "write_ms": 687.545
+        },
+        {
+          "at_s": 17.010538,
+          "controlled": true,
+          "deferred": 2,
+          "driver_over": 2,
+          "excess_mib": 16.68359375,
+          "final_return_ms": 3395.294,
+          "first": {
+            "at_ms": 373.371,
+            "during_write": true,
+            "first_refused_side": "sql",
+            "granted_after_refusal": [],
+            "last_live_release_ms": 400.544,
+            "live": {
+              "worker": {
+                "grant_ms": -67.298,
+                "held_at_start": true,
+                "job": 20,
+                "release_ms": 400.544
+              }
+            },
+            "over_mib": 5.68359375,
+            "prior_refusal": true,
+            "source": "server",
+            "span_ms": 1.259,
+            "uncertain": []
+          },
+          "first_wait_ms": 227.093,
+          "full_grants": 1,
+          "full_shared_pct": 0.0,
+          "gain_mib": 640.0,
+          "held": {
+            "sql": {
+              "job": 52,
+              "release_ms": 74.743
+            },
+            "worker": {
+              "job": 20,
+              "release_ms": 400.544
+            }
+          },
+          "last_original_release_ms": 400.544,
+          "last_over_ms": 379.869,
+          "last_recovery_over_ms": null,
+          "next_below_ms": 385.309,
+          "next_grant_ms": 2939.737,
+          "next_sql_ms": 33.48,
+          "next_worker_ms": 44.39,
+          "over_after_returns": false,
+          "peak_mib": 977.93359375,
+          "refusals": 140,
+          "residual_mib": 0.0,
+          "resume_ms": 44.39,
+          "retained_mib": 640.0,
+          "server_over": 2,
+          "size_mib": 640,
+          "tail_peak_mib": 818.5234375,
+          "write_ms": 434.346
+        },
+        {
+          "at_s": 24.000346,
+          "controlled": true,
+          "deferred": 1,
+          "driver_over": 274,
+          "excess_mib": 185.234375,
+          "final_return_ms": 743.647,
+          "first": {
+            "at_ms": 438.071,
+            "during_write": true,
+            "first_refused_side": "sql",
+            "granted_after_refusal": [
+              "worker"
+            ],
+            "last_live_release_ms": 743.386,
+            "live": {
+              "worker": {
+                "grant_ms": 291.892,
+                "held_at_start": false,
+                "job": 29,
+                "release_ms": 743.386
+              }
+            },
+            "over_mib": 5.234375,
+            "prior_refusal": true,
+            "source": "server",
+            "span_ms": 1.252,
+            "uncertain": []
+          },
+          "first_wait_ms": 189.542,
+          "full_grants": 0,
+          "full_shared_pct": 0.0,
+          "gain_mib": 704.0,
+          "held": {
+            "sql": {
+              "job": 73,
+              "release_ms": 37.619
+            },
+            "worker": {
+              "job": 28,
+              "release_ms": 289.665
+            }
+          },
+          "last_original_release_ms": 289.665,
+          "last_over_ms": 1925.228,
+          "last_recovery_over_ms": null,
+          "next_below_ms": 1928.468,
+          "next_grant_ms": null,
+          "next_sql_ms": 21.03,
+          "next_worker_ms": 50.217,
+          "over_after_returns": true,
+          "peak_mib": 1146.484375,
+          "refusals": 142,
+          "residual_mib": 0.0,
+          "resume_ms": 50.217,
+          "retained_mib": 704.0,
+          "server_over": 237,
+          "size_mib": 704,
+          "tail_peak_mib": 1018.5234375,
+          "write_ms": 547.339
+        }
+      ],
+      "sql": 87
+    },
+    {
+      "all_chunks": 36,
+      "chunks": 35,
+      "competing_pct": 30.24168437285812,
+      "correct": 83,
+      "crossed": true,
+      "drain_s": 0.510758,
+      "errors": 0,
+      "initial_room_mib": 888.234375,
+      "left": 0,
+      "max_gap_ms": 11.467,
+      "max_probe_gap_ms": 17.580766,
+      "outside_over": 3,
+      "peak_mib": 1235.5234375,
+      "policy": "retry",
+      "pulses": [
+        {
+          "at_s": 3.000346,
+          "controlled": true,
+          "deferred": 2,
+          "driver_over": 252,
+          "excess_mib": 201.375,
+          "final_return_ms": 755.168,
+          "first": {
+            "at_ms": 483.267,
+            "during_write": true,
+            "first_refused_side": "sql",
+            "granted_after_refusal": [
+              "worker"
+            ],
+            "last_live_release_ms": 754.905,
+            "live": {
+              "worker": {
+                "grant_ms": 286.813,
+                "held_at_start": false,
+                "job": 7,
+                "release_ms": 754.905
+              }
+            },
+            "over_mib": 1.9375,
+            "prior_refusal": true,
+            "source": "driver",
+            "span_ms": 0.0,
+            "uncertain": []
+          },
+          "first_wait_ms": 226.604,
+          "full_grants": 0,
+          "full_shared_pct": 0.0,
+          "gain_mib": 704.0,
+          "held": {
+            "sql": {
+              "job": 17,
+              "release_ms": 32.669
+            },
+            "worker": {
+              "job": 6,
+              "release_ms": 284.499
+            }
+          },
+          "last_original_release_ms": 284.499,
+          "last_over_ms": 1870.527,
+          "last_recovery_over_ms": null,
+          "next_below_ms": 1872.382,
+          "next_grant_ms": null,
+          "next_sql_ms": 117.562,
+          "next_worker_ms": 33.57,
+          "over_after_returns": true,
+          "peak_mib": 1162.625,
+          "refusals": 249,
+          "residual_mib": 0.0,
+          "resume_ms": 117.562,
+          "retained_mib": 704.0,
+          "server_over": 210,
+          "size_mib": 704,
+          "tail_peak_mib": 1023.73046875,
+          "write_ms": 633.327
+        },
+        {
+          "at_s": 10.000313,
+          "controlled": true,
+          "deferred": 2,
+          "driver_over": 12,
+          "excess_mib": 56.828125,
+          "final_return_ms": 4445.355,
+          "first": {
+            "at_ms": 485.531,
+            "during_write": true,
+            "first_refused_side": "sql",
+            "granted_after_refusal": [],
+            "last_live_release_ms": 557.907,
+            "live": {
+              "worker": {
+                "grant_ms": 55.79,
+                "held_at_start": false,
+                "job": 14,
+                "release_ms": 557.907
+              }
+            },
+            "over_mib": 1.2265625,
+            "prior_refusal": true,
+            "source": "driver",
+            "span_ms": 0.0,
+            "uncertain": []
+          },
+          "first_wait_ms": 240.655,
+          "full_grants": 2,
+          "full_shared_pct": 0.0,
+          "gain_mib": 640.0,
+          "held": {
+            "sql": {
+              "job": 31,
+              "release_ms": 63.406
+            },
+            "worker": {
+              "job": 13,
+              "release_ms": 51.304
+            }
+          },
+          "last_original_release_ms": 63.406,
+          "last_over_ms": 549.647,
+          "last_recovery_over_ms": null,
+          "next_below_ms": 555.442,
+          "next_grant_ms": 3447.141,
+          "next_sql_ms": 123.987,
+          "next_worker_ms": 437.006,
+          "over_after_returns": false,
+          "peak_mib": 1018.078125,
+          "refusals": 232,
+          "residual_mib": 0.0,
+          "resume_ms": 123.987,
+          "retained_mib": 640.0,
+          "server_over": 8,
+          "size_mib": 640,
+          "tail_peak_mib": null,
+          "write_ms": 575.599
+        },
+        {
+          "at_s": 17.009781,
+          "controlled": true,
+          "deferred": 2,
+          "driver_over": 661,
+          "excess_mib": 183.765625,
+          "final_return_ms": 367.137,
+          "first": {
+            "at_ms": 331.133,
+            "during_write": true,
+            "first_refused_side": "sql",
+            "granted_after_refusal": [],
+            "last_live_release_ms": 366.915,
+            "live": {
+              "worker": {
+                "grant_ms": -92.818,
+                "held_at_start": true,
+                "job": 22,
+                "release_ms": 366.915
+              }
+            },
+            "over_mib": 4.0625,
+            "prior_refusal": true,
+            "source": "driver",
+            "span_ms": 0.0,
+            "uncertain": []
+          },
+          "first_wait_ms": 165.892,
+          "full_grants": 0,
+          "full_shared_pct": 0.0,
+          "gain_mib": 832.0,
+          "held": {
+            "sql": {
+              "job": 46,
+              "release_ms": 11.331
+            },
+            "worker": {
+              "job": 22,
+              "release_ms": 366.915
+            }
+          },
+          "last_original_release_ms": 366.915,
+          "last_over_ms": 3989.681,
+          "last_recovery_over_ms": 8.16,
+          "next_below_ms": 363.896,
+          "next_grant_ms": null,
+          "next_sql_ms": 113.856,
+          "next_worker_ms": 38.647,
+          "over_after_returns": true,
+          "peak_mib": 1145.015625,
+          "refusals": 277,
+          "residual_mib": 0.0,
+          "resume_ms": 113.856,
+          "retained_mib": 832.0,
+          "server_over": 570,
+          "size_mib": 832,
+          "tail_peak_mib": 1145.015625,
+          "write_ms": 550.194
+        },
+        {
+          "at_s": 24.000359,
+          "controlled": true,
+          "deferred": 2,
+          "driver_over": 558,
+          "excess_mib": 274.2734375,
+          "final_return_ms": 764.027,
+          "first": {
+            "at_ms": 418.975,
+            "during_write": true,
+            "first_refused_side": "sql",
+            "granted_after_refusal": [
+              "worker"
+            ],
+            "last_live_release_ms": 763.812,
+            "live": {
+              "worker": {
+                "grant_ms": 307.461,
+                "held_at_start": false,
+                "job": 30,
+                "release_ms": 763.812
+              }
+            },
+            "over_mib": 1.7734375,
+            "prior_refusal": true,
+            "source": "driver",
+            "span_ms": 0.0,
+            "uncertain": []
+          },
+          "first_wait_ms": 222.634,
+          "full_grants": 0,
+          "full_shared_pct": 0.0,
+          "gain_mib": 768.0,
+          "held": {
+            "sql": {
+              "job": 65,
+              "release_ms": 68.649
+            },
+            "worker": {
+              "job": 29,
+              "release_ms": 305.287
+            }
+          },
+          "last_original_release_ms": 305.287,
+          "last_over_ms": 3452.04,
+          "last_recovery_over_ms": null,
+          "next_below_ms": 3456.611,
+          "next_grant_ms": null,
+          "next_sql_ms": 76.881,
+          "next_worker_ms": 25.28,
+          "over_after_returns": true,
+          "peak_mib": 1235.5234375,
+          "refusals": 262,
+          "residual_mib": 0.0,
+          "resume_ms": 76.881,
+          "retained_mib": 768.0,
+          "server_over": 475,
+          "size_mib": 768,
+          "tail_peak_mib": 1098.859375,
+          "write_ms": 576.102
+        }
+      ],
+      "sql": 79
+    },
+    {
+      "all_chunks": 61,
+      "chunks": 60,
+      "competing_pct": 6.384672238330775,
+      "correct": 98,
+      "crossed": true,
+      "drain_s": 0.471076,
+      "errors": 0,
+      "initial_room_mib": 886.87890625,
+      "left": 0,
+      "max_gap_ms": 13.026,
+      "max_probe_gap_ms": 12.899859,
+      "outside_over": 0,
+      "peak_mib": 993.91796875,
+      "policy": "retry",
+      "pulses": [
+        {
+          "at_s": 3.000909,
+          "controlled": true,
+          "deferred": 1,
+          "driver_over": 0,
+          "excess_mib": -30.859375,
+          "final_return_ms": 4327.722,
+          "first": null,
+          "first_wait_ms": 157.338,
+          "full_grants": 8,
+          "full_shared_pct": 0.0,
+          "gain_mib": 448.0,
+          "held": {
+            "sql": {
+              "job": 18,
+              "release_ms": 9.09
+            },
+            "worker": {
+              "job": 6,
+              "release_ms": 229.295
+            }
+          },
+          "last_original_release_ms": 229.295,
+          "last_recovery_over_ms": null,
+          "next_sql_ms": 41.59,
+          "next_worker_ms": 330.11,
+          "over_after_returns": false,
+          "peak_mib": 930.390625,
+          "refusals": 143,
+          "residual_mib": 0.0,
+          "resume_ms": 41.59,
+          "retained_mib": 448.0,
+          "server_over": 0,
+          "size_mib": 448,
+          "tail_peak_mib": null,
+          "write_ms": 371.016
+        },
+        {
+          "at_s": 10.000368,
+          "controlled": true,
+          "deferred": 2,
+          "driver_over": 0,
+          "excess_mib": -92.52734375,
+          "final_return_ms": 4159.918,
+          "first": null,
+          "first_wait_ms": 287.634,
+          "full_grants": 9,
+          "full_shared_pct": 5.060068455309103,
+          "gain_mib": 384.0,
+          "held": {
+            "sql": {
+              "job": 39,
+              "release_ms": 133.59
+            },
+            "worker": {
+              "job": 21,
+              "release_ms": 91.738
+            }
+          },
+          "last_original_release_ms": 133.59,
+          "last_recovery_over_ms": null,
+          "next_sql_ms": 40.405,
+          "next_worker_ms": 162.311,
+          "over_after_returns": false,
+          "peak_mib": 868.72265625,
+          "refusals": 131,
+          "residual_mib": 0.0,
+          "resume_ms": 40.405,
+          "retained_mib": 384.0,
+          "server_over": 0,
+          "size_mib": 384,
+          "tail_peak_mib": null,
+          "write_ms": 383.512
+        },
+        {
+          "at_s": 17.01493,
+          "controlled": true,
+          "deferred": 2,
+          "driver_over": 1,
+          "excess_mib": 0.6171875,
+          "final_return_ms": 4175.732,
+          "first": {
+            "at_ms": 336.986,
+            "during_write": true,
+            "first_refused_side": "sql",
+            "granted_after_refusal": [],
+            "last_live_release_ms": 354.007,
+            "live": {
+              "worker": {
+                "grant_ms": -105.132,
+                "held_at_start": true,
+                "job": 37,
+                "release_ms": 354.007
+              }
+            },
+            "over_mib": 0.6171875,
+            "prior_refusal": true,
+            "source": "driver",
+            "span_ms": 0.0,
+            "uncertain": []
+          },
+          "first_wait_ms": 106.572,
+          "full_grants": 5,
+          "full_shared_pct": 0.0,
+          "gain_mib": 576.0,
+          "held": {
+            "sql": {
+              "job": 61,
+              "release_ms": 104.036
+            },
+            "worker": {
+              "job": 37,
+              "release_ms": 354.007
+            }
+          },
+          "last_original_release_ms": 354.007,
+          "last_over_ms": 336.986,
+          "last_recovery_over_ms": null,
+          "next_below_ms": 341.419,
+          "next_grant_ms": 1915.594,
+          "next_sql_ms": 61.617,
+          "next_worker_ms": 192.383,
+          "over_after_returns": false,
+          "peak_mib": 961.8671875,
+          "refusals": 202,
+          "residual_mib": 0.0,
+          "resume_ms": 61.617,
+          "retained_mib": 576.0,
+          "server_over": 0,
+          "size_mib": 576,
+          "tail_peak_mib": null,
+          "write_ms": 376.594
+        },
+        {
+          "at_s": 24.005509,
+          "controlled": true,
+          "deferred": 2,
+          "driver_over": 6,
+          "excess_mib": 32.66796875,
+          "final_return_ms": 4066.387,
+          "first": {
+            "at_ms": 357.648,
+            "during_write": true,
+            "first_refused_side": "sql",
+            "granted_after_refusal": [],
+            "last_live_release_ms": 401.973,
+            "live": {
+              "worker": {
+                "grant_ms": -51.756,
+                "held_at_start": true,
+                "job": 49,
+                "release_ms": 401.973
+              }
+            },
+            "over_mib": 6.921875,
+            "prior_refusal": true,
+            "source": "driver",
+            "span_ms": 0.0,
+            "uncertain": []
+          },
+          "first_wait_ms": 250.506,
+          "full_grants": 6,
+          "full_shared_pct": 0.0,
+          "gain_mib": 512.0,
+          "held": {
+            "sql": {
+              "job": 80,
+              "release_ms": 92.939
+            },
+            "worker": {
+              "job": 49,
+              "release_ms": 401.973
+            }
+          },
+          "last_original_release_ms": 401.973,
+          "last_over_ms": 385.221,
+          "last_recovery_over_ms": null,
+          "next_below_ms": 390.079,
+          "next_grant_ms": 1346.627,
+          "next_sql_ms": 59.873,
+          "next_worker_ms": 73.862,
+          "over_after_returns": false,
+          "peak_mib": 993.91796875,
+          "refusals": 174,
+          "residual_mib": 0.0,
+          "resume_ms": 59.873,
+          "retained_mib": 512.0,
+          "server_over": 5,
+          "size_mib": 512,
+          "tail_peak_mib": null,
+          "write_ms": 373.939
+        }
+      ],
+      "sql": 94
+    }
+  ]
+}

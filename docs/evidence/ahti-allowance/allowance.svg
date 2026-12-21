@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="700" viewBox="0 0 1120 700">
+<title>File completion, peak service charge and growth beyond the chunk</title>
+<rect width="100%" height="100%" fill="white"/><g font-family="DejaVu Sans,sans-serif">
+<text x="35" y="44" text-anchor="start" font-size="26" font-weight="700" fill="#183047">Leaving room inside a fixed service ceiling</text>
+<text x="35" y="74" text-anchor="start" font-size="16" font-weight="400" fill="#496078">Each allowance gets the same 32 refill targets. The two schedulers split them evenly.</text>
+<text x="35" y="127" text-anchor="start" font-size="18" font-weight="700" fill="#183047">Full refills by the deadline</text>
+<text x="593" y="127" text-anchor="start" font-size="18" font-weight="700" fill="#183047">Highest sampled service charge (MiB)</text>
+<path d="M35.00 158.00l19.00 0.00" fill="none" stroke="#3266aa" stroke-width="10" stroke-dasharray="none"/>
+<text x="63" y="163" text-anchor="start" font-size="14" font-weight="400" fill="#183047">Retry</text>
+<path d="M145.00 158.00l19.00 0.00" fill="none" stroke="#007669" stroke-width="10" stroke-dasharray="none"/>
+<text x="173" y="163" text-anchor="start" font-size="14" font-weight="400" fill="#183047">Alternating turns</text>
+<path d="M593.00 158.00l19.00 0.00" fill="none" stroke="#183047" stroke-width="10" stroke-dasharray="none"/>
+<text x="621" y="163" text-anchor="start" font-size="14" font-weight="400" fill="#183047">Observed peak</text>
+<path d="M765.00 158.00l19.00 0.00" fill="none" stroke="#496078" stroke-width="3" stroke-dasharray="none"/>
+<text x="793" y="163" text-anchor="start" font-size="14" font-weight="400" fill="#183047">Working limit</text>
+<path d="M936.00 158.00l22.00 0.00" fill="none" stroke="#ba421e" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="965" y="163" text-anchor="start" font-size="14" font-weight="400" fill="#183047">Fixed ceiling</text>
+<path d="M600.00 195.00l0.00 213.00" fill="none" stroke="#dce5eb" stroke-width="1" stroke-dasharray="none"/>
+<text x="600.0" y="430" text-anchor="middle" font-size="13" font-weight="400" fill="#496078">920</text>
+<path d="M679.20 195.00l0.00 213.00" fill="none" stroke="#dce5eb" stroke-width="1" stroke-dasharray="none"/>
+<text x="679.2" y="430" text-anchor="middle" font-size="13" font-weight="400" fill="#496078">930</text>
+<path d="M758.40 195.00l0.00 213.00" fill="none" stroke="#dce5eb" stroke-width="1" stroke-dasharray="none"/>
+<text x="758.4" y="430" text-anchor="middle" font-size="13" font-weight="400" fill="#496078">940</text>
+<path d="M837.60 195.00l0.00 213.00" fill="none" stroke="#dce5eb" stroke-width="1" stroke-dasharray="none"/>
+<text x="837.6" y="430" text-anchor="middle" font-size="13" font-weight="400" fill="#496078">950</text>
+<path d="M916.80 195.00l0.00 213.00" fill="none" stroke="#dce5eb" stroke-width="1" stroke-dasharray="none"/>
+<text x="916.8" y="430" text-anchor="middle" font-size="13" font-weight="400" fill="#496078">960</text>
+<path d="M996.00 195.00l0.00 213.00" fill="none" stroke="#dce5eb" stroke-width="1" stroke-dasharray="none"/>
+<text x="996.0" y="430" text-anchor="middle" font-size="13" font-weight="400" fill="#496078">970</text>
+<path d="M926.70 195.00l0.00 213.00" fill="none" stroke="#ba421e" stroke-width="2" stroke-dasharray="5 3"/>
+<text x="926.7" y="188" text-anchor="middle" font-size="13" font-weight="700" fill="#ba421e">961.25</text>
+<text x="35" y="222" text-anchor="start" font-size="15" font-weight="700" fill="#183047">+0 MiB</text>
+<path d="M125.00 208.00l340.00 0.00" fill="none" stroke="#dce5eb" stroke-width="12" stroke-dasharray="none"/>
+<path d="M125.00 208.00l170.00 0.00" fill="none" stroke="#3266aa" stroke-width="12" stroke-dasharray="none"/>
+<text x="477" y="213" text-anchor="start" font-size="14" font-weight="700" fill="#3266aa">8/16</text>
+<path d="M125.00 227.00l340.00 0.00" fill="none" stroke="#dce5eb" stroke-width="12" stroke-dasharray="none"/>
+<path d="M125.00 227.00l255.00 0.00" fill="none" stroke="#007669" stroke-width="12" stroke-dasharray="none"/>
+<text x="477" y="232" text-anchor="start" font-size="14" font-weight="700" fill="#007669">12/16</text>
+<path d="M600.00 217.00l318.07 0.00" fill="none" stroke="#183047" stroke-width="7" stroke-dasharray="none"/>
+<path d="M926.70 204.00l0.00 26.00" fill="none" stroke="#496078" stroke-width="3" stroke-dasharray="none"/>
+<text x="1010" y="222" text-anchor="start" font-size="15" font-weight="700" fill="#183047">960.16</text>
+<text x="35" y="277" text-anchor="start" font-size="15" font-weight="700" fill="#183047">+1 MiB</text>
+<path d="M125.00 263.00l340.00 0.00" fill="none" stroke="#dce5eb" stroke-width="12" stroke-dasharray="none"/>
+<path d="M125.00 263.00l212.50 0.00" fill="none" stroke="#3266aa" stroke-width="12" stroke-dasharray="none"/>
+<text x="477" y="268" text-anchor="start" font-size="14" font-weight="700" fill="#3266aa">10/16</text>
+<path d="M125.00 282.00l340.00 0.00" fill="none" stroke="#dce5eb" stroke-width="12" stroke-dasharray="none"/>
+<path d="M125.00 282.00l297.50 0.00" fill="none" stroke="#007669" stroke-width="12" stroke-dasharray="none"/>
+<text x="477" y="287" text-anchor="start" font-size="14" font-weight="700" fill="#007669">14/16</text>
+<path d="M600.00 272.00l318.38 0.00" fill="none" stroke="#183047" stroke-width="7" stroke-dasharray="none"/>
+<path d="M918.78 259.00l0.00 26.00" fill="none" stroke="#496078" stroke-width="3" stroke-dasharray="none"/>
+<text x="1010" y="277" text-anchor="start" font-size="15" font-weight="700" fill="#183047">960.20</text>
+<text x="35" y="332" text-anchor="start" font-size="15" font-weight="700" fill="#183047">+4 MiB</text>
+<path d="M125.00 318.00l340.00 0.00" fill="none" stroke="#dce5eb" stroke-width="12" stroke-dasharray="none"/>
+<path d="M125.00 318.00l148.75 0.00" fill="none" stroke="#3266aa" stroke-width="12" stroke-dasharray="none"/>
+<text x="477" y="323" text-anchor="start" font-size="14" font-weight="700" fill="#3266aa">7/16</text>
+<path d="M125.00 337.00l340.00 0.00" fill="none" stroke="#dce5eb" stroke-width="12" stroke-dasharray="none"/>
+<path d="M125.00 337.00l276.25 0.00" fill="none" stroke="#007669" stroke-width="12" stroke-dasharray="none"/>
+<text x="477" y="342" text-anchor="start" font-size="14" font-weight="700" fill="#007669">13/16</text>
+<path d="M600.00 327.00l294.43 0.00" fill="none" stroke="#183047" stroke-width="7" stroke-dasharray="none"/>
+<path d="M895.02 314.00l0.00 26.00" fill="none" stroke="#496078" stroke-width="3" stroke-dasharray="none"/>
+<text x="1010" y="332" text-anchor="start" font-size="15" font-weight="700" fill="#183047">957.18</text>
+<text x="35" y="387" text-anchor="start" font-size="15" font-weight="700" fill="#183047">+16 MiB</text>
+<path d="M125.00 373.00l340.00 0.00" fill="none" stroke="#dce5eb" stroke-width="12" stroke-dasharray="none"/>
+<path d="M125.00 373.00l148.75 0.00" fill="none" stroke="#3266aa" stroke-width="12" stroke-dasharray="none"/>
+<text x="477" y="378" text-anchor="start" font-size="14" font-weight="700" fill="#3266aa">7/16</text>
+<path d="M125.00 392.00l340.00 0.00" fill="none" stroke="#dce5eb" stroke-width="12" stroke-dasharray="none"/>
+<path d="M125.00 392.00l276.25 0.00" fill="none" stroke="#007669" stroke-width="12" stroke-dasharray="none"/>
+<text x="477" y="397" text-anchor="start" font-size="14" font-weight="700" fill="#007669">13/16</text>
+<path d="M600.00 382.00l192.00 0.00" fill="none" stroke="#183047" stroke-width="7" stroke-dasharray="none"/>
+<path d="M799.98 369.00l0.00 26.00" fill="none" stroke="#496078" stroke-width="3" stroke-dasharray="none"/>
+<text x="1010" y="387" text-anchor="start" font-size="15" font-weight="700" fill="#183047">944.24</text>
+<path d="M35.00 456.00l1050.00 0.00" fill="none" stroke="#dce5eb" stroke-width="1" stroke-dasharray="none"/>
+<text x="35" y="495" text-anchor="start" font-size="19" font-weight="700" fill="#183047">How often did memory grow faster than the file?   76 of 194 appends</text>
+<text x="35" y="523" text-anchor="start" font-size="15" font-weight="400" fill="#496078">Only appends with no overlapping SQL or mapping permit. Each value subtracts 64 MiB from the change in service charge.</text>
+<text x="35" y="569" text-anchor="start" font-size="15" font-weight="700" fill="#183047">Below zero</text>
+<path d="M35.00 591.00l182.00 0.00" fill="none" stroke="#dce5eb" stroke-width="13" stroke-dasharray="none"/>
+<path d="M35.00 591.00l75.99 0.00" fill="none" stroke="#496078" stroke-width="13" stroke-dasharray="none"/>
+<text x="35" y="625" text-anchor="start" font-size="14" font-weight="400" fill="#183047">81 appends</text>
+<text x="249" y="569" text-anchor="start" font-size="15" font-weight="700" fill="#183047">Zero</text>
+<path d="M249.00 591.00l182.00 0.00" fill="none" stroke="#dce5eb" stroke-width="13" stroke-dasharray="none"/>
+<path d="M249.00 591.00l34.71 0.00" fill="none" stroke="#496078" stroke-width="13" stroke-dasharray="none"/>
+<text x="249" y="625" text-anchor="start" font-size="14" font-weight="400" fill="#183047">37 appends</text>
+<text x="463" y="569" text-anchor="start" font-size="15" font-weight="700" fill="#183047">1–255 KiB</text>
+<path d="M463.00 591.00l182.00 0.00" fill="none" stroke="#dce5eb" stroke-width="13" stroke-dasharray="none"/>
+<path d="M463.00 591.00l15.01 0.00" fill="none" stroke="#007669" stroke-width="13" stroke-dasharray="none"/>
+<text x="463" y="625" text-anchor="start" font-size="14" font-weight="400" fill="#183047">16 appends</text>
+<text x="677" y="569" text-anchor="start" font-size="15" font-weight="700" fill="#183047">256 KiB</text>
+<path d="M677.00 591.00l182.00 0.00" fill="none" stroke="#dce5eb" stroke-width="13" stroke-dasharray="none"/>
+<path d="M677.00 591.00l49.72 0.00" fill="none" stroke="#007669" stroke-width="13" stroke-dasharray="none"/>
+<text x="677" y="625" text-anchor="start" font-size="14" font-weight="400" fill="#183047">53 appends</text>
+<text x="891" y="569" text-anchor="start" font-size="15" font-weight="700" fill="#183047">Over 256 KiB</text>
+<path d="M891.00 591.00l182.00 0.00" fill="none" stroke="#dce5eb" stroke-width="13" stroke-dasharray="none"/>
+<path d="M891.00 591.00l6.57 0.00" fill="none" stroke="#007669" stroke-width="13" stroke-dasharray="none"/>
+<text x="891" y="625" text-anchor="start" font-size="14" font-weight="400" fill="#183047">7 appends</text>
+<text x="35" y="672" text-anchor="start" font-size="15" font-weight="400" fill="#496078">The service counters can change between reads. No sampled peak establishes a hard bound.</text>
+</g></svg>

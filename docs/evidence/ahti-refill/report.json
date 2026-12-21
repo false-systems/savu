@@ -1,0 +1,3934 @@
+{
+  "build": {
+    "client": "52d367638481c166e1b2123a83a627a49bfbd0460e4ac1cc4924d28c24b01823",
+    "guard": "b288f4bfca0556b2d1f6754fe652ad46d950def5987077fa2962d28f08379289",
+    "hz": 100,
+    "limit": 6442450944,
+    "linux": "7.3.6-300.fc45.x86_64",
+    "masks": [
+      [
+        4,
+        5,
+        6,
+        7
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        9,
+        10,
+        12,
+        13,
+        14,
+        15
+      ]
+    ],
+    "revision": "466d43e554fe025bc9008cddc428d3420beab291",
+    "server": "63d5587d78e7ec986e1e731360d0a9edc74931bf2c72c130ba3f5c623f4269e3",
+    "start_utc": "2026-12-18T00:19:52Z",
+    "swap": 0,
+    "worker": "d65625908d0293183ad6e68686d17b638eb3d7d14037cfe04358705169a4842b"
+  },
+  "ceiling_mib": 1043.96484375,
+  "groups": {
+    "drop_all": {
+      "active_both": 7,
+      "after_command_first_refused": 0,
+      "already_shared": 7,
+      "changes_mib": {
+        "maximum": -359.7421875,
+        "median": -383.998046875,
+        "minimum": -384.0,
+        "n": 16
+      },
+      "command_ms": {
+        "maximum": 215.581,
+        "median": 49.4985,
+        "minimum": 6.88,
+        "n": 16
+      },
+      "deferred": 5,
+      "first_call_ms": {
+        "maximum": 500.764,
+        "median": 16.2105,
+        "minimum": 0.328,
+        "n": 16
+      },
+      "first_refused": 5,
+      "first_refused_roundtrip_ms": {
+        "maximum": 9.643,
+        "median": 2.849,
+        "minimum": 1.945,
+        "n": 5
+      },
+      "first_shared_ms": {
+        "maximum": 80.398,
+        "median": 13.222,
+        "minimum": 0.0,
+        "n": 16
+      },
+      "first_wait_ms": {
+        "maximum": 11.497,
+        "median": 3.333,
+        "minimum": 0.185,
+        "n": 5
+      },
+      "n": 16,
+      "on_target": 16,
+      "post_command_wait_ms": {
+        "n": 0
+      },
+      "refusals": 8,
+      "resumed_ms": {
+        "maximum": 80.398,
+        "median": 30.493,
+        "minimum": 10.76,
+        "n": 9
+      },
+      "settled_shared_pct": {
+        "maximum": 97.9463980527943,
+        "median": 97.36990531027091,
+        "minimum": 96.08514910393617,
+        "n": 16
+      },
+      "sql": {
+        "active": 8,
+        "deferred": 5,
+        "first_grant_ms": {
+          "maximum": 508.237,
+          "median": 57.413,
+          "minimum": 10.76,
+          "n": 16
+        },
+        "release_ms": {
+          "maximum": 500.745,
+          "median": 127.36000000000001,
+          "minimum": 12.992,
+          "n": 8
+        },
+        "resume_ms": {
+          "maximum": 80.398,
+          "median": 34.653999999999996,
+          "minimum": 10.76,
+          "n": 8
+        }
+      },
+      "wait_during_command": 5,
+      "worker": {
+        "active": 15,
+        "deferred": 0,
+        "first_grant_ms": {
+          "maximum": 748.307,
+          "median": 375.392,
+          "minimum": 15.684,
+          "n": 16
+        },
+        "release_ms": {
+          "maximum": 741.9,
+          "median": 387.192,
+          "minimum": 27.644,
+          "n": 15
+        },
+        "resume_ms": {
+          "maximum": 15.684,
+          "median": 15.684,
+          "minimum": 15.684,
+          "n": 1
+        }
+      }
+    },
+    "drop_alternate": {
+      "active_both": 3,
+      "after_command_first_refused": 0,
+      "already_shared": 3,
+      "changes_mib": {
+        "maximum": -359.7421875,
+        "median": -380.24609375,
+        "minimum": -384.0,
+        "n": 8
+      },
+      "command_ms": {
+        "maximum": 95.041,
+        "median": 53.1595,
+        "minimum": 11.652,
+        "n": 8
+      },
+      "deferred": 3,
+      "first_call_ms": {
+        "maximum": 118.115,
+        "median": 14.938500000000001,
+        "minimum": 0.328,
+        "n": 8
+      },
+      "first_refused": 3,
+      "first_refused_roundtrip_ms": {
+        "maximum": 3.115,
+        "median": 2.849,
+        "minimum": 1.945,
+        "n": 3
+      },
+      "first_shared_ms": {
+        "maximum": 57.706,
+        "median": 19.694499999999998,
+        "minimum": 0.0,
+        "n": 8
+      },
+      "first_wait_ms": {
+        "maximum": 11.497,
+        "median": 2.273,
+        "minimum": 0.185,
+        "n": 3
+      },
+      "n": 8,
+      "on_target": 8,
+      "post_command_wait_ms": {
+        "n": 0
+      },
+      "refusals": 5,
+      "resumed_ms": {
+        "maximum": 57.706,
+        "median": 38.815,
+        "minimum": 15.684,
+        "n": 5
+      },
+      "settled_shared_pct": {
+        "maximum": 97.8133241382352,
+        "median": 97.39444635047602,
+        "minimum": 96.49116389749197,
+        "n": 8
+      },
+      "sql": {
+        "active": 4,
+        "deferred": 3,
+        "first_grant_ms": {
+          "maximum": 139.822,
+          "median": 47.9675,
+          "minimum": 15.149,
+          "n": 8
+        },
+        "release_ms": {
+          "maximum": 136.615,
+          "median": 67.479,
+          "minimum": 12.992,
+          "n": 4
+        },
+        "resume_ms": {
+          "maximum": 57.706,
+          "median": 47.9675,
+          "minimum": 23.705,
+          "n": 4
+        }
+      },
+      "wait_during_command": 3,
+      "worker": {
+        "active": 7,
+        "deferred": 0,
+        "first_grant_ms": {
+          "maximum": 427.335,
+          "median": 323.63599999999997,
+          "minimum": 15.684,
+          "n": 8
+        },
+        "release_ms": {
+          "maximum": 423.901,
+          "median": 339.54,
+          "minimum": 45.42,
+          "n": 7
+        },
+        "resume_ms": {
+          "maximum": 15.684,
+          "median": 15.684,
+          "minimum": 15.684,
+          "n": 1
+        }
+      }
+    },
+    "drop_disk": {
+      "active_both": 5,
+      "after_command_first_refused": 0,
+      "already_shared": 5,
+      "changes_mib": {
+        "maximum": -359.7421875,
+        "median": -374.369140625,
+        "minimum": -383.99609375,
+        "n": 8
+      },
+      "command_ms": {
+        "maximum": 22.605,
+        "median": 12.3915,
+        "minimum": 6.88,
+        "n": 8
+      },
+      "deferred": 0,
+      "first_call_ms": {
+        "maximum": 194.16,
+        "median": 18.5075,
+        "minimum": 8.908,
+        "n": 8
+      },
+      "first_refused": 0,
+      "first_refused_roundtrip_ms": {
+        "n": 0
+      },
+      "first_shared_ms": {
+        "maximum": 23.705,
+        "median": 0.0,
+        "minimum": 0.0,
+        "n": 8
+      },
+      "first_wait_ms": {
+        "n": 0
+      },
+      "n": 8,
+      "on_target": 8,
+      "post_command_wait_ms": {
+        "n": 0
+      },
+      "refusals": 0,
+      "resumed_ms": {
+        "maximum": 23.705,
+        "median": 17.654,
+        "minimum": 10.76,
+        "n": 3
+      },
+      "settled_shared_pct": {
+        "maximum": 97.9463980527943,
+        "median": 97.53495549351027,
+        "minimum": 96.49116389749197,
+        "n": 8
+      },
+      "sql": {
+        "active": 5,
+        "deferred": 0,
+        "first_grant_ms": {
+          "maximum": 197.469,
+          "median": 22.972499999999997,
+          "minimum": 10.76,
+          "n": 8
+        },
+        "release_ms": {
+          "maximum": 194.142,
+          "median": 74.06,
+          "minimum": 12.992,
+          "n": 5
+        },
+        "resume_ms": {
+          "maximum": 23.705,
+          "median": 17.654,
+          "minimum": 10.76,
+          "n": 3
+        }
+      },
+      "wait_during_command": 0,
+      "worker": {
+        "active": 8,
+        "deferred": 0,
+        "first_grant_ms": {
+          "maximum": 481.055,
+          "median": 351.046,
+          "minimum": 29.784,
+          "n": 8
+        },
+        "release_ms": {
+          "maximum": 478.064,
+          "median": 349.2375,
+          "minimum": 27.644,
+          "n": 8
+        },
+        "resume_ms": {
+          "n": 0
+        }
+      }
+    },
+    "drop_on_target": {
+      "active_both": 7,
+      "after_command_first_refused": 0,
+      "already_shared": 7,
+      "changes_mib": {
+        "maximum": -359.7421875,
+        "median": -383.998046875,
+        "minimum": -384.0,
+        "n": 16
+      },
+      "command_ms": {
+        "maximum": 215.581,
+        "median": 49.4985,
+        "minimum": 6.88,
+        "n": 16
+      },
+      "deferred": 5,
+      "first_call_ms": {
+        "maximum": 500.764,
+        "median": 16.2105,
+        "minimum": 0.328,
+        "n": 16
+      },
+      "first_refused": 5,
+      "first_refused_roundtrip_ms": {
+        "maximum": 9.643,
+        "median": 2.849,
+        "minimum": 1.945,
+        "n": 5
+      },
+      "first_shared_ms": {
+        "maximum": 80.398,
+        "median": 13.222,
+        "minimum": 0.0,
+        "n": 16
+      },
+      "first_wait_ms": {
+        "maximum": 11.497,
+        "median": 3.333,
+        "minimum": 0.185,
+        "n": 5
+      },
+      "n": 16,
+      "on_target": 16,
+      "post_command_wait_ms": {
+        "n": 0
+      },
+      "refusals": 8,
+      "resumed_ms": {
+        "maximum": 80.398,
+        "median": 30.493,
+        "minimum": 10.76,
+        "n": 9
+      },
+      "settled_shared_pct": {
+        "maximum": 97.9463980527943,
+        "median": 97.36990531027091,
+        "minimum": 96.08514910393617,
+        "n": 16
+      },
+      "sql": {
+        "active": 8,
+        "deferred": 5,
+        "first_grant_ms": {
+          "maximum": 508.237,
+          "median": 57.413,
+          "minimum": 10.76,
+          "n": 16
+        },
+        "release_ms": {
+          "maximum": 500.745,
+          "median": 127.36000000000001,
+          "minimum": 12.992,
+          "n": 8
+        },
+        "resume_ms": {
+          "maximum": 80.398,
+          "median": 34.653999999999996,
+          "minimum": 10.76,
+          "n": 8
+        }
+      },
+      "wait_during_command": 5,
+      "worker": {
+        "active": 15,
+        "deferred": 0,
+        "first_grant_ms": {
+          "maximum": 748.307,
+          "median": 375.392,
+          "minimum": 15.684,
+          "n": 16
+        },
+        "release_ms": {
+          "maximum": 741.9,
+          "median": 387.192,
+          "minimum": 27.644,
+          "n": 15
+        },
+        "resume_ms": {
+          "maximum": 15.684,
+          "median": 15.684,
+          "minimum": 15.684,
+          "n": 1
+        }
+      }
+    },
+    "drop_ram": {
+      "active_both": 2,
+      "after_command_first_refused": 0,
+      "already_shared": 2,
+      "changes_mib": {
+        "maximum": -384.0,
+        "median": -384.0,
+        "minimum": -384.0,
+        "n": 8
+      },
+      "command_ms": {
+        "maximum": 215.581,
+        "median": 93.67,
+        "minimum": 76.392,
+        "n": 8
+      },
+      "deferred": 5,
+      "first_call_ms": {
+        "maximum": 500.764,
+        "median": 10.6075,
+        "minimum": 0.328,
+        "n": 8
+      },
+      "first_refused": 5,
+      "first_refused_roundtrip_ms": {
+        "maximum": 9.643,
+        "median": 2.849,
+        "minimum": 1.945,
+        "n": 5
+      },
+      "first_shared_ms": {
+        "maximum": 80.398,
+        "median": 34.653999999999996,
+        "minimum": 0.0,
+        "n": 8
+      },
+      "first_wait_ms": {
+        "maximum": 11.497,
+        "median": 3.333,
+        "minimum": 0.185,
+        "n": 5
+      },
+      "n": 8,
+      "on_target": 8,
+      "post_command_wait_ms": {
+        "n": 0
+      },
+      "refusals": 8,
+      "resumed_ms": {
+        "maximum": 80.398,
+        "median": 47.9675,
+        "minimum": 15.684,
+        "n": 6
+      },
+      "settled_shared_pct": {
+        "maximum": 97.67937999812332,
+        "median": 97.32359919312654,
+        "minimum": 96.08514910393617,
+        "n": 8
+      },
+      "sql": {
+        "active": 3,
+        "deferred": 5,
+        "first_grant_ms": {
+          "maximum": 508.237,
+          "median": 69.05199999999999,
+          "minimum": 30.493,
+          "n": 8
+        },
+        "release_ms": {
+          "maximum": 500.745,
+          "median": 188.226,
+          "minimum": 136.615,
+          "n": 3
+        },
+        "resume_ms": {
+          "maximum": 80.398,
+          "median": 57.12,
+          "minimum": 30.493,
+          "n": 5
+        }
+      },
+      "wait_during_command": 5,
+      "worker": {
+        "active": 7,
+        "deferred": 0,
+        "first_grant_ms": {
+          "maximum": 748.307,
+          "median": 395.7835,
+          "minimum": 15.684,
+          "n": 8
+        },
+        "release_ms": {
+          "maximum": 741.9,
+          "median": 395.976,
+          "minimum": 153.803,
+          "n": 7
+        },
+        "resume_ms": {
+          "maximum": 15.684,
+          "median": 15.684,
+          "minimum": 15.684,
+          "n": 1
+        }
+      }
+    },
+    "drop_retry": {
+      "active_both": 4,
+      "after_command_first_refused": 0,
+      "already_shared": 4,
+      "changes_mib": {
+        "maximum": -366.74609375,
+        "median": -383.998046875,
+        "minimum": -384.0,
+        "n": 8
+      },
+      "command_ms": {
+        "maximum": 215.581,
+        "median": 49.3095,
+        "minimum": 6.88,
+        "n": 8
+      },
+      "deferred": 2,
+      "first_call_ms": {
+        "maximum": 500.764,
+        "median": 44.809,
+        "minimum": 1.228,
+        "n": 8
+      },
+      "first_refused": 2,
+      "first_refused_roundtrip_ms": {
+        "maximum": 9.643,
+        "median": 5.8740000000000006,
+        "minimum": 2.105,
+        "n": 2
+      },
+      "first_shared_ms": {
+        "maximum": 80.398,
+        "median": 5.38,
+        "minimum": 0.0,
+        "n": 8
+      },
+      "first_wait_ms": {
+        "maximum": 11.187,
+        "median": 7.26,
+        "minimum": 3.333,
+        "n": 2
+      },
+      "n": 8,
+      "on_target": 8,
+      "post_command_wait_ms": {
+        "n": 0
+      },
+      "refusals": 3,
+      "resumed_ms": {
+        "maximum": 80.398,
+        "median": 24.0735,
+        "minimum": 10.76,
+        "n": 4
+      },
+      "settled_shared_pct": {
+        "maximum": 97.9463980527943,
+        "median": 97.26038052636167,
+        "minimum": 96.08514910393617,
+        "n": 8
+      },
+      "sql": {
+        "active": 4,
+        "deferred": 2,
+        "first_grant_ms": {
+          "maximum": 508.237,
+          "median": 78.87299999999999,
+          "minimum": 10.76,
+          "n": 8
+        },
+        "release_ms": {
+          "maximum": 500.745,
+          "median": 191.184,
+          "minimum": 74.06,
+          "n": 4
+        },
+        "resume_ms": {
+          "maximum": 80.398,
+          "median": 24.0735,
+          "minimum": 10.76,
+          "n": 4
+        }
+      },
+      "wait_during_command": 2,
+      "worker": {
+        "active": 8,
+        "deferred": 0,
+        "first_grant_ms": {
+          "maximum": 748.307,
+          "median": 409.71799999999996,
+          "minimum": 29.784,
+          "n": 8
+        },
+        "release_ms": {
+          "maximum": 741.9,
+          "median": 406.0615,
+          "minimum": 27.644,
+          "n": 8
+        },
+        "resume_ms": {
+          "n": 0
+        }
+      }
+    },
+    "prime_all": {
+      "active_both": 16,
+      "after_command_first_refused": 16,
+      "already_shared": 16,
+      "changes_mib": {
+        "maximum": 384.0,
+        "median": 382.689453125,
+        "minimum": 365.79296875,
+        "n": 16
+      },
+      "command_ms": {
+        "maximum": 736.146,
+        "median": 342.105,
+        "minimum": 228.869,
+        "n": 16
+      },
+      "deferred": 206,
+      "first_call_ms": {
+        "maximum": 289.98,
+        "median": 73.3775,
+        "minimum": 5.296,
+        "n": 16
+      },
+      "first_refused": 5,
+      "first_refused_roundtrip_ms": {
+        "maximum": 6.078,
+        "median": 3.3435,
+        "minimum": 1.904,
+        "n": 16
+      },
+      "first_shared_ms": {
+        "maximum": 0.0,
+        "median": 0.0,
+        "minimum": 0.0,
+        "n": 16
+      },
+      "first_wait_ms": {
+        "maximum": 460.188,
+        "median": 237.585,
+        "minimum": 141.687,
+        "n": 16
+      },
+      "n": 16,
+      "on_target": 16,
+      "post_command_wait_ms": {
+        "maximum": 147.511,
+        "median": 24.5815,
+        "minimum": 12.282,
+        "n": 16
+      },
+      "refusals": 3077,
+      "resumed_ms": {
+        "n": 0
+      },
+      "settled_shared_pct": {
+        "maximum": 51.216471556356716,
+        "median": 25.727670546424342,
+        "minimum": 0.0,
+        "n": 16
+      },
+      "sql": {
+        "active": 16,
+        "deferred": 170,
+        "first_grant_ms": {
+          "maximum": 2404.359,
+          "median": 153.618,
+          "minimum": 8.54,
+          "n": 16
+        },
+        "release_ms": {
+          "maximum": 455.539,
+          "median": 129.4485,
+          "minimum": 5.275,
+          "n": 16
+        },
+        "resume_ms": {
+          "n": 0
+        }
+      },
+      "wait_during_command": 13,
+      "worker": {
+        "active": 16,
+        "deferred": 36,
+        "first_grant_ms": {
+          "maximum": 470.925,
+          "median": 201.7715,
+          "minimum": 31.892,
+          "n": 16
+        },
+        "release_ms": {
+          "maximum": 468.977,
+          "median": 198.93349999999998,
+          "minimum": 29.364,
+          "n": 16
+        },
+        "resume_ms": {
+          "n": 0
+        }
+      }
+    },
+    "prime_alternate": {
+      "active_both": 8,
+      "after_command_first_refused": 8,
+      "already_shared": 8,
+      "changes_mib": {
+        "maximum": 384.0,
+        "median": 378.267578125,
+        "minimum": 365.79296875,
+        "n": 8
+      },
+      "command_ms": {
+        "maximum": 415.732,
+        "median": 368.79650000000004,
+        "minimum": 290.319,
+        "n": 8
+      },
+      "deferred": 137,
+      "first_call_ms": {
+        "maximum": 140.987,
+        "median": 37.4075,
+        "minimum": 5.296,
+        "n": 8
+      },
+      "first_refused": 2,
+      "first_refused_roundtrip_ms": {
+        "maximum": 6.078,
+        "median": 3.3875,
+        "minimum": 1.904,
+        "n": 8
+      },
+      "first_shared_ms": {
+        "maximum": 0.0,
+        "median": 0.0,
+        "minimum": 0.0,
+        "n": 8
+      },
+      "first_wait_ms": {
+        "maximum": 410.229,
+        "median": 250.494,
+        "minimum": 141.687,
+        "n": 8
+      },
+      "n": 8,
+      "on_target": 8,
+      "post_command_wait_ms": {
+        "maximum": 85.262,
+        "median": 25.829,
+        "minimum": 12.282,
+        "n": 8
+      },
+      "refusals": 1593,
+      "resumed_ms": {
+        "n": 0
+      },
+      "settled_shared_pct": {
+        "maximum": 51.216471556356716,
+        "median": 19.756764544576548,
+        "minimum": 0.0,
+        "n": 8
+      },
+      "sql": {
+        "active": 8,
+        "deferred": 101,
+        "first_grant_ms": {
+          "maximum": 723.867,
+          "median": 80.9545,
+          "minimum": 8.54,
+          "n": 8
+        },
+        "release_ms": {
+          "maximum": 140.97,
+          "median": 78.30799999999999,
+          "minimum": 5.275,
+          "n": 8
+        },
+        "resume_ms": {
+          "n": 0
+        }
+      },
+      "wait_during_command": 7,
+      "worker": {
+        "active": 8,
+        "deferred": 36,
+        "first_grant_ms": {
+          "maximum": 470.925,
+          "median": 201.7715,
+          "minimum": 31.892,
+          "n": 8
+        },
+        "release_ms": {
+          "maximum": 468.977,
+          "median": 198.93349999999998,
+          "minimum": 29.364,
+          "n": 8
+        },
+        "resume_ms": {
+          "n": 0
+        }
+      }
+    },
+    "prime_disk": {
+      "active_both": 8,
+      "after_command_first_refused": 8,
+      "already_shared": 8,
+      "changes_mib": {
+        "maximum": 381.37890625,
+        "median": 372.27734375,
+        "minimum": 365.79296875,
+        "n": 8
+      },
+      "command_ms": {
+        "maximum": 411.831,
+        "median": 310.9305,
+        "minimum": 228.869,
+        "n": 8
+      },
+      "deferred": 106,
+      "first_call_ms": {
+        "maximum": 147.538,
+        "median": 67.504,
+        "minimum": 23.701,
+        "n": 8
+      },
+      "first_refused": 3,
+      "first_refused_roundtrip_ms": {
+        "maximum": 6.078,
+        "median": 3.072,
+        "minimum": 2.287,
+        "n": 8
+      },
+      "first_shared_ms": {
+        "maximum": 0.0,
+        "median": 0.0,
+        "minimum": 0.0,
+        "n": 8
+      },
+      "first_wait_ms": {
+        "maximum": 410.229,
+        "median": 198.865,
+        "minimum": 141.687,
+        "n": 8
+      },
+      "n": 8,
+      "on_target": 8,
+      "post_command_wait_ms": {
+        "maximum": 147.511,
+        "median": 27.2415,
+        "minimum": 12.282,
+        "n": 8
+      },
+      "refusals": 1412,
+      "resumed_ms": {
+        "n": 0
+      },
+      "settled_shared_pct": {
+        "maximum": 51.216471556356716,
+        "median": 28.40853154551085,
+        "minimum": 24.572620588458726,
+        "n": 8
+      },
+      "sql": {
+        "active": 8,
+        "deferred": 102,
+        "first_grant_ms": {
+          "maximum": 1542.217,
+          "median": 178.49800000000002,
+          "minimum": 27.032,
+          "n": 8
+        },
+        "release_ms": {
+          "maximum": 180.599,
+          "median": 115.6285,
+          "minimum": 23.686,
+          "n": 8
+        },
+        "resume_ms": {
+          "n": 0
+        }
+      },
+      "wait_during_command": 8,
+      "worker": {
+        "active": 8,
+        "deferred": 4,
+        "first_grant_ms": {
+          "maximum": 470.925,
+          "median": 151.1345,
+          "minimum": 31.892,
+          "n": 8
+        },
+        "release_ms": {
+          "maximum": 468.977,
+          "median": 147.4595,
+          "minimum": 29.364,
+          "n": 8
+        },
+        "resume_ms": {
+          "n": 0
+        }
+      }
+    },
+    "prime_on_target": {
+      "active_both": 16,
+      "after_command_first_refused": 16,
+      "already_shared": 16,
+      "changes_mib": {
+        "maximum": 384.0,
+        "median": 382.689453125,
+        "minimum": 365.79296875,
+        "n": 16
+      },
+      "command_ms": {
+        "maximum": 736.146,
+        "median": 342.105,
+        "minimum": 228.869,
+        "n": 16
+      },
+      "deferred": 206,
+      "first_call_ms": {
+        "maximum": 289.98,
+        "median": 73.3775,
+        "minimum": 5.296,
+        "n": 16
+      },
+      "first_refused": 5,
+      "first_refused_roundtrip_ms": {
+        "maximum": 6.078,
+        "median": 3.3435,
+        "minimum": 1.904,
+        "n": 16
+      },
+      "first_shared_ms": {
+        "maximum": 0.0,
+        "median": 0.0,
+        "minimum": 0.0,
+        "n": 16
+      },
+      "first_wait_ms": {
+        "maximum": 460.188,
+        "median": 237.585,
+        "minimum": 141.687,
+        "n": 16
+      },
+      "n": 16,
+      "on_target": 16,
+      "post_command_wait_ms": {
+        "maximum": 147.511,
+        "median": 24.5815,
+        "minimum": 12.282,
+        "n": 16
+      },
+      "refusals": 3077,
+      "resumed_ms": {
+        "n": 0
+      },
+      "settled_shared_pct": {
+        "maximum": 51.216471556356716,
+        "median": 25.727670546424342,
+        "minimum": 0.0,
+        "n": 16
+      },
+      "sql": {
+        "active": 16,
+        "deferred": 170,
+        "first_grant_ms": {
+          "maximum": 2404.359,
+          "median": 153.618,
+          "minimum": 8.54,
+          "n": 16
+        },
+        "release_ms": {
+          "maximum": 455.539,
+          "median": 129.4485,
+          "minimum": 5.275,
+          "n": 16
+        },
+        "resume_ms": {
+          "n": 0
+        }
+      },
+      "wait_during_command": 13,
+      "worker": {
+        "active": 16,
+        "deferred": 36,
+        "first_grant_ms": {
+          "maximum": 470.925,
+          "median": 201.7715,
+          "minimum": 31.892,
+          "n": 16
+        },
+        "release_ms": {
+          "maximum": 468.977,
+          "median": 198.93349999999998,
+          "minimum": 29.364,
+          "n": 16
+        },
+        "resume_ms": {
+          "n": 0
+        }
+      }
+    },
+    "prime_ram": {
+      "active_both": 8,
+      "after_command_first_refused": 8,
+      "already_shared": 8,
+      "changes_mib": {
+        "maximum": 384.0,
+        "median": 384.0,
+        "minimum": 384.0,
+        "n": 8
+      },
+      "command_ms": {
+        "maximum": 736.146,
+        "median": 363.9655,
+        "minimum": 249.829,
+        "n": 8
+      },
+      "deferred": 100,
+      "first_call_ms": {
+        "maximum": 289.98,
+        "median": 75.91550000000001,
+        "minimum": 5.296,
+        "n": 8
+      },
+      "first_refused": 2,
+      "first_refused_roundtrip_ms": {
+        "maximum": 5.374,
+        "median": 3.466,
+        "minimum": 1.904,
+        "n": 8
+      },
+      "first_shared_ms": {
+        "maximum": 0.0,
+        "median": 0.0,
+        "minimum": 0.0,
+        "n": 8
+      },
+      "first_wait_ms": {
+        "maximum": 460.188,
+        "median": 367.523,
+        "minimum": 144.044,
+        "n": 8
+      },
+      "n": 8,
+      "on_target": 8,
+      "post_command_wait_ms": {
+        "maximum": 85.262,
+        "median": 23.586,
+        "minimum": 17.109,
+        "n": 8
+      },
+      "refusals": 1665,
+      "resumed_ms": {
+        "n": 0
+      },
+      "settled_shared_pct": {
+        "maximum": 32.337480072140686,
+        "median": 13.323119453296998,
+        "minimum": 0.0,
+        "n": 8
+      },
+      "sql": {
+        "active": 8,
+        "deferred": 68,
+        "first_grant_ms": {
+          "maximum": 2404.359,
+          "median": 153.618,
+          "minimum": 8.54,
+          "n": 8
+        },
+        "release_ms": {
+          "maximum": 455.539,
+          "median": 130.5,
+          "minimum": 5.275,
+          "n": 8
+        },
+        "resume_ms": {
+          "n": 0
+        }
+      },
+      "wait_during_command": 5,
+      "worker": {
+        "active": 8,
+        "deferred": 32,
+        "first_grant_ms": {
+          "maximum": 441.223,
+          "median": 274.1805,
+          "minimum": 39.853,
+          "n": 8
+        },
+        "release_ms": {
+          "maximum": 438.193,
+          "median": 269.757,
+          "minimum": 36.813,
+          "n": 8
+        },
+        "resume_ms": {
+          "n": 0
+        }
+      }
+    },
+    "prime_retry": {
+      "active_both": 8,
+      "after_command_first_refused": 8,
+      "already_shared": 8,
+      "changes_mib": {
+        "maximum": 384.0,
+        "median": 382.689453125,
+        "minimum": 366.5234375,
+        "n": 8
+      },
+      "command_ms": {
+        "maximum": 736.146,
+        "median": 310.9305,
+        "minimum": 228.869,
+        "n": 8
+      },
+      "deferred": 69,
+      "first_call_ms": {
+        "maximum": 289.98,
+        "median": 116.6995,
+        "minimum": 46.487,
+        "n": 8
+      },
+      "first_refused": 3,
+      "first_refused_roundtrip_ms": {
+        "maximum": 4.628,
+        "median": 2.8535000000000004,
+        "minimum": 2.287,
+        "n": 8
+      },
+      "first_shared_ms": {
+        "maximum": 0.0,
+        "median": 0.0,
+        "minimum": 0.0,
+        "n": 8
+      },
+      "first_wait_ms": {
+        "maximum": 460.188,
+        "median": 201.8195,
+        "minimum": 148.126,
+        "n": 8
+      },
+      "n": 8,
+      "on_target": 8,
+      "post_command_wait_ms": {
+        "maximum": 147.511,
+        "median": 24.5815,
+        "minimum": 13.241,
+        "n": 8
+      },
+      "refusals": 1484,
+      "resumed_ms": {
+        "n": 0
+      },
+      "settled_shared_pct": {
+        "maximum": 34.30439200738011,
+        "median": 27.371845962844837,
+        "minimum": 13.155718105414255,
+        "n": 8
+      },
+      "sql": {
+        "active": 8,
+        "deferred": 69,
+        "first_grant_ms": {
+          "maximum": 2404.359,
+          "median": 588.071,
+          "minimum": 49.707,
+          "n": 8
+        },
+        "release_ms": {
+          "maximum": 455.539,
+          "median": 164.06,
+          "minimum": 46.472,
+          "n": 8
+        },
+        "resume_ms": {
+          "n": 0
+        }
+      },
+      "wait_during_command": 6,
+      "worker": {
+        "active": 8,
+        "deferred": 0,
+        "first_grant_ms": {
+          "maximum": 432.377,
+          "median": 179.20250000000001,
+          "minimum": 55.068,
+          "n": 8
+        },
+        "release_ms": {
+          "maximum": 430.089,
+          "median": 175.9415,
+          "minimum": 52.979,
+          "n": 8
+        },
+        "resume_ms": {
+          "n": 0
+        }
+      }
+    }
+  },
+  "setup": {
+    "cleanup": [
+      "ram",
+      "drop",
+      227823804857,
+      227823871854,
+      0
+    ],
+    "files": 38,
+    "full": [
+      227823804642,
+      557805568,
+      62144512,
+      491950080,
+      402653184
+    ],
+    "idle": [
+      227822520143,
+      150745088,
+      58990592,
+      89268224,
+      0
+    ],
+    "prime": [
+      "ram",
+      "prime",
+      227822541798,
+      227822800250,
+      402653184
+    ],
+    "window": [
+      "begin",
+      557805568,
+      5347774464
+    ]
+  },
+  "trials": [
+    {
+      "all_chunks": 60,
+      "chunks": 59,
+      "competing_pct": 57.65892696122633,
+      "correct": 66,
+      "crossed": false,
+      "drain_s": 1.008071,
+      "errors": 0,
+      "initial": {
+        "deferred": 2,
+        "duration_ms": 5000.306,
+        "first_shared_ms": 9.852,
+        "first_wait_ms": 331.507,
+        "refusals": 162,
+        "shared_pct": 10.227754061451439,
+        "sql": {
+          "deferred": 2,
+          "first_grant_ms": 5.907,
+          "grants": 2,
+          "live": false
+        },
+        "worker": {
+          "deferred": 0,
+          "first_grant_ms": 9.852,
+          "grants": 11,
+          "live": false
+        }
+      },
+      "initial_room_mib": 511.5625,
+      "kind": "ram",
+      "left": 0,
+      "max_gap_ms": 16.191,
+      "max_probe_gap_ms": 41.723753,
+      "moves": [
+        {
+          "action": "drop",
+          "active": {
+            "worker": {
+              "index": 10,
+              "release_ms": 153.803,
+              "status": "unmapped"
+            }
+          },
+          "after_command": {
+            "first_call_ms": 77.429,
+            "first_refused_call_ms": null,
+            "first_refused_roundtrip_ms": null,
+            "first_result": "admit"
+          },
+          "at_s": 5.000306,
+          "attempts": {
+            "first_call_ms": 1.228,
+            "first_refused_call_ms": 1.228,
+            "first_refused_roundtrip_ms": 2.105,
+            "first_result": "wait"
+          },
+          "change_mib": -384.0,
+          "command_ms": 76.392,
+          "file_target_ms": 70.566,
+          "first_over_ms": null,
+          "on_target": true,
+          "peak_mib": 785.9375,
+          "response": {
+            "deferred": 1,
+            "duration_ms": 4999.99,
+            "first_shared_ms": 30.493,
+            "first_wait_ms": 3.333,
+            "refusals": 1,
+            "shared_pct": 97.10497420994842,
+            "sql": {
+              "deferred": 1,
+              "first_grant_ms": 30.493,
+              "grants": 29,
+              "live": false
+            },
+            "worker": {
+              "deferred": 0,
+              "first_grant_ms": 156.217,
+              "grants": 10,
+              "live": true
+            }
+          },
+          "settled": {
+            "deferred": 0,
+            "duration_ms": 4923.598,
+            "first_shared_ms": 0.0,
+            "first_wait_ms": null,
+            "refusals": 0,
+            "shared_pct": 97.67937999812332,
+            "sql": {
+              "deferred": 0,
+              "first_grant_ms": 145.436,
+              "grants": 28,
+              "live": true
+            },
+            "worker": {
+              "deferred": 0,
+              "first_grant_ms": 79.825,
+              "grants": 10,
+              "live": true
+            }
+          }
+        },
+        {
+          "action": "prime",
+          "active": {
+            "sql": {
+              "index": 30,
+              "release_ms": 46.472,
+              "status": 200
+            },
+            "worker": {
+              "index": 20,
+              "release_ms": 52.979,
+              "status": "unmapped"
+            }
+          },
+          "after_command": {
+            "first_call_ms": 23.229,
+            "first_refused_call_ms": 23.229,
+            "first_refused_roundtrip_ms": 2.308,
+            "first_result": "wait"
+          },
+          "at_s": 10.000296,
+          "attempts": {
+            "first_call_ms": 46.487,
+            "first_refused_call_ms": 374.778,
+            "first_refused_roundtrip_ms": 2.308,
+            "first_result": "admit"
+          },
+          "change_mib": 384.0,
+          "command_ms": 351.549,
+          "file_target_ms": 337.47,
+          "first_over_ms": null,
+          "on_target": true,
+          "peak_mib": 909.203125,
+          "response": {
+            "deferred": 4,
+            "duration_ms": 7024.1,
+            "first_shared_ms": 0.0,
+            "first_wait_ms": 377.086,
+            "refusals": 203,
+            "shared_pct": 17.36112811605757,
+            "sql": {
+              "deferred": 4,
+              "first_grant_ms": 49.707,
+              "grants": 6,
+              "live": true
+            },
+            "worker": {
+              "deferred": 0,
+              "first_grant_ms": 55.068,
+              "grants": 15,
+              "live": true
+            }
+          },
+          "settled": {
+            "deferred": 4,
+            "duration_ms": 6672.551,
+            "first_shared_ms": 0.0,
+            "first_wait_ms": 25.537,
+            "refusals": 203,
+            "shared_pct": 13.155718105414255,
+            "sql": {
+              "deferred": 4,
+              "first_grant_ms": 2010.442,
+              "grants": 4,
+              "live": true
+            },
+            "worker": {
+              "deferred": 0,
+              "first_grant_ms": 159.539,
+              "grants": 14,
+              "live": true
+            }
+          }
+        },
+        {
+          "action": "drop",
+          "active": {
+            "sql": {
+              "index": 36,
+              "release_ms": 188.226,
+              "status": 200
+            },
+            "worker": {
+              "index": 35,
+              "release_ms": 395.976,
+              "status": "unmapped"
+            }
+          },
+          "after_command": {
+            "first_call_ms": 24.263,
+            "first_refused_call_ms": null,
+            "first_refused_roundtrip_ms": null,
+            "first_result": "admit"
+          },
+          "at_s": 17.024396,
+          "attempts": {
+            "first_call_ms": 188.242,
+            "first_refused_call_ms": null,
+            "first_refused_roundtrip_ms": null,
+            "first_result": "admit"
+          },
+          "change_mib": -384.0,
+          "command_ms": 163.979,
+          "file_target_ms": 157.966,
+          "first_over_ms": null,
+          "on_target": true,
+          "peak_mib": 786.84765625,
+          "response": {
+            "deferred": 0,
+            "duration_ms": 4975.891,
+            "first_shared_ms": 0.0,
+            "first_wait_ms": null,
+            "refusals": 0,
+            "shared_pct": 96.6890954805883,
+            "sql": {
+              "deferred": 0,
+              "first_grant_ms": 191.988,
+              "grants": 20,
+              "live": true
+            },
+            "worker": {
+              "deferred": 0,
+              "first_grant_ms": 401.541,
+              "grants": 9,
+              "live": true
+            }
+          },
+          "settled": {
+            "deferred": 0,
+            "duration_ms": 4811.912,
+            "first_shared_ms": 0.0,
+            "first_wait_ms": null,
+            "refusals": 0,
+            "shared_pct": 96.57626739641124,
+            "sql": {
+              "deferred": 0,
+              "first_grant_ms": 28.009,
+              "grants": 20,
+              "live": true
+            },
+            "worker": {
+              "deferred": 0,
+              "first_grant_ms": 237.562,
+              "grants": 9,
+              "live": true
+            }
+          }
+        },
+        {
+          "action": "prime",
+          "active": {
+            "sql": {
+              "index": 56,
+              "release_ms": 185.238,
+              "status": 200
+            },
+            "worker": {
+              "index": 44,
+              "release_ms": 342.779,
+              "status": "unmapped"
+            }
+          },
+          "after_command": {
+            "first_call_ms": 20.526,
+            "first_refused_call_ms": 20.526,
+            "first_refused_roundtrip_ms": 3.1,
+            "first_result": "wait"
+          },
+          "at_s": 22.000287,
+          "attempts": {
+            "first_call_ms": 185.254,
+            "first_refused_call_ms": 185.254,
+            "first_refused_roundtrip_ms": 3.559,
+            "first_result": "wait"
+          },
+          "change_mib": 384.0,
+          "command_ms": 249.829,
+          "file_target_ms": 232.902,
+          "first_over_ms": null,
+          "on_target": true,
+          "peak_mib": 903.8984375,
+          "response": {
+            "deferred": 6,
+            "duration_ms": 7999.713,
+            "first_shared_ms": 0.0,
+            "first_wait_ms": 188.813,
+            "refusals": 221,
+            "shared_pct": 20.702830214033927,
+            "sql": {
+              "deferred": 6,
+              "first_grant_ms": 2404.359,
+              "grants": 5,
+              "live": true
+            },
+            "worker": {
+              "deferred": 0,
+              "first_grant_ms": 345.849,
+              "grants": 15,
+              "live": true
+            }
+          },
+          "settled": {
+            "deferred": 6,
+            "duration_ms": 7749.884,
+            "first_shared_ms": 2154.53,
+            "first_wait_ms": 23.626,
+            "refusals": 218,
+            "shared_pct": 18.985458362989693,
+            "sql": {
+              "deferred": 6,
+              "first_grant_ms": 2154.53,
+              "grants": 5,
+              "live": false
+            },
+            "worker": {
+              "deferred": 0,
+              "first_grant_ms": 96.02,
+              "grants": 15,
+              "live": true
+            }
+          }
+        }
+      ],
+      "peak_mib": 909.203125,
+      "policy": "retry",
+      "sql": 62
+    },
+    {
+      "all_chunks": 52,
+      "chunks": 51,
+      "competing_pct": 46.16088903855867,
+      "correct": 87,
+      "crossed": false,
+      "drain_s": 1.200881,
+      "errors": 0,
+      "initial": {
+        "deferred": 15,
+        "duration_ms": 5017.054,
+        "first_shared_ms": 6.049,
+        "first_wait_ms": 330.505,
+        "refusals": 163,
+        "shared_pct": 6.382949037423157,
+        "sql": {
+          "deferred": 8,
+          "first_grant_ms": 3.191,
+          "grants": 8,
+          "live": false
+        },
+        "worker": {
+          "deferred": 7,
+          "first_grant_ms": 6.049,
+          "grants": 8,
+          "live": false
+        }
+      },
+      "initial_room_mib": 518.02734375,
+      "kind": "ram",
+      "left": 0,
+      "max_gap_ms": 14.302,
+      "max_probe_gap_ms": 18.571594,
+      "moves": [
+        {
+          "action": "drop",
+          "active": {
+            "worker": {
+              "index": 7,
+              "release_ms": 423.901,
+              "status": "unmapped"
+            }
+          },
+          "after_command": {
+            "first_call_ms": 154.309,
+            "first_refused_call_ms": null,
+            "first_refused_roundtrip_ms": null,
+            "first_result": "admit"
+          },
+          "at_s": 5.017054,
+          "attempts": {
+            "first_call_ms": 0.328,
+            "first_refused_call_ms": 0.328,
+            "first_refused_roundtrip_ms": 1.945,
+            "first_result": "wait"
+          },
+          "change_mib": -384.0,
+          "command_ms": 95.041,
+          "file_target_ms": 90.864,
+          "first_over_ms": null,
+          "on_target": true,
+          "peak_mib": 824.125,
+          "response": {
+            "deferred": 1,
+            "duration_ms": 4987.138,
+            "first_shared_ms": 57.706,
+            "first_wait_ms": 2.273,
+            "refusals": 2,
+            "shared_pct": 96.20136840007234,
+            "sql": {
+              "deferred": 1,
+              "first_grant_ms": 57.706,
+              "grants": 26,
+              "live": false
+            },
+            "worker": {
+              "deferred": 0,
+              "first_grant_ms": 427.335,
+              "grants": 9,
+              "live": true
+            }
+          },
+          "settled": {
+            "deferred": 0,
+            "duration_ms": 4892.097,
+            "first_shared_ms": 0.0,
+            "first_wait_ms": null,
+            "refusals": 0,
+            "shared_pct": 97.30714660809056,
+            "sql": {
+              "deferred": 0,
+              "first_grant_ms": 156.283,
+              "grants": 25,
+              "live": true
+            },
+            "worker": {
+              "deferred": 0,
+              "first_grant_ms": 332.294,
+              "grants": 9,
+              "live": true
+            }
+          }
+        },
+        {
+          "action": "prime",
+          "active": {
+            "sql": {
+              "index": 33,
+              "release_ms": 120.03,
+              "status": 200
+            },
+            "worker": {
+              "index": 16,
+              "release_ms": 36.813,
+              "status": "unmapped"
+            }
+          },
+          "after_command": {
+            "first_call_ms": 21.556,
+            "first_refused_call_ms": 21.556,
+            "first_refused_roundtrip_ms": 1.99,
+            "first_result": "wait"
+          },
+          "at_s": 10.004192,
+          "attempts": {
+            "first_call_ms": 36.828,
+            "first_refused_call_ms": 356.056,
+            "first_refused_roundtrip_ms": 1.904,
+            "first_result": "admit"
+          },
+          "change_mib": 384.0,
+          "command_ms": 415.732,
+          "file_target_ms": 400.796,
+          "first_over_ms": null,
+          "on_target": true,
+          "peak_mib": 890.62109375,
+          "response": {
+            "deferred": 19,
+            "duration_ms": 6996.707,
+            "first_shared_ms": 0.0,
+            "first_wait_ms": 357.96,
+            "refusals": 231,
+            "shared_pct": 4.9897473197033975,
+            "sql": {
+              "deferred": 10,
+              "first_grant_ms": 122.987,
+              "grants": 10,
+              "live": true
+            },
+            "worker": {
+              "deferred": 9,
+              "first_grant_ms": 39.853,
+              "grants": 11,
+              "live": true
+            }
+          },
+          "settled": {
+            "deferred": 19,
+            "duration_ms": 6580.975,
+            "first_shared_ms": null,
+            "first_wait_ms": 23.546,
+            "refusals": 228,
+            "shared_pct": 0.0,
+            "sql": {
+              "deferred": 10,
+              "first_grant_ms": 604.099,
+              "grants": 9,
+              "live": false
+            },
+            "worker": {
+              "deferred": 9,
+              "first_grant_ms": 141.484,
+              "grants": 10,
+              "live": true
+            }
+          }
+        },
+        {
+          "action": "drop",
+          "active": {
+            "worker": {
+              "index": 27,
+              "release_ms": 303.845,
+              "status": "unmapped"
+            }
+          },
+          "after_command": {
+            "first_call_ms": 185.221,
+            "first_refused_call_ms": null,
+            "first_refused_roundtrip_ms": null,
+            "first_result": "admit"
+          },
+          "at_s": 17.000899,
+          "attempts": {
+            "first_call_ms": 26.333,
+            "first_refused_call_ms": 26.333,
+            "first_refused_roundtrip_ms": 3.115,
+            "first_result": "wait"
+          },
+          "change_mib": -384.0,
+          "command_ms": 92.299,
+          "file_target_ms": 84.337,
+          "first_over_ms": null,
+          "on_target": true,
+          "peak_mib": 837.62890625,
+          "response": {
+            "deferred": 1,
+            "duration_ms": 4999.387,
+            "first_shared_ms": 57.12,
+            "first_wait_ms": 0.185,
+            "refusals": 2,
+            "shared_pct": 96.24661983559184,
+            "sql": {
+              "deferred": 1,
+              "first_grant_ms": 57.12,
+              "grants": 26,
+              "live": false
+            },
+            "worker": {
+              "deferred": 0,
+              "first_grant_ms": 305.938,
+              "grants": 10,
+              "live": true
+            }
+          },
+          "settled": {
+            "deferred": 0,
+            "duration_ms": 4907.088,
+            "first_shared_ms": 0.0,
+            "first_wait_ms": null,
+            "refusals": 0,
+            "shared_pct": 97.34005177816253,
+            "sql": {
+              "deferred": 0,
+              "first_grant_ms": 187.953,
+              "grants": 25,
+              "live": true
+            },
+            "worker": {
+              "deferred": 0,
+              "first_grant_ms": 213.639,
+              "grants": 10,
+              "live": true
+            }
+          }
+        },
+        {
+          "action": "prime",
+          "active": {
+            "sql": {
+              "index": 69,
+              "release_ms": 140.97,
+              "status": 200
+            },
+            "worker": {
+              "index": 37,
+              "release_ms": 249.557,
+              "status": "unmapped"
+            }
+          },
+          "after_command": {
+            "first_call_ms": 15.101,
+            "first_refused_call_ms": 15.101,
+            "first_refused_roundtrip_ms": 2.962,
+            "first_result": "wait"
+          },
+          "at_s": 22.000286,
+          "attempts": {
+            "first_call_ms": 140.987,
+            "first_refused_call_ms": 140.987,
+            "first_refused_roundtrip_ms": 3.057,
+            "first_result": "wait"
+          },
+          "change_mib": 384.0,
+          "command_ms": 376.382,
+          "file_target_ms": 260.086,
+          "first_over_ms": null,
+          "on_target": true,
+          "peak_mib": 881.953125,
+          "response": {
+            "deferred": 21,
+            "duration_ms": 7999.714,
+            "first_shared_ms": 0.0,
+            "first_wait_ms": 144.044,
+            "refusals": 246,
+            "shared_pct": 12.242512669827946,
+            "sql": {
+              "deferred": 13,
+              "first_grant_ms": 723.867,
+              "grants": 13,
+              "live": true
+            },
+            "worker": {
+              "deferred": 8,
+              "first_grant_ms": 251.828,
+              "grants": 13,
+              "live": true
+            }
+          },
+          "settled": {
+            "deferred": 21,
+            "duration_ms": 7623.332,
+            "first_shared_ms": 1709.778,
+            "first_wait_ms": 18.063,
+            "refusals": 237,
+            "shared_pct": 11.002760997422124,
+            "sql": {
+              "deferred": 13,
+              "first_grant_ms": 347.485,
+              "grants": 13,
+              "live": false
+            },
+            "worker": {
+              "deferred": 8,
+              "first_grant_ms": 511.38,
+              "grants": 12,
+              "live": true
+            }
+          }
+        }
+      ],
+      "peak_mib": 906.88671875,
+      "policy": "alternate",
+      "sql": 83
+    },
+    {
+      "all_chunks": 57,
+      "chunks": 56,
+      "competing_pct": 62.16852609743791,
+      "correct": 87,
+      "crossed": false,
+      "drain_s": 0.995432,
+      "errors": 0,
+      "initial": {
+        "deferred": 13,
+        "duration_ms": 5000.288,
+        "first_shared_ms": 5.686,
+        "first_wait_ms": 359.418,
+        "refusals": 140,
+        "shared_pct": 17.05779747086568,
+        "sql": {
+          "deferred": 8,
+          "first_grant_ms": 2.882,
+          "grants": 8,
+          "live": false
+        },
+        "worker": {
+          "deferred": 5,
+          "first_grant_ms": 5.686,
+          "grants": 8,
+          "live": false
+        }
+      },
+      "initial_room_mib": 525.66015625,
+      "kind": "disk",
+      "left": 0,
+      "max_gap_ms": 15.867,
+      "max_probe_gap_ms": 28.796224,
+      "moves": [
+        {
+          "action": "drop",
+          "active": {
+            "worker": {
+              "index": 7,
+              "release_ms": 45.42,
+              "status": "unmapped"
+            }
+          },
+          "after_command": {
+            "first_call_ms": 5.59,
+            "first_refused_call_ms": null,
+            "first_refused_roundtrip_ms": null,
+            "first_result": "admit"
+          },
+          "at_s": 5.000288,
+          "attempts": {
+            "first_call_ms": 20.142,
+            "first_refused_call_ms": null,
+            "first_refused_roundtrip_ms": null,
+            "first_result": "admit"
+          },
+          "change_mib": -376.4921875,
+          "command_ms": 14.552,
+          "file_target_ms": 14.218,
+          "first_over_ms": null,
+          "on_target": true,
+          "peak_mib": 680.33984375,
+          "response": {
+            "deferred": 0,
+            "duration_ms": 5016.269,
+            "first_shared_ms": 23.705,
+            "first_wait_ms": null,
+            "refusals": 0,
+            "shared_pct": 96.94362483351671,
+            "sql": {
+              "deferred": 0,
+              "first_grant_ms": 23.705,
+              "grants": 27,
+              "live": false
+            },
+            "worker": {
+              "deferred": 0,
+              "first_grant_ms": 47.638,
+              "grants": 11,
+              "live": true
+            }
+          },
+          "settled": {
+            "deferred": 0,
+            "duration_ms": 5001.717,
+            "first_shared_ms": 9.153,
+            "first_wait_ms": null,
+            "refusals": 0,
+            "shared_pct": 97.22567270399345,
+            "sql": {
+              "deferred": 0,
+              "first_grant_ms": 9.153,
+              "grants": 27,
+              "live": false
+            },
+            "worker": {
+              "deferred": 0,
+              "first_grant_ms": 33.086,
+              "grants": 11,
+              "live": true
+            }
+          }
+        },
+        {
+          "action": "prime",
+          "active": {
+            "sql": {
+              "index": 34,
+              "release_ms": 23.686,
+              "status": 200
+            },
+            "worker": {
+              "index": 18,
+              "release_ms": 468.977,
+              "status": "unmapped"
+            }
+          },
+          "after_command": {
+            "first_call_ms": 24.719,
+            "first_refused_call_ms": 24.719,
+            "first_refused_roundtrip_ms": 3.393,
+            "first_result": "wait"
+          },
+          "at_s": 10.016557,
+          "attempts": {
+            "first_call_ms": 23.701,
+            "first_refused_call_ms": 230.393,
+            "first_refused_roundtrip_ms": 6.078,
+            "first_result": "admit"
+          },
+          "change_mib": 372.53515625,
+          "command_ms": 403.998,
+          "file_target_ms": 231.71,
+          "first_over_ms": null,
+          "on_target": true,
+          "peak_mib": 828.5703125,
+          "response": {
+            "deferred": 13,
+            "duration_ms": 6985.574,
+            "first_shared_ms": 0.0,
+            "first_wait_ms": 236.471,
+            "refusals": 113,
+            "shared_pct": 51.474939639892156,
+            "sql": {
+              "deferred": 13,
+              "first_grant_ms": 27.032,
+              "grants": 14,
+              "live": true
+            },
+            "worker": {
+              "deferred": 0,
+              "first_grant_ms": 470.925,
+              "grants": 13,
+              "live": true
+            }
+          },
+          "settled": {
+            "deferred": 13,
+            "duration_ms": 6581.576,
+            "first_shared_ms": 83.938,
+            "first_wait_ms": 28.112,
+            "refusals": 106,
+            "shared_pct": 51.216471556356716,
+            "sql": {
+              "deferred": 13,
+              "first_grant_ms": 83.938,
+              "grants": 13,
+              "live": false
+            },
+            "worker": {
+              "deferred": 0,
+              "first_grant_ms": 66.927,
+              "grants": 13,
+              "live": true
+            }
+          }
+        },
+        {
+          "action": "drop",
+          "active": {
+            "sql": {
+              "index": 48,
+              "release_ms": 16.853,
+              "status": 200
+            },
+            "worker": {
+              "index": 31,
+              "release_ms": 275.23,
+              "status": "unmapped"
+            }
+          },
+          "after_command": {
+            "first_call_ms": 224.921,
+            "first_refused_call_ms": null,
+            "first_refused_roundtrip_ms": null,
+            "first_result": "admit"
+          },
+          "at_s": 17.002131,
+          "attempts": {
+            "first_call_ms": 16.873,
+            "first_refused_call_ms": null,
+            "first_refused_roundtrip_ms": null,
+            "first_result": "admit"
+          },
+          "change_mib": -359.7421875,
+          "command_ms": 22.605,
+          "file_target_ms": 25.876,
+          "first_over_ms": null,
+          "on_target": true,
+          "peak_mib": 732.42578125,
+          "response": {
+            "deferred": 0,
+            "duration_ms": 4998.215,
+            "first_shared_ms": 0.0,
+            "first_wait_ms": null,
+            "refusals": 0,
+            "shared_pct": 96.37360537711963,
+            "sql": {
+              "deferred": 0,
+              "first_grant_ms": 22.24,
+              "grants": 19,
+              "live": true
+            },
+            "worker": {
+              "deferred": 0,
+              "first_grant_ms": 278.537,
+              "grants": 9,
+              "live": true
+            }
+          },
+          "settled": {
+            "deferred": 0,
+            "duration_ms": 4975.61,
+            "first_shared_ms": 0.0,
+            "first_wait_ms": null,
+            "refusals": 0,
+            "shared_pct": 96.49116389749197,
+            "sql": {
+              "deferred": 0,
+              "first_grant_ms": 228.446,
+              "grants": 18,
+              "live": true
+            },
+            "worker": {
+              "deferred": 0,
+              "first_grant_ms": 255.932,
+              "grants": 9,
+              "live": true
+            }
+          }
+        },
+        {
+          "action": "prime",
+          "active": {
+            "sql": {
+              "index": 67,
+              "release_ms": 37.969,
+              "status": 200
+            },
+            "worker": {
+              "index": 40,
+              "release_ms": 146.609,
+              "status": "unmapped"
+            }
+          },
+          "after_command": {
+            "first_call_ms": 25.533,
+            "first_refused_call_ms": 25.533,
+            "first_refused_roundtrip_ms": 24.633,
+            "first_result": "wait"
+          },
+          "at_s": 22.000346,
+          "attempts": {
+            "first_call_ms": 37.987,
+            "first_refused_call_ms": 405.469,
+            "first_refused_roundtrip_ms": 4.76,
+            "first_result": "admit"
+          },
+          "change_mib": 365.79296875,
+          "command_ms": 411.831,
+          "file_target_ms": 257.308,
+          "first_over_ms": null,
+          "on_target": true,
+          "peak_mib": 827.38671875,
+          "response": {
+            "deferred": 15,
+            "duration_ms": 7999.654,
+            "first_shared_ms": 0.0,
+            "first_wait_ms": 410.229,
+            "refusals": 163,
+            "shared_pct": 39.083790373933674,
+            "sql": {
+              "deferred": 15,
+              "first_grant_ms": 41.744,
+              "grants": 16,
+              "live": true
+            },
+            "worker": {
+              "deferred": 0,
+              "first_grant_ms": 150.554,
+              "grants": 16,
+              "live": true
+            }
+          },
+          "settled": {
+            "deferred": 15,
+            "duration_ms": 7587.823,
+            "first_shared_ms": 390.488,
+            "first_wait_ms": 50.166,
+            "refusals": 162,
+            "shared_pct": 36.193938630355504,
+            "sql": {
+              "deferred": 15,
+              "first_grant_ms": 379.302,
+              "grants": 15,
+              "live": false
+            },
+            "worker": {
+              "deferred": 0,
+              "first_grant_ms": 390.488,
+              "grants": 15,
+              "live": true
+            }
+          }
+        }
+      ],
+      "peak_mib": 866.9140625,
+      "policy": "alternate",
+      "sql": 83
+    },
+    {
+      "all_chunks": 62,
+      "chunks": 61,
+      "competing_pct": 52.41990072202166,
+      "correct": 84,
+      "crossed": false,
+      "drain_s": 0.795587,
+      "errors": 0,
+      "initial": {
+        "deferred": 4,
+        "duration_ms": 5005.553,
+        "first_shared_ms": 9.659,
+        "first_wait_ms": 467.93,
+        "refusals": 142,
+        "shared_pct": 20.950472405346623,
+        "sql": {
+          "deferred": 4,
+          "first_grant_ms": 9.659,
+          "grants": 5,
+          "live": false
+        },
+        "worker": {
+          "deferred": 0,
+          "first_grant_ms": 3.053,
+          "grants": 11,
+          "live": false
+        }
+      },
+      "initial_room_mib": 559.7265625,
+      "kind": "disk",
+      "left": 0,
+      "max_gap_ms": 9.652,
+      "max_probe_gap_ms": 32.917634,
+      "moves": [
+        {
+          "action": "drop",
+          "active": {
+            "sql": {
+              "index": 4,
+              "release_ms": 194.142,
+              "status": 200
+            },
+            "worker": {
+              "index": 10,
+              "release_ms": 478.064,
+              "status": "unmapped"
+            }
+          },
+          "after_command": {
+            "first_call_ms": 171.933,
+            "first_refused_call_ms": null,
+            "first_refused_roundtrip_ms": null,
+            "first_result": "admit"
+          },
+          "at_s": 5.005553,
+          "attempts": {
+            "first_call_ms": 194.16,
+            "first_refused_call_ms": null,
+            "first_refused_roundtrip_ms": null,
+            "first_result": "admit"
+          },
+          "change_mib": -383.99609375,
+          "command_ms": 22.227,
+          "file_target_ms": 19.093,
+          "first_over_ms": null,
+          "on_target": true,
+          "peak_mib": 591.375,
+          "response": {
+            "deferred": 0,
+            "duration_ms": 4994.756,
+            "first_shared_ms": 0.0,
+            "first_wait_ms": null,
+            "refusals": 0,
+            "shared_pct": 97.13381394406453,
+            "sql": {
+              "deferred": 0,
+              "first_grant_ms": 197.469,
+              "grants": 30,
+              "live": true
+            },
+            "worker": {
+              "deferred": 0,
+              "first_grant_ms": 481.055,
+              "grants": 10,
+              "live": true
+            }
+          },
+          "settled": {
+            "deferred": 0,
+            "duration_ms": 4972.529,
+            "first_shared_ms": 0.0,
+            "first_wait_ms": null,
+            "refusals": 0,
+            "shared_pct": 97.12100221034407,
+            "sql": {
+              "deferred": 0,
+              "first_grant_ms": 175.242,
+              "grants": 30,
+              "live": true
+            },
+            "worker": {
+              "deferred": 0,
+              "first_grant_ms": 458.828,
+              "grants": 10,
+              "live": true
+            }
+          }
+        },
+        {
+          "action": "prime",
+          "active": {
+            "sql": {
+              "index": 34,
+              "release_ms": 147.521,
+              "status": 200
+            },
+            "worker": {
+              "index": 20,
+              "release_ms": 264.339,
+              "status": "unmapped"
+            }
+          },
+          "after_command": {
+            "first_call_ms": 145.076,
+            "first_refused_call_ms": 145.076,
+            "first_refused_roundtrip_ms": 2.435,
+            "first_result": "wait"
+          },
+          "at_s": 10.000309,
+          "attempts": {
+            "first_call_ms": 147.538,
+            "first_refused_call_ms": 147.538,
+            "first_refused_roundtrip_ms": 3.338,
+            "first_result": "wait"
+          },
+          "change_mib": 381.37890625,
+          "command_ms": 281.934,
+          "file_target_ms": 104.262,
+          "first_over_ms": null,
+          "on_target": true,
+          "peak_mib": 863.2578125,
+          "response": {
+            "deferred": 11,
+            "duration_ms": 6999.999,
+            "first_shared_ms": 0.0,
+            "first_wait_ms": 150.876,
+            "refusals": 170,
+            "shared_pct": 31.637247376749624,
+            "sql": {
+              "deferred": 11,
+              "first_grant_ms": 262.492,
+              "grants": 10,
+              "live": true
+            },
+            "worker": {
+              "deferred": 0,
+              "first_grant_ms": 268.603,
+              "grants": 14,
+              "live": true
+            }
+          },
+          "settled": {
+            "deferred": 10,
+            "duration_ms": 6718.065,
+            "first_shared_ms": 0.0,
+            "first_wait_ms": 147.511,
+            "refusals": 166,
+            "shared_pct": 30.56436637633009,
+            "sql": {
+              "deferred": 10,
+              "first_grant_ms": 479.817,
+              "grants": 9,
+              "live": true
+            },
+            "worker": {
+              "deferred": 0,
+              "first_grant_ms": 468.971,
+              "grants": 13,
+              "live": true
+            }
+          }
+        },
+        {
+          "action": "drop",
+          "active": {
+            "worker": {
+              "index": 34,
+              "release_ms": 27.644,
+              "status": "unmapped"
+            }
+          },
+          "after_command": {
+            "first_call_ms": 4.79,
+            "first_refused_call_ms": null,
+            "first_refused_roundtrip_ms": null,
+            "first_result": "admit"
+          },
+          "at_s": 17.000308,
+          "attempts": {
+            "first_call_ms": 15.548,
+            "first_refused_call_ms": null,
+            "first_refused_roundtrip_ms": null,
+            "first_result": "admit"
+          },
+          "change_mib": -381.7421875,
+          "command_ms": 10.758,
+          "file_target_ms": 12.658,
+          "first_over_ms": null,
+          "on_target": true,
+          "peak_mib": 759.79296875,
+          "response": {
+            "deferred": 0,
+            "duration_ms": 5000.026,
+            "first_shared_ms": 17.654,
+            "first_wait_ms": null,
+            "refusals": 0,
+            "shared_pct": 97.19019461098803,
+            "sql": {
+              "deferred": 0,
+              "first_grant_ms": 17.654,
+              "grants": 26,
+              "live": false
+            },
+            "worker": {
+              "deferred": 0,
+              "first_grant_ms": 29.784,
+              "grants": 10,
+              "live": true
+            }
+          },
+          "settled": {
+            "deferred": 0,
+            "duration_ms": 4989.268,
+            "first_shared_ms": 6.896,
+            "first_wait_ms": null,
+            "refusals": 0,
+            "shared_pct": 97.39975884237928,
+            "sql": {
+              "deferred": 0,
+              "first_grant_ms": 6.896,
+              "grants": 26,
+              "live": false
+            },
+            "worker": {
+              "deferred": 0,
+              "first_grant_ms": 19.026,
+              "grants": 10,
+              "live": true
+            }
+          }
+        },
+        {
+          "action": "prime",
+          "active": {
+            "sql": {
+              "index": 70,
+              "release_ms": 180.599,
+              "status": 200
+            },
+            "worker": {
+              "index": 44,
+              "release_ms": 82.466,
+              "status": "unmapped"
+            }
+          },
+          "after_command": {
+            "first_call_ms": 24.149,
+            "first_refused_call_ms": 24.149,
+            "first_refused_roundtrip_ms": 2.222,
+            "first_result": "wait"
+          },
+          "at_s": 22.000334,
+          "attempts": {
+            "first_call_ms": 82.486,
+            "first_refused_call_ms": 180.617,
+            "first_refused_roundtrip_ms": 2.287,
+            "first_result": "admit"
+          },
+          "change_mib": 373.26953125,
+          "command_ms": 325.279,
+          "file_target_ms": 270.876,
+          "first_over_ms": null,
+          "on_target": true,
+          "peak_mib": 854.76171875,
+          "response": {
+            "deferred": 10,
+            "duration_ms": 7999.666,
+            "first_shared_ms": 0.0,
+            "first_wait_ms": 182.904,
+            "refusals": 211,
+            "shared_pct": 25.74867500718155,
+            "sql": {
+              "deferred": 10,
+              "first_grant_ms": 1542.217,
+              "grants": 9,
+              "live": true
+            },
+            "worker": {
+              "deferred": 0,
+              "first_grant_ms": 85.401,
+              "grants": 17,
+              "live": true
+            }
+          },
+          "settled": {
+            "deferred": 10,
+            "duration_ms": 7674.387,
+            "first_shared_ms": 1216.938,
+            "first_wait_ms": 26.371,
+            "refusals": 205,
+            "shared_pct": 24.572620588458726,
+            "sql": {
+              "deferred": 10,
+              "first_grant_ms": 1216.938,
+              "grants": 9,
+              "live": false
+            },
+            "worker": {
+              "deferred": 0,
+              "first_grant_ms": 283.922,
+              "grants": 16,
+              "live": true
+            }
+          }
+        }
+      ],
+      "peak_mib": 863.2578125,
+      "policy": "retry",
+      "sql": 80
+    },
+    {
+      "all_chunks": 65,
+      "chunks": 64,
+      "competing_pct": 26.596276302173163,
+      "correct": 99,
+      "crossed": false,
+      "drain_s": 1.046169,
+      "errors": 0,
+      "initial": {
+        "deferred": 3,
+        "duration_ms": 5005.377,
+        "first_shared_ms": 3.523,
+        "first_wait_ms": 245.29,
+        "refusals": 163,
+        "shared_pct": 11.588377858451022,
+        "sql": {
+          "deferred": 3,
+          "first_grant_ms": 1.885,
+          "grants": 3,
+          "live": false
+        },
+        "worker": {
+          "deferred": 0,
+          "first_grant_ms": 3.523,
+          "grants": 12,
+          "live": false
+        }
+      },
+      "initial_room_mib": 566.234375,
+      "kind": "disk",
+      "left": 0,
+      "max_gap_ms": 10.241,
+      "max_probe_gap_ms": 15.123136,
+      "moves": [
+        {
+          "action": "drop",
+          "active": {
+            "worker": {
+              "index": 11,
+              "release_ms": 416.147,
+              "status": "unmapped"
+            }
+          },
+          "after_command": {
+            "first_call_ms": 162.962,
+            "first_refused_call_ms": null,
+            "first_refused_roundtrip_ms": null,
+            "first_result": "admit"
+          },
+          "at_s": 5.005377,
+          "attempts": {
+            "first_call_ms": 8.908,
+            "first_refused_call_ms": null,
+            "first_refused_roundtrip_ms": null,
+            "first_result": "admit"
+          },
+          "change_mib": -377.49609375,
+          "command_ms": 12.631,
+          "file_target_ms": 9.419,
+          "first_over_ms": null,
+          "on_target": true,
+          "peak_mib": 488.85546875,
+          "response": {
+            "deferred": 0,
+            "duration_ms": 4994.95,
+            "first_shared_ms": 10.76,
+            "first_wait_ms": null,
+            "refusals": 0,
+            "shared_pct": 97.73617353527062,
+            "sql": {
+              "deferred": 0,
+              "first_grant_ms": 10.76,
+              "grants": 34,
+              "live": false
+            },
+            "worker": {
+              "deferred": 0,
+              "first_grant_ms": 417.895,
+              "grants": 10,
+              "live": true
+            }
+          },
+          "settled": {
+            "deferred": 0,
+            "duration_ms": 4982.319,
+            "first_shared_ms": 0.0,
+            "first_wait_ms": null,
+            "refusals": 0,
+            "shared_pct": 97.9463980527943,
+            "sql": {
+              "deferred": 0,
+              "first_grant_ms": 164.961,
+              "grants": 33,
+              "live": true
+            },
+            "worker": {
+              "deferred": 0,
+              "first_grant_ms": 405.264,
+              "grants": 10,
+              "live": true
+            }
+          }
+        },
+        {
+          "action": "prime",
+          "active": {
+            "sql": {
+              "index": 36,
+              "release_ms": 52.508,
+              "status": 200
+            },
+            "worker": {
+              "index": 21,
+              "release_ms": 72.702,
+              "status": "unmapped"
+            }
+          },
+          "after_command": {
+            "first_call_ms": 11.053,
+            "first_refused_call_ms": 11.053,
+            "first_refused_roundtrip_ms": 2.188,
+            "first_result": "wait"
+          },
+          "at_s": 10.000327,
+          "attempts": {
+            "first_call_ms": 52.522,
+            "first_refused_call_ms": 212.457,
+            "first_refused_roundtrip_ms": 2.369,
+            "first_result": "admit"
+          },
+          "change_mib": 366.5234375,
+          "command_ms": 228.869,
+          "file_target_ms": 200.998,
+          "first_over_ms": null,
+          "on_target": true,
+          "peak_mib": 861.4921875,
+          "response": {
+            "deferred": 11,
+            "duration_ms": 7005.188,
+            "first_shared_ms": 0.0,
+            "first_wait_ms": 214.826,
+            "refusals": 186,
+            "shared_pct": 27.49976160525599,
+            "sql": {
+              "deferred": 11,
+              "first_grant_ms": 55.468,
+              "grants": 12,
+              "live": true
+            },
+            "worker": {
+              "deferred": 0,
+              "first_grant_ms": 75.379,
+              "grants": 16,
+              "live": true
+            }
+          },
+          "settled": {
+            "deferred": 11,
+            "duration_ms": 6776.319,
+            "first_shared_ms": 1231.145,
+            "first_wait_ms": 13.241,
+            "refusals": 185,
+            "shared_pct": 25.43233280487533,
+            "sql": {
+              "deferred": 11,
+              "first_grant_ms": 1231.145,
+              "grants": 11,
+              "live": false
+            },
+            "worker": {
+              "deferred": 0,
+              "first_grant_ms": 317.221,
+              "grants": 15,
+              "live": true
+            }
+          }
+        },
+        {
+          "action": "drop",
+          "active": {
+            "sql": {
+              "index": 48,
+              "release_ms": 74.06,
+              "status": 200
+            },
+            "worker": {
+              "index": 37,
+              "release_ms": 358.935,
+              "status": "unmapped"
+            }
+          },
+          "after_command": {
+            "first_call_ms": 67.19,
+            "first_refused_call_ms": null,
+            "first_refused_roundtrip_ms": null,
+            "first_result": "admit"
+          },
+          "at_s": 17.005515,
+          "attempts": {
+            "first_call_ms": 74.07,
+            "first_refused_call_ms": null,
+            "first_refused_roundtrip_ms": null,
+            "first_result": "admit"
+          },
+          "change_mib": -366.74609375,
+          "command_ms": 6.88,
+          "file_target_ms": 7.603,
+          "first_over_ms": null,
+          "on_target": true,
+          "peak_mib": 665.21875,
+          "response": {
+            "deferred": 0,
+            "duration_ms": 5010.211,
+            "first_shared_ms": 0.0,
+            "first_wait_ms": null,
+            "refusals": 0,
+            "shared_pct": 97.67335148160427,
+            "sql": {
+              "deferred": 0,
+              "first_grant_ms": 77.348,
+              "grants": 33,
+              "live": true
+            },
+            "worker": {
+              "deferred": 0,
+              "first_grant_ms": 360.758,
+              "grants": 11,
+              "live": true
+            }
+          },
+          "settled": {
+            "deferred": 0,
+            "duration_ms": 5003.331,
+            "first_shared_ms": 0.0,
+            "first_wait_ms": null,
+            "refusals": 0,
+            "shared_pct": 97.67015214464124,
+            "sql": {
+              "deferred": 0,
+              "first_grant_ms": 70.468,
+              "grants": 33,
+              "live": true
+            },
+            "worker": {
+              "deferred": 0,
+              "first_grant_ms": 353.878,
+              "grants": 11,
+              "live": true
+            }
+          }
+        },
+        {
+          "action": "prime",
+          "active": {
+            "sql": {
+              "index": 81,
+              "release_ms": 145.825,
+              "status": 200
+            },
+            "worker": {
+              "index": 48,
+              "release_ms": 430.089,
+              "status": "unmapped"
+            }
+          },
+          "after_command": {
+            "first_call_ms": 13.35,
+            "first_refused_call_ms": 13.35,
+            "first_refused_roundtrip_ms": 2.922,
+            "first_result": "wait"
+          },
+          "at_s": 22.015726,
+          "attempts": {
+            "first_call_ms": 145.837,
+            "first_refused_call_ms": 145.837,
+            "first_refused_roundtrip_ms": 2.289,
+            "first_result": "wait"
+          },
+          "change_mib": 377.25390625,
+          "command_ms": 296.582,
+          "file_target_ms": 152.855,
+          "first_over_ms": null,
+          "on_target": true,
+          "peak_mib": 842.69140625,
+          "response": {
+            "deferred": 14,
+            "duration_ms": 7984.274,
+            "first_shared_ms": 0.0,
+            "first_wait_ms": 148.126,
+            "refusals": 185,
+            "shared_pct": 34.85304988280713,
+            "sql": {
+              "deferred": 14,
+              "first_grant_ms": 913.65,
+              "grants": 13,
+              "live": true
+            },
+            "worker": {
+              "deferred": 0,
+              "first_grant_ms": 432.377,
+              "grants": 16,
+              "live": true
+            }
+          },
+          "settled": {
+            "deferred": 14,
+            "duration_ms": 7687.692,
+            "first_shared_ms": 617.068,
+            "first_wait_ms": 16.272,
+            "refusals": 179,
+            "shared_pct": 34.30439200738011,
+            "sql": {
+              "deferred": 14,
+              "first_grant_ms": 617.068,
+              "grants": 13,
+              "live": false
+            },
+            "worker": {
+              "deferred": 0,
+              "first_grant_ms": 135.795,
+              "grants": 16,
+              "live": true
+            }
+          }
+        }
+      ],
+      "peak_mib": 861.76171875,
+      "policy": "retry",
+      "sql": 95
+    },
+    {
+      "all_chunks": 60,
+      "chunks": 59,
+      "competing_pct": 22.914501895897967,
+      "correct": 107,
+      "crossed": false,
+      "drain_s": 0.702048,
+      "errors": 0,
+      "initial": {
+        "deferred": 13,
+        "duration_ms": 5015.68,
+        "first_shared_ms": 22.07,
+        "first_wait_ms": 266.874,
+        "refusals": 146,
+        "shared_pct": 17.021759761388285,
+        "sql": {
+          "deferred": 9,
+          "first_grant_ms": 13.152,
+          "grants": 10,
+          "live": false
+        },
+        "worker": {
+          "deferred": 4,
+          "first_grant_ms": 22.07,
+          "grants": 10,
+          "live": false
+        }
+      },
+      "initial_room_mib": 570.609375,
+      "kind": "disk",
+      "left": 0,
+      "max_gap_ms": 11.298,
+      "max_probe_gap_ms": 15.156487,
+      "moves": [
+        {
+          "action": "drop",
+          "active": {
+            "sql": {
+              "index": 9,
+              "release_ms": 118.105,
+              "status": 200
+            },
+            "worker": {
+              "index": 9,
+              "release_ms": 423.295,
+              "status": "unmapped"
+            }
+          },
+          "after_command": {
+            "first_call_ms": 105.963,
+            "first_refused_call_ms": null,
+            "first_refused_roundtrip_ms": null,
+            "first_result": "admit"
+          },
+          "at_s": 5.01568,
+          "attempts": {
+            "first_call_ms": 118.115,
+            "first_refused_call_ms": null,
+            "first_refused_roundtrip_ms": null,
+            "first_result": "admit"
+          },
+          "change_mib": -371.49609375,
+          "command_ms": 12.152,
+          "file_target_ms": 9.524,
+          "first_over_ms": null,
+          "on_target": true,
+          "peak_mib": 522.20703125,
+          "response": {
+            "deferred": 0,
+            "duration_ms": 4984.669,
+            "first_shared_ms": 0.0,
+            "first_wait_ms": null,
+            "refusals": 0,
+            "shared_pct": 97.72941794129159,
+            "sql": {
+              "deferred": 0,
+              "first_grant_ms": 120.243,
+              "grants": 32,
+              "live": true
+            },
+            "worker": {
+              "deferred": 0,
+              "first_grant_ms": 425.145,
+              "grants": 10,
+              "live": true
+            }
+          },
+          "settled": {
+            "deferred": 0,
+            "duration_ms": 4972.517,
+            "first_shared_ms": 0.0,
+            "first_wait_ms": null,
+            "refusals": 0,
+            "shared_pct": 97.72386901844679,
+            "sql": {
+              "deferred": 0,
+              "first_grant_ms": 108.091,
+              "grants": 32,
+              "live": true
+            },
+            "worker": {
+              "deferred": 0,
+              "first_grant_ms": 412.993,
+              "grants": 10,
+              "live": true
+            }
+          }
+        },
+        {
+          "action": "prime",
+          "active": {
+            "sql": {
+              "index": 41,
+              "release_ms": 138.867,
+              "status": 200
+            },
+            "worker": {
+              "index": 19,
+              "release_ms": 148.31,
+              "status": "unmapped"
+            }
+          },
+          "after_command": {
+            "first_call_ms": 26.563,
+            "first_refused_call_ms": 26.563,
+            "first_refused_roundtrip_ms": 2.616,
+            "first_result": "wait"
+          },
+          "at_s": 10.000349,
+          "attempts": {
+            "first_call_ms": 138.881,
+            "first_refused_call_ms": 138.881,
+            "first_refused_roundtrip_ms": 2.806,
+            "first_result": "wait"
+          },
+          "change_mib": 372.01953125,
+          "command_ms": 290.319,
+          "file_target_ms": 101.301,
+          "first_over_ms": null,
+          "on_target": true,
+          "peak_mib": 848.13671875,
+          "response": {
+            "deferred": 15,
+            "duration_ms": 7000.162,
+            "first_shared_ms": 0.0,
+            "first_wait_ms": 141.687,
+            "refusals": 180,
+            "shared_pct": 26.9207484055369,
+            "sql": {
+              "deferred": 13,
+              "first_grant_ms": 673.759,
+              "grants": 13,
+              "live": true
+            },
+            "worker": {
+              "deferred": 2,
+              "first_grant_ms": 151.715,
+              "grants": 14,
+              "live": true
+            }
+          },
+          "settled": {
+            "deferred": 15,
+            "duration_ms": 6709.843,
+            "first_shared_ms": 1095.452,
+            "first_wait_ms": 29.179,
+            "refusals": 174,
+            "shared_pct": 26.023008287973354,
+            "sql": {
+              "deferred": 13,
+              "first_grant_ms": 383.44,
+              "grants": 13,
+              "live": false
+            },
+            "worker": {
+              "deferred": 2,
+              "first_grant_ms": 563.191,
+              "grants": 13,
+              "live": true
+            }
+          }
+        },
+        {
+          "action": "drop",
+          "active": {
+            "sql": {
+              "index": 54,
+              "release_ms": 12.992,
+              "status": 200
+            },
+            "worker": {
+              "index": 33,
+              "release_ms": 339.54,
+              "status": "unmapped"
+            }
+          },
+          "after_command": {
+            "first_call_ms": 1.352,
+            "first_refused_call_ms": null,
+            "first_refused_roundtrip_ms": null,
+            "first_result": "admit"
+          },
+          "at_s": 17.000511,
+          "attempts": {
+            "first_call_ms": 13.004,
+            "first_refused_call_ms": null,
+            "first_refused_roundtrip_ms": null,
+            "first_result": "admit"
+          },
+          "change_mib": -372.24609375,
+          "command_ms": 11.652,
+          "file_target_ms": 13.598,
+          "first_over_ms": null,
+          "on_target": true,
+          "peak_mib": 678.14453125,
+          "response": {
+            "deferred": 0,
+            "duration_ms": 4999.817,
+            "first_shared_ms": 0.0,
+            "first_wait_ms": null,
+            "refusals": 0,
+            "shared_pct": 97.81842015417764,
+            "sql": {
+              "deferred": 0,
+              "first_grant_ms": 15.149,
+              "grants": 33,
+              "live": true
+            },
+            "worker": {
+              "deferred": 0,
+              "first_grant_ms": 341.334,
+              "grants": 10,
+              "live": true
+            }
+          },
+          "settled": {
+            "deferred": 0,
+            "duration_ms": 4988.165,
+            "first_shared_ms": 0.0,
+            "first_wait_ms": null,
+            "refusals": 0,
+            "shared_pct": 97.8133241382352,
+            "sql": {
+              "deferred": 0,
+              "first_grant_ms": 3.497,
+              "grants": 33,
+              "live": true
+            },
+            "worker": {
+              "deferred": 0,
+              "first_grant_ms": 329.682,
+              "grants": 10,
+              "live": true
+            }
+          }
+        },
+        {
+          "action": "prime",
+          "active": {
+            "sql": {
+              "index": 87,
+              "release_ms": 92.39,
+              "status": 200
+            },
+            "worker": {
+              "index": 43,
+              "release_ms": 29.364,
+              "status": "unmapped"
+            }
+          },
+          "after_command": {
+            "first_call_ms": 10.003,
+            "first_refused_call_ms": 10.003,
+            "first_refused_roundtrip_ms": 2.279,
+            "first_result": "wait"
+          },
+          "at_s": 22.000328,
+          "attempts": {
+            "first_call_ms": 29.378,
+            "first_refused_call_ms": 258.94,
+            "first_refused_roundtrip_ms": 3.349,
+            "first_result": "admit"
+          },
+          "change_mib": 372.0078125,
+          "command_ms": 361.211,
+          "file_target_ms": 207.218,
+          "first_over_ms": null,
+          "on_target": true,
+          "peak_mib": 871.26953125,
+          "response": {
+            "deferred": 17,
+            "duration_ms": 7999.672,
+            "first_shared_ms": 0.0,
+            "first_wait_ms": 262.289,
+            "refusals": 204,
+            "shared_pct": 28.223232152518253,
+            "sql": {
+              "deferred": 15,
+              "first_grant_ms": 94.504,
+              "grants": 15,
+              "live": true
+            },
+            "worker": {
+              "deferred": 2,
+              "first_grant_ms": 31.892,
+              "grants": 16,
+              "live": true
+            }
+          },
+          "settled": {
+            "deferred": 17,
+            "duration_ms": 7638.461,
+            "first_shared_ms": 632.727,
+            "first_wait_ms": 12.282,
+            "refusals": 200,
+            "shared_pct": 26.252696714691613,
+            "sql": {
+              "deferred": 15,
+              "first_grant_ms": 616.566,
+              "grants": 14,
+              "live": false
+            },
+            "worker": {
+              "deferred": 2,
+              "first_grant_ms": 143.61,
+              "grants": 15,
+              "live": true
+            }
+          }
+        }
+      ],
+      "peak_mib": 871.26953125,
+      "policy": "alternate",
+      "sql": 103
+    },
+    {
+      "all_chunks": 52,
+      "chunks": 51,
+      "competing_pct": 50.44322737281915,
+      "correct": 90,
+      "crossed": false,
+      "drain_s": 1.539571,
+      "errors": 0,
+      "initial": {
+        "deferred": 15,
+        "duration_ms": 5026.112,
+        "first_shared_ms": 6.459,
+        "first_wait_ms": 270.743,
+        "refusals": 166,
+        "shared_pct": 5.209056224771752,
+        "sql": {
+          "deferred": 8,
+          "first_grant_ms": 2.796,
+          "grants": 8,
+          "live": false
+        },
+        "worker": {
+          "deferred": 7,
+          "first_grant_ms": 6.459,
+          "grants": 8,
+          "live": false
+        }
+      },
+      "initial_room_mib": 556.796875,
+      "kind": "ram",
+      "left": 0,
+      "max_gap_ms": 18.066,
+      "max_probe_gap_ms": 17.647639,
+      "moves": [
+        {
+          "action": "drop",
+          "active": {
+            "worker": {
+              "index": 7,
+              "release_ms": 387.192,
+              "status": "unmapped"
+            }
+          },
+          "after_command": {
+            "first_call_ms": 151.854,
+            "first_refused_call_ms": null,
+            "first_refused_roundtrip_ms": null,
+            "first_result": "admit"
+          },
+          "at_s": 5.026112,
+          "attempts": {
+            "first_call_ms": 8.648,
+            "first_refused_call_ms": 8.648,
+            "first_refused_roundtrip_ms": 2.849,
+            "first_result": "wait"
+          },
+          "change_mib": -384.0,
+          "command_ms": 83.714,
+          "file_target_ms": 79.158,
+          "first_over_ms": null,
+          "on_target": true,
+          "peak_mib": 816.77734375,
+          "response": {
+            "deferred": 1,
+            "duration_ms": 5003.45,
+            "first_shared_ms": 38.815,
+            "first_wait_ms": 11.497,
+            "refusals": 1,
+            "shared_pct": 96.84387772437019,
+            "sql": {
+              "deferred": 1,
+              "first_grant_ms": 38.815,
+              "grants": 27,
+              "live": false
+            },
+            "worker": {
+              "deferred": 0,
+              "first_grant_ms": 390.026,
+              "grants": 10,
+              "live": true
+            }
+          },
+          "settled": {
+            "deferred": 0,
+            "duration_ms": 4919.736,
+            "first_shared_ms": 0.0,
+            "first_wait_ms": null,
+            "refusals": 0,
+            "shared_pct": 97.5791383927918,
+            "sql": {
+              "deferred": 0,
+              "first_grant_ms": 154.151,
+              "grants": 26,
+              "live": true
+            },
+            "worker": {
+              "deferred": 0,
+              "first_grant_ms": 306.312,
+              "grants": 10,
+              "live": true
+            }
+          }
+        },
+        {
+          "action": "prime",
+          "active": {
+            "sql": {
+              "index": 34,
+              "release_ms": 64.226,
+              "status": 200
+            },
+            "worker": {
+              "index": 17,
+              "release_ms": 438.193,
+              "status": "unmapped"
+            }
+          },
+          "after_command": {
+            "first_call_ms": 16.035,
+            "first_refused_call_ms": 16.035,
+            "first_refused_roundtrip_ms": 3.181,
+            "first_result": "wait"
+          },
+          "at_s": 10.029562,
+          "attempts": {
+            "first_call_ms": 64.269,
+            "first_refused_call_ms": 235.273,
+            "first_refused_roundtrip_ms": 3.426,
+            "first_result": "admit"
+          },
+          "change_mib": 384.0,
+          "command_ms": 332.661,
+          "file_target_ms": 314.469,
+          "first_over_ms": null,
+          "on_target": true,
+          "peak_mib": 863.1484375,
+          "response": {
+            "deferred": 17,
+            "duration_ms": 6970.722,
+            "first_shared_ms": 0.0,
+            "first_wait_ms": 238.699,
+            "refusals": 205,
+            "shared_pct": 16.163677162853432,
+            "sql": {
+              "deferred": 11,
+              "first_grant_ms": 67.405,
+              "grants": 12,
+              "live": true
+            },
+            "worker": {
+              "deferred": 6,
+              "first_grant_ms": 441.223,
+              "grants": 11,
+              "live": true
+            }
+          },
+          "settled": {
+            "deferred": 17,
+            "duration_ms": 6638.061,
+            "first_shared_ms": 1938.273,
+            "first_wait_ms": 19.216,
+            "refusals": 201,
+            "shared_pct": 13.490520801179741,
+            "sql": {
+              "deferred": 11,
+              "first_grant_ms": 579.604,
+              "grants": 11,
+              "live": false
+            },
+            "worker": {
+              "deferred": 6,
+              "first_grant_ms": 108.562,
+              "grants": 11,
+              "live": true
+            }
+          }
+        },
+        {
+          "action": "drop",
+          "active": {
+            "sql": {
+              "index": 46,
+              "release_ms": 136.615,
+              "status": 200
+            }
+          },
+          "after_command": {
+            "first_call_ms": 49.057,
+            "first_refused_call_ms": null,
+            "first_refused_roundtrip_ms": null,
+            "first_result": "admit"
+          },
+          "at_s": 17.000284,
+          "attempts": {
+            "first_call_ms": 12.567,
+            "first_refused_call_ms": null,
+            "first_refused_roundtrip_ms": null,
+            "first_result": "admit"
+          },
+          "change_mib": -384.0,
+          "command_ms": 87.572,
+          "file_target_ms": 76.909,
+          "first_over_ms": null,
+          "on_target": true,
+          "peak_mib": 692.3671875,
+          "response": {
+            "deferred": 0,
+            "duration_ms": 5006.787,
+            "first_shared_ms": 15.684,
+            "first_wait_ms": null,
+            "refusals": 0,
+            "shared_pct": 97.18020758622247,
+            "sql": {
+              "deferred": 0,
+              "first_grant_ms": 139.822,
+              "grants": 27,
+              "live": true
+            },
+            "worker": {
+              "deferred": 0,
+              "first_grant_ms": 15.684,
+              "grants": 11,
+              "live": false
+            }
+          },
+          "settled": {
+            "deferred": 0,
+            "duration_ms": 4919.215,
+            "first_shared_ms": 0.0,
+            "first_wait_ms": null,
+            "refusals": 0,
+            "shared_pct": 97.44884092278951,
+            "sql": {
+              "deferred": 0,
+              "first_grant_ms": 52.25,
+              "grants": 27,
+              "live": true
+            },
+            "worker": {
+              "deferred": 0,
+              "first_grant_ms": 391.995,
+              "grants": 10,
+              "live": true
+            }
+          }
+        },
+        {
+          "action": "prime",
+          "active": {
+            "sql": {
+              "index": 73,
+              "release_ms": 5.275,
+              "status": 200
+            },
+            "worker": {
+              "index": 39,
+              "release_ms": 409.927,
+              "status": "unmapped"
+            }
+          },
+          "after_command": {
+            "first_call_ms": 79.888,
+            "first_refused_call_ms": 79.888,
+            "first_refused_roundtrip_ms": 5.374,
+            "first_result": "wait"
+          },
+          "at_s": 22.007071,
+          "attempts": {
+            "first_call_ms": 5.296,
+            "first_refused_call_ms": 403.667,
+            "first_refused_roundtrip_ms": 5.374,
+            "first_result": "admit"
+          },
+          "change_mib": 384.0,
+          "command_ms": 323.779,
+          "file_target_ms": 304.785,
+          "first_over_ms": null,
+          "on_target": true,
+          "peak_mib": 903.71484375,
+          "response": {
+            "deferred": 20,
+            "duration_ms": 7992.929,
+            "first_shared_ms": 0.0,
+            "first_wait_ms": 409.041,
+            "refusals": 251,
+            "shared_pct": 8.011593747423504,
+            "sql": {
+              "deferred": 11,
+              "first_grant_ms": 8.54,
+              "grants": 12,
+              "live": true
+            },
+            "worker": {
+              "deferred": 9,
+              "first_grant_ms": 412.969,
+              "grants": 11,
+              "live": true
+            }
+          },
+          "settled": {
+            "deferred": 20,
+            "duration_ms": 7669.15,
+            "first_shared_ms": 0.0,
+            "first_wait_ms": 85.262,
+            "refusals": 251,
+            "shared_pct": 4.210375334945854,
+            "sql": {
+              "deferred": 11,
+              "first_grant_ms": 585.696,
+              "grants": 10,
+              "live": true
+            },
+            "worker": {
+              "deferred": 9,
+              "first_grant_ms": 89.19,
+              "grants": 11,
+              "live": true
+            }
+          }
+        }
+      ],
+      "peak_mib": 904.359375,
+      "policy": "alternate",
+      "sql": 86
+    },
+    {
+      "all_chunks": 50,
+      "chunks": 49,
+      "competing_pct": 93.7893038009906,
+      "correct": 44,
+      "crossed": false,
+      "drain_s": 1.160021,
+      "errors": 0,
+      "initial": {
+        "deferred": 1,
+        "duration_ms": 5024.488,
+        "first_shared_ms": 7.775,
+        "first_wait_ms": 537.398,
+        "refusals": 132,
+        "shared_pct": 11.40311211809044,
+        "sql": {
+          "deferred": 1,
+          "first_grant_ms": 3.34,
+          "grants": 2,
+          "live": false
+        },
+        "worker": {
+          "deferred": 0,
+          "first_grant_ms": 7.775,
+          "grants": 9,
+          "live": false
+        }
+      },
+      "initial_room_mib": 558.55078125,
+      "kind": "ram",
+      "left": 0,
+      "max_gap_ms": 23.425,
+      "max_probe_gap_ms": 241.892499,
+      "moves": [
+        {
+          "action": "drop",
+          "active": {
+            "sql": {
+              "index": 1,
+              "release_ms": 500.745,
+              "status": 200
+            },
+            "worker": {
+              "index": 8,
+              "release_ms": 741.9,
+              "status": "unmapped"
+            }
+          },
+          "after_command": {
+            "first_call_ms": 285.183,
+            "first_refused_call_ms": null,
+            "first_refused_roundtrip_ms": null,
+            "first_result": "admit"
+          },
+          "at_s": 5.024488,
+          "attempts": {
+            "first_call_ms": 500.764,
+            "first_refused_call_ms": null,
+            "first_refused_roundtrip_ms": null,
+            "first_result": "admit"
+          },
+          "change_mib": -384.0,
+          "command_ms": 215.581,
+          "file_target_ms": 198.901,
+          "first_over_ms": null,
+          "on_target": true,
+          "peak_mib": 693.17578125,
+          "response": {
+            "deferred": 0,
+            "duration_ms": 4978.802,
+            "first_shared_ms": 0.0,
+            "first_wait_ms": null,
+            "refusals": 0,
+            "shared_pct": 96.25466126188589,
+            "sql": {
+              "deferred": 0,
+              "first_grant_ms": 508.237,
+              "grants": 10,
+              "live": true
+            },
+            "worker": {
+              "deferred": 0,
+              "first_grant_ms": 748.307,
+              "grants": 6,
+              "live": true
+            }
+          },
+          "settled": {
+            "deferred": 0,
+            "duration_ms": 4763.221,
+            "first_shared_ms": 0.0,
+            "first_wait_ms": null,
+            "refusals": 0,
+            "shared_pct": 96.08514910393617,
+            "sql": {
+              "deferred": 0,
+              "first_grant_ms": 292.656,
+              "grants": 10,
+              "live": true
+            },
+            "worker": {
+              "deferred": 0,
+              "first_grant_ms": 532.726,
+              "grants": 6,
+              "live": true
+            }
+          }
+        },
+        {
+          "action": "prime",
+          "active": {
+            "sql": {
+              "index": 11,
+              "release_ms": 455.539,
+              "status": 200
+            },
+            "worker": {
+              "index": 14,
+              "release_ms": 289.957,
+              "status": "unmapped"
+            }
+          },
+          "after_command": {
+            "first_call_ms": 13.583,
+            "first_refused_call_ms": 13.583,
+            "first_refused_roundtrip_ms": 3.526,
+            "first_result": "wait"
+          },
+          "at_s": 10.00329,
+          "attempts": {
+            "first_call_ms": 289.98,
+            "first_refused_call_ms": 455.56,
+            "first_refused_roundtrip_ms": 4.628,
+            "first_result": "admit"
+          },
+          "change_mib": 384.0,
+          "command_ms": 736.146,
+          "file_target_ms": 698.242,
+          "first_over_ms": null,
+          "on_target": true,
+          "peak_mib": 867.91015625,
+          "response": {
+            "deferred": 6,
+            "duration_ms": 7005.008,
+            "first_shared_ms": 0.0,
+            "first_wait_ms": 460.188,
+            "refusals": 130,
+            "shared_pct": 35.26168706730956,
+            "sql": {
+              "deferred": 6,
+              "first_grant_ms": 1657.624,
+              "grants": 5,
+              "live": true
+            },
+            "worker": {
+              "deferred": 0,
+              "first_grant_ms": 296.533,
+              "grants": 12,
+              "live": true
+            }
+          },
+          "settled": {
+            "deferred": 6,
+            "duration_ms": 6268.862,
+            "first_shared_ms": 921.478,
+            "first_wait_ms": 17.109,
+            "refusals": 122,
+            "shared_pct": 32.337480072140686,
+            "sql": {
+              "deferred": 6,
+              "first_grant_ms": 921.478,
+              "grants": 5,
+              "live": false
+            },
+            "worker": {
+              "deferred": 0,
+              "first_grant_ms": 277.43,
+              "grants": 11,
+              "live": true
+            }
+          }
+        },
+        {
+          "action": "drop",
+          "active": {
+            "worker": {
+              "index": 26,
+              "release_ms": 534.566,
+              "status": "unmapped"
+            }
+          },
+          "after_command": {
+            "first_call_ms": 305.513,
+            "first_refused_call_ms": null,
+            "first_refused_roundtrip_ms": null,
+            "first_result": "admit"
+          },
+          "at_s": 17.008298,
+          "attempts": {
+            "first_call_ms": 1.544,
+            "first_refused_call_ms": 1.544,
+            "first_refused_roundtrip_ms": 9.643,
+            "first_result": "wait"
+          },
+          "change_mib": -384.0,
+          "command_ms": 177.423,
+          "file_target_ms": 172.54,
+          "first_over_ms": null,
+          "on_target": true,
+          "peak_mib": 736.26171875,
+          "response": {
+            "deferred": 1,
+            "duration_ms": 4992.015,
+            "first_shared_ms": 80.398,
+            "first_wait_ms": 11.187,
+            "refusals": 2,
+            "shared_pct": 94.94164180195773,
+            "sql": {
+              "deferred": 1,
+              "first_grant_ms": 80.398,
+              "grants": 16,
+              "live": false
+            },
+            "worker": {
+              "deferred": 0,
+              "first_grant_ms": 543.318,
+              "grants": 8,
+              "live": true
+            }
+          },
+          "settled": {
+            "deferred": 0,
+            "duration_ms": 4814.592,
+            "first_shared_ms": 0.0,
+            "first_wait_ms": null,
+            "refusals": 0,
+            "shared_pct": 96.4251176423672,
+            "sql": {
+              "deferred": 0,
+              "first_grant_ms": 314.884,
+              "grants": 15,
+              "live": true
+            },
+            "worker": {
+              "deferred": 0,
+              "first_grant_ms": 365.895,
+              "grants": 8,
+              "live": true
+            }
+          }
+        },
+        {
+          "action": "prime",
+          "active": {
+            "sql": {
+              "index": 32,
+              "release_ms": 180.919,
+              "status": 200
+            },
+            "worker": {
+              "index": 34,
+              "release_ms": 87.544,
+              "status": "unmapped"
+            }
+          },
+          "after_command": {
+            "first_call_ms": 62.383,
+            "first_refused_call_ms": 62.383,
+            "first_refused_roundtrip_ms": 3.506,
+            "first_result": "wait"
+          },
+          "at_s": 22.000313,
+          "attempts": {
+            "first_call_ms": 87.562,
+            "first_refused_call_ms": 448.479,
+            "first_refused_roundtrip_ms": 3.506,
+            "first_result": "admit"
+          },
+          "change_mib": 384.0,
+          "command_ms": 386.096,
+          "file_target_ms": 372.113,
+          "first_over_ms": null,
+          "on_target": true,
+          "peak_mib": 883.50390625,
+          "response": {
+            "deferred": 7,
+            "duration_ms": 7999.687,
+            "first_shared_ms": 0.0,
+            "first_wait_ms": 451.985,
+            "refusals": 178,
+            "shared_pct": 32.632414243207265,
+            "sql": {
+              "deferred": 7,
+              "first_grant_ms": 184.249,
+              "grants": 8,
+              "live": true
+            },
+            "worker": {
+              "deferred": 0,
+              "first_grant_ms": 89.802,
+              "grants": 15,
+              "live": true
+            }
+          },
+          "settled": {
+            "deferred": 7,
+            "duration_ms": 7613.591,
+            "first_shared_ms": 0.0,
+            "first_wait_ms": 65.889,
+            "refusals": 178,
+            "shared_pct": 29.311359120814345,
+            "sql": {
+              "deferred": 7,
+              "first_grant_ms": 1348.405,
+              "grants": 7,
+              "live": true
+            },
+            "worker": {
+              "deferred": 0,
+              "first_grant_ms": 188.831,
+              "grants": 14,
+              "live": true
+            }
+          }
+        }
+      ],
+      "peak_mib": 883.50390625,
+      "policy": "retry",
+      "sql": 40
+    }
+  ]
+}

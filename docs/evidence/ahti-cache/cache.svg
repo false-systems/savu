@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="510" viewBox="0 0 1180 510">
+<title>Scheduling and headroom in four matched Ahti stores</title>
+<rect width="100%" height="100%" fill="white"/><g font-family="DejaVu Sans,sans-serif">
+<text x="32" y="42" text-anchor="start" font-size="25" font-weight="700" fill="#183047">How much work fits under the same 512 MiB growth budget?</text>
+<text x="32" y="74" text-anchor="start" font-size="15" font-weight="400" fill="#183047">Each run starts with an empty scratch file. We truncate 384 MiB before or after the baseline and run both queues for 30 seconds.</text>
+<text x="32" y="154" text-anchor="start" font-size="12" font-weight="700" fill="#4c6578">BEFORE BASELINE</text>
+<text x="32" y="179" text-anchor="start" font-size="18" font-weight="700" fill="#183047">Retry</text>
+<text x="32" y="251" text-anchor="start" font-size="18" font-weight="700" fill="#183047">Alternate</text>
+<path d="M32.00 276.00l1110.00 0.00" fill="none" stroke="#c6d4df" stroke-width="1" stroke-dasharray="none"/>
+<text x="32" y="298" text-anchor="start" font-size="12" font-weight="700" fill="#4c6578">AFTER BASELINE</text>
+<text x="32" y="323" text-anchor="start" font-size="18" font-weight="700" fill="#183047">Retry</text>
+<text x="32" y="395" text-anchor="start" font-size="18" font-weight="700" fill="#183047">Alternate</text>
+<text x="200" y="121" text-anchor="start" font-size="16" font-weight="700" fill="#183047">Room at start (MiB)</text>
+<path d="M200.00 140.00l0.00 276.00" fill="none" stroke="#e0e8ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="200" y="435" text-anchor="middle" font-size="12" font-weight="400" fill="#4c6578">0</text>
+<path d="M283.00 140.00l0.00 276.00" fill="none" stroke="#e0e8ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="283.0" y="435" text-anchor="middle" font-size="12" font-weight="400" fill="#4c6578">500</text>
+<path d="M366.00 140.00l0.00 276.00" fill="none" stroke="#e0e8ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="366" y="435" text-anchor="middle" font-size="12" font-weight="400" fill="#4c6578">1000</text>
+<path d="M200.00 172.00l84.98 0.00" fill="none" stroke="#183047" stroke-width="3" stroke-dasharray="none"/>
+<text x="431" y="177" text-anchor="end" font-size="15" font-weight="700" fill="#183047">511.9</text>
+<circle cx="284.98" cy="154" r="3.7" fill="white" stroke="#183047" stroke-width="2"><title>Store 1, Room at start (MiB) 511.92</title></circle>
+<circle cx="284.96" cy="165" r="3.7" fill="white" stroke="#183047" stroke-width="2"><title>Store 2, Room at start (MiB) 511.79</title></circle>
+<circle cx="285.01" cy="179" r="3.7" fill="white" stroke="#183047" stroke-width="2"><title>Store 3, Room at start (MiB) 512.11</title></circle>
+<circle cx="284.98" cy="190" r="3.7" fill="white" stroke="#183047" stroke-width="2"><title>Store 4, Room at start (MiB) 511.95</title></circle>
+<path d="M200.00 244.00l84.98 0.00" fill="none" stroke="#183047" stroke-width="3" stroke-dasharray="none"/>
+<text x="431" y="249" text-anchor="end" font-size="15" font-weight="700" fill="#183047">511.9</text>
+<circle cx="285.00" cy="226" r="3.7" fill="white" stroke="#183047" stroke-width="2"><title>Store 1, Room at start (MiB) 512.05</title></circle>
+<circle cx="284.91" cy="237" r="3.7" fill="white" stroke="#183047" stroke-width="2"><title>Store 2, Room at start (MiB) 511.52</title></circle>
+<circle cx="284.99" cy="251" r="3.7" fill="white" stroke="#183047" stroke-width="2"><title>Store 3, Room at start (MiB) 511.98</title></circle>
+<circle cx="285.00" cy="262" r="3.7" fill="white" stroke="#ba421e" stroke-width="2"><title>Store 4, Room at start (MiB) 512.04</title></circle>
+<path d="M200.00 316.00l146.00 0.00" fill="none" stroke="#183047" stroke-width="3" stroke-dasharray="none"/>
+<text x="431" y="321" text-anchor="end" font-size="15" font-weight="700" fill="#183047">879.5</text>
+<circle cx="348.88" cy="298" r="3.7" fill="white" stroke="#183047" stroke-width="2"><title>Store 1, Room at start (MiB) 896.87</title></circle>
+<circle cx="337.37" cy="309" r="3.7" fill="white" stroke="#ba421e" stroke-width="2"><title>Store 2, Room at start (MiB) 827.55</title></circle>
+<circle cx="348.88" cy="323" r="3.7" fill="white" stroke="#183047" stroke-width="2"><title>Store 3, Room at start (MiB) 896.87</title></circle>
+<circle cx="348.88" cy="334" r="3.7" fill="white" stroke="#183047" stroke-width="2"><title>Store 4, Room at start (MiB) 896.89</title></circle>
+<path d="M200.00 388.00l148.30 0.00" fill="none" stroke="#183047" stroke-width="3" stroke-dasharray="none"/>
+<text x="431" y="393" text-anchor="end" font-size="15" font-weight="700" fill="#183047">893.4</text>
+<circle cx="347.60" cy="370" r="3.7" fill="white" stroke="#183047" stroke-width="2"><title>Store 1, Room at start (MiB) 889.18</title></circle>
+<circle cx="348.83" cy="381" r="3.7" fill="white" stroke="#183047" stroke-width="2"><title>Store 2, Room at start (MiB) 896.57</title></circle>
+<circle cx="348.00" cy="395" r="3.7" fill="white" stroke="#183047" stroke-width="2"><title>Store 3, Room at start (MiB) 891.57</title></circle>
+<circle cx="348.77" cy="406" r="3.7" fill="white" stroke="#183047" stroke-width="2"><title>Store 4, Room at start (MiB) 896.20</title></circle>
+<text x="444" y="121" text-anchor="start" font-size="16" font-weight="700" fill="#3266aa">SQL answers</text>
+<path d="M444.00 140.00l0.00 276.00" fill="none" stroke="#e0e8ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="444" y="435" text-anchor="middle" font-size="12" font-weight="400" fill="#4c6578">0</text>
+<path d="M527.00 140.00l0.00 276.00" fill="none" stroke="#e0e8ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="527.0" y="435" text-anchor="middle" font-size="12" font-weight="400" fill="#4c6578">70</text>
+<path d="M610.00 140.00l0.00 276.00" fill="none" stroke="#e0e8ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="610" y="435" text-anchor="middle" font-size="12" font-weight="400" fill="#4c6578">140</text>
+<path d="M444.00 172.00l22.23 0.00" fill="none" stroke="#3266aa" stroke-width="3" stroke-dasharray="none"/>
+<text x="675" y="177" text-anchor="end" font-size="15" font-weight="700" fill="#3266aa">18.8</text>
+<circle cx="464.16" cy="154" r="3.7" fill="white" stroke="#3266aa" stroke-width="2"><title>Store 1, SQL answers 17.00</title></circle>
+<circle cx="477.20" cy="165" r="3.7" fill="white" stroke="#3266aa" stroke-width="2"><title>Store 2, SQL answers 28.00</title></circle>
+<circle cx="461.79" cy="179" r="3.7" fill="white" stroke="#3266aa" stroke-width="2"><title>Store 3, SQL answers 15.00</title></circle>
+<circle cx="461.79" cy="190" r="3.7" fill="white" stroke="#3266aa" stroke-width="2"><title>Store 4, SQL answers 15.00</title></circle>
+<path d="M444.00 244.00l42.39 0.00" fill="none" stroke="#3266aa" stroke-width="3" stroke-dasharray="none"/>
+<text x="675" y="249" text-anchor="end" font-size="15" font-weight="700" fill="#3266aa">35.8</text>
+<circle cx="481.94" cy="226" r="3.7" fill="white" stroke="#3266aa" stroke-width="2"><title>Store 1, SQL answers 32.00</title></circle>
+<circle cx="477.20" cy="237" r="3.7" fill="white" stroke="#3266aa" stroke-width="2"><title>Store 2, SQL answers 28.00</title></circle>
+<circle cx="494.99" cy="251" r="3.7" fill="white" stroke="#3266aa" stroke-width="2"><title>Store 3, SQL answers 43.00</title></circle>
+<circle cx="491.43" cy="262" r="3.7" fill="white" stroke="#ba421e" stroke-width="2"><title>Store 4, SQL answers 40.00</title></circle>
+<path d="M444.00 316.00l111.46 0.00" fill="none" stroke="#3266aa" stroke-width="3" stroke-dasharray="none"/>
+<text x="675" y="321" text-anchor="end" font-size="15" font-weight="700" fill="#3266aa">94.0</text>
+<circle cx="540.04" cy="298" r="3.7" fill="white" stroke="#3266aa" stroke-width="2"><title>Store 1, SQL answers 81.00</title></circle>
+<circle cx="541.23" cy="309" r="3.7" fill="white" stroke="#ba421e" stroke-width="2"><title>Store 2, SQL answers 82.00</title></circle>
+<circle cx="572.06" cy="323" r="3.7" fill="white" stroke="#3266aa" stroke-width="2"><title>Store 3, SQL answers 108.00</title></circle>
+<circle cx="568.50" cy="334" r="3.7" fill="white" stroke="#3266aa" stroke-width="2"><title>Store 4, SQL answers 105.00</title></circle>
+<path d="M444.00 388.00l106.71 0.00" fill="none" stroke="#3266aa" stroke-width="3" stroke-dasharray="none"/>
+<text x="675" y="393" text-anchor="end" font-size="15" font-weight="700" fill="#3266aa">90.0</text>
+<circle cx="519.89" cy="370" r="3.7" fill="white" stroke="#3266aa" stroke-width="2"><title>Store 1, SQL answers 64.00</title></circle>
+<circle cx="516.33" cy="381" r="3.7" fill="white" stroke="#3266aa" stroke-width="2"><title>Store 2, SQL answers 61.00</title></circle>
+<circle cx="573.24" cy="395" r="3.7" fill="white" stroke="#3266aa" stroke-width="2"><title>Store 3, SQL answers 109.00</title></circle>
+<circle cx="593.40" cy="406" r="3.7" fill="white" stroke="#3266aa" stroke-width="2"><title>Store 4, SQL answers 126.00</title></circle>
+<text x="688" y="121" text-anchor="start" font-size="16" font-weight="700" fill="#007669">Worker chunks</text>
+<path d="M688.00 140.00l0.00 276.00" fill="none" stroke="#e0e8ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="688" y="435" text-anchor="middle" font-size="12" font-weight="400" fill="#4c6578">0</text>
+<path d="M771.00 140.00l0.00 276.00" fill="none" stroke="#e0e8ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="771.0" y="435" text-anchor="middle" font-size="12" font-weight="400" fill="#4c6578">40</text>
+<path d="M854.00 140.00l0.00 276.00" fill="none" stroke="#e0e8ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="854" y="435" text-anchor="middle" font-size="12" font-weight="400" fill="#4c6578">80</text>
+<path d="M688.00 172.00l108.42 0.00" fill="none" stroke="#007669" stroke-width="3" stroke-dasharray="none"/>
+<text x="919" y="177" text-anchor="end" font-size="15" font-weight="700" fill="#007669">52.2</text>
+<circle cx="795.90" cy="154" r="3.7" fill="white" stroke="#007669" stroke-width="2"><title>Store 1, Worker chunks 52.00</title></circle>
+<circle cx="756.48" cy="165" r="3.7" fill="white" stroke="#007669" stroke-width="2"><title>Store 2, Worker chunks 33.00</title></circle>
+<circle cx="818.73" cy="179" r="3.7" fill="white" stroke="#007669" stroke-width="2"><title>Store 3, Worker chunks 63.00</title></circle>
+<circle cx="814.58" cy="190" r="3.7" fill="white" stroke="#007669" stroke-width="2"><title>Store 4, Worker chunks 61.00</title></circle>
+<path d="M688.00 244.00l73.14 0.00" fill="none" stroke="#007669" stroke-width="3" stroke-dasharray="none"/>
+<text x="919" y="249" text-anchor="end" font-size="15" font-weight="700" fill="#007669">35.2</text>
+<circle cx="754.40" cy="226" r="3.7" fill="white" stroke="#007669" stroke-width="2"><title>Store 1, Worker chunks 32.00</title></circle>
+<circle cx="746.10" cy="237" r="3.7" fill="white" stroke="#007669" stroke-width="2"><title>Store 2, Worker chunks 28.00</title></circle>
+<circle cx="775.15" cy="251" r="3.7" fill="white" stroke="#007669" stroke-width="2"><title>Store 3, Worker chunks 42.00</title></circle>
+<circle cx="768.92" cy="262" r="3.7" fill="white" stroke="#ba421e" stroke-width="2"><title>Store 4, Worker chunks 39.00</title></circle>
+<path d="M688.00 316.00l110.49 0.00" fill="none" stroke="#007669" stroke-width="3" stroke-dasharray="none"/>
+<text x="919" y="321" text-anchor="end" font-size="15" font-weight="700" fill="#007669">53.2</text>
+<circle cx="787.60" cy="298" r="3.7" fill="white" stroke="#007669" stroke-width="2"><title>Store 1, Worker chunks 48.00</title></circle>
+<circle cx="795.90" cy="309" r="3.7" fill="white" stroke="#ba421e" stroke-width="2"><title>Store 2, Worker chunks 52.00</title></circle>
+<circle cx="804.20" cy="323" r="3.7" fill="white" stroke="#007669" stroke-width="2"><title>Store 3, Worker chunks 56.00</title></circle>
+<circle cx="806.27" cy="334" r="3.7" fill="white" stroke="#007669" stroke-width="2"><title>Store 4, Worker chunks 57.00</title></circle>
+<path d="M688.00 388.00l106.34 0.00" fill="none" stroke="#007669" stroke-width="3" stroke-dasharray="none"/>
+<text x="919" y="393" text-anchor="end" font-size="15" font-weight="700" fill="#007669">51.2</text>
+<circle cx="777.23" cy="370" r="3.7" fill="white" stroke="#007669" stroke-width="2"><title>Store 1, Worker chunks 43.00</title></circle>
+<circle cx="779.30" cy="381" r="3.7" fill="white" stroke="#007669" stroke-width="2"><title>Store 2, Worker chunks 44.00</title></circle>
+<circle cx="808.35" cy="395" r="3.7" fill="white" stroke="#007669" stroke-width="2"><title>Store 3, Worker chunks 58.00</title></circle>
+<circle cx="812.50" cy="406" r="3.7" fill="white" stroke="#007669" stroke-width="2"><title>Store 4, Worker chunks 60.00</title></circle>
+<text x="932" y="121" text-anchor="start" font-size="16" font-weight="700" fill="#724896">Both permits (%)</text>
+<path d="M932.00 140.00l0.00 276.00" fill="none" stroke="#e0e8ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="932" y="435" text-anchor="middle" font-size="12" font-weight="400" fill="#4c6578">0</text>
+<path d="M1015.00 140.00l0.00 276.00" fill="none" stroke="#e0e8ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="1015.0" y="435" text-anchor="middle" font-size="12" font-weight="400" fill="#4c6578">50</text>
+<path d="M1098.00 140.00l0.00 276.00" fill="none" stroke="#e0e8ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="1098" y="435" text-anchor="middle" font-size="12" font-weight="400" fill="#4c6578">100</text>
+<path d="M932.00 172.00l25.82 0.00" fill="none" stroke="#724896" stroke-width="3" stroke-dasharray="none"/>
+<text x="1163" y="177" text-anchor="end" font-size="15" font-weight="700" fill="#724896">15.6</text>
+<circle cx="968.87" cy="154" r="3.7" fill="white" stroke="#724896" stroke-width="2"><title>Store 1, Both permits (%) 22.21</title></circle>
+<circle cx="954.54" cy="165" r="3.7" fill="white" stroke="#724896" stroke-width="2"><title>Store 2, Both permits (%) 13.58</title></circle>
+<circle cx="951.53" cy="179" r="3.7" fill="white" stroke="#724896" stroke-width="2"><title>Store 3, Both permits (%) 11.76</title></circle>
+<circle cx="956.34" cy="190" r="3.7" fill="white" stroke="#724896" stroke-width="2"><title>Store 4, Both permits (%) 14.67</title></circle>
+<path d="M932.00 244.00l6.73 0.00" fill="none" stroke="#724896" stroke-width="3" stroke-dasharray="none"/>
+<text x="1163" y="249" text-anchor="end" font-size="15" font-weight="700" fill="#724896">4.1</text>
+<circle cx="945.63" cy="226" r="3.7" fill="white" stroke="#724896" stroke-width="2"><title>Store 1, Both permits (%) 8.21</title></circle>
+<circle cx="940.92" cy="237" r="3.7" fill="white" stroke="#724896" stroke-width="2"><title>Store 2, Both permits (%) 5.37</title></circle>
+<circle cx="934.75" cy="251" r="3.7" fill="white" stroke="#724896" stroke-width="2"><title>Store 3, Both permits (%) 1.66</title></circle>
+<circle cx="933.62" cy="262" r="3.7" fill="white" stroke="#ba421e" stroke-width="2"><title>Store 4, Both permits (%) 0.98</title></circle>
+<path d="M932.00 316.00l161.13 0.00" fill="none" stroke="#724896" stroke-width="3" stroke-dasharray="none"/>
+<text x="1163" y="321" text-anchor="end" font-size="15" font-weight="700" fill="#724896">97.1</text>
+<circle cx="1092.59" cy="298" r="3.7" fill="white" stroke="#724896" stroke-width="2"><title>Store 1, Both permits (%) 96.74</title></circle>
+<circle cx="1092.48" cy="309" r="3.7" fill="white" stroke="#ba421e" stroke-width="2"><title>Store 2, Both permits (%) 96.67</title></circle>
+<circle cx="1093.57" cy="323" r="3.7" fill="white" stroke="#724896" stroke-width="2"><title>Store 3, Both permits (%) 97.33</title></circle>
+<circle cx="1093.86" cy="334" r="3.7" fill="white" stroke="#724896" stroke-width="2"><title>Store 4, Both permits (%) 97.51</title></circle>
+<path d="M932.00 388.00l161.23 0.00" fill="none" stroke="#724896" stroke-width="3" stroke-dasharray="none"/>
+<text x="1163" y="393" text-anchor="end" font-size="15" font-weight="700" fill="#724896">97.1</text>
+<circle cx="1091.72" cy="370" r="3.7" fill="white" stroke="#724896" stroke-width="2"><title>Store 1, Both permits (%) 96.22</title></circle>
+<circle cx="1092.57" cy="381" r="3.7" fill="white" stroke="#724896" stroke-width="2"><title>Store 2, Both permits (%) 96.73</title></circle>
+<circle cx="1094.16" cy="395" r="3.7" fill="white" stroke="#724896" stroke-width="2"><title>Store 3, Both permits (%) 97.68</title></circle>
+<circle cx="1094.47" cy="406" r="3.7" fill="white" stroke="#724896" stroke-width="2"><title>Store 4, Both permits (%) 97.88</title></circle>
+<text x="32" y="480" text-anchor="start" font-size="15" font-weight="400" fill="#183047">Circles show stores 1 to 4 from top to bottom. Lines and numbers show means.</text>
+<text x="1142" y="480" text-anchor="end" font-size="15" font-weight="700" fill="#ba421e">2 runs outside tolerance (orange)</text>
+</g></svg>

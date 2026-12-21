@@ -54,6 +54,13 @@ violating DataFusion's requirement that it succeed. Typed pressure errors are
 not an automatic spill mechanism. Neither primitive purges retained pages or
 promises that logical release restores physical room.
 
+A host can opt into [blocking rechecks](../README.md#rechecking-admission-after-a-permit-return)
+with `PressureGuard::reserve_until`. When growth promises return, the
+guard retries admission. A host may supply a one-shot callback to
+discard its own scratch on a refusal with zero pending promises.
+Savu reads the cgroup again before granting any growth. The host
+still owns cancellation, queue bounds and the disposable range.
+
 The ledger has no actuator. A cut changes a reservation number, not a buffer.
 Snapshots do not drive the ledger. Consumer membership is fixed. There is no
 reclaim actuator or distributed protocol.

@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="850" viewBox="0 0 1120 850">
+<title>Selective waiting minus fixed waiting in each matched block</title>
+<rect width="100%" height="100%" fill="white"/><g font-family="DejaVu Sans,sans-serif">
+<text x="32" y="46" text-anchor="start" font-size="25" font-weight="700" fill="#183047">What changes when the worker waits selectively?</text>
+<text x="32" y="80" text-anchor="start" font-size="16" font-weight="400" fill="#48657d">Totals across twelve 30-second trials per policy. SQL response time includes queueing and drain.</text>
+<text x="32" y="124" text-anchor="start" font-size="15" font-weight="700" fill="#48657d">Policy</text>
+<text x="217" y="124" text-anchor="start" font-size="15" font-weight="700" fill="#48657d">Wait time</text>
+<text x="390" y="124" text-anchor="start" font-size="15" font-weight="700" fill="#48657d">Extra MiB</text>
+<text x="548" y="124" text-anchor="start" font-size="15" font-weight="700" fill="#48657d">All mapped MiB</text>
+<text x="776" y="124" text-anchor="start" font-size="15" font-weight="700" fill="#48657d">SQL answers</text>
+<text x="967" y="124" text-anchor="start" font-size="15" font-weight="700" fill="#48657d">SQL p95</text>
+<text x="32" y="159" text-anchor="start" font-size="16" font-weight="700" fill="#183047">Immediate</text>
+<text x="217" y="159" text-anchor="start" font-size="16" font-weight="400" fill="#183047">0.00 s</text>
+<text x="390" y="159" text-anchor="start" font-size="16" font-weight="400" fill="#183047">2,624</text>
+<text x="548" y="159" text-anchor="start" font-size="16" font-weight="400" fill="#183047">52,928</text>
+<text x="776" y="159" text-anchor="start" font-size="16" font-weight="400" fill="#183047">585</text>
+<text x="967" y="159" text-anchor="start" font-size="16" font-weight="400" fill="#183047">5.64 s</text>
+<text x="32" y="191" text-anchor="start" font-size="16" font-weight="700" fill="#183047">Fixed 600 ms</text>
+<text x="217" y="191" text-anchor="start" font-size="16" font-weight="400" fill="#183047">6.83 s</text>
+<text x="390" y="191" text-anchor="start" font-size="16" font-weight="400" fill="#183047">2,688</text>
+<text x="548" y="191" text-anchor="start" font-size="16" font-weight="400" fill="#183047">50,560</text>
+<text x="776" y="191" text-anchor="start" font-size="16" font-weight="400" fill="#183047">538</text>
+<text x="967" y="191" text-anchor="start" font-size="16" font-weight="400" fill="#183047">5.72 s</text>
+<text x="32" y="223" text-anchor="start" font-size="16" font-weight="700" fill="#183047">Selective</text>
+<text x="217" y="223" text-anchor="start" font-size="16" font-weight="400" fill="#183047">1.77 s</text>
+<text x="390" y="223" text-anchor="start" font-size="16" font-weight="400" fill="#183047">2,880</text>
+<text x="548" y="223" text-anchor="start" font-size="16" font-weight="400" fill="#183047">51,392</text>
+<text x="776" y="223" text-anchor="start" font-size="16" font-weight="400" fill="#183047">552</text>
+<text x="967" y="223" text-anchor="start" font-size="16" font-weight="400" fill="#183047">5.70 s</text>
+<path d="M32.00 256.00l1056.00 0.00" fill="none" stroke="#dae4ec" stroke-width="1" stroke-dasharray="none"/>
+<text x="32" y="298" text-anchor="start" font-size="19" font-weight="700" fill="#183047">Selective minus fixed waiting in each block</text>
+<text x="32" y="331" text-anchor="start" font-size="15" font-weight="400" fill="#48657d">Left of zero means less waiting or less output. Right of zero means more. Each column has its own scale.</text>
+<text x="32" y="377" text-anchor="start" font-size="14" font-weight="700" fill="#48657d">Store / block</text>
+<text x="154" y="377" text-anchor="start" font-size="14" font-weight="700" fill="#48657d">Target</text>
+<text x="32" y="427" text-anchor="start" font-size="14" font-weight="400" fill="#183047">1 / 1</text>
+<text x="154" y="427" text-anchor="start" font-size="14" font-weight="400" fill="#183047">128 MiB</text>
+<text x="32" y="457" text-anchor="start" font-size="14" font-weight="400" fill="#183047">1 / 2</text>
+<text x="154" y="457" text-anchor="start" font-size="14" font-weight="400" fill="#183047">192 MiB</text>
+<text x="32" y="487" text-anchor="start" font-size="14" font-weight="400" fill="#183047">1 / 3</text>
+<text x="154" y="487" text-anchor="start" font-size="14" font-weight="400" fill="#183047">128 MiB</text>
+<text x="32" y="517" text-anchor="start" font-size="14" font-weight="400" fill="#183047">1 / 4</text>
+<text x="154" y="517" text-anchor="start" font-size="14" font-weight="400" fill="#183047">192 MiB</text>
+<text x="32" y="547" text-anchor="start" font-size="14" font-weight="400" fill="#183047">1 / 5</text>
+<text x="154" y="547" text-anchor="start" font-size="14" font-weight="400" fill="#183047">128 MiB</text>
+<text x="32" y="577" text-anchor="start" font-size="14" font-weight="400" fill="#183047">1 / 6</text>
+<text x="154" y="577" text-anchor="start" font-size="14" font-weight="400" fill="#183047">192 MiB</text>
+<text x="32" y="607" text-anchor="start" font-size="14" font-weight="400" fill="#183047">2 / 1</text>
+<text x="154" y="607" text-anchor="start" font-size="14" font-weight="400" fill="#183047">192 MiB</text>
+<text x="32" y="637" text-anchor="start" font-size="14" font-weight="400" fill="#183047">2 / 2</text>
+<text x="154" y="637" text-anchor="start" font-size="14" font-weight="400" fill="#183047">128 MiB</text>
+<text x="32" y="667" text-anchor="start" font-size="14" font-weight="400" fill="#183047">2 / 3</text>
+<text x="154" y="667" text-anchor="start" font-size="14" font-weight="400" fill="#183047">192 MiB</text>
+<text x="32" y="697" text-anchor="start" font-size="14" font-weight="400" fill="#183047">2 / 4</text>
+<text x="154" y="697" text-anchor="start" font-size="14" font-weight="400" fill="#183047">128 MiB</text>
+<text x="32" y="727" text-anchor="start" font-size="14" font-weight="400" fill="#183047">2 / 5</text>
+<text x="154" y="727" text-anchor="start" font-size="14" font-weight="400" fill="#183047">192 MiB</text>
+<text x="32" y="757" text-anchor="start" font-size="14" font-weight="400" fill="#183047">2 / 6</text>
+<text x="154" y="757" text-anchor="start" font-size="14" font-weight="400" fill="#183047">128 MiB</text>
+<path d="M32.00 587.00l1056.00 0.00" fill="none" stroke="#dae4ec" stroke-width="1" stroke-dasharray="none"/>
+<text x="378" y="377" text-anchor="middle" font-size="15" font-weight="700" fill="#183047">Waiting time (s)</text>
+<path d="M262.00 406.00l0.00 362.00" fill="none" stroke="#dae4ec" stroke-width="1" stroke-dasharray="none"/>
+<text x="262" y="399" text-anchor="middle" font-size="13" font-weight="400" fill="#48657d">-1.5</text>
+<path d="M378.00 406.00l0.00 362.00" fill="none" stroke="#48657d" stroke-width="1" stroke-dasharray="none"/>
+<text x="378" y="399" text-anchor="middle" font-size="13" font-weight="400" fill="#48657d">0</text>
+<path d="M494.00 406.00l0.00 362.00" fill="none" stroke="#dae4ec" stroke-width="1" stroke-dasharray="none"/>
+<text x="494" y="399" text-anchor="middle" font-size="13" font-weight="400" fill="#48657d">1.5</text>
+<path d="M378.00 422.00l-46.49 0.00" fill="none" stroke="#ba421e" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="331.51" cy="422" r="5" fill="#ba421e"/>
+<path d="M378.00 452.00l-10.63 0.00" fill="none" stroke="#ba421e" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="367.37" cy="452" r="5" fill="#ba421e"/>
+<path d="M378.00 482.00l-78.29 0.00" fill="none" stroke="#ba421e" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="299.71" cy="482" r="5" fill="#ba421e"/>
+<path d="M378.00 512.00l-35.17 0.00" fill="none" stroke="#ba421e" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="342.83" cy="512" r="5" fill="#ba421e"/>
+<path d="M378.00 542.00l-12.01 0.00" fill="none" stroke="#ba421e" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="365.99" cy="542" r="5" fill="#ba421e"/>
+<path d="M378.00 572.00l-54.32 0.00" fill="none" stroke="#ba421e" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="323.68" cy="572" r="5" fill="#ba421e"/>
+<path d="M378.00 602.00l-59.28 0.00" fill="none" stroke="#ba421e" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="318.72" cy="602" r="5" fill="#ba421e"/>
+<path d="M378.00 632.00l-35.55 0.00" fill="none" stroke="#ba421e" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="342.45" cy="632" r="5" fill="#ba421e"/>
+<path d="M378.00 662.00l-65.44 0.00" fill="none" stroke="#ba421e" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="312.56" cy="662" r="5" fill="#ba421e"/>
+<path d="M378.00 692.00l0.00 0.00" fill="none" stroke="#ba421e" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="378.00" cy="692" r="5" fill="#48657d"/>
+<path d="M378.00 722.00l-39.96 0.00" fill="none" stroke="#ba421e" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="338.04" cy="722" r="5" fill="#ba421e"/>
+<path d="M378.00 752.00l46.50 0.00" fill="none" stroke="#ba421e" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="424.50" cy="752" r="5" fill="#ba421e"/>
+<text x="663" y="377" text-anchor="middle" font-size="15" font-weight="700" fill="#183047">Mapped MiB</text>
+<path d="M547.00 406.00l0.00 362.00" fill="none" stroke="#dae4ec" stroke-width="1" stroke-dasharray="none"/>
+<text x="547" y="399" text-anchor="middle" font-size="13" font-weight="400" fill="#48657d">-1280</text>
+<path d="M663.00 406.00l0.00 362.00" fill="none" stroke="#48657d" stroke-width="1" stroke-dasharray="none"/>
+<text x="663" y="399" text-anchor="middle" font-size="13" font-weight="400" fill="#48657d">0</text>
+<path d="M779.00 406.00l0.00 362.00" fill="none" stroke="#dae4ec" stroke-width="1" stroke-dasharray="none"/>
+<text x="779" y="399" text-anchor="middle" font-size="13" font-weight="400" fill="#48657d">1280</text>
+<path d="M663.00 422.00l-34.80 0.00" fill="none" stroke="#007669" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="628.20" cy="422" r="5" fill="#007669"/>
+<path d="M663.00 452.00l29.00 0.00" fill="none" stroke="#007669" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="692.00" cy="452" r="5" fill="#007669"/>
+<path d="M663.00 482.00l-11.60 0.00" fill="none" stroke="#007669" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="651.40" cy="482" r="5" fill="#007669"/>
+<path d="M663.00 512.00l17.40 0.00" fill="none" stroke="#007669" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="680.40" cy="512" r="5" fill="#007669"/>
+<path d="M663.00 542.00l-23.20 0.00" fill="none" stroke="#007669" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="639.80" cy="542" r="5" fill="#007669"/>
+<path d="M663.00 572.00l-5.80 0.00" fill="none" stroke="#007669" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="657.20" cy="572" r="5" fill="#007669"/>
+<path d="M663.00 602.00l-29.00 0.00" fill="none" stroke="#007669" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="634.00" cy="602" r="5" fill="#007669"/>
+<path d="M663.00 632.00l58.00 0.00" fill="none" stroke="#007669" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="721.00" cy="632" r="5" fill="#007669"/>
+<path d="M663.00 662.00l-52.20 0.00" fill="none" stroke="#007669" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="610.80" cy="662" r="5" fill="#007669"/>
+<path d="M663.00 692.00l58.00 0.00" fill="none" stroke="#007669" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="721.00" cy="692" r="5" fill="#007669"/>
+<path d="M663.00 722.00l-40.60 0.00" fill="none" stroke="#007669" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="622.40" cy="722" r="5" fill="#007669"/>
+<path d="M663.00 752.00l110.20 0.00" fill="none" stroke="#007669" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="773.20" cy="752" r="5" fill="#007669"/>
+<text x="948" y="377" text-anchor="middle" font-size="15" font-weight="700" fill="#183047">SQL answers</text>
+<path d="M832.00 406.00l0.00 362.00" fill="none" stroke="#dae4ec" stroke-width="1" stroke-dasharray="none"/>
+<text x="832" y="399" text-anchor="middle" font-size="13" font-weight="400" fill="#48657d">-25</text>
+<path d="M948.00 406.00l0.00 362.00" fill="none" stroke="#48657d" stroke-width="1" stroke-dasharray="none"/>
+<text x="948" y="399" text-anchor="middle" font-size="13" font-weight="400" fill="#48657d">0</text>
+<path d="M1064.00 406.00l0.00 362.00" fill="none" stroke="#dae4ec" stroke-width="1" stroke-dasharray="none"/>
+<text x="1064" y="399" text-anchor="middle" font-size="13" font-weight="400" fill="#48657d">25</text>
+<path d="M948.00 422.00l-18.56 0.00" fill="none" stroke="#3266aa" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="929.44" cy="422" r="5" fill="#3266aa"/>
+<path d="M948.00 452.00l13.92 0.00" fill="none" stroke="#3266aa" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="961.92" cy="452" r="5" fill="#3266aa"/>
+<path d="M948.00 482.00l-41.76 0.00" fill="none" stroke="#3266aa" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="906.24" cy="482" r="5" fill="#3266aa"/>
+<path d="M948.00 512.00l27.84 0.00" fill="none" stroke="#3266aa" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="975.84" cy="512" r="5" fill="#3266aa"/>
+<path d="M948.00 542.00l-32.48 0.00" fill="none" stroke="#3266aa" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="915.52" cy="542" r="5" fill="#3266aa"/>
+<path d="M948.00 572.00l-9.28 0.00" fill="none" stroke="#3266aa" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="938.72" cy="572" r="5" fill="#3266aa"/>
+<path d="M948.00 602.00l-51.04 0.00" fill="none" stroke="#3266aa" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="896.96" cy="602" r="5" fill="#3266aa"/>
+<path d="M948.00 632.00l106.72 0.00" fill="none" stroke="#3266aa" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="1054.72" cy="632" r="5" fill="#3266aa"/>
+<path d="M948.00 662.00l-32.48 0.00" fill="none" stroke="#3266aa" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="915.52" cy="662" r="5" fill="#3266aa"/>
+<path d="M948.00 692.00l23.20 0.00" fill="none" stroke="#3266aa" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="971.20" cy="692" r="5" fill="#3266aa"/>
+<path d="M948.00 722.00l-37.12 0.00" fill="none" stroke="#3266aa" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="910.88" cy="722" r="5" fill="#3266aa"/>
+<path d="M948.00 752.00l116.00 0.00" fill="none" stroke="#3266aa" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="1064.00" cy="752" r="5" fill="#3266aa"/>
+<text x="32" y="812" text-anchor="start" font-size="15" font-weight="400" fill="#48657d">Wait time sums the delays to extra requests. A shorter wait can change the timing of later grants in either queue.</text>
+</g></svg>

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1150" height="798" viewBox="0 0 1150 798">
+<title>First new SQL grant after scheduled partial release</title>
+<rect width="100%" height="100%" fill="white"/><g font-family="DejaVu Sans,sans-serif">
+<text x="32" y="46" text-anchor="start" font-size="26" font-weight="700" fill="#183047">When does the next SQL request get a grant?</text>
+<text x="32" y="80" text-anchor="start" font-size="16" font-weight="400" fill="#48657d">Cumulative count of refills with a new SQL grant. Time starts one second before the usual file cutoff.</text>
+<path d="M70.00 123.00l32.00 0.00" fill="none" stroke="#48657d" stroke-width="4" stroke-dasharray="none"/>
+<text x="114" y="128" text-anchor="start" font-size="16" font-weight="700" fill="#48657d">Keep full file</text>
+<path d="M380.00 123.00l32.00 0.00" fill="none" stroke="#3266aa" stroke-width="4" stroke-dasharray="none"/>
+<text x="424" y="128" text-anchor="start" font-size="16" font-weight="700" fill="#3266aa">Release 64 MiB</text>
+<path d="M690.00 123.00l32.00 0.00" fill="none" stroke="#007669" stroke-width="4" stroke-dasharray="none"/>
+<text x="734" y="128" text-anchor="start" font-size="16" font-weight="700" fill="#007669">Release 128 MiB</text>
+<path d="M80.00 468.00l990.00 0.00" fill="none" stroke="#dae4ec" stroke-width="1" stroke-dasharray="none"/>
+<text x="63" y="473" text-anchor="end" font-size="14" font-weight="400" fill="#48657d">0</text>
+<path d="M80.00 420.00l990.00 0.00" fill="none" stroke="#dae4ec" stroke-width="1" stroke-dasharray="none"/>
+<text x="63" y="425" text-anchor="end" font-size="14" font-weight="400" fill="#48657d">8</text>
+<path d="M80.00 372.00l990.00 0.00" fill="none" stroke="#dae4ec" stroke-width="1" stroke-dasharray="none"/>
+<text x="63" y="377" text-anchor="end" font-size="14" font-weight="400" fill="#48657d">16</text>
+<path d="M80.00 324.00l990.00 0.00" fill="none" stroke="#dae4ec" stroke-width="1" stroke-dasharray="none"/>
+<text x="63" y="329" text-anchor="end" font-size="14" font-weight="400" fill="#48657d">24</text>
+<path d="M80.00 276.00l990.00 0.00" fill="none" stroke="#dae4ec" stroke-width="1" stroke-dasharray="none"/>
+<text x="63" y="281" text-anchor="end" font-size="14" font-weight="400" fill="#48657d">32</text>
+<path d="M80.00 228.00l990.00 0.00" fill="none" stroke="#dae4ec" stroke-width="1" stroke-dasharray="none"/>
+<text x="63" y="233" text-anchor="end" font-size="14" font-weight="400" fill="#48657d">40</text>
+<path d="M80.00 180.00l990.00 0.00" fill="none" stroke="#dae4ec" stroke-width="1" stroke-dasharray="none"/>
+<text x="63" y="185" text-anchor="end" font-size="14" font-weight="400" fill="#48657d">48</text>
+<text x="80.0" y="496" text-anchor="middle" font-size="14" font-weight="400" fill="#48657d">0</text>
+<text x="245.0" y="496" text-anchor="middle" font-size="14" font-weight="400" fill="#48657d">250</text>
+<text x="410.0" y="496" text-anchor="middle" font-size="14" font-weight="400" fill="#48657d">500</text>
+<text x="575.0" y="496" text-anchor="middle" font-size="14" font-weight="400" fill="#48657d">750</text>
+<text x="740.0" y="496" text-anchor="middle" font-size="14" font-weight="400" fill="#48657d">1,000</text>
+<text x="905.0" y="496" text-anchor="middle" font-size="14" font-weight="400" fill="#48657d">1,250</text>
+<text x="1070.0" y="496" text-anchor="middle" font-size="14" font-weight="400" fill="#48657d">1,500</text>
+<path d="M740.00 176.00l0.00 292.00" fill="none" stroke="#183047" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="740.0" y="163" text-anchor="middle" font-size="14" font-weight="700" fill="#183047">Scheduled cutoff</text>
+<text x="575" y="526" text-anchor="middle" font-size="15" font-weight="400" fill="#183047">Elapsed time (ms)</text>
+<path d="M80 468H122.95V462H153.07V456H209.19V450H252.89V444H321.64V438H457.67V432H553.27V426H590.60V420H690.25V414H723.15V408H735.58V402H744.07V396H746.26V390H746.64V384H747.23V378H748.95V372H750.73V366H750.99V360H753.59V354H756.22V348H757.05V342H757.58V336H758.04V330H758.63V324H759.26V318H759.46V312H759.47V306H760.76V300H762.12V294H763.21V288H765.77V282H766.38V276H766.43V270H767.21V264H768.42V258H769.99V252H770.80V246H770.99V240H771.37V234H772.33V228H774.01V222H775.80V216H780.37V210H785.66V204H786.64V198H787.60V192H811.96V186H869.67V180H1070" stroke="#48657d" stroke-width="3" fill="none" opacity=".9"/>
+<path d="M80 468H84.19V462H91.04V456H93.29V450H94.30V444H94.63V438H95.76V432H97.27V426H97.28V420H98.01V414H98.51V408H104.76V402H104.90V396H112.97V390H119.90V384H143.55V378H166.37V372H178.22V366H180.82V360H371.59V354H433.46V348H446.61V342H575.57V336H699.79V330H742.85V324H743.50V318H748.70V312H748.99V306H751.84V300H752.72V294H752.84V288H755.84V282H764.42V276H765.62V270H765.95V264H776.26V258H778.16V252H781.57V246H781.58V240H784.40V234H787.28V228H794.34V222H801.62V216H807.99V210H822.40V204H830.55V198H862.02V192H865.13V186H885.03V180H1070" stroke="#3266aa" stroke-width="3" fill="none" opacity=".9"/>
+<path d="M80 468H85.06V462H87.89V456H90.79V450H92.13V444H92.77V438H94.48V432H95.66V426H96.47V420H97.65V414H97.90V408H98.20V402H98.91V396H99.42V390H100.04V384H101.89V378H102.90V372H113.59V366H119.28V360H131.74V354H141.55V348H178.04V342H184.62V336H252.30V330H305.84V324H322.93V318H375.34V312H403.69V306H468.78V300H473.77V294H479.77V288H576.45V282H583.32V276H589.75V270H674.14V264H742.63V258H743.00V252H746.91V246H748.12V240H751.00V234H761.85V228H766.05V222H771.54V216H774.19V210H774.92V204H775.34V198H778.88V192H796.53V186H800.11V180H1070" stroke="#007669" stroke-width="3" fill="none" opacity=".9"/>
+<path d="M32.00 549.00l1086.00 0.00" fill="none" stroke="#dae4ec" stroke-width="1" stroke-dasharray="none"/>
+<text x="32" y="586" text-anchor="start" font-size="15" font-weight="700" fill="#48657d">Early release</text>
+<text x="253" y="586" text-anchor="start" font-size="15" font-weight="700" fill="#48657d">Ready files</text>
+<text x="424" y="586" text-anchor="start" font-size="15" font-weight="700" fill="#48657d">New grants</text>
+<text x="598" y="586" text-anchor="start" font-size="15" font-weight="700" fill="#48657d">Also finished</text>
+<text x="775" y="586" text-anchor="start" font-size="15" font-weight="700" fill="#48657d">SQL answers</text>
+<text x="979" y="586" text-anchor="start" font-size="15" font-weight="700" fill="#48657d">Mapped MiB</text>
+<text x="32" y="621" text-anchor="start" font-size="16" font-weight="700" fill="#48657d">Keep full file</text>
+<text x="253" y="621" text-anchor="start" font-size="16" font-weight="400" fill="#183047">42/48</text>
+<text x="424" y="621" text-anchor="start" font-size="16" font-weight="400" fill="#183047">11/48</text>
+<text x="598" y="621" text-anchor="start" font-size="16" font-weight="400" fill="#183047">8/48</text>
+<text x="775" y="621" text-anchor="start" font-size="16" font-weight="400" fill="#183047">666</text>
+<text x="979" y="621" text-anchor="start" font-size="16" font-weight="400" fill="#183047">55,104</text>
+<text x="32" y="655" text-anchor="start" font-size="16" font-weight="700" fill="#3266aa">Release 64 MiB</text>
+<text x="253" y="655" text-anchor="start" font-size="16" font-weight="400" fill="#183047">41/48</text>
+<text x="424" y="655" text-anchor="start" font-size="16" font-weight="400" fill="#183047">23/48</text>
+<text x="598" y="655" text-anchor="start" font-size="16" font-weight="400" fill="#183047">20/48</text>
+<text x="775" y="655" text-anchor="start" font-size="16" font-weight="400" fill="#183047">549</text>
+<text x="979" y="655" text-anchor="start" font-size="16" font-weight="400" fill="#183047">51,712</text>
+<text x="32" y="689" text-anchor="start" font-size="16" font-weight="700" fill="#007669">Release 128 MiB</text>
+<text x="253" y="689" text-anchor="start" font-size="16" font-weight="400" fill="#183047">41/48</text>
+<text x="424" y="689" text-anchor="start" font-size="16" font-weight="400" fill="#183047">34/48</text>
+<text x="598" y="689" text-anchor="start" font-size="16" font-weight="400" fill="#183047">31/48</text>
+<text x="775" y="689" text-anchor="start" font-size="16" font-weight="400" fill="#183047">610</text>
+<text x="979" y="689" text-anchor="start" font-size="16" font-weight="400" fill="#183047">57,472</text>
+<text x="32" y="738" text-anchor="start" font-size="15" font-weight="400" fill="#183047">New grants and finishes refer to the first newly admitted SQL job in the final second. All assigned refills count.</text>
+<text x="32" y="766" text-anchor="start" font-size="15" font-weight="400" fill="#48657d">SQL answers and mapped MiB cover the full 30-second loads. Late file publication skips the release command.</text>
+</g></svg>

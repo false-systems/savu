@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1150" height="750" viewBox="0 0 1150 750">
+<title>Scratch released, SQL completions and CPU competition</title>
+<rect width="100%" height="100%" fill="white"/><g font-family="DejaVu Sans,sans-serif">
+<text x="32" y="46" text-anchor="start" font-size="26" font-weight="700" fill="#183047">How much scratch did each policy release?</text>
+<text x="32" y="79" text-anchor="start" font-size="16" font-weight="400" fill="#48657d">All 48 refills per policy count. An early answer requires both a new SQL grant and completion in the final second.</text>
+<text x="32" y="132" text-anchor="start" font-size="15" font-weight="700" fill="#48657d">Policy</text>
+<text x="215" y="132" text-anchor="start" font-size="15" font-weight="700" fill="#48657d">Scratch released</text>
+<text x="535" y="132" text-anchor="start" font-size="15" font-weight="700" fill="#48657d">Early answers</text>
+<text x="827" y="132" text-anchor="start" font-size="15" font-weight="700" fill="#48657d">All SQL answers</text>
+<text x="1000" y="132" text-anchor="start" font-size="15" font-weight="700" fill="#48657d">Mapped MiB</text>
+<text x="32" y="177" text-anchor="start" font-size="17" font-weight="700" fill="#48657d">Fixed 128 MiB</text>
+<path d="M215.00 171.00l181.00 0.00" fill="none" stroke="#dae4ec" stroke-width="15" stroke-dasharray="none"/>
+<path d="M215.00 171.00l143.29 0.00" fill="none" stroke="#48657d" stroke-width="15" stroke-dasharray="none"/>
+<text x="409" y="177" text-anchor="start" font-size="15" font-weight="400" fill="#183047">4,864.0 MiB</text>
+<path d="M535.00 171.00l181.00 0.00" fill="none" stroke="#dae4ec" stroke-width="15" stroke-dasharray="none"/>
+<path d="M535.00 171.00l105.58 0.00" fill="none" stroke="#48657d" stroke-width="15" stroke-dasharray="none"/>
+<text x="729" y="177" text-anchor="start" font-size="15" font-weight="400" fill="#183047">28/48</text>
+<text x="960" y="177" text-anchor="end" font-size="17" font-weight="400" fill="#183047">609</text>
+<text x="1105" y="177" text-anchor="end" font-size="17" font-weight="400" fill="#183047">57,216</text>
+<text x="32" y="230" text-anchor="start" font-size="17" font-weight="700" fill="#3266aa">64 MiB chunks</text>
+<path d="M215.00 224.00l181.00 0.00" fill="none" stroke="#dae4ec" stroke-width="15" stroke-dasharray="none"/>
+<path d="M215.00 224.00l45.25 0.00" fill="none" stroke="#3266aa" stroke-width="15" stroke-dasharray="none"/>
+<text x="409" y="230" text-anchor="start" font-size="15" font-weight="400" fill="#183047">1,536.0 MiB</text>
+<path d="M535.00 224.00l181.00 0.00" fill="none" stroke="#dae4ec" stroke-width="15" stroke-dasharray="none"/>
+<path d="M535.00 224.00l67.88 0.00" fill="none" stroke="#3266aa" stroke-width="15" stroke-dasharray="none"/>
+<text x="729" y="230" text-anchor="start" font-size="15" font-weight="400" fill="#183047">18/48</text>
+<text x="960" y="230" text-anchor="end" font-size="17" font-weight="400" fill="#183047">553</text>
+<text x="1105" y="230" text-anchor="end" font-size="17" font-weight="400" fill="#183047">53,504</text>
+<text x="32" y="283" text-anchor="start" font-size="17" font-weight="700" fill="#007669">4 KiB pages</text>
+<path d="M215.00 277.00l181.00 0.00" fill="none" stroke="#dae4ec" stroke-width="15" stroke-dasharray="none"/>
+<path d="M215.00 277.00l49.45 0.00" fill="none" stroke="#007669" stroke-width="15" stroke-dasharray="none"/>
+<text x="409" y="283" text-anchor="start" font-size="15" font-weight="400" fill="#183047">1,678.6 MiB</text>
+<path d="M535.00 277.00l181.00 0.00" fill="none" stroke="#dae4ec" stroke-width="15" stroke-dasharray="none"/>
+<path d="M535.00 277.00l82.96 0.00" fill="none" stroke="#007669" stroke-width="15" stroke-dasharray="none"/>
+<text x="729" y="283" text-anchor="start" font-size="15" font-weight="400" fill="#183047">22/48</text>
+<text x="960" y="283" text-anchor="end" font-size="17" font-weight="400" fill="#183047">541</text>
+<text x="1105" y="283" text-anchor="end" font-size="17" font-weight="400" fill="#183047">53,632</text>
+<path d="M32.00 320.00l1086.00 0.00" fill="none" stroke="#dae4ec" stroke-width="1" stroke-dasharray="none"/>
+<text x="32" y="363" text-anchor="start" font-size="22" font-weight="700" fill="#183047">How closely did the CPU conditions match?</text>
+<text x="32" y="395" text-anchor="start" font-size="15" font-weight="400" fill="#48657d">Competing CPU use in the busiest monitored group during each 30-second load. Darker cells indicate more contention.</text>
+<text x="210" y="443" text-anchor="start" font-size="16" font-weight="700" fill="#183047">Store 1</text>
+<text x="244" y="477" text-anchor="middle" font-size="13" font-weight="400" fill="#48657d">Block 1</text>
+<text x="32" y="517" text-anchor="start" font-size="16" font-weight="700" fill="#48657d">Fixed 128 MiB</text>
+<rect x="210" y="491" width="68" height="40" fill="#183047" fill-opacity="0.291"/>
+<text x="244" y="517" text-anchor="middle" font-size="14" font-weight="400" fill="#183047">24.1%</text>
+<text x="32" y="561" text-anchor="start" font-size="16" font-weight="700" fill="#3266aa">64 MiB chunks</text>
+<rect x="210" y="535" width="68" height="40" fill="#183047" fill-opacity="0.502"/>
+<text x="244" y="561" text-anchor="middle" font-size="14" font-weight="400" fill="#183047">45.2%</text>
+<text x="32" y="605" text-anchor="start" font-size="16" font-weight="700" fill="#007669">4 KiB pages</text>
+<rect x="210" y="579" width="68" height="40" fill="#183047" fill-opacity="0.914"/>
+<text x="244" y="605" text-anchor="middle" font-size="14" font-weight="400" fill="white">86.4%</text>
+<text x="317" y="477" text-anchor="middle" font-size="13" font-weight="400" fill="#48657d">Block 2</text>
+<rect x="283" y="535" width="68" height="40" fill="#183047" fill-opacity="0.385"/>
+<text x="317" y="561" text-anchor="middle" font-size="14" font-weight="400" fill="#183047">33.5%</text>
+<rect x="283" y="491" width="68" height="40" fill="#183047" fill-opacity="0.920"/>
+<text x="317" y="517" text-anchor="middle" font-size="14" font-weight="400" fill="white">99.9%</text>
+<rect x="283" y="579" width="68" height="40" fill="#183047" fill-opacity="0.587"/>
+<text x="317" y="605" text-anchor="middle" font-size="14" font-weight="400" fill="white">53.7%</text>
+<text x="390" y="477" text-anchor="middle" font-size="13" font-weight="400" fill="#48657d">Block 3</text>
+<rect x="356" y="579" width="68" height="40" fill="#183047" fill-opacity="0.586"/>
+<text x="390" y="605" text-anchor="middle" font-size="14" font-weight="400" fill="white">53.6%</text>
+<rect x="356" y="491" width="68" height="40" fill="#183047" fill-opacity="0.388"/>
+<text x="390" y="517" text-anchor="middle" font-size="14" font-weight="400" fill="#183047">33.8%</text>
+<rect x="356" y="535" width="68" height="40" fill="#183047" fill-opacity="0.642"/>
+<text x="390" y="561" text-anchor="middle" font-size="14" font-weight="400" fill="white">59.2%</text>
+<text x="463" y="477" text-anchor="middle" font-size="13" font-weight="400" fill="#48657d">Block 4</text>
+<rect x="429" y="491" width="68" height="40" fill="#183047" fill-opacity="0.354"/>
+<text x="463" y="517" text-anchor="middle" font-size="14" font-weight="400" fill="#183047">30.4%</text>
+<rect x="429" y="579" width="68" height="40" fill="#183047" fill-opacity="0.652"/>
+<text x="463" y="605" text-anchor="middle" font-size="14" font-weight="400" fill="white">60.2%</text>
+<rect x="429" y="535" width="68" height="40" fill="#183047" fill-opacity="0.203"/>
+<text x="463" y="561" text-anchor="middle" font-size="14" font-weight="400" fill="#183047">15.3%</text>
+<text x="536" y="477" text-anchor="middle" font-size="13" font-weight="400" fill="#48657d">Block 5</text>
+<rect x="502" y="535" width="68" height="40" fill="#183047" fill-opacity="0.650"/>
+<text x="536" y="561" text-anchor="middle" font-size="14" font-weight="400" fill="white">60.0%</text>
+<rect x="502" y="579" width="68" height="40" fill="#183047" fill-opacity="0.148"/>
+<text x="536" y="605" text-anchor="middle" font-size="14" font-weight="400" fill="#183047">9.8%</text>
+<rect x="502" y="491" width="68" height="40" fill="#183047" fill-opacity="0.109"/>
+<text x="536" y="517" text-anchor="middle" font-size="14" font-weight="400" fill="#183047">5.9%</text>
+<text x="609" y="477" text-anchor="middle" font-size="13" font-weight="400" fill="#48657d">Block 6</text>
+<rect x="575" y="579" width="68" height="40" fill="#183047" fill-opacity="0.087"/>
+<text x="609" y="605" text-anchor="middle" font-size="14" font-weight="400" fill="#183047">3.7%</text>
+<rect x="575" y="535" width="68" height="40" fill="#183047" fill-opacity="0.268"/>
+<text x="609" y="561" text-anchor="middle" font-size="14" font-weight="400" fill="#183047">21.8%</text>
+<rect x="575" y="491" width="68" height="40" fill="#183047" fill-opacity="0.318"/>
+<text x="609" y="517" text-anchor="middle" font-size="14" font-weight="400" fill="#183047">26.8%</text>
+<text x="680" y="443" text-anchor="start" font-size="16" font-weight="700" fill="#183047">Store 2</text>
+<text x="714" y="477" text-anchor="middle" font-size="13" font-weight="400" fill="#48657d">Block 1</text>
+<rect x="680" y="535" width="68" height="40" fill="#183047" fill-opacity="0.220"/>
+<text x="714" y="561" text-anchor="middle" font-size="14" font-weight="400" fill="#183047">17.0%</text>
+<rect x="680" y="579" width="68" height="40" fill="#183047" fill-opacity="0.126"/>
+<text x="714" y="605" text-anchor="middle" font-size="14" font-weight="400" fill="#183047">7.6%</text>
+<rect x="680" y="491" width="68" height="40" fill="#183047" fill-opacity="0.317"/>
+<text x="714" y="517" text-anchor="middle" font-size="14" font-weight="400" fill="#183047">26.7%</text>
+<text x="787" y="477" text-anchor="middle" font-size="13" font-weight="400" fill="#48657d">Block 2</text>
+<rect x="753" y="491" width="68" height="40" fill="#183047" fill-opacity="0.785"/>
+<text x="787" y="517" text-anchor="middle" font-size="14" font-weight="400" fill="white">73.5%</text>
+<rect x="753" y="579" width="68" height="40" fill="#183047" fill-opacity="0.770"/>
+<text x="787" y="605" text-anchor="middle" font-size="14" font-weight="400" fill="white">72.0%</text>
+<rect x="753" y="535" width="68" height="40" fill="#183047" fill-opacity="0.538"/>
+<text x="787" y="561" text-anchor="middle" font-size="14" font-weight="400" fill="#183047">48.8%</text>
+<text x="860" y="477" text-anchor="middle" font-size="13" font-weight="400" fill="#48657d">Block 3</text>
+<rect x="826" y="491" width="68" height="40" fill="#183047" fill-opacity="0.299"/>
+<text x="860" y="517" text-anchor="middle" font-size="14" font-weight="400" fill="#183047">24.9%</text>
+<rect x="826" y="535" width="68" height="40" fill="#183047" fill-opacity="0.642"/>
+<text x="860" y="561" text-anchor="middle" font-size="14" font-weight="400" fill="white">59.2%</text>
+<rect x="826" y="579" width="68" height="40" fill="#183047" fill-opacity="0.914"/>
+<text x="860" y="605" text-anchor="middle" font-size="14" font-weight="400" fill="white">86.4%</text>
+<text x="933" y="477" text-anchor="middle" font-size="13" font-weight="400" fill="#48657d">Block 4</text>
+<rect x="899" y="579" width="68" height="40" fill="#183047" fill-opacity="0.920"/>
+<text x="933" y="605" text-anchor="middle" font-size="14" font-weight="400" fill="white">98.9%</text>
+<rect x="899" y="535" width="68" height="40" fill="#183047" fill-opacity="0.555"/>
+<text x="933" y="561" text-anchor="middle" font-size="14" font-weight="400" fill="white">50.5%</text>
+<rect x="899" y="491" width="68" height="40" fill="#183047" fill-opacity="0.302"/>
+<text x="933" y="517" text-anchor="middle" font-size="14" font-weight="400" fill="#183047">25.2%</text>
+<text x="1006" y="477" text-anchor="middle" font-size="13" font-weight="400" fill="#48657d">Block 5</text>
+<rect x="972" y="579" width="68" height="40" fill="#183047" fill-opacity="0.272"/>
+<text x="1006" y="605" text-anchor="middle" font-size="14" font-weight="400" fill="#183047">22.2%</text>
+<rect x="972" y="491" width="68" height="40" fill="#183047" fill-opacity="0.240"/>
+<text x="1006" y="517" text-anchor="middle" font-size="14" font-weight="400" fill="#183047">19.0%</text>
+<rect x="972" y="535" width="68" height="40" fill="#183047" fill-opacity="0.876"/>
+<text x="1006" y="561" text-anchor="middle" font-size="14" font-weight="400" fill="white">82.6%</text>
+<text x="1079" y="477" text-anchor="middle" font-size="13" font-weight="400" fill="#48657d">Block 6</text>
+<rect x="1045" y="535" width="68" height="40" fill="#183047" fill-opacity="0.566"/>
+<text x="1079" y="561" text-anchor="middle" font-size="14" font-weight="400" fill="white">51.6%</text>
+<rect x="1045" y="491" width="68" height="40" fill="#183047" fill-opacity="0.272"/>
+<text x="1079" y="517" text-anchor="middle" font-size="14" font-weight="400" fill="#183047">22.2%</text>
+<rect x="1045" y="579" width="68" height="40" fill="#183047" fill-opacity="0.187"/>
+<text x="1079" y="605" text-anchor="middle" font-size="14" font-weight="400" fill="#183047">13.7%</text>
+<text x="32" y="667" text-anchor="start" font-size="17" font-weight="700" fill="#183047">0 of 12 blocks met all CPU matching criteria.</text>
+<text x="32" y="702" text-anchor="start" font-size="15" font-weight="400" fill="#48657d">Each trial must start quiet and stay at or below 15% average competition. The three averages can span at most 5 points.</text>
+</g></svg>

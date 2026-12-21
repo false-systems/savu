@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="775" viewBox="0 0 1160 775">
+<title>Completed mapped bytes, SQL answers and response time for four size policies</title>
+<rect width="100%" height="100%" fill="white"/><g font-family="DejaVu Sans,sans-serif">
+<text x="32" y="46" text-anchor="start" font-size="26" font-weight="700" fill="#183047">What changes when the mapping gets smaller?</text>
+<text x="32" y="80" text-anchor="start" font-size="16" font-weight="400" fill="#48657d">Bars show mean completed work per 30 seconds. The right column shows pooled SQL response time including drain.</text>
+<text x="32" y="132" text-anchor="start" font-size="15" font-weight="700" fill="#183047">Mapping size (MiB)</text>
+<text x="232" y="132" text-anchor="start" font-size="15" font-weight="700" fill="#183047">Mapped and touched (MiB)</text>
+<text x="594" y="132" text-anchor="start" font-size="15" font-weight="700" fill="#183047">SQL answers</text>
+<text x="955" y="132" text-anchor="start" font-size="15" font-weight="700" fill="#183047">SQL p95 (s)</text>
+<path d="M32.00 162.00l1096.00 0.00" fill="none" stroke="#dce5eb" stroke-width="1" stroke-dasharray="none"/>
+<text x="32" y="196" text-anchor="start" font-size="18" font-weight="700" fill="#183047">Reclaimable file pages</text>
+<text x="330" y="196" text-anchor="start" font-size="15" font-weight="400" fill="#48657d">12 trials per policy on two stores</text>
+<text x="32" y="245" text-anchor="start" font-size="15" font-weight="400" fill="#183047">128 throughout</text>
+<path d="M232.00 240.00l246.00 0.00" fill="none" stroke="#dce5eb" stroke-width="17" stroke-dasharray="none"/>
+<path d="M232.00 240.00l242.06 0.00" fill="none" stroke="#007669" stroke-width="17" stroke-dasharray="none"/>
+<text x="490" y="245" text-anchor="start" font-size="15" font-weight="700" fill="#007669">3,936</text>
+<path d="M594.00 240.00l246.00 0.00" fill="none" stroke="#dce5eb" stroke-width="17" stroke-dasharray="none"/>
+<path d="M594.00 240.00l153.75 0.00" fill="none" stroke="#3266aa" stroke-width="17" stroke-dasharray="none"/>
+<text x="852" y="245" text-anchor="start" font-size="15" font-weight="700" fill="#3266aa">37.5</text>
+<text x="955" y="245" text-anchor="start" font-size="15" font-weight="700" fill="#183047">5.88</text>
+<text x="32" y="288" text-anchor="start" font-size="15" font-weight="400" fill="#183047">64 extra only</text>
+<path d="M232.00 283.00l246.00 0.00" fill="none" stroke="#dce5eb" stroke-width="17" stroke-dasharray="none"/>
+<path d="M232.00 283.00l243.38 0.00" fill="none" stroke="#007669" stroke-width="17" stroke-dasharray="none"/>
+<text x="490" y="288" text-anchor="start" font-size="15" font-weight="700" fill="#007669">3,957</text>
+<path d="M594.00 283.00l246.00 0.00" fill="none" stroke="#dce5eb" stroke-width="17" stroke-dasharray="none"/>
+<path d="M594.00 283.00l156.48 0.00" fill="none" stroke="#3266aa" stroke-width="17" stroke-dasharray="none"/>
+<text x="852" y="288" text-anchor="start" font-size="15" font-weight="700" fill="#3266aa">38.2</text>
+<text x="955" y="288" text-anchor="start" font-size="15" font-weight="700" fill="#183047">5.85</text>
+<text x="32" y="331" text-anchor="start" font-size="15" font-weight="400" fill="#183047">Adaptive extra</text>
+<path d="M232.00 326.00l246.00 0.00" fill="none" stroke="#dce5eb" stroke-width="17" stroke-dasharray="none"/>
+<path d="M232.00 326.00l243.70 0.00" fill="none" stroke="#007669" stroke-width="17" stroke-dasharray="none"/>
+<text x="490" y="331" text-anchor="start" font-size="15" font-weight="700" fill="#007669">3,963</text>
+<path d="M594.00 326.00l246.00 0.00" fill="none" stroke="#dce5eb" stroke-width="17" stroke-dasharray="none"/>
+<path d="M594.00 326.00l156.14 0.00" fill="none" stroke="#3266aa" stroke-width="17" stroke-dasharray="none"/>
+<text x="852" y="331" text-anchor="start" font-size="15" font-weight="700" fill="#3266aa">38.1</text>
+<text x="955" y="331" text-anchor="start" font-size="15" font-weight="700" fill="#183047">5.71</text>
+<text x="32" y="374" text-anchor="start" font-size="15" font-weight="400" fill="#183047">64 throughout</text>
+<path d="M232.00 369.00l246.00 0.00" fill="none" stroke="#dce5eb" stroke-width="17" stroke-dasharray="none"/>
+<path d="M232.00 369.00l152.19 0.00" fill="none" stroke="#007669" stroke-width="17" stroke-dasharray="none"/>
+<text x="490" y="374" text-anchor="start" font-size="15" font-weight="700" fill="#007669">2,475</text>
+<path d="M594.00 369.00l246.00 0.00" fill="none" stroke="#dce5eb" stroke-width="17" stroke-dasharray="none"/>
+<path d="M594.00 369.00l207.39 0.00" fill="none" stroke="#3266aa" stroke-width="17" stroke-dasharray="none"/>
+<text x="852" y="374" text-anchor="start" font-size="15" font-weight="700" fill="#3266aa">50.6</text>
+<text x="955" y="374" text-anchor="start" font-size="15" font-weight="700" fill="#183047">5.37</text>
+<path d="M32.00 422.00l1096.00 0.00" fill="none" stroke="#dce5eb" stroke-width="1" stroke-dasharray="none"/>
+<text x="32" y="456" text-anchor="start" font-size="18" font-weight="700" fill="#183047">Fixed resident increments</text>
+<text x="330" y="456" text-anchor="start" font-size="15" font-weight="400" fill="#48657d">3 trials per policy on a separate store</text>
+<text x="32" y="505" text-anchor="start" font-size="15" font-weight="400" fill="#183047">128 throughout</text>
+<path d="M232.00 500.00l246.00 0.00" fill="none" stroke="#dce5eb" stroke-width="17" stroke-dasharray="none"/>
+<path d="M232.00 500.00l228.29 0.00" fill="none" stroke="#007669" stroke-width="17" stroke-dasharray="none"/>
+<text x="490" y="505" text-anchor="start" font-size="15" font-weight="700" fill="#007669">3,712</text>
+<path d="M594.00 500.00l246.00 0.00" fill="none" stroke="#dce5eb" stroke-width="17" stroke-dasharray="none"/>
+<path d="M594.00 500.00l127.10 0.00" fill="none" stroke="#3266aa" stroke-width="17" stroke-dasharray="none"/>
+<text x="852" y="505" text-anchor="start" font-size="15" font-weight="700" fill="#3266aa">31.0</text>
+<text x="955" y="505" text-anchor="start" font-size="15" font-weight="700" fill="#183047">6.20</text>
+<text x="32" y="548" text-anchor="start" font-size="15" font-weight="400" fill="#183047">64 extra only</text>
+<path d="M232.00 543.00l246.00 0.00" fill="none" stroke="#dce5eb" stroke-width="17" stroke-dasharray="none"/>
+<path d="M232.00 543.00l213.86 0.00" fill="none" stroke="#007669" stroke-width="17" stroke-dasharray="none"/>
+<text x="490" y="548" text-anchor="start" font-size="15" font-weight="700" fill="#007669">3,477</text>
+<path d="M594.00 543.00l246.00 0.00" fill="none" stroke="#dce5eb" stroke-width="17" stroke-dasharray="none"/>
+<path d="M594.00 543.00l116.17 0.00" fill="none" stroke="#3266aa" stroke-width="17" stroke-dasharray="none"/>
+<text x="852" y="548" text-anchor="start" font-size="15" font-weight="700" fill="#3266aa">28.3</text>
+<text x="955" y="548" text-anchor="start" font-size="15" font-weight="700" fill="#183047">6.62</text>
+<text x="32" y="591" text-anchor="start" font-size="15" font-weight="400" fill="#183047">Adaptive extra</text>
+<path d="M232.00 586.00l246.00 0.00" fill="none" stroke="#dce5eb" stroke-width="17" stroke-dasharray="none"/>
+<path d="M232.00 586.00l188.93 0.00" fill="none" stroke="#007669" stroke-width="17" stroke-dasharray="none"/>
+<text x="490" y="591" text-anchor="start" font-size="15" font-weight="700" fill="#007669">3,072</text>
+<path d="M594.00 586.00l246.00 0.00" fill="none" stroke="#dce5eb" stroke-width="17" stroke-dasharray="none"/>
+<path d="M594.00 586.00l92.93 0.00" fill="none" stroke="#3266aa" stroke-width="17" stroke-dasharray="none"/>
+<text x="852" y="591" text-anchor="start" font-size="15" font-weight="700" fill="#3266aa">22.7</text>
+<text x="955" y="591" text-anchor="start" font-size="15" font-weight="700" fill="#183047">7.11</text>
+<text x="32" y="634" text-anchor="start" font-size="15" font-weight="400" fill="#183047">64 throughout</text>
+<path d="M232.00 629.00l246.00 0.00" fill="none" stroke="#dce5eb" stroke-width="17" stroke-dasharray="none"/>
+<path d="M232.00 629.00l133.82 0.00" fill="none" stroke="#007669" stroke-width="17" stroke-dasharray="none"/>
+<text x="490" y="634" text-anchor="start" font-size="15" font-weight="700" fill="#007669">2,176</text>
+<path d="M594.00 629.00l246.00 0.00" fill="none" stroke="#dce5eb" stroke-width="17" stroke-dasharray="none"/>
+<path d="M594.00 629.00l138.03 0.00" fill="none" stroke="#3266aa" stroke-width="17" stroke-dasharray="none"/>
+<text x="852" y="634" text-anchor="start" font-size="15" font-weight="700" fill="#3266aa">33.7</text>
+<text x="955" y="634" text-anchor="start" font-size="15" font-weight="700" fill="#183047">6.62</text>
+<path d="M32.00 673.00l1096.00 0.00" fill="none" stroke="#dce5eb" stroke-width="1" stroke-dasharray="none"/>
+<text x="32" y="712" text-anchor="start" font-size="15" font-weight="400" fill="#183047">Extra jobs get one fresh request after the file is confirmed. Adaptive takes 128 MiB if available, otherwise 64 MiB if it fits.</text>
+<text x="32" y="741" text-anchor="start" font-size="15" font-weight="400" fill="#48657d">Each job touches every page and holds it for at least one third of a second. Mapped bytes measure simulated work.</text>
+</g></svg>

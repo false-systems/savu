@@ -1,0 +1,32 @@
+{
+  "worker": "51df4bf6dcdc17cc1c6c9d6353aa01153ae3fa0e4e586e0d6bd6e3de7ba3825d",
+  "masks": [
+    [
+      4,
+      5,
+      6,
+      7
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+    ]
+  ],
+  "hz": 100,
+  "revision": "466d43e554fe025bc9008cddc428d3420beab291",
+  "server": "63d5587d78e7ec986e1e731360d0a9edc74931bf2c72c130ba3f5c623f4269e3",
+  "guard": "b288f4bfca0556b2d1f6754fe652ad46d950def5987077fa2962d28f08379289",
+  "client": "52d367638481c166e1b2123a83a627a49bfbd0460e4ac1cc4924d28c24b01823",
+  "limit": 6442450944,
+  "swap": 0,
+  "linux": "7.3.6-300.fc45.x86_64",
+  "start_utc": "2026-12-18T00:01:19Z"
+}

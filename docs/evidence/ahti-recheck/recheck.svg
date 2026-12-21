@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1150" height="780" viewBox="0 0 1150 780">
+<title>SQL completion times with and without a new scratch decision</title>
+<rect width="100%" height="100%" fill="white"/><g font-family="DejaVu Sans,sans-serif">
+<text x="32" y="46" text-anchor="start" font-size="25" font-weight="700" fill="#183047">When did SQL finish after starting with a busy worker?</text>
+<text x="32" y="79" text-anchor="start" font-size="16" font-weight="400" fill="#49657d">Each dot shows one SQL permit return. The worker held a 64 MiB permit at the first SQL attempt.</text>
+<text x="32" y="143" text-anchor="start" font-size="17" font-weight="700" fill="#183047">Unmap due at 200 ms</text>
+<text x="693.375" y="143" text-anchor="middle" font-size="15" font-weight="700" fill="#183047">Cutoff</text>
+<text x="1056" y="143" text-anchor="middle" font-size="15" font-weight="700" fill="#49657d">Before cutoff</text>
+<path d="M234.00 158.00l0.00 180.00" fill="none" stroke="#dce6ee" stroke-width="1" stroke-dasharray="none"/>
+<text x="234.0" y="363" text-anchor="middle" font-size="13" font-weight="400" fill="#49657d">0</text>
+<path d="M325.88 158.00l0.00 180.00" fill="none" stroke="#dce6ee" stroke-width="1" stroke-dasharray="none"/>
+<text x="325.875" y="363" text-anchor="middle" font-size="13" font-weight="400" fill="#49657d">200</text>
+<path d="M417.75 158.00l0.00 180.00" fill="none" stroke="#dce6ee" stroke-width="1" stroke-dasharray="none"/>
+<text x="417.75" y="363" text-anchor="middle" font-size="13" font-weight="400" fill="#49657d">400</text>
+<path d="M509.62 158.00l0.00 180.00" fill="none" stroke="#dce6ee" stroke-width="1" stroke-dasharray="none"/>
+<text x="509.625" y="363" text-anchor="middle" font-size="13" font-weight="400" fill="#49657d">600</text>
+<path d="M601.50 158.00l0.00 180.00" fill="none" stroke="#dce6ee" stroke-width="1" stroke-dasharray="none"/>
+<text x="601.5" y="363" text-anchor="middle" font-size="13" font-weight="400" fill="#49657d">800</text>
+<path d="M693.38 158.00l0.00 180.00" fill="none" stroke="#dce6ee" stroke-width="1" stroke-dasharray="none"/>
+<text x="693.375" y="363" text-anchor="middle" font-size="13" font-weight="400" fill="#49657d">1,000</text>
+<path d="M785.25 158.00l0.00 180.00" fill="none" stroke="#dce6ee" stroke-width="1" stroke-dasharray="none"/>
+<text x="785.25" y="363" text-anchor="middle" font-size="13" font-weight="400" fill="#49657d">1,200</text>
+<path d="M877.12 158.00l0.00 180.00" fill="none" stroke="#dce6ee" stroke-width="1" stroke-dasharray="none"/>
+<text x="877.125" y="363" text-anchor="middle" font-size="13" font-weight="400" fill="#49657d">1,400</text>
+<path d="M969.00 158.00l0.00 180.00" fill="none" stroke="#dce6ee" stroke-width="1" stroke-dasharray="none"/>
+<text x="969.0" y="363" text-anchor="middle" font-size="13" font-weight="400" fill="#49657d">1,600</text>
+<path d="M693.38 153.00l0.00 185.00" fill="none" stroke="#183047" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="32" y="187" text-anchor="start" font-size="16" font-weight="700" fill="#49657d">Once</text>
+<path d="M234.00 182.00l735.00 0.00" fill="none" stroke="#dce6ee" stroke-width="1" stroke-dasharray="none"/>
+<circle cx="818.38" cy="169.4" r="4.3" fill="white" stroke="#49657d" stroke-width="1.7"/>
+<circle cx="856.98" cy="173.0" r="4.3" fill="white" stroke="#49657d" stroke-width="1.7"/>
+<circle cx="861.95" cy="176.6" r="4.3" fill="white" stroke="#49657d" stroke-width="1.7"/>
+<circle cx="829.14" cy="180.2" r="4.3" fill="white" stroke="#49657d" stroke-width="1.7"/>
+<circle cx="821.97" cy="183.8" r="4.3" fill="white" stroke="#49657d" stroke-width="1.7"/>
+<circle cx="613.44" cy="187.4" r="4.3" fill="white" stroke="#49657d" stroke-width="1.7"/>
+<circle cx="794.36" cy="191.0" r="4.3" fill="white" stroke="#49657d" stroke-width="1.7"/>
+<circle cx="807.00" cy="194.6" r="4.3" fill="white" stroke="#49657d" stroke-width="1.7"/>
+<text x="1056" y="188" text-anchor="middle" font-size="17" font-weight="700" fill="#49657d">1/8</text>
+<text x="32" y="231" text-anchor="start" font-size="16" font-weight="700" fill="#49657d">Once + 256 KiB</text>
+<path d="M234.00 226.00l735.00 0.00" fill="none" stroke="#dce6ee" stroke-width="1" stroke-dasharray="none"/>
+<circle cx="882.16" cy="213.4" r="4.3" fill="white" stroke="#49657d" stroke-width="1.7"/>
+<circle cx="810.54" cy="217.0" r="4.3" fill="white" stroke="#49657d" stroke-width="1.7"/>
+<circle cx="846.61" cy="220.6" r="4.3" fill="white" stroke="#49657d" stroke-width="1.7"/>
+<circle cx="827.58" cy="224.2" r="4.3" fill="white" stroke="#49657d" stroke-width="1.7"/>
+<circle cx="842.00" cy="227.8" r="4.3" fill="white" stroke="#49657d" stroke-width="1.7"/>
+<circle cx="861.19" cy="231.4" r="4.3" fill="white" stroke="#49657d" stroke-width="1.7"/>
+<circle cx="804.04" cy="235.0" r="4.3" fill="white" stroke="#49657d" stroke-width="1.7"/>
+<circle cx="779.95" cy="238.6" r="4.3" fill="white" stroke="#49657d" stroke-width="1.7"/>
+<text x="1056" y="232" text-anchor="middle" font-size="17" font-weight="700" fill="#49657d">0/8</text>
+<text x="32" y="275" text-anchor="start" font-size="16" font-weight="700" fill="#007669">Recheck</text>
+<path d="M234.00 270.00l735.00 0.00" fill="none" stroke="#dce6ee" stroke-width="1" stroke-dasharray="none"/>
+<circle cx="477.19" cy="257.4" r="4.3" fill="#007669" stroke="#007669" stroke-width="1.7"/>
+<circle cx="452.39" cy="261.0" r="4.3" fill="#007669" stroke="#007669" stroke-width="1.7"/>
+<circle cx="491.78" cy="264.6" r="4.3" fill="#007669" stroke="#007669" stroke-width="1.7"/>
+<circle cx="474.70" cy="268.2" r="4.3" fill="#007669" stroke="#007669" stroke-width="1.7"/>
+<circle cx="454.16" cy="271.8" r="4.3" fill="#007669" stroke="#007669" stroke-width="1.7"/>
+<circle cx="530.72" cy="275.4" r="4.3" fill="#007669" stroke="#007669" stroke-width="1.7"/>
+<circle cx="413.33" cy="279.0" r="4.3" fill="#007669" stroke="#007669" stroke-width="1.7"/>
+<circle cx="424.04" cy="282.6" r="4.3" fill="#007669" stroke="#007669" stroke-width="1.7"/>
+<text x="1056" y="276" text-anchor="middle" font-size="17" font-weight="700" fill="#007669">8/8</text>
+<text x="32" y="319" text-anchor="start" font-size="16" font-weight="700" fill="#007669">Recheck + 256 KiB</text>
+<path d="M234.00 314.00l735.00 0.00" fill="none" stroke="#dce6ee" stroke-width="1" stroke-dasharray="none"/>
+<circle cx="462.06" cy="301.4" r="4.3" fill="#007669" stroke="#007669" stroke-width="1.7"/>
+<circle cx="817.39" cy="305.0" r="4.3" fill="white" stroke="#007669" stroke-width="1.7"/>
+<circle cx="664.23" cy="308.6" r="4.3" fill="#007669" stroke="#007669" stroke-width="1.7"/>
+<circle cx="448.77" cy="312.2" r="4.3" fill="#007669" stroke="#007669" stroke-width="1.7"/>
+<circle cx="496.78" cy="315.8" r="4.3" fill="#007669" stroke="#007669" stroke-width="1.7"/>
+<circle cx="516.96" cy="319.4" r="4.3" fill="#007669" stroke="#007669" stroke-width="1.7"/>
+<circle cx="427.41" cy="323.0" r="4.3" fill="#007669" stroke="#007669" stroke-width="1.7"/>
+<circle cx="418.47" cy="326.6" r="4.3" fill="#007669" stroke="#007669" stroke-width="1.7"/>
+<text x="1056" y="320" text-anchor="middle" font-size="17" font-weight="700" fill="#007669">7/8</text>
+<text x="32" y="415" text-anchor="start" font-size="17" font-weight="700" fill="#183047">Unmap due at 450 ms</text>
+<text x="693.375" y="415" text-anchor="middle" font-size="15" font-weight="700" fill="#183047">Cutoff</text>
+<text x="1056" y="415" text-anchor="middle" font-size="15" font-weight="700" fill="#49657d">Before cutoff</text>
+<path d="M234.00 430.00l0.00 180.00" fill="none" stroke="#dce6ee" stroke-width="1" stroke-dasharray="none"/>
+<text x="234.0" y="635" text-anchor="middle" font-size="13" font-weight="400" fill="#49657d">0</text>
+<path d="M325.88 430.00l0.00 180.00" fill="none" stroke="#dce6ee" stroke-width="1" stroke-dasharray="none"/>
+<text x="325.875" y="635" text-anchor="middle" font-size="13" font-weight="400" fill="#49657d">200</text>
+<path d="M417.75 430.00l0.00 180.00" fill="none" stroke="#dce6ee" stroke-width="1" stroke-dasharray="none"/>
+<text x="417.75" y="635" text-anchor="middle" font-size="13" font-weight="400" fill="#49657d">400</text>
+<path d="M509.62 430.00l0.00 180.00" fill="none" stroke="#dce6ee" stroke-width="1" stroke-dasharray="none"/>
+<text x="509.625" y="635" text-anchor="middle" font-size="13" font-weight="400" fill="#49657d">600</text>
+<path d="M601.50 430.00l0.00 180.00" fill="none" stroke="#dce6ee" stroke-width="1" stroke-dasharray="none"/>
+<text x="601.5" y="635" text-anchor="middle" font-size="13" font-weight="400" fill="#49657d">800</text>
+<path d="M693.38 430.00l0.00 180.00" fill="none" stroke="#dce6ee" stroke-width="1" stroke-dasharray="none"/>
+<text x="693.375" y="635" text-anchor="middle" font-size="13" font-weight="400" fill="#49657d">1,000</text>
+<path d="M785.25 430.00l0.00 180.00" fill="none" stroke="#dce6ee" stroke-width="1" stroke-dasharray="none"/>
+<text x="785.25" y="635" text-anchor="middle" font-size="13" font-weight="400" fill="#49657d">1,200</text>
+<path d="M877.12 430.00l0.00 180.00" fill="none" stroke="#dce6ee" stroke-width="1" stroke-dasharray="none"/>
+<text x="877.125" y="635" text-anchor="middle" font-size="13" font-weight="400" fill="#49657d">1,400</text>
+<path d="M969.00 430.00l0.00 180.00" fill="none" stroke="#dce6ee" stroke-width="1" stroke-dasharray="none"/>
+<text x="969.0" y="635" text-anchor="middle" font-size="13" font-weight="400" fill="#49657d">1,600</text>
+<path d="M693.38 425.00l0.00 185.00" fill="none" stroke="#183047" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="32" y="459" text-anchor="start" font-size="16" font-weight="700" fill="#49657d">Once</text>
+<path d="M234.00 454.00l735.00 0.00" fill="none" stroke="#dce6ee" stroke-width="1" stroke-dasharray="none"/>
+<circle cx="819.42" cy="441.4" r="4.3" fill="white" stroke="#49657d" stroke-width="1.7"/>
+<circle cx="867.78" cy="445.0" r="4.3" fill="white" stroke="#49657d" stroke-width="1.7"/>
+<circle cx="873.96" cy="448.6" r="4.3" fill="white" stroke="#49657d" stroke-width="1.7"/>
+<circle cx="875.80" cy="452.2" r="4.3" fill="white" stroke="#49657d" stroke-width="1.7"/>
+<circle cx="830.90" cy="455.8" r="4.3" fill="white" stroke="#49657d" stroke-width="1.7"/>
+<circle cx="792.81" cy="459.4" r="4.3" fill="white" stroke="#49657d" stroke-width="1.7"/>
+<circle cx="782.99" cy="463.0" r="4.3" fill="white" stroke="#49657d" stroke-width="1.7"/>
+<circle cx="791.42" cy="466.6" r="4.3" fill="white" stroke="#49657d" stroke-width="1.7"/>
+<text x="1056" y="460" text-anchor="middle" font-size="17" font-weight="700" fill="#49657d">0/8</text>
+<text x="32" y="503" text-anchor="start" font-size="16" font-weight="700" fill="#49657d">Once + 256 KiB</text>
+<path d="M234.00 498.00l735.00 0.00" fill="none" stroke="#dce6ee" stroke-width="1" stroke-dasharray="none"/>
+<circle cx="819.25" cy="485.4" r="4.3" fill="white" stroke="#49657d" stroke-width="1.7"/>
+<circle cx="891.47" cy="489.0" r="4.3" fill="white" stroke="#49657d" stroke-width="1.7"/>
+<circle cx="854.35" cy="492.6" r="4.3" fill="white" stroke="#49657d" stroke-width="1.7"/>
+<circle cx="858.43" cy="496.2" r="4.3" fill="white" stroke="#49657d" stroke-width="1.7"/>
+<circle cx="814.52" cy="499.8" r="4.3" fill="white" stroke="#49657d" stroke-width="1.7"/>
+<circle cx="797.59" cy="503.4" r="4.3" fill="white" stroke="#49657d" stroke-width="1.7"/>
+<circle cx="780.36" cy="507.0" r="4.3" fill="white" stroke="#49657d" stroke-width="1.7"/>
+<circle cx="822.13" cy="510.6" r="4.3" fill="white" stroke="#49657d" stroke-width="1.7"/>
+<text x="1056" y="504" text-anchor="middle" font-size="17" font-weight="700" fill="#49657d">0/8</text>
+<text x="32" y="547" text-anchor="start" font-size="16" font-weight="700" fill="#007669">Recheck</text>
+<path d="M234.00 542.00l735.00 0.00" fill="none" stroke="#dce6ee" stroke-width="1" stroke-dasharray="none"/>
+<circle cx="587.33" cy="529.4" r="4.3" fill="#007669" stroke="#007669" stroke-width="1.7"/>
+<circle cx="638.35" cy="533.0" r="4.3" fill="#007669" stroke="#007669" stroke-width="1.7"/>
+<circle cx="585.20" cy="536.6" r="4.3" fill="#007669" stroke="#007669" stroke-width="1.7"/>
+<circle cx="594.47" cy="540.2" r="4.3" fill="#007669" stroke="#007669" stroke-width="1.7"/>
+<circle cx="570.51" cy="543.8" r="4.3" fill="#007669" stroke="#007669" stroke-width="1.7"/>
+<circle cx="542.53" cy="547.4" r="4.3" fill="#007669" stroke="#007669" stroke-width="1.7"/>
+<circle cx="565.46" cy="551.0" r="4.3" fill="#007669" stroke="#007669" stroke-width="1.7"/>
+<circle cx="546.00" cy="554.6" r="4.3" fill="#007669" stroke="#007669" stroke-width="1.7"/>
+<text x="1056" y="548" text-anchor="middle" font-size="17" font-weight="700" fill="#007669">8/8</text>
+<text x="32" y="591" text-anchor="start" font-size="16" font-weight="700" fill="#007669">Recheck + 256 KiB</text>
+<path d="M234.00 586.00l735.00 0.00" fill="none" stroke="#dce6ee" stroke-width="1" stroke-dasharray="none"/>
+<circle cx="579.75" cy="573.4" r="4.3" fill="#007669" stroke="#007669" stroke-width="1.7"/>
+<circle cx="611.75" cy="577.0" r="4.3" fill="#007669" stroke="#007669" stroke-width="1.7"/>
+<circle cx="569.63" cy="580.6" r="4.3" fill="#007669" stroke="#007669" stroke-width="1.7"/>
+<circle cx="642.23" cy="584.2" r="4.3" fill="#007669" stroke="#007669" stroke-width="1.7"/>
+<circle cx="585.69" cy="587.8" r="4.3" fill="#007669" stroke="#007669" stroke-width="1.7"/>
+<circle cx="569.97" cy="591.4" r="4.3" fill="#007669" stroke="#007669" stroke-width="1.7"/>
+<circle cx="534.52" cy="595.0" r="4.3" fill="#007669" stroke="#007669" stroke-width="1.7"/>
+<circle cx="546.46" cy="598.6" r="4.3" fill="#007669" stroke="#007669" stroke-width="1.7"/>
+<text x="1056" y="592" text-anchor="middle" font-size="17" font-weight="700" fill="#007669">8/8</text>
+<text x="600" y="676" text-anchor="middle" font-size="16" font-weight="400" fill="#183047">Time from the start of the window (ms)</text>
+<path d="M32.00 696.00l1086.00 0.00" fill="none" stroke="#dce6ee" stroke-width="1" stroke-dasharray="none"/>
+<text x="32" y="727" text-anchor="start" font-size="15" font-weight="400" fill="#183047">Solid dots indicate a positive trim. Hollow dots indicate the full file was retained until cutoff.</text>
+<text x="32" y="754" text-anchor="start" font-size="15" font-weight="400" fill="#49657d">One synthetic waiter per window on two Ahti stores. CPU affinity was pinned and competing load varied.</text>
+</g></svg>

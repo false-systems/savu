@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="754" viewBox="0 0 1120 754">
+<title>First available memory and time until a fresh mapping request</title>
+<rect width="100%" height="100%" fill="white"/><g font-family="DejaVu Sans,sans-serif">
+<text x="32" y="46" text-anchor="start" font-size="26" font-weight="700" fill="#183047">When does waiting buy a larger mapping?</text>
+<text x="32" y="80" text-anchor="start" font-size="16" font-weight="400" fill="#48657d">Each mark starts with enough room for 64 MiB only. Color and shape show the size finished before truncation.</text>
+<circle cx="43.00" cy="116.00" r="6" fill="#007669" stroke="white"/>
+<text x="58" y="121" text-anchor="start" font-size="15" font-weight="400" fill="#183047">128 MiB</text>
+<rect x="157.00" y="111.00" width="10" height="10" fill="#3266aa" stroke="white"/>
+<text x="177" y="121" text-anchor="start" font-size="15" font-weight="400" fill="#183047">64 MiB</text>
+<path d="M272.00 111.00l10.00 10.00" fill="none" stroke="#ba421e" stroke-width="2" stroke-dasharray="none"/>
+<path d="M272.00 121.00l10.00 -10.00" fill="none" stroke="#ba421e" stroke-width="2" stroke-dasharray="none"/>
+<text x="292" y="121" text-anchor="start" font-size="15" font-weight="400" fill="#183047">No finish</text>
+<text x="505" y="121" text-anchor="start" font-size="15" font-weight="400" fill="#48657d">Vertical axis shows elapsed time to the request (ms).</text>
+<text x="96" y="166" text-anchor="start" font-size="17" font-weight="700" fill="#183047">600 ms policy  ·  28 opportunities</text>
+<path d="M96.00 427.00l422.00 0.00" fill="none" stroke="#dce5eb" stroke-width="1" stroke-dasharray="none"/>
+<text x="82" y="432.0" text-anchor="end" font-size="13" font-weight="400" fill="#48657d">0</text>
+<path d="M96.00 367.00l422.00 0.00" fill="none" stroke="#dce5eb" stroke-width="1" stroke-dasharray="none"/>
+<text x="82" y="372.0" text-anchor="end" font-size="13" font-weight="400" fill="#48657d">300</text>
+<path d="M96.00 307.00l422.00 0.00" fill="none" stroke="#dce5eb" stroke-width="1" stroke-dasharray="none"/>
+<text x="82" y="312.0" text-anchor="end" font-size="13" font-weight="400" fill="#48657d">600</text>
+<path d="M96.00 247.00l422.00 0.00" fill="none" stroke="#dce5eb" stroke-width="1" stroke-dasharray="none"/>
+<text x="82" y="252.0" text-anchor="end" font-size="13" font-weight="400" fill="#48657d">900</text>
+<path d="M96.00 187.00l422.00 0.00" fill="none" stroke="#dce5eb" stroke-width="1" stroke-dasharray="none"/>
+<text x="82" y="192.0" text-anchor="end" font-size="13" font-weight="400" fill="#48657d">1200</text>
+<text x="96.0" y="452" text-anchor="middle" font-size="13" font-weight="400" fill="#48657d">64</text>
+<text x="201.5" y="452" text-anchor="middle" font-size="13" font-weight="400" fill="#48657d">80</text>
+<path d="M307.00 187.00l0.00 240.00" fill="none" stroke="#48657d" stroke-width="1" stroke-dasharray="4 5"/>
+<text x="307.0" y="452" text-anchor="middle" font-size="13" font-weight="400" fill="#48657d">96</text>
+<text x="412.5" y="452" text-anchor="middle" font-size="13" font-weight="400" fill="#48657d">112</text>
+<text x="518.0" y="452" text-anchor="middle" font-size="13" font-weight="400" fill="#48657d">128</text>
+<text x="307" y="480" text-anchor="middle" font-size="15" font-weight="400" fill="#183047">Room at first opportunity (MiB)</text>
+<circle cx="453.30" cy="411.90" r="6" fill="#007669" stroke="white"/>
+<rect x="130.49" y="422.00" width="10" height="10" fill="#3266aa" stroke="white"/>
+<rect x="362.84" y="299.06" width="10" height="10" fill="#3266aa" stroke="white"/>
+<rect x="111.73" y="310.64" width="10" height="10" fill="#3266aa" stroke="white"/>
+<rect x="117.84" y="301.11" width="10" height="10" fill="#3266aa" stroke="white"/>
+<circle cx="509.42" cy="391.79" r="6" fill="#007669" stroke="white"/>
+<rect x="183.85" y="300.05" width="10" height="10" fill="#3266aa" stroke="white"/>
+<rect x="133.40" y="376.78" width="10" height="10" fill="#3266aa" stroke="white"/>
+<circle cx="507.52" cy="385.17" r="6" fill="#007669" stroke="white"/>
+<rect x="98.47" y="301.09" width="10" height="10" fill="#3266aa" stroke="white"/>
+<rect x="93.14" y="422.00" width="10" height="10" fill="#3266aa" stroke="white"/>
+<rect x="160.34" y="299.73" width="10" height="10" fill="#3266aa" stroke="white"/>
+<rect x="113.56" y="335.51" width="10" height="10" fill="#3266aa" stroke="white"/>
+<circle cx="513.47" cy="399.46" r="6" fill="#007669" stroke="white"/>
+<rect x="94.63" y="300.06" width="10" height="10" fill="#3266aa" stroke="white"/>
+<rect x="120.26" y="298.25" width="10" height="10" fill="#3266aa" stroke="white"/>
+<rect x="102.64" y="383.70" width="10" height="10" fill="#3266aa" stroke="white"/>
+<rect x="203.02" y="296.91" width="10" height="10" fill="#3266aa" stroke="white"/>
+<circle cx="441.99" cy="377.24" r="6" fill="#007669" stroke="white"/>
+<circle cx="300.56" cy="333.53" r="6" fill="#007669" stroke="white"/>
+<rect x="115.06" y="422.00" width="10" height="10" fill="#3266aa" stroke="white"/>
+<circle cx="510.92" cy="357.91" r="6" fill="#007669" stroke="white"/>
+<rect x="128.81" y="301.11" width="10" height="10" fill="#3266aa" stroke="white"/>
+<rect x="172.47" y="406.93" width="10" height="10" fill="#3266aa" stroke="white"/>
+<circle cx="517.20" cy="388.54" r="6" fill="#007669" stroke="white"/>
+<rect x="127.27" y="300.61" width="10" height="10" fill="#3266aa" stroke="white"/>
+<rect x="127.94" y="359.96" width="10" height="10" fill="#3266aa" stroke="white"/>
+<rect x="154.90" y="301.54" width="10" height="10" fill="#3266aa" stroke="white"/>
+<text x="633" y="166" text-anchor="start" font-size="17" font-weight="700" fill="#183047">900 ms policy  ·  22 opportunities</text>
+<path d="M633.00 427.00l422.00 0.00" fill="none" stroke="#dce5eb" stroke-width="1" stroke-dasharray="none"/>
+<text x="619" y="432.0" text-anchor="end" font-size="13" font-weight="400" fill="#48657d">0</text>
+<path d="M633.00 367.00l422.00 0.00" fill="none" stroke="#dce5eb" stroke-width="1" stroke-dasharray="none"/>
+<text x="619" y="372.0" text-anchor="end" font-size="13" font-weight="400" fill="#48657d">300</text>
+<path d="M633.00 307.00l422.00 0.00" fill="none" stroke="#dce5eb" stroke-width="1" stroke-dasharray="none"/>
+<text x="619" y="312.0" text-anchor="end" font-size="13" font-weight="400" fill="#48657d">600</text>
+<path d="M633.00 247.00l422.00 0.00" fill="none" stroke="#dce5eb" stroke-width="1" stroke-dasharray="none"/>
+<text x="619" y="252.0" text-anchor="end" font-size="13" font-weight="400" fill="#48657d">900</text>
+<path d="M633.00 187.00l422.00 0.00" fill="none" stroke="#dce5eb" stroke-width="1" stroke-dasharray="none"/>
+<text x="619" y="192.0" text-anchor="end" font-size="13" font-weight="400" fill="#48657d">1200</text>
+<text x="633.0" y="452" text-anchor="middle" font-size="13" font-weight="400" fill="#48657d">64</text>
+<text x="738.5" y="452" text-anchor="middle" font-size="13" font-weight="400" fill="#48657d">80</text>
+<path d="M844.00 187.00l0.00 240.00" fill="none" stroke="#48657d" stroke-width="1" stroke-dasharray="4 5"/>
+<text x="844.0" y="452" text-anchor="middle" font-size="13" font-weight="400" fill="#48657d">96</text>
+<text x="949.5" y="452" text-anchor="middle" font-size="13" font-weight="400" fill="#48657d">112</text>
+<text x="1055.0" y="452" text-anchor="middle" font-size="13" font-weight="400" fill="#48657d">128</text>
+<text x="844" y="480" text-anchor="middle" font-size="15" font-weight="400" fill="#183047">Room at first opportunity (MiB)</text>
+<circle cx="936.16" cy="309.13" r="6" fill="#007669" stroke="white"/>
+<rect x="774.71" y="266.22" width="10" height="10" fill="#3266aa" stroke="white"/>
+<rect x="646.60" y="411.04" width="10" height="10" fill="#3266aa" stroke="white"/>
+<rect x="698.08" y="281.12" width="10" height="10" fill="#3266aa" stroke="white"/>
+<circle cx="1014.97" cy="411.93" r="6" fill="#007669" stroke="white"/>
+<circle cx="764.98" cy="250.88" r="6" fill="#007669" stroke="white"/>
+<rect x="653.73" y="371.14" width="10" height="10" fill="#3266aa" stroke="white"/>
+<circle cx="961.30" cy="421.59" r="6" fill="#007669" stroke="white"/>
+<rect x="651.88" y="241.48" width="10" height="10" fill="#3266aa" stroke="white"/>
+<rect x="820.66" y="236.96" width="10" height="10" fill="#3266aa" stroke="white"/>
+<circle cx="1005.93" cy="367.19" r="6" fill="#007669" stroke="white"/>
+<rect x="656.98" y="348.71" width="10" height="10" fill="#3266aa" stroke="white"/>
+<circle cx="763.66" cy="359.78" r="6" fill="#007669" stroke="white"/>
+<rect x="645.72" y="422.00" width="10" height="10" fill="#3266aa" stroke="white"/>
+<circle cx="1025.79" cy="421.49" r="6" fill="#007669" stroke="white"/>
+<rect x="628.39" y="241.40" width="10" height="10" fill="#3266aa" stroke="white"/>
+<circle cx="969.67" cy="274.48" r="6" fill="#007669" stroke="white"/>
+<rect x="638.71" y="345.58" width="10" height="10" fill="#3266aa" stroke="white"/>
+<rect x="694.25" y="241.94" width="10" height="10" fill="#3266aa" stroke="white"/>
+<circle cx="955.32" cy="393.98" r="6" fill="#007669" stroke="white"/>
+<rect x="636.01" y="416.52" width="10" height="10" fill="#3266aa" stroke="white"/>
+<rect x="720.42" y="238.05" width="10" height="10" fill="#3266aa" stroke="white"/>
+<path d="M32.00 510.00l1056.00 0.00" fill="none" stroke="#dce5eb" stroke-width="1" stroke-dasharray="none"/>
+<text x="32" y="546" text-anchor="start" font-size="18" font-weight="700" fill="#183047">All refills and trials, including those without an opportunity</text>
+<text x="32" y="582" text-anchor="start" font-size="15" font-weight="700" fill="#48657d">Wait policy</text>
+<text x="206" y="582" text-anchor="start" font-size="15" font-weight="700" fill="#48657d">Extra MiB</text>
+<text x="406" y="582" text-anchor="start" font-size="15" font-weight="700" fill="#48657d">All refill MiB</text>
+<text x="611" y="582" text-anchor="start" font-size="15" font-weight="700" fill="#48657d">All load MiB</text>
+<text x="803" y="582" text-anchor="start" font-size="15" font-weight="700" fill="#48657d">SQL answers</text>
+<text x="953" y="582" text-anchor="start" font-size="15" font-weight="700" fill="#48657d">SQL p95</text>
+<text x="32" y="615" text-anchor="start" font-size="16" font-weight="700" fill="#183047">0 ms</text>
+<text x="206" y="615" text-anchor="start" font-size="16" font-weight="400" fill="#183047">3,264</text>
+<text x="406" y="615" text-anchor="start" font-size="16" font-weight="400" fill="#183047">14,912</text>
+<text x="611" y="615" text-anchor="start" font-size="16" font-weight="400" fill="#183047">58,176</text>
+<text x="803" y="615" text-anchor="start" font-size="16" font-weight="400" fill="#183047">783</text>
+<text x="953" y="615" text-anchor="start" font-size="16" font-weight="400" fill="#183047">5.17 s</text>
+<text x="32" y="648" text-anchor="start" font-size="16" font-weight="700" fill="#183047">600 ms</text>
+<text x="206" y="648" text-anchor="start" font-size="16" font-weight="400" fill="#183047">3,712</text>
+<text x="406" y="648" text-anchor="start" font-size="16" font-weight="400" fill="#183047">16,640</text>
+<text x="611" y="648" text-anchor="start" font-size="16" font-weight="400" fill="#183047">59,648</text>
+<text x="803" y="648" text-anchor="start" font-size="16" font-weight="400" fill="#183047">821</text>
+<text x="953" y="648" text-anchor="start" font-size="16" font-weight="400" fill="#183047">5.12 s</text>
+<text x="32" y="681" text-anchor="start" font-size="16" font-weight="700" fill="#183047">900 ms</text>
+<text x="206" y="681" text-anchor="start" font-size="16" font-weight="400" fill="#183047">3,776</text>
+<text x="406" y="681" text-anchor="start" font-size="16" font-weight="400" fill="#183047">16,448</text>
+<text x="611" y="681" text-anchor="start" font-size="16" font-weight="400" fill="#183047">59,072</text>
+<text x="803" y="681" text-anchor="start" font-size="16" font-weight="400" fill="#183047">777</text>
+<text x="953" y="681" text-anchor="start" font-size="16" font-weight="400" fill="#183047">5.17 s</text>
+<text x="32" y="724" text-anchor="start" font-size="15" font-weight="400" fill="#48657d">MiB count completed mapping sizes. Each policy ran for 12 × 30 seconds. SQL p95 includes queueing and drain.</text>
+</g></svg>

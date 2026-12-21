@@ -1,7 +1,7 @@
 //! Cooperative admission for bounded, fully materialized memory growth.
 
 use std::fmt;
-use std::sync::{Arc, Mutex};
+use std::sync::{Arc, Condvar, Mutex};
 use std::time::{Duration, Instant};
 
 use datafusion_common::{DataFusionError, Result as DataFusionResult};
@@ -10,6 +10,15 @@ use datafusion_execution::memory_pool::{
 };
 
 use crate::cgroup::{self, Headroom, KernelUnavailable};
+
+mod recheck;
+pub use recheck::{RecheckError, RecheckPolicy};
+
+#[derive(Debug, Default)]
+struct Shared {
+    pending: Mutex<u128>,
+    returned: Condvar,
+}
 
 /// A shared authority for in-flight physical growth, alongside a logical pool.
 ///
@@ -27,7 +36,7 @@ use crate::cgroup::{self, Headroom, KernelUnavailable};
 /// This is not an unconditional OOM guarantee or a replacement for `admit`.
 #[derive(Clone, Debug)]
 pub struct PressureGuard {
-    pending: Arc<Mutex<u128>>,
+    shared: Arc<Shared>,
     headroom: u64,
     max_age: Duration,
 }
@@ -61,7 +70,7 @@ pub struct PressureStatus {
 #[derive(Debug)]
 #[must_use = "retain until the bounded growth is materialized or abandoned"]
 pub struct GrowthPermit {
-    pending: Arc<Mutex<u128>>,
+    shared: Arc<Shared>,
     bytes: u64,
 }
 
@@ -78,12 +87,16 @@ impl Drop for GrowthPermit {
         }
         // Releases must remain possible after poisoning; new admissions refuse.
         let mut pending = self
+            .shared
             .pending
             .lock()
             .unwrap_or_else(|error| error.into_inner());
         *pending = pending
             .checked_sub(u128::from(self.bytes))
             .expect("growth permit accounting underflow");
+        drop(pending);
+        // Waiters may request different amounts. Each must check fresh headroom.
+        self.shared.returned.notify_all();
     }
 }
 
@@ -137,7 +150,7 @@ impl PressureGuard {
             return Err(PressureError::InvalidPolicy);
         }
         Ok(Self {
-            pending: Arc::new(Mutex::new(0)),
+            shared: Arc::default(),
             headroom,
             max_age,
         })
@@ -153,7 +166,8 @@ impl PressureGuard {
     /// Wider than an individual request so bypass growth cannot wrap the total
     /// into apparent capacity at the platform's allocation-size boundary.
     pub fn pending(&self) -> Result<u128, PressureError> {
-        self.pending
+        self.shared
+            .pending
             .lock()
             .map(|pending| *pending)
             .map_err(|_| PressureError::Poisoned)
@@ -170,7 +184,11 @@ impl PressureGuard {
         &self,
         observe: impl FnOnce() -> Result<Headroom, KernelUnavailable>,
     ) -> Result<PressureStatus, PressureError> {
-        let pending = self.pending.lock().map_err(|_| PressureError::Poisoned)?;
+        let pending = self
+            .shared
+            .pending
+            .lock()
+            .map_err(|_| PressureError::Poisoned)?;
         self.observe_status(*pending, observe)
     }
 
@@ -179,8 +197,21 @@ impl PressureGuard {
         bytes: u64,
         observe: impl FnOnce() -> Result<Headroom, KernelUnavailable>,
     ) -> Result<GrowthPermit, PressureError> {
-        let mut pending = self.pending.lock().map_err(|_| PressureError::Poisoned)?;
+        let mut pending = self
+            .shared
+            .pending
+            .lock()
+            .map_err(|_| PressureError::Poisoned)?;
         let available = self.observe_status(*pending, observe)?.available;
+        self.grant_locked(&mut pending, bytes, available)
+    }
+
+    fn grant_locked(
+        &self,
+        pending: &mut u128,
+        bytes: u64,
+        available: u64,
+    ) -> Result<GrowthPermit, PressureError> {
         if bytes > available {
             return Err(PressureError::InsufficientHeadroom {
                 requested: bytes,
@@ -190,7 +221,7 @@ impl PressureGuard {
         // available has already deducted pending, so this cannot overflow.
         *pending += u128::from(bytes);
         Ok(GrowthPermit {
-            pending: Arc::clone(&self.pending),
+            shared: Arc::clone(&self.shared),
             bytes,
         })
     }
@@ -285,11 +316,16 @@ impl MemoryPool for PressurePool {
     fn grow(&self, reservation: &MemoryReservation, additional: usize) {
         // Infallible calls must work even without observations or after poison.
         // u128 keeps aggregate promises from wrapping at the usize/u64 boundary.
-        let mut pending = self.guard.pending.lock().unwrap_or_else(|e| e.into_inner());
+        let mut pending = self
+            .guard
+            .shared
+            .pending
+            .lock()
+            .unwrap_or_else(|e| e.into_inner());
         *pending += additional as u128;
         drop(pending);
         let mut permit = GrowthPermit {
-            pending: Arc::clone(&self.guard.pending),
+            shared: Arc::clone(&self.guard.shared),
             bytes: additional as u64,
         };
         self.inner.grow(reservation, additional);
@@ -300,7 +336,7 @@ impl MemoryPool for PressurePool {
     fn shrink(&self, reservation: &MemoryReservation, shrink: usize) {
         self.inner.shrink(reservation, shrink);
         drop(GrowthPermit {
-            pending: Arc::clone(&self.guard.pending),
+            shared: Arc::clone(&self.guard.shared),
             bytes: shrink as u64,
         });
     }
@@ -414,7 +450,7 @@ mod tests {
         assert_eq!(status.available, 0);
         drop((reservation, app));
         let _ = std::panic::catch_unwind(|| {
-            let _lock = guard.pending.lock().unwrap();
+            let _lock = guard.shared.pending.lock().unwrap();
             panic!("poison");
         });
         assert!(matches!(
@@ -544,7 +580,7 @@ mod tests {
         reservation.grow(usize::MAX);
         assert_eq!(guard.pending().unwrap(), usize::MAX as u128 + 1);
         let _ = std::panic::catch_unwind(|| {
-            let _lock = guard.pending.lock().unwrap();
+            let _lock = guard.shared.pending.lock().unwrap();
             panic!("poison");
         });
         assert!(
@@ -556,7 +592,7 @@ mod tests {
         drop(reservation);
         drop(app);
         assert_eq!(inner.reserved(), 0);
-        assert_eq!(*guard.pending.lock().unwrap_err().into_inner(), 0);
+        assert_eq!(*guard.shared.pending.lock().unwrap_err().into_inner(), 0);
     }
 
     #[test]
@@ -666,6 +702,6 @@ mod tests {
             Err(PressureError::Poisoned)
         ));
         drop(held);
-        assert_eq!(*guard.pending.lock().unwrap_err().into_inner(), 0);
+        assert_eq!(*guard.shared.pending.lock().unwrap_err().into_inner(), 0);
     }
 }

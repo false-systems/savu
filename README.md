@@ -55,6 +55,116 @@ starts. When the worker arrived one second later, the two sides took
 turns. Smaller grants shortened the time to finish both workloads in
 all eight matched pairs, but increased the longest SQL queue wait.
 
+In the [fairness experiment](docs/ahti-fairness-result.md), alternating
+turns kept either side from being passed over twice in a row when both
+were waiting. Oldest-first shortened the longest SQL wait in 13 of 18
+comparisons with independent retries. Median worker completion rose
+from 2.05 to 4.47 seconds. Both sides finished all 54 bursts within
+the sampled growth budget.
+
+Under [five minutes of continuous demand per policy](docs/ahti-sustained-result.md),
+both queues completed work in every 30-second interval. The longest
+gap was 5.04 seconds. In each trial, all remaining work finished
+within 1.62 seconds after arrivals stopped. File-cache charge fell
+sharply during the alternating run, giving the guard extra headroom
+and limiting what we can conclude about relative throughput.
+
+In [16 trials varying when file cache was released](docs/ahti-cache-result.md),
+both policies held SQL and worker permits together over 96% of the
+time with extra headroom. At about 512 MiB available, alternating
+shortened the longest SQL wait on every store. Per 30 seconds it
+averaged 17 more SQL answers and 17 fewer worker chunks than retry.
+
+During [16 live file refills](docs/ahti-refill-result.md), Savu
+deferred the first reservation attempt after every completed refill.
+All 32 operations active at refill start finished successfully.
+When a file release found one side waiting for a permit, the two
+queues held permits together within 81 ms in all nine cases.
+
+When [independent refills grew from 384 to 832 MiB](docs/ahti-margin-result.md),
+the service crossed its fixed experimental ceiling in three of four
+512 MiB refills and every larger refill. Savu had already deferred
+SQL at each first crossing. The independent writer could keep
+allocating without a permit.
+
+When [the writer requested 64 MiB permits](docs/ahti-writer-result.md)
+and held them until truncation, no sample crossed the same ceiling.
+Only 4 of 32 refills reached their target. Linux charged the written
+pages while Savu still counted the outstanding promises. Both queues
+resumed within 188 ms of every truncation.
+
+[Returning each permit after the append and two matching charge readings](docs/ahti-materialized-result.md)
+raised full refills from 4 to 22 out of 32. One refill exceeded the
+961.25 MiB ceiling by 112 KiB. The first high reading came while the
+writer still held the permit for that chunk.
+
+In [128 refills with four allowances](docs/ahti-allowance-result.md),
+no sample crossed that ceiling, including the fresh control. Charge
+grew by up to 512 KiB beyond a 64 MiB write when no other queue held
+a permit. Alternating turns finished 52 of 64 refills versus 32 with
+retry. In 13 quiet endings, the mapping worker yielded while SQL was
+refused with enough space for a mapping.
+
+We tested [one extra mapping while SQL waited](docs/ahti-backfill-result.md)
+in 144 refills on two fresh Ahti stores. Requiring at least 750 ms
+before the file was due for truncation reduced quiet endings from
+41 to 31 per 48 refills. All 16 extra mappings finished in time.
+With an immediate attempt, 4 of 22 ran past truncation. No sample
+exceeded the 961.25 MiB ceiling.
+
+In [240 refills varying mapping size and background memory](docs/ahti-sizing-result.md),
+64 MiB mappings throughout the main comparison let SQL complete
+35% more requests while the worker mapped 37% fewer bytes than at
+128 MiB. Sizing only the extra job adaptively reduced quiet endings
+from 27 to 15 per 48 refills. Its total mapped bytes changed by
+less than 1%. A separate check caught a 128 MiB job running past
+truncation despite starting with 826 ms left.
+
+In [144 refills testing how long to wait](docs/ahti-patience-result.md),
+the 600 ms policy completed 2.5% more mapped bytes and 4.9% more
+SQL requests than immediate sizing. The effect on SQL tail latency
+remains uncertain. Across both waiting policies, the worker finished
+a 128 MiB mapping in 14 of 15 cases starting with 96 to just under
+128 MiB available, compared with 3 of 35 starting below 96 MiB.
+
+On [two fresh stores testing the 96 MiB cutoff](docs/ahti-selective-result.md),
+waiting selectively cut total time to extra requests by 74% versus
+fixed waiting. Its throughput lead disappeared when we omitted the
+last block. In all 38 cases starting with 64 to just under 96 MiB
+available, SQL stayed blocked until file truncation. Starting the
+worker earlier often left more idle time after it finished.
+
+[Replaying the same SQL stalls across four studies](docs/ahti-headroom-result.md)
+showed that timing matters. In all 204 cases with 64 to below 96 MiB
+available at the first qualifying turn in the final two seconds, Savu
+granted SQL while the truncate command was still running. After Ahti
+occupied a SQL slot, the next sample still showed a median 320 MiB of
+scratch charge. Looking earlier in the same refills revealed 34 cases
+that started in that memory band and recovered before truncation.
+
+In a [live test of progressive scratch release](docs/ahti-progressive-result.md),
+the writer scheduled 128 MiB of disposable scratch for release one
+second early. A new SQL request started and finished in that final
+second in 31 of 48 refills, up from 8 of 48 with the full file held.
+The early-release group faced more CPU contention and completed
+fewer SQL requests overall. It was already behind before the first
+scheduled release.
+
+In the [comparison of fixed and demand-based releases](docs/ahti-deficit-result.md),
+all three policies finished SQL early in the 14 matched positions
+where each saw a fresh shortage within the 128 MiB cap. Rounding
+to pages discarded 49% less scratch than fixed release there.
+Across all refills, fixed release finished 28/48 early versus 22/48
+for pages. No three-policy block met the CPU matching criteria.
+
+In the [single-waiter test](docs/ahti-recheck-result.md), a worker
+held a permit when SQL first asked for memory. Reconsidering scratch
+release when that permit returned let SQL finish within one second
+in 31 of 32 windows, compared with 1 of 32 for a one-time decision.
+Both policies retried SQL immediately. All 57 positive trims across
+busy and idle windows received a grant on the next try, with or
+without 256 KiB of padding. CPU contention varied across windows.
+
 ## Ahti experiments
 
 The [local Ahti experiment](docs/ahti-local-result.md) measures
@@ -384,6 +494,51 @@ reads the kernel again; retained memory can keep admission closed. There is no
 automatic purge, eviction, queue or distributed authority.
 The synchronous reader performs filesystem I/O while holding the admission lock;
 no allocator or caller-supplied construction runs under that lock.
+
+### Rechecking admission after a permit return
+
+`PressureGuard::reserve_until(bytes, deadline, policy, release)` is an
+opt-in blocking alternative to `try_reserve`. All clones share the
+same pending count. Dropping a positive permit or shrinking a
+`PressurePool` reservation wakes waiting calls. A fallback timer also
+catches changes in Linux charge that happen without a permit return.
+
+1. Try to reserve against a fresh cgroup reading. A fitting request
+   returns a normal `GrowthPermit`, even if other promises are live.
+2. On insufficient room, wait while promises remain. On the first
+   refusal with zero pending promises, consider one scratch release.
+   Round the shortage and optional padding up to the host's release
+   unit. Skip the callback if the shortage cannot fit within the
+   aligned cap or too little time remains.
+3. Run the host callback outside the admission lock. Recheck the
+   kernel immediately after it succeeds. Only a fresh grant permits
+   growth. If charge remains high, keep retrying until the deadline.
+   Observation and callback errors propagate to the host.
+
+Use a blocking thread that can wait without holding up permit
+returns. The deadline bounds admissions. It cannot interrupt filesystem
+I/O or a host callback. There is no FIFO ordering. Each waiter can
+request its own release, so give it exclusive ownership of the
+disposable range. Scratch can be lost even if admission later fails.
+Set `max_release` to zero to wait without releasing scratch.
+
+The [Linux example](crates/savu/examples/recheck.rs) gives a worker
+an outstanding promise and creates private, disposable memory in
+8 MiB blocks. Try it on a Linux host with cgroup v2 and a systemd
+user manager.
+
+```sh
+cargo build --example recheck --features linux
+systemd-run --user --wait --pipe --collect -p MemoryMax=512M \
+  -p MemorySwapMax=0 "$PWD/target/debug/examples/recheck"
+```
+
+The [single-waiter study](docs/ahti-recheck-result.md) motivated this
+API. The study used an external driver. Ahti must opt in and choose
+its own release policy before this applies to its query path. The
+Rust retry loop leaves the ledger and the pressure grant rule
+unchanged. Its wakeups, callback and timing are tested in Rust and
+fall outside the Lean proofs.
 
 ### DataFusion reservation growth
 

@@ -1,0 +1,235 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="1070" viewBox="0 0 1180 1070">
+<title>SQL and worker queue waits across three admission policies</title>
+<rect width="100%" height="100%" fill="white"/><g font-family="DejaVu Sans,sans-serif">
+<text x="28" y="42" text-anchor="start" font-size="27" font-weight="700" fill="#183047">Who waits for the next permit?</text>
+<text x="28" y="73" text-anchor="start" font-size="16" font-weight="400" fill="#183047">Each row covers three bursts. Every burst has 16 SQL calls and 384 MiB of worker allocations.</text>
+<path d="M28.00 107.00l28.00 0.00" fill="none" stroke="#3266aa" stroke-width="8" stroke-dasharray="none"/>
+<text x="65" y="112" text-anchor="start" font-size="15" font-weight="400" fill="#183047">Longest SQL wait</text>
+<path d="M255.00 107.00l28.00 0.00" fill="none" stroke="#007669" stroke-width="8" stroke-dasharray="none"/>
+<text x="292" y="112" text-anchor="start" font-size="15" font-weight="400" fill="#183047">Longest chunk wait</text>
+<text x="520" y="112" text-anchor="start" font-size="15" font-weight="400" fill="#183047">Both wait bars run from zero to 3 seconds. Shorter waits are better.</text>
+<text x="28" y="154" text-anchor="start" font-size="15" font-weight="700" fill="#183047">Chunk</text>
+<text x="124" y="154" text-anchor="start" font-size="15" font-weight="700" fill="#183047">Policy</text>
+<text x="253" y="154" text-anchor="start" font-size="15" font-weight="700" fill="#183047">Wait by side (s)</text>
+<text x="728" y="154" text-anchor="end" font-size="15" font-weight="700" fill="#183047">Worst (s)</text>
+<text x="839" y="154" text-anchor="end" font-size="15" font-weight="700" fill="#183047">Both (s)</text>
+<text x="972" y="154" text-anchor="end" font-size="15" font-weight="700" fill="#183047">Answers/s</text>
+<text x="1135" y="154" text-anchor="end" font-size="15" font-weight="700" fill="#183047">Peak (MiB)</text>
+<rect x="22" y="174" width="1136" height="32" fill="#ecf1f6"/>
+<text x="32" y="196" text-anchor="start" font-size="16" font-weight="700" fill="#183047">Worker due with the first query</text>
+<text x="28" y="273" text-anchor="start" font-size="15" font-weight="700" fill="#183047">64 MiB</text>
+<text x="124" y="236" text-anchor="start" font-size="15" font-weight="400" fill="#183047">Retry</text>
+<path d="M253.00 225.00l288.00 0.00" fill="none" stroke="#e7edf3" stroke-width="7" stroke-dasharray="none"/>
+<path d="M253.00 225.00l255.46 0.00" fill="none" stroke="#3266aa" stroke-width="7" stroke-dasharray="none"/>
+<text x="604" y="229" text-anchor="end" font-size="12" font-weight="400" fill="#3266aa">2.661</text>
+<path d="M253.00 237.00l288.00 0.00" fill="none" stroke="#e7edf3" stroke-width="7" stroke-dasharray="none"/>
+<path d="M253.00 237.00l2.08 0.00" fill="none" stroke="#007669" stroke-width="7" stroke-dasharray="none"/>
+<text x="604" y="241" text-anchor="end" font-size="12" font-weight="400" fill="#007669">0.022</text>
+<text x="728" y="236" text-anchor="end" font-size="15" font-weight="400" fill="#183047">2.66</text>
+<text x="839" y="236" text-anchor="end" font-size="15" font-weight="400" fill="#183047">6.92</text>
+<text x="972" y="236" text-anchor="end" font-size="15" font-weight="400" fill="#183047">2.01</text>
+<text x="1135" y="236" text-anchor="end" font-size="15" font-weight="400" fill="#183047">373.4</text>
+<text x="124" y="273" text-anchor="start" font-size="15" font-weight="400" fill="#183047">Alternate</text>
+<path d="M253.00 262.00l288.00 0.00" fill="none" stroke="#e7edf3" stroke-width="7" stroke-dasharray="none"/>
+<path d="M253.00 262.00l187.92 0.00" fill="none" stroke="#3266aa" stroke-width="7" stroke-dasharray="none"/>
+<text x="604" y="266" text-anchor="end" font-size="12" font-weight="400" fill="#3266aa">1.958</text>
+<path d="M253.00 274.00l288.00 0.00" fill="none" stroke="#e7edf3" stroke-width="7" stroke-dasharray="none"/>
+<path d="M253.00 274.00l54.91 0.00" fill="none" stroke="#007669" stroke-width="7" stroke-dasharray="none"/>
+<text x="604" y="278" text-anchor="end" font-size="12" font-weight="400" fill="#007669">0.572</text>
+<text x="728" y="273" text-anchor="end" font-size="15" font-weight="700" fill="#183047">1.96</text>
+<text x="839" y="273" text-anchor="end" font-size="15" font-weight="400" fill="#183047">6.21</text>
+<text x="972" y="273" text-anchor="end" font-size="15" font-weight="400" fill="#183047">2.65</text>
+<text x="1135" y="273" text-anchor="end" font-size="15" font-weight="400" fill="#183047">354.4</text>
+<text x="124" y="310" text-anchor="start" font-size="15" font-weight="400" fill="#183047">Oldest</text>
+<path d="M253.00 299.00l288.00 0.00" fill="none" stroke="#e7edf3" stroke-width="7" stroke-dasharray="none"/>
+<path d="M253.00 299.00l206.64 0.00" fill="none" stroke="#3266aa" stroke-width="7" stroke-dasharray="none"/>
+<text x="604" y="303" text-anchor="end" font-size="12" font-weight="400" fill="#3266aa">2.152</text>
+<path d="M253.00 311.00l288.00 0.00" fill="none" stroke="#e7edf3" stroke-width="7" stroke-dasharray="none"/>
+<path d="M253.00 311.00l150.48 0.00" fill="none" stroke="#007669" stroke-width="7" stroke-dasharray="none"/>
+<text x="604" y="315" text-anchor="end" font-size="12" font-weight="400" fill="#007669">1.568</text>
+<text x="728" y="310" text-anchor="end" font-size="15" font-weight="400" fill="#183047">2.15</text>
+<text x="839" y="310" text-anchor="end" font-size="15" font-weight="400" fill="#183047">6.68</text>
+<text x="972" y="310" text-anchor="end" font-size="15" font-weight="400" fill="#183047">2.25</text>
+<text x="1135" y="310" text-anchor="end" font-size="15" font-weight="400" fill="#183047">358.4</text>
+<path d="M24.00 326.00l1130.00 0.00" fill="none" stroke="#e7edf3" stroke-width="1" stroke-dasharray="none"/>
+<text x="28" y="389" text-anchor="start" font-size="15" font-weight="700" fill="#183047">128 MiB</text>
+<text x="124" y="352" text-anchor="start" font-size="15" font-weight="400" fill="#183047">Retry</text>
+<path d="M253.00 341.00l288.00 0.00" fill="none" stroke="#e7edf3" stroke-width="7" stroke-dasharray="none"/>
+<path d="M253.00 341.00l201.69 0.00" fill="none" stroke="#3266aa" stroke-width="7" stroke-dasharray="none"/>
+<text x="604" y="345" text-anchor="end" font-size="12" font-weight="400" fill="#3266aa">2.101</text>
+<path d="M253.00 353.00l288.00 0.00" fill="none" stroke="#e7edf3" stroke-width="7" stroke-dasharray="none"/>
+<path d="M253.00 353.00l0.58 0.00" fill="none" stroke="#007669" stroke-width="7" stroke-dasharray="none"/>
+<text x="604" y="357" text-anchor="end" font-size="12" font-weight="400" fill="#007669">0.006</text>
+<text x="728" y="352" text-anchor="end" font-size="15" font-weight="400" fill="#183047">2.10</text>
+<text x="839" y="352" text-anchor="end" font-size="15" font-weight="400" fill="#183047">5.78</text>
+<text x="972" y="352" text-anchor="end" font-size="15" font-weight="400" fill="#183047">2.77</text>
+<text x="1135" y="352" text-anchor="end" font-size="15" font-weight="400" fill="#183047">425.2</text>
+<text x="124" y="389" text-anchor="start" font-size="15" font-weight="400" fill="#183047">Alternate</text>
+<path d="M253.00 378.00l288.00 0.00" fill="none" stroke="#e7edf3" stroke-width="7" stroke-dasharray="none"/>
+<path d="M253.00 378.00l220.06 0.00" fill="none" stroke="#3266aa" stroke-width="7" stroke-dasharray="none"/>
+<text x="604" y="382" text-anchor="end" font-size="12" font-weight="400" fill="#3266aa">2.292</text>
+<path d="M253.00 390.00l288.00 0.00" fill="none" stroke="#e7edf3" stroke-width="7" stroke-dasharray="none"/>
+<path d="M253.00 390.00l34.22 0.00" fill="none" stroke="#007669" stroke-width="7" stroke-dasharray="none"/>
+<text x="604" y="394" text-anchor="end" font-size="12" font-weight="400" fill="#007669">0.357</text>
+<text x="728" y="389" text-anchor="end" font-size="15" font-weight="400" fill="#183047">2.29</text>
+<text x="839" y="389" text-anchor="end" font-size="15" font-weight="400" fill="#183047">6.23</text>
+<text x="972" y="389" text-anchor="end" font-size="15" font-weight="400" fill="#183047">2.43</text>
+<text x="1135" y="389" text-anchor="end" font-size="15" font-weight="400" fill="#183047">382.3</text>
+<text x="124" y="426" text-anchor="start" font-size="15" font-weight="400" fill="#183047">Oldest</text>
+<path d="M253.00 415.00l288.00 0.00" fill="none" stroke="#e7edf3" stroke-width="7" stroke-dasharray="none"/>
+<path d="M253.00 415.00l164.33 0.00" fill="none" stroke="#3266aa" stroke-width="7" stroke-dasharray="none"/>
+<text x="604" y="419" text-anchor="end" font-size="12" font-weight="400" fill="#3266aa">1.712</text>
+<path d="M253.00 427.00l288.00 0.00" fill="none" stroke="#e7edf3" stroke-width="7" stroke-dasharray="none"/>
+<path d="M253.00 427.00l136.40 0.00" fill="none" stroke="#007669" stroke-width="7" stroke-dasharray="none"/>
+<text x="604" y="431" text-anchor="end" font-size="12" font-weight="400" fill="#007669">1.421</text>
+<text x="728" y="426" text-anchor="end" font-size="15" font-weight="700" fill="#183047">1.71</text>
+<text x="839" y="426" text-anchor="end" font-size="15" font-weight="400" fill="#183047">6.57</text>
+<text x="972" y="426" text-anchor="end" font-size="15" font-weight="400" fill="#183047">2.44</text>
+<text x="1135" y="426" text-anchor="end" font-size="15" font-weight="400" fill="#183047">421.1</text>
+<path d="M24.00 442.00l1130.00 0.00" fill="none" stroke="#e7edf3" stroke-width="1" stroke-dasharray="none"/>
+<text x="28" y="505" text-anchor="start" font-size="15" font-weight="700" fill="#183047">192 MiB</text>
+<text x="124" y="468" text-anchor="start" font-size="15" font-weight="400" fill="#183047">Retry</text>
+<path d="M253.00 457.00l288.00 0.00" fill="none" stroke="#e7edf3" stroke-width="7" stroke-dasharray="none"/>
+<path d="M253.00 457.00l209.50 0.00" fill="none" stroke="#3266aa" stroke-width="7" stroke-dasharray="none"/>
+<text x="604" y="461" text-anchor="end" font-size="12" font-weight="400" fill="#3266aa">2.182</text>
+<path d="M253.00 469.00l288.00 0.00" fill="none" stroke="#e7edf3" stroke-width="7" stroke-dasharray="none"/>
+<path d="M253.00 469.00l0.75 0.00" fill="none" stroke="#007669" stroke-width="7" stroke-dasharray="none"/>
+<text x="604" y="473" text-anchor="end" font-size="12" font-weight="400" fill="#007669">0.008</text>
+<text x="728" y="468" text-anchor="end" font-size="15" font-weight="400" fill="#183047">2.18</text>
+<text x="839" y="468" text-anchor="end" font-size="15" font-weight="400" fill="#183047">6.44</text>
+<text x="972" y="468" text-anchor="end" font-size="15" font-weight="400" fill="#183047">2.48</text>
+<text x="1135" y="468" text-anchor="end" font-size="15" font-weight="400" fill="#183047">385.5</text>
+<text x="124" y="505" text-anchor="start" font-size="15" font-weight="400" fill="#183047">Alternate</text>
+<path d="M253.00 494.00l288.00 0.00" fill="none" stroke="#e7edf3" stroke-width="7" stroke-dasharray="none"/>
+<path d="M253.00 494.00l204.89 0.00" fill="none" stroke="#3266aa" stroke-width="7" stroke-dasharray="none"/>
+<text x="604" y="498" text-anchor="end" font-size="12" font-weight="400" fill="#3266aa">2.134</text>
+<path d="M253.00 506.00l288.00 0.00" fill="none" stroke="#e7edf3" stroke-width="7" stroke-dasharray="none"/>
+<path d="M253.00 506.00l30.98 0.00" fill="none" stroke="#007669" stroke-width="7" stroke-dasharray="none"/>
+<text x="604" y="510" text-anchor="end" font-size="12" font-weight="400" fill="#007669">0.323</text>
+<text x="728" y="505" text-anchor="end" font-size="15" font-weight="700" fill="#183047">2.13</text>
+<text x="839" y="505" text-anchor="end" font-size="15" font-weight="400" fill="#183047">6.64</text>
+<text x="972" y="505" text-anchor="end" font-size="15" font-weight="400" fill="#183047">2.55</text>
+<text x="1135" y="505" text-anchor="end" font-size="15" font-weight="400" fill="#183047">436.0</text>
+<text x="124" y="542" text-anchor="start" font-size="15" font-weight="400" fill="#183047">Oldest</text>
+<path d="M253.00 531.00l288.00 0.00" fill="none" stroke="#e7edf3" stroke-width="7" stroke-dasharray="none"/>
+<path d="M253.00 531.00l218.29 0.00" fill="none" stroke="#3266aa" stroke-width="7" stroke-dasharray="none"/>
+<text x="604" y="535" text-anchor="end" font-size="12" font-weight="400" fill="#3266aa">2.274</text>
+<path d="M253.00 543.00l288.00 0.00" fill="none" stroke="#e7edf3" stroke-width="7" stroke-dasharray="none"/>
+<path d="M253.00 543.00l129.10 0.00" fill="none" stroke="#007669" stroke-width="7" stroke-dasharray="none"/>
+<text x="604" y="547" text-anchor="end" font-size="12" font-weight="400" fill="#007669">1.345</text>
+<text x="728" y="542" text-anchor="end" font-size="15" font-weight="400" fill="#183047">2.27</text>
+<text x="839" y="542" text-anchor="end" font-size="15" font-weight="400" fill="#183047">6.96</text>
+<text x="972" y="542" text-anchor="end" font-size="15" font-weight="400" fill="#183047">2.39</text>
+<text x="1135" y="542" text-anchor="end" font-size="15" font-weight="400" fill="#183047">483.6</text>
+<path d="M24.00 558.00l1130.00 0.00" fill="none" stroke="#e7edf3" stroke-width="1" stroke-dasharray="none"/>
+<rect x="22" y="564" width="1136" height="32" fill="#ecf1f6"/>
+<text x="32" y="586" text-anchor="start" font-size="16" font-weight="700" fill="#183047">Worker due one second into the SQL burst</text>
+<text x="28" y="663" text-anchor="start" font-size="15" font-weight="700" fill="#183047">64 MiB</text>
+<text x="124" y="626" text-anchor="start" font-size="15" font-weight="400" fill="#183047">Retry</text>
+<path d="M253.00 615.00l288.00 0.00" fill="none" stroke="#e7edf3" stroke-width="7" stroke-dasharray="none"/>
+<path d="M253.00 615.00l268.03 0.00" fill="none" stroke="#3266aa" stroke-width="7" stroke-dasharray="none"/>
+<text x="604" y="619" text-anchor="end" font-size="12" font-weight="400" fill="#3266aa">2.792</text>
+<path d="M253.00 627.00l288.00 0.00" fill="none" stroke="#e7edf3" stroke-width="7" stroke-dasharray="none"/>
+<path d="M253.00 627.00l24.85 0.00" fill="none" stroke="#007669" stroke-width="7" stroke-dasharray="none"/>
+<text x="604" y="631" text-anchor="end" font-size="12" font-weight="400" fill="#007669">0.259</text>
+<text x="728" y="626" text-anchor="end" font-size="15" font-weight="400" fill="#183047">2.79</text>
+<text x="839" y="626" text-anchor="end" font-size="15" font-weight="400" fill="#183047">6.82</text>
+<text x="972" y="626" text-anchor="end" font-size="15" font-weight="400" fill="#183047">2.29</text>
+<text x="1135" y="626" text-anchor="end" font-size="15" font-weight="400" fill="#183047">381.8</text>
+<text x="124" y="663" text-anchor="start" font-size="15" font-weight="400" fill="#183047">Alternate</text>
+<path d="M253.00 652.00l288.00 0.00" fill="none" stroke="#e7edf3" stroke-width="7" stroke-dasharray="none"/>
+<path d="M253.00 652.00l226.04 0.00" fill="none" stroke="#3266aa" stroke-width="7" stroke-dasharray="none"/>
+<text x="604" y="656" text-anchor="end" font-size="12" font-weight="400" fill="#3266aa">2.355</text>
+<path d="M253.00 664.00l288.00 0.00" fill="none" stroke="#e7edf3" stroke-width="7" stroke-dasharray="none"/>
+<path d="M253.00 664.00l52.79 0.00" fill="none" stroke="#007669" stroke-width="7" stroke-dasharray="none"/>
+<text x="604" y="668" text-anchor="end" font-size="12" font-weight="400" fill="#007669">0.550</text>
+<text x="728" y="663" text-anchor="end" font-size="15" font-weight="700" fill="#183047">2.35</text>
+<text x="839" y="663" text-anchor="end" font-size="15" font-weight="400" fill="#183047">7.10</text>
+<text x="972" y="663" text-anchor="end" font-size="15" font-weight="400" fill="#183047">2.16</text>
+<text x="1135" y="663" text-anchor="end" font-size="15" font-weight="400" fill="#183047">370.1</text>
+<text x="124" y="700" text-anchor="start" font-size="15" font-weight="400" fill="#183047">Oldest</text>
+<path d="M253.00 689.00l288.00 0.00" fill="none" stroke="#e7edf3" stroke-width="7" stroke-dasharray="none"/>
+<path d="M253.00 689.00l229.99 0.00" fill="none" stroke="#3266aa" stroke-width="7" stroke-dasharray="none"/>
+<text x="604" y="693" text-anchor="end" font-size="12" font-weight="400" fill="#3266aa">2.396</text>
+<path d="M253.00 701.00l288.00 0.00" fill="none" stroke="#e7edf3" stroke-width="7" stroke-dasharray="none"/>
+<path d="M253.00 701.00l164.33 0.00" fill="none" stroke="#007669" stroke-width="7" stroke-dasharray="none"/>
+<text x="604" y="705" text-anchor="end" font-size="12" font-weight="400" fill="#007669">1.712</text>
+<text x="728" y="700" text-anchor="end" font-size="15" font-weight="400" fill="#183047">2.40</text>
+<text x="839" y="700" text-anchor="end" font-size="15" font-weight="400" fill="#183047">8.13</text>
+<text x="972" y="700" text-anchor="end" font-size="15" font-weight="400" fill="#183047">1.87</text>
+<text x="1135" y="700" text-anchor="end" font-size="15" font-weight="400" fill="#183047">346.0</text>
+<path d="M24.00 716.00l1130.00 0.00" fill="none" stroke="#e7edf3" stroke-width="1" stroke-dasharray="none"/>
+<text x="28" y="779" text-anchor="start" font-size="15" font-weight="700" fill="#183047">128 MiB</text>
+<text x="124" y="742" text-anchor="start" font-size="15" font-weight="400" fill="#183047">Retry</text>
+<path d="M253.00 731.00l288.00 0.00" fill="none" stroke="#e7edf3" stroke-width="7" stroke-dasharray="none"/>
+<path d="M253.00 731.00l245.85 0.00" fill="none" stroke="#3266aa" stroke-width="7" stroke-dasharray="none"/>
+<text x="604" y="735" text-anchor="end" font-size="12" font-weight="400" fill="#3266aa">2.561</text>
+<path d="M253.00 743.00l288.00 0.00" fill="none" stroke="#e7edf3" stroke-width="7" stroke-dasharray="none"/>
+<path d="M253.00 743.00l112.52 0.00" fill="none" stroke="#007669" stroke-width="7" stroke-dasharray="none"/>
+<text x="604" y="747" text-anchor="end" font-size="12" font-weight="400" fill="#007669">1.172</text>
+<text x="728" y="742" text-anchor="end" font-size="15" font-weight="400" fill="#183047">2.56</text>
+<text x="839" y="742" text-anchor="end" font-size="15" font-weight="400" fill="#183047">6.45</text>
+<text x="972" y="742" text-anchor="end" font-size="15" font-weight="400" fill="#183047">2.35</text>
+<text x="1135" y="742" text-anchor="end" font-size="15" font-weight="400" fill="#183047">421.2</text>
+<text x="124" y="779" text-anchor="start" font-size="15" font-weight="400" fill="#183047">Alternate</text>
+<path d="M253.00 768.00l288.00 0.00" fill="none" stroke="#e7edf3" stroke-width="7" stroke-dasharray="none"/>
+<path d="M253.00 768.00l258.69 0.00" fill="none" stroke="#3266aa" stroke-width="7" stroke-dasharray="none"/>
+<text x="604" y="772" text-anchor="end" font-size="12" font-weight="400" fill="#3266aa">2.695</text>
+<path d="M253.00 780.00l288.00 0.00" fill="none" stroke="#e7edf3" stroke-width="7" stroke-dasharray="none"/>
+<path d="M253.00 780.00l42.57 0.00" fill="none" stroke="#007669" stroke-width="7" stroke-dasharray="none"/>
+<text x="604" y="784" text-anchor="end" font-size="12" font-weight="400" fill="#007669">0.443</text>
+<text x="728" y="779" text-anchor="end" font-size="15" font-weight="400" fill="#183047">2.69</text>
+<text x="839" y="779" text-anchor="end" font-size="15" font-weight="400" fill="#183047">6.98</text>
+<text x="972" y="779" text-anchor="end" font-size="15" font-weight="400" fill="#183047">2.31</text>
+<text x="1135" y="779" text-anchor="end" font-size="15" font-weight="400" fill="#183047">410.2</text>
+<text x="124" y="816" text-anchor="start" font-size="15" font-weight="400" fill="#183047">Oldest</text>
+<path d="M253.00 805.00l288.00 0.00" fill="none" stroke="#e7edf3" stroke-width="7" stroke-dasharray="none"/>
+<path d="M253.00 805.00l136.92 0.00" fill="none" stroke="#3266aa" stroke-width="7" stroke-dasharray="none"/>
+<text x="604" y="809" text-anchor="end" font-size="12" font-weight="400" fill="#3266aa">1.426</text>
+<path d="M253.00 817.00l288.00 0.00" fill="none" stroke="#e7edf3" stroke-width="7" stroke-dasharray="none"/>
+<path d="M253.00 817.00l108.92 0.00" fill="none" stroke="#007669" stroke-width="7" stroke-dasharray="none"/>
+<text x="604" y="821" text-anchor="end" font-size="12" font-weight="400" fill="#007669">1.135</text>
+<text x="728" y="816" text-anchor="end" font-size="15" font-weight="700" fill="#183047">1.43</text>
+<text x="839" y="816" text-anchor="end" font-size="15" font-weight="400" fill="#183047">5.91</text>
+<text x="972" y="816" text-anchor="end" font-size="15" font-weight="400" fill="#183047">2.45</text>
+<text x="1135" y="816" text-anchor="end" font-size="15" font-weight="400" fill="#183047">422.6</text>
+<path d="M24.00 832.00l1130.00 0.00" fill="none" stroke="#e7edf3" stroke-width="1" stroke-dasharray="none"/>
+<text x="28" y="895" text-anchor="start" font-size="15" font-weight="700" fill="#183047">192 MiB</text>
+<text x="124" y="858" text-anchor="start" font-size="15" font-weight="400" fill="#183047">Retry</text>
+<path d="M253.00 847.00l288.00 0.00" fill="none" stroke="#e7edf3" stroke-width="7" stroke-dasharray="none"/>
+<path d="M253.00 847.00l239.74 0.00" fill="none" stroke="#3266aa" stroke-width="7" stroke-dasharray="none"/>
+<text x="604" y="851" text-anchor="end" font-size="12" font-weight="400" fill="#3266aa">2.497</text>
+<path d="M253.00 859.00l288.00 0.00" fill="none" stroke="#e7edf3" stroke-width="7" stroke-dasharray="none"/>
+<path d="M253.00 859.00l86.30 0.00" fill="none" stroke="#007669" stroke-width="7" stroke-dasharray="none"/>
+<text x="604" y="863" text-anchor="end" font-size="12" font-weight="400" fill="#007669">0.899</text>
+<text x="728" y="858" text-anchor="end" font-size="15" font-weight="400" fill="#183047">2.50</text>
+<text x="839" y="858" text-anchor="end" font-size="15" font-weight="400" fill="#183047">6.17</text>
+<text x="972" y="858" text-anchor="end" font-size="15" font-weight="400" fill="#183047">2.52</text>
+<text x="1135" y="858" text-anchor="end" font-size="15" font-weight="400" fill="#183047">491.1</text>
+<text x="124" y="895" text-anchor="start" font-size="15" font-weight="400" fill="#183047">Alternate</text>
+<path d="M253.00 884.00l288.00 0.00" fill="none" stroke="#e7edf3" stroke-width="7" stroke-dasharray="none"/>
+<path d="M253.00 884.00l236.38 0.00" fill="none" stroke="#3266aa" stroke-width="7" stroke-dasharray="none"/>
+<text x="604" y="888" text-anchor="end" font-size="12" font-weight="400" fill="#3266aa">2.462</text>
+<path d="M253.00 896.00l288.00 0.00" fill="none" stroke="#e7edf3" stroke-width="7" stroke-dasharray="none"/>
+<path d="M253.00 896.00l32.51 0.00" fill="none" stroke="#007669" stroke-width="7" stroke-dasharray="none"/>
+<text x="604" y="900" text-anchor="end" font-size="12" font-weight="400" fill="#007669">0.339</text>
+<text x="728" y="895" text-anchor="end" font-size="15" font-weight="700" fill="#183047">2.46</text>
+<text x="839" y="895" text-anchor="end" font-size="15" font-weight="400" fill="#183047">6.07</text>
+<text x="972" y="895" text-anchor="end" font-size="15" font-weight="400" fill="#183047">2.69</text>
+<text x="1135" y="895" text-anchor="end" font-size="15" font-weight="400" fill="#183047">469.3</text>
+<text x="124" y="932" text-anchor="start" font-size="15" font-weight="400" fill="#183047">Oldest</text>
+<path d="M253.00 921.00l288.00 0.00" fill="none" stroke="#e7edf3" stroke-width="7" stroke-dasharray="none"/>
+<path d="M253.00 921.00l243.29 0.00" fill="none" stroke="#3266aa" stroke-width="7" stroke-dasharray="none"/>
+<text x="604" y="925" text-anchor="end" font-size="12" font-weight="400" fill="#3266aa">2.534</text>
+<path d="M253.00 933.00l288.00 0.00" fill="none" stroke="#e7edf3" stroke-width="7" stroke-dasharray="none"/>
+<path d="M253.00 933.00l179.64 0.00" fill="none" stroke="#007669" stroke-width="7" stroke-dasharray="none"/>
+<text x="604" y="937" text-anchor="end" font-size="12" font-weight="400" fill="#007669">1.871</text>
+<text x="728" y="932" text-anchor="end" font-size="15" font-weight="400" fill="#183047">2.53</text>
+<text x="839" y="932" text-anchor="end" font-size="15" font-weight="400" fill="#183047">6.60</text>
+<text x="972" y="932" text-anchor="end" font-size="15" font-weight="400" fill="#183047">2.49</text>
+<text x="1135" y="932" text-anchor="end" font-size="15" font-weight="400" fill="#183047">482.1</text>
+<path d="M24.00 948.00l1130.00 0.00" fill="none" stroke="#e7edf3" stroke-width="1" stroke-dasharray="none"/>
+<text x="28" y="978" text-anchor="start" font-size="14" font-weight="400" fill="#183047">Wait and completion times are medians. Worst takes the longer wait in each burst before taking the median.</text>
+<text x="28" y="1005" text-anchor="start" font-size="14" font-weight="400" fill="#183047">Bold marks the smallest median worst wait in each group. Both measures time through completion of both workloads.</text>
+<text x="28" y="1032" text-anchor="start" font-size="14" font-weight="400" fill="#183047">Answers/s includes time waiting for the worker. Peak shows the largest sampled rise above baseline against a 512 MiB budget.</text>
+</g></svg>

@@ -21,6 +21,8 @@
 //!   cgroup headroom and shared in-flight promises. Hosts must wire it into all
 //!   growth paths. [`PressurePool`] wraps DataFusion's logical pool to check each
 //!   fallible reservation growth, not arbitrary unreserved allocations.
+//! - [`PressureGuard::reserve_until`] lets a blocking host recheck after permit
+//!   returns and optionally release disposable scratch on a fresh refusal.
 
 #![deny(unsafe_code)]
 
@@ -40,5 +42,8 @@ pub use allocator::{AllocatorView, CountingAllocator, SETTLE_THRESHOLD, allocato
 #[cfg(feature = "jemalloc")]
 pub use held::JemallocStats;
 pub use held::{AllocatorHeld, AllocatorStats};
-pub use pressure::{GrowthPermit, PressureError, PressureGuard, PressurePool, PressureStatus};
+pub use pressure::{
+    GrowthPermit, PressureError, PressureGuard, PressurePool, PressureStatus, RecheckError,
+    RecheckPolicy,
+};
 pub use snapshot::{Debt, PoolLimit, PoolView, Snapshot, snapshot};

@@ -85,6 +85,7 @@ fn observe() -> Result<Headroom, KernelUnavailable> {
 
 fn pending(guard: &PressureGuard) -> u128 {
     *guard
+        .shared
         .pending
         .lock()
         .unwrap_or_else(|error| error.into_inner())
@@ -252,7 +253,7 @@ fn replay(scenario: &Value) {
             "poison" => {
                 assert!(
                     std::panic::catch_unwind(|| {
-                        let _lock = guard.pending.lock().unwrap();
+                        let _lock = guard.shared.pending.lock().unwrap();
                         panic!("controlled poison");
                     })
                     .is_err()

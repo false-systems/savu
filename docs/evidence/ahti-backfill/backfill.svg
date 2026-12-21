@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1044" viewBox="0 0 1120 1044">
+<title>Quiet endings and the timing of extra mappings relative to file truncation</title>
+<rect width="100%" height="100%" fill="white"/><g font-family="DejaVu Sans,sans-serif">
+<text x="32" y="44" text-anchor="start" font-size="26" font-weight="700" fill="#183047">Can a smaller job finish while SQL waits?</text>
+<text x="32" y="76" text-anchor="start" font-size="16" font-weight="400" fill="#51677b">Each policy ran 12 refills per target. A quiet ending means neither queue completed work in the final two seconds.</text>
+<text x="32" y="122" text-anchor="start" font-size="19" font-weight="700" fill="#183047">Quiet endings per 12 refills</text>
+<text x="245" y="164" text-anchor="start" font-size="15" font-weight="700" fill="#183047">512 MiB</text>
+<text x="33" y="199" text-anchor="start" font-size="15" font-weight="700" fill="#51677b">Strict alternation</text>
+<path d="M245.00 194.00l150.00 0.00" fill="none" stroke="#dce5eb" stroke-width="13" stroke-dasharray="none"/>
+<path d="M245.00 194.00l112.50 0.00" fill="none" stroke="#51677b" stroke-width="13" stroke-dasharray="none"/>
+<text x="405" y="199" text-anchor="start" font-size="15" font-weight="700" fill="#183047">9</text>
+<text x="33" y="231" text-anchor="start" font-size="15" font-weight="700" fill="#3266aa">Immediate</text>
+<path d="M245.00 226.00l150.00 0.00" fill="none" stroke="#dce5eb" stroke-width="13" stroke-dasharray="none"/>
+<path d="M245.00 226.00l0.00 0.00" fill="none" stroke="#3266aa" stroke-width="13" stroke-dasharray="none"/>
+<text x="405" y="231" text-anchor="start" font-size="15" font-weight="700" fill="#183047">0</text>
+<text x="33" y="263" text-anchor="start" font-size="15" font-weight="700" fill="#007669">Timed</text>
+<path d="M245.00 258.00l150.00 0.00" fill="none" stroke="#dce5eb" stroke-width="13" stroke-dasharray="none"/>
+<path d="M245.00 258.00l0.00 0.00" fill="none" stroke="#007669" stroke-width="13" stroke-dasharray="none"/>
+<text x="405" y="263" text-anchor="start" font-size="15" font-weight="700" fill="#183047">0</text>
+<text x="461" y="164" text-anchor="start" font-size="15" font-weight="700" fill="#183047">576 MiB</text>
+<path d="M461.00 194.00l150.00 0.00" fill="none" stroke="#dce5eb" stroke-width="13" stroke-dasharray="none"/>
+<path d="M461.00 194.00l125.00 0.00" fill="none" stroke="#51677b" stroke-width="13" stroke-dasharray="none"/>
+<text x="621" y="199" text-anchor="start" font-size="15" font-weight="700" fill="#183047">10</text>
+<path d="M461.00 226.00l150.00 0.00" fill="none" stroke="#dce5eb" stroke-width="13" stroke-dasharray="none"/>
+<path d="M461.00 226.00l50.00 0.00" fill="none" stroke="#3266aa" stroke-width="13" stroke-dasharray="none"/>
+<text x="621" y="231" text-anchor="start" font-size="15" font-weight="700" fill="#183047">4</text>
+<path d="M461.00 258.00l150.00 0.00" fill="none" stroke="#dce5eb" stroke-width="13" stroke-dasharray="none"/>
+<path d="M461.00 258.00l100.00 0.00" fill="none" stroke="#007669" stroke-width="13" stroke-dasharray="none"/>
+<text x="621" y="263" text-anchor="start" font-size="15" font-weight="700" fill="#183047">8</text>
+<text x="677" y="164" text-anchor="start" font-size="15" font-weight="700" fill="#183047">640 MiB</text>
+<path d="M677.00 194.00l150.00 0.00" fill="none" stroke="#dce5eb" stroke-width="13" stroke-dasharray="none"/>
+<path d="M677.00 194.00l137.50 0.00" fill="none" stroke="#51677b" stroke-width="13" stroke-dasharray="none"/>
+<text x="837" y="199" text-anchor="start" font-size="15" font-weight="700" fill="#183047">11</text>
+<path d="M677.00 226.00l150.00 0.00" fill="none" stroke="#dce5eb" stroke-width="13" stroke-dasharray="none"/>
+<path d="M677.00 226.00l137.50 0.00" fill="none" stroke="#3266aa" stroke-width="13" stroke-dasharray="none"/>
+<text x="837" y="231" text-anchor="start" font-size="15" font-weight="700" fill="#183047">11</text>
+<path d="M677.00 258.00l150.00 0.00" fill="none" stroke="#dce5eb" stroke-width="13" stroke-dasharray="none"/>
+<path d="M677.00 258.00l137.50 0.00" fill="none" stroke="#007669" stroke-width="13" stroke-dasharray="none"/>
+<text x="837" y="263" text-anchor="start" font-size="15" font-weight="700" fill="#183047">11</text>
+<text x="893" y="164" text-anchor="start" font-size="15" font-weight="700" fill="#183047">704 MiB</text>
+<path d="M893.00 194.00l150.00 0.00" fill="none" stroke="#dce5eb" stroke-width="13" stroke-dasharray="none"/>
+<path d="M893.00 194.00l137.50 0.00" fill="none" stroke="#51677b" stroke-width="13" stroke-dasharray="none"/>
+<text x="1053" y="199" text-anchor="start" font-size="15" font-weight="700" fill="#183047">11</text>
+<path d="M893.00 226.00l150.00 0.00" fill="none" stroke="#dce5eb" stroke-width="13" stroke-dasharray="none"/>
+<path d="M893.00 226.00l137.50 0.00" fill="none" stroke="#3266aa" stroke-width="13" stroke-dasharray="none"/>
+<text x="1053" y="231" text-anchor="start" font-size="15" font-weight="700" fill="#183047">11</text>
+<path d="M893.00 258.00l150.00 0.00" fill="none" stroke="#dce5eb" stroke-width="13" stroke-dasharray="none"/>
+<path d="M893.00 258.00l150.00 0.00" fill="none" stroke="#007669" stroke-width="13" stroke-dasharray="none"/>
+<text x="1053" y="263" text-anchor="start" font-size="15" font-weight="700" fill="#183047">12</text>
+<path d="M32.00 298.00l1055.00 0.00" fill="none" stroke="#dce5eb" stroke-width="1" stroke-dasharray="none"/>
+<text x="32" y="338" text-anchor="start" font-size="19" font-weight="700" fill="#183047">Every admitted exception, from request to permit return</text>
+<text x="32" y="365" text-anchor="start" font-size="15" font-weight="400" fill="#51677b">Times are relative to truncation start. Orange shows time still holding the mapping permit after truncation began.</text>
+<path d="M245.00 409.00l0.00 545.00" fill="none" stroke="#dce5eb" stroke-width="1" stroke-dasharray="none"/>
+<text x="245.0" y="401" text-anchor="middle" font-size="13" font-weight="400" fill="#183047">-3000 ms</text>
+<path d="M362.14 409.00l0.00 545.00" fill="none" stroke="#dce5eb" stroke-width="1" stroke-dasharray="none"/>
+<text x="362.1428571428571" y="401" text-anchor="middle" font-size="13" font-weight="400" fill="#183047">-2500 ms</text>
+<path d="M479.29 409.00l0.00 545.00" fill="none" stroke="#dce5eb" stroke-width="1" stroke-dasharray="none"/>
+<text x="479.2857142857143" y="401" text-anchor="middle" font-size="13" font-weight="400" fill="#183047">-2000 ms</text>
+<path d="M596.43 409.00l0.00 545.00" fill="none" stroke="#dce5eb" stroke-width="1" stroke-dasharray="none"/>
+<text x="596.4285714285714" y="401" text-anchor="middle" font-size="13" font-weight="400" fill="#183047">-1500 ms</text>
+<path d="M713.57 409.00l0.00 545.00" fill="none" stroke="#dce5eb" stroke-width="1" stroke-dasharray="none"/>
+<text x="713.5714285714286" y="401" text-anchor="middle" font-size="13" font-weight="400" fill="#183047">-1000 ms</text>
+<path d="M830.71 409.00l0.00 545.00" fill="none" stroke="#dce5eb" stroke-width="1" stroke-dasharray="none"/>
+<text x="830.7142857142857" y="401" text-anchor="middle" font-size="13" font-weight="400" fill="#183047">-500 ms</text>
+<path d="M947.86 409.00l0.00 545.00" fill="none" stroke="#183047" stroke-width="2" stroke-dasharray="none"/>
+<text x="947.8571428571429" y="401" text-anchor="middle" font-size="13" font-weight="400" fill="#183047">Truncate</text>
+<path d="M1065.00 409.00l0.00 545.00" fill="none" stroke="#dce5eb" stroke-width="1" stroke-dasharray="none"/>
+<text x="1065.0" y="401" text-anchor="middle" font-size="13" font-weight="400" fill="#183047">+500 ms</text>
+<text x="32" y="436" text-anchor="start" font-size="14" font-weight="700" fill="#3266aa">512 MiB   Immediate</text>
+<text x="32" y="455" text-anchor="start" font-size="13" font-weight="400" fill="#51677b">1 of 12 ran over</text>
+<path d="M315.59 429.00l111.32 0.00" fill="none" stroke="#3266aa" stroke-width="6" stroke-dasharray="none"/>
+<path d="M398.98 439.00l111.60 0.00" fill="none" stroke="#3266aa" stroke-width="6" stroke-dasharray="none"/>
+<path d="M405.74 449.00l107.45 0.00" fill="none" stroke="#3266aa" stroke-width="6" stroke-dasharray="none"/>
+<path d="M483.21 459.00l105.03 0.00" fill="none" stroke="#3266aa" stroke-width="6" stroke-dasharray="none"/>
+<path d="M497.73 469.00l109.06 0.00" fill="none" stroke="#3266aa" stroke-width="6" stroke-dasharray="none"/>
+<path d="M514.39 479.00l137.19 0.00" fill="none" stroke="#3266aa" stroke-width="6" stroke-dasharray="none"/>
+<path d="M566.50 489.00l107.39 0.00" fill="none" stroke="#3266aa" stroke-width="6" stroke-dasharray="none"/>
+<path d="M591.60 499.00l113.09 0.00" fill="none" stroke="#3266aa" stroke-width="6" stroke-dasharray="none"/>
+<path d="M619.04 509.00l107.33 0.00" fill="none" stroke="#3266aa" stroke-width="6" stroke-dasharray="none"/>
+<path d="M670.73 519.00l108.35 0.00" fill="none" stroke="#3266aa" stroke-width="6" stroke-dasharray="none"/>
+<path d="M720.31 529.00l120.71 0.00" fill="none" stroke="#3266aa" stroke-width="6" stroke-dasharray="none"/>
+<path d="M783.28 539.00l164.58 0.00" fill="none" stroke="#3266aa" stroke-width="6" stroke-dasharray="none"/>
+<path d="M947.86 539.00l28.25 0.00" fill="none" stroke="#ba421e" stroke-width="6" stroke-dasharray="none"/>
+<text x="32" y="594" text-anchor="start" font-size="14" font-weight="700" fill="#007669">512 MiB   Timed</text>
+<text x="32" y="613" text-anchor="start" font-size="13" font-weight="400" fill="#51677b">0 of 12 ran over</text>
+<path d="M481.59 587.00l121.92 0.00" fill="none" stroke="#007669" stroke-width="6" stroke-dasharray="none"/>
+<path d="M483.70 597.00l105.90 0.00" fill="none" stroke="#007669" stroke-width="6" stroke-dasharray="none"/>
+<path d="M484.22 607.00l116.21 0.00" fill="none" stroke="#007669" stroke-width="6" stroke-dasharray="none"/>
+<path d="M484.44 617.00l108.62 0.00" fill="none" stroke="#007669" stroke-width="6" stroke-dasharray="none"/>
+<path d="M487.01 627.00l107.53 0.00" fill="none" stroke="#007669" stroke-width="6" stroke-dasharray="none"/>
+<path d="M519.67 637.00l110.57 0.00" fill="none" stroke="#007669" stroke-width="6" stroke-dasharray="none"/>
+<path d="M533.63 647.00l106.14 0.00" fill="none" stroke="#007669" stroke-width="6" stroke-dasharray="none"/>
+<path d="M557.54 657.00l114.12 0.00" fill="none" stroke="#007669" stroke-width="6" stroke-dasharray="none"/>
+<path d="M568.33 667.00l106.98 0.00" fill="none" stroke="#007669" stroke-width="6" stroke-dasharray="none"/>
+<path d="M632.38 677.00l107.54 0.00" fill="none" stroke="#007669" stroke-width="6" stroke-dasharray="none"/>
+<path d="M703.95 687.00l124.21 0.00" fill="none" stroke="#007669" stroke-width="6" stroke-dasharray="none"/>
+<path d="M736.37 697.00l134.34 0.00" fill="none" stroke="#007669" stroke-width="6" stroke-dasharray="none"/>
+<text x="32" y="752" text-anchor="start" font-size="14" font-weight="700" fill="#3266aa">576 MiB   Immediate</text>
+<text x="32" y="771" text-anchor="start" font-size="13" font-weight="400" fill="#51677b">3 of 10 ran over</text>
+<path d="M583.78 745.00l107.15 0.00" fill="none" stroke="#3266aa" stroke-width="6" stroke-dasharray="none"/>
+<path d="M658.44 755.00l117.40 0.00" fill="none" stroke="#3266aa" stroke-width="6" stroke-dasharray="none"/>
+<path d="M746.14 765.00l109.82 0.00" fill="none" stroke="#3266aa" stroke-width="6" stroke-dasharray="none"/>
+<path d="M756.95 775.00l113.23 0.00" fill="none" stroke="#3266aa" stroke-width="6" stroke-dasharray="none"/>
+<path d="M757.38 785.00l110.51 0.00" fill="none" stroke="#3266aa" stroke-width="6" stroke-dasharray="none"/>
+<path d="M759.95 795.00l107.55 0.00" fill="none" stroke="#3266aa" stroke-width="6" stroke-dasharray="none"/>
+<path d="M766.66 805.00l112.36 0.00" fill="none" stroke="#3266aa" stroke-width="6" stroke-dasharray="none"/>
+<path d="M863.44 815.00l84.42 0.00" fill="none" stroke="#3266aa" stroke-width="6" stroke-dasharray="none"/>
+<path d="M947.86 815.00l50.34 0.00" fill="none" stroke="#ba421e" stroke-width="6" stroke-dasharray="none"/>
+<path d="M873.90 825.00l73.95 0.00" fill="none" stroke="#3266aa" stroke-width="6" stroke-dasharray="none"/>
+<path d="M947.86 825.00l33.24 0.00" fill="none" stroke="#ba421e" stroke-width="6" stroke-dasharray="none"/>
+<path d="M894.93 835.00l52.93 0.00" fill="none" stroke="#3266aa" stroke-width="6" stroke-dasharray="none"/>
+<path d="M947.86 835.00l55.08 0.00" fill="none" stroke="#ba421e" stroke-width="6" stroke-dasharray="none"/>
+<text x="32" y="890" text-anchor="start" font-size="14" font-weight="700" fill="#007669">576 MiB   Timed</text>
+<text x="32" y="909" text-anchor="start" font-size="13" font-weight="400" fill="#51677b">0 of 4 ran over</text>
+<path d="M687.60 883.00l106.30 0.00" fill="none" stroke="#007669" stroke-width="6" stroke-dasharray="none"/>
+<path d="M697.15 893.00l111.90 0.00" fill="none" stroke="#007669" stroke-width="6" stroke-dasharray="none"/>
+<path d="M725.39 903.00l109.19 0.00" fill="none" stroke="#007669" stroke-width="6" stroke-dasharray="none"/>
+<path d="M765.27 913.00l106.02 0.00" fill="none" stroke="#007669" stroke-width="6" stroke-dasharray="none"/>
+<path d="M32.00 977.00l1055.00 0.00" fill="none" stroke="#dce5eb" stroke-width="1" stroke-dasharray="none"/>
+<text x="32" y="1010" text-anchor="start" font-size="15" font-weight="400" fill="#51677b">Only a fresh guard grant can start a mapping. The timed policy requires at least 750 ms until the scheduled cutoff.</text>
+</g></svg>

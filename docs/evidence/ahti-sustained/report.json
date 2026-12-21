@@ -1,0 +1,1175 @@
+{
+  "build": {
+    "client": "52d367638481c166e1b2123a83a627a49bfbd0460e4ac1cc4924d28c24b01823",
+    "guard": "b288f4bfca0556b2d1f6754fe652ad46d950def5987077fa2962d28f08379289",
+    "hz": 100,
+    "limit": 6442450944,
+    "linux": "7.3.6-300.fc45.x86_64",
+    "masks": [
+      [
+        4,
+        5,
+        6,
+        7
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        9,
+        10,
+        12,
+        13,
+        14,
+        15
+      ]
+    ],
+    "revision": "466d43e554fe025bc9008cddc428d3420beab291",
+    "server": "63d5587d78e7ec986e1e731360d0a9edc74931bf2c72c130ba3f5c623f4269e3",
+    "start_utc": "2026-12-17T23:05:23Z",
+    "swap": 0,
+    "worker": "dfed57d7ed9f2ab3c168457e31214cdc3ee1c6461b42dc20b65610239af32ed8"
+  },
+  "fixed": {
+    "checkpoint_total{result=\"success\"}": 1,
+    "cold_bytes": 8952031,
+    "cold_files": 16,
+    "hot_bytes": 425088,
+    "hot_records": 576,
+    "wal_bytes": 745738697
+  },
+  "policies": {
+    "alternate": {
+      "correct": 792,
+      "decisions": {
+        "bypasses": [
+          1,
+          1
+        ],
+        "refusals": [
+          1070,
+          254
+        ],
+        "shared_bins_pct": [
+          11.562243333333333,
+          57.90455,
+          90.909,
+          97.09494,
+          96.60804666666667,
+          96.32421333333333,
+          96.87327,
+          96.48512,
+          95.89606666666667,
+          96.22125333333334
+        ],
+        "shared_pct": 83.58787033333333,
+        "yields": [
+          33,
+          84
+        ]
+      },
+      "drain_s": 1.610863,
+      "errors": 0,
+      "memory": {
+        "baseline_mib": 980.35546875,
+        "bins": [
+          {
+            "anon_mib": 381.56640625,
+            "at_s": 30,
+            "competing_pct": 56.134520054078415,
+            "file_mib": 921.2890625,
+            "held_mib": 282.6796875,
+            "median_mib": 294.4140625,
+            "peak_mib": 436.7578125
+          },
+          {
+            "anon_mib": 414.94140625,
+            "at_s": 60,
+            "competing_pct": 95.75154312406161,
+            "file_mib": 786.7421875,
+            "held_mib": 287.177734375,
+            "median_mib": 218.0625,
+            "peak_mib": 297.30078125
+          },
+          {
+            "anon_mib": 412.9453125,
+            "at_s": 90,
+            "competing_pct": 98.87727879057358,
+            "file_mib": 630.75,
+            "held_mib": 261.71484375,
+            "median_mib": 70.3515625,
+            "peak_mib": 236.88671875
+          },
+          {
+            "anon_mib": 452.3671875,
+            "at_s": 120,
+            "competing_pct": 88.87402452619844,
+            "file_mib": 445.4140625,
+            "held_mib": 293.060546875,
+            "median_mib": -68.72265625,
+            "peak_mib": 75.30078125
+          },
+          {
+            "anon_mib": 453.2890625,
+            "at_s": 150,
+            "competing_pct": 89.74373259052925,
+            "file_mib": 418.171875,
+            "held_mib": 297.08203125,
+            "median_mib": -106.69140625,
+            "peak_mib": -43.671875
+          },
+          {
+            "anon_mib": 437.8046875,
+            "at_s": 180,
+            "competing_pct": 95.13239875389408,
+            "file_mib": 374.546875,
+            "held_mib": 287.0,
+            "median_mib": -169.23828125,
+            "peak_mib": -105.49609375
+          },
+          {
+            "anon_mib": 444.99609375,
+            "at_s": 210,
+            "competing_pct": 90.13487905473191,
+            "file_mib": 325.171875,
+            "held_mib": 294.73046875,
+            "median_mib": -212.70703125,
+            "peak_mib": -131.51953125
+          },
+          {
+            "anon_mib": 434.46875,
+            "at_s": 240,
+            "competing_pct": 93.65264797507788,
+            "file_mib": 195.30078125,
+            "held_mib": 283.798828125,
+            "median_mib": -346.603515625,
+            "peak_mib": -201.8828125
+          },
+          {
+            "anon_mib": 414.88671875,
+            "at_s": 270,
+            "competing_pct": 99.10004999722237,
+            "file_mib": 161.37109375,
+            "held_mib": 263.125,
+            "median_mib": -396.48046875,
+            "peak_mib": -307.76953125
+          },
+          {
+            "anon_mib": 431.109375,
+            "at_s": 300,
+            "competing_pct": 98.8602879857675,
+            "file_mib": 146.63671875,
+            "held_mib": 278.94140625,
+            "median_mib": -403.8359375,
+            "peak_mib": -325.90625
+          }
+        ],
+        "clock_span_us": 1.604,
+        "crossed": false,
+        "drain_growth_mib": -571.62109375,
+        "idle_growth_mib": -838.39453125,
+        "initial_anon_mib": 53.80859375,
+        "initial_file_mib": 921.09765625,
+        "max_gap_ms": 43.05,
+        "max_probe_gap_ms": 237.854229,
+        "peak_mib": 436.7578125,
+        "recovery": [
+          {
+            "anon_mib": 262.51953125,
+            "at_s": 1,
+            "file_mib": 100.41015625,
+            "median_mib": -612.23828125
+          },
+          {
+            "anon_mib": 101.03125,
+            "at_s": 5,
+            "file_mib": 97.6640625,
+            "median_mib": -777.23828125
+          },
+          {
+            "anon_mib": 57.19140625,
+            "at_s": 10,
+            "file_mib": 93.05859375,
+            "median_mib": -825.5
+          },
+          {
+            "anon_mib": 57.19140625,
+            "at_s": 15,
+            "file_mib": 92.31640625,
+            "median_mib": -826.4765625
+          },
+          {
+            "anon_mib": 53.41015625,
+            "at_s": 20,
+            "file_mib": 87.875,
+            "median_mib": -834.70703125
+          },
+          {
+            "anon_mib": 53.453125,
+            "at_s": 25,
+            "file_mib": 83.56640625,
+            "median_mib": -838.72265625
+          },
+          {
+            "anon_mib": 53.453125,
+            "at_s": 30,
+            "file_mib": 83.64453125,
+            "median_mib": -838.890625
+          }
+        ]
+      },
+      "policy": "alternate",
+      "sql": {
+        "bins": [
+          {
+            "at_s": 30,
+            "completed": 42,
+            "live": 1,
+            "oldest_ms": 1574.906,
+            "p95_ms": 3263.324,
+            "waiting": 3
+          },
+          {
+            "at_s": 60,
+            "completed": 52,
+            "live": 0,
+            "oldest_ms": 1909.662,
+            "p95_ms": 2143.697,
+            "waiting": 4
+          },
+          {
+            "at_s": 90,
+            "completed": 61,
+            "live": 1,
+            "oldest_ms": 885.986,
+            "p95_ms": 2048.996,
+            "waiting": 3
+          },
+          {
+            "at_s": 120,
+            "completed": 109,
+            "live": 1,
+            "oldest_ms": 1002.54,
+            "p95_ms": 1208.132,
+            "waiting": 3
+          },
+          {
+            "at_s": 150,
+            "completed": 104,
+            "live": 1,
+            "oldest_ms": 1138.89,
+            "p95_ms": 1234.739,
+            "waiting": 3
+          },
+          {
+            "at_s": 180,
+            "completed": 86,
+            "live": 1,
+            "oldest_ms": 683.071,
+            "p95_ms": 1538.37,
+            "waiting": 3
+          },
+          {
+            "at_s": 210,
+            "completed": 100,
+            "live": 1,
+            "oldest_ms": 1002.864,
+            "p95_ms": 1453.734,
+            "waiting": 3
+          },
+          {
+            "at_s": 240,
+            "completed": 95,
+            "live": 1,
+            "oldest_ms": 688.07,
+            "p95_ms": 1494.588,
+            "waiting": 3
+          },
+          {
+            "at_s": 270,
+            "completed": 65,
+            "live": 1,
+            "oldest_ms": 879.688,
+            "p95_ms": 1747.689,
+            "waiting": 3
+          },
+          {
+            "at_s": 300,
+            "completed": 74,
+            "live": 1,
+            "oldest_ms": 1117.091,
+            "p95_ms": 1661.899,
+            "waiting": 3
+          }
+        ],
+        "completed": 788,
+        "cutoff": {
+          "live": 1,
+          "oldest_ms": 1117.091,
+          "waiting": 3
+        },
+        "drain_completions": 4,
+        "gap_from_s": 2.059084,
+        "gap_s": 1.474501,
+        "gap_to_s": 3.533585,
+        "left": 0,
+        "observed_wait_s": 3.303282,
+        "rate": 2.6266666666666665,
+        "wait_p95_ms": 2143.697
+      },
+      "worker": {
+        "bins": [
+          {
+            "at_s": 30,
+            "completed": 42,
+            "live": 1,
+            "oldest_ms": 0,
+            "p95_ms": 384.02,
+            "waiting": 0
+          },
+          {
+            "at_s": 60,
+            "completed": 51,
+            "live": 1,
+            "oldest_ms": 0,
+            "p95_ms": 31.915,
+            "waiting": 0
+          },
+          {
+            "at_s": 90,
+            "completed": 45,
+            "live": 1,
+            "oldest_ms": 0,
+            "p95_ms": 16.201,
+            "waiting": 0
+          },
+          {
+            "at_s": 120,
+            "completed": 55,
+            "live": 1,
+            "oldest_ms": 0,
+            "p95_ms": 14.96,
+            "waiting": 0
+          },
+          {
+            "at_s": 150,
+            "completed": 53,
+            "live": 1,
+            "oldest_ms": 0,
+            "p95_ms": 15.337,
+            "waiting": 0
+          },
+          {
+            "at_s": 180,
+            "completed": 49,
+            "live": 1,
+            "oldest_ms": 0,
+            "p95_ms": 14.407,
+            "waiting": 0
+          },
+          {
+            "at_s": 210,
+            "completed": 51,
+            "live": 1,
+            "oldest_ms": 0,
+            "p95_ms": 11.816,
+            "waiting": 0
+          },
+          {
+            "at_s": 240,
+            "completed": 50,
+            "live": 1,
+            "oldest_ms": 0,
+            "p95_ms": 12.197,
+            "waiting": 0
+          },
+          {
+            "at_s": 270,
+            "completed": 44,
+            "live": 1,
+            "oldest_ms": 0,
+            "p95_ms": 18.038,
+            "waiting": 0
+          },
+          {
+            "at_s": 300,
+            "completed": 48,
+            "live": 1,
+            "oldest_ms": 0,
+            "p95_ms": 16.691,
+            "waiting": 0
+          }
+        ],
+        "completed": 488,
+        "cutoff": {
+          "live": 1,
+          "oldest_ms": 0,
+          "waiting": 0
+        },
+        "drain_completions": 1,
+        "gap_from_s": 2.517055,
+        "gap_s": 1.500134,
+        "gap_to_s": 4.017189,
+        "left": 0,
+        "observed_wait_s": 1.032341,
+        "rate": 1.6266666666666667,
+        "wait_p95_ms": 219.275
+      }
+    },
+    "oldest": {
+      "correct": 522,
+      "decisions": {
+        "bypasses": [
+          1,
+          4
+        ],
+        "refusals": [
+          2449,
+          5930
+        ],
+        "shared_bins_pct": [
+          9.953433333333333,
+          9.759923333333333,
+          0.0,
+          0.0,
+          3.883583333333333,
+          1.62676,
+          1.14921,
+          1.2545033333333333,
+          0.0,
+          0.0
+        ],
+        "shared_pct": 2.7627413333333335,
+        "yields": [
+          124,
+          166
+        ]
+      },
+      "drain_s": 1.279403,
+      "errors": 0,
+      "memory": {
+        "baseline_mib": 142.39453125,
+        "bins": [
+          {
+            "anon_mib": 294.63671875,
+            "at_s": 30,
+            "competing_pct": 99.79447869799478,
+            "file_mib": 83.2890625,
+            "held_mib": 242.689453125,
+            "median_mib": 235.6015625,
+            "peak_mib": 419.86328125
+          },
+          {
+            "anon_mib": 277.908203125,
+            "at_s": 60,
+            "competing_pct": 99.88888888888889,
+            "file_mib": 59.0078125,
+            "held_mib": 232.17578125,
+            "median_mib": 200.28515625,
+            "peak_mib": 349.8203125
+          },
+          {
+            "anon_mib": 313.400390625,
+            "at_s": 90,
+            "competing_pct": 92.03697516427219,
+            "file_mib": 59.4140625,
+            "held_mib": 286.1328125,
+            "median_mib": 235.8203125,
+            "peak_mib": 388.25390625
+          },
+          {
+            "anon_mib": 317.2578125,
+            "at_s": 120,
+            "competing_pct": 94.06822102275889,
+            "file_mib": 59.916015625,
+            "held_mib": 283.701171875,
+            "median_mib": 240.21484375,
+            "peak_mib": 402.0078125
+          },
+          {
+            "anon_mib": 295.84375,
+            "at_s": 150,
+            "competing_pct": 99.63327221203534,
+            "file_mib": 60.33984375,
+            "held_mib": 258.759765625,
+            "median_mib": 218.96484375,
+            "peak_mib": 385.9296875
+          },
+          {
+            "anon_mib": 305.78515625,
+            "at_s": 180,
+            "competing_pct": 98.84961653884628,
+            "file_mib": 58.515625,
+            "held_mib": 266.5,
+            "median_mib": 227.94140625,
+            "peak_mib": 373.61328125
+          },
+          {
+            "anon_mib": 307.140625,
+            "at_s": 210,
+            "competing_pct": 99.0275076410114,
+            "file_mib": 58.83984375,
+            "held_mib": 268.662109375,
+            "median_mib": 228.73046875,
+            "peak_mib": 385.703125
+          },
+          {
+            "anon_mib": 297.44921875,
+            "at_s": 240,
+            "competing_pct": 99.34978326108703,
+            "file_mib": 59.296875,
+            "held_mib": 263.697265625,
+            "median_mib": 220.0390625,
+            "peak_mib": 363.328125
+          },
+          {
+            "anon_mib": 330.76171875,
+            "at_s": 270,
+            "competing_pct": 79.41275167785236,
+            "file_mib": 59.796875,
+            "held_mib": 302.03125,
+            "median_mib": 253.67578125,
+            "peak_mib": 393.67578125
+          },
+          {
+            "anon_mib": 336.4375,
+            "at_s": 300,
+            "competing_pct": 83.97121178308413,
+            "file_mib": 60.3515625,
+            "held_mib": 318.16015625,
+            "median_mib": 260.0234375,
+            "peak_mib": 396.16796875
+          }
+        ],
+        "clock_span_us": 1.446,
+        "crossed": false,
+        "drain_growth_mib": 284.9375,
+        "idle_growth_mib": -22.08203125,
+        "initial_anon_mib": 53.58984375,
+        "initial_file_mib": 83.66796875,
+        "max_gap_ms": 36.477,
+        "max_probe_gap_ms": 284.223227,
+        "peak_mib": 419.86328125,
+        "recovery": [
+          {
+            "anon_mib": 318.20703125,
+            "at_s": 1,
+            "file_mib": 60.6640625,
+            "median_mib": 241.51171875
+          },
+          {
+            "anon_mib": 139.7578125,
+            "at_s": 5,
+            "file_mib": 60.73828125,
+            "median_mib": 62.91796875
+          },
+          {
+            "anon_mib": 58.1796875,
+            "at_s": 10,
+            "file_mib": 60.83203125,
+            "median_mib": -18.5078125
+          },
+          {
+            "anon_mib": 58.1796875,
+            "at_s": 15,
+            "file_mib": 60.9296875,
+            "median_mib": -18.3828125
+          },
+          {
+            "anon_mib": 53.94921875,
+            "at_s": 20,
+            "file_mib": 61.03125,
+            "median_mib": -22.5078125
+          },
+          {
+            "anon_mib": 53.94921875,
+            "at_s": 25,
+            "file_mib": 61.12890625,
+            "median_mib": -22.18359375
+          },
+          {
+            "anon_mib": 53.94921875,
+            "at_s": 30,
+            "file_mib": 61.2265625,
+            "median_mib": -22.10546875
+          }
+        ]
+      },
+      "policy": "oldest",
+      "sql": {
+        "bins": [
+          {
+            "at_s": 30,
+            "completed": 29,
+            "live": 0,
+            "oldest_ms": 3033.051,
+            "p95_ms": 5080.527,
+            "waiting": 4
+          },
+          {
+            "at_s": 60,
+            "completed": 31,
+            "live": 0,
+            "oldest_ms": 1775.673,
+            "p95_ms": 3924.004,
+            "waiting": 4
+          },
+          {
+            "at_s": 90,
+            "completed": 56,
+            "live": 1,
+            "oldest_ms": 1049.987,
+            "p95_ms": 2724.566,
+            "waiting": 3
+          },
+          {
+            "at_s": 120,
+            "completed": 56,
+            "live": 0,
+            "oldest_ms": 2939.325,
+            "p95_ms": 2679.244,
+            "waiting": 4
+          },
+          {
+            "at_s": 150,
+            "completed": 42,
+            "live": 0,
+            "oldest_ms": 1538.934,
+            "p95_ms": 3219.63,
+            "waiting": 4
+          },
+          {
+            "at_s": 180,
+            "completed": 52,
+            "live": 1,
+            "oldest_ms": 778.617,
+            "p95_ms": 2437.964,
+            "waiting": 3
+          },
+          {
+            "at_s": 210,
+            "completed": 52,
+            "live": 0,
+            "oldest_ms": 1277.542,
+            "p95_ms": 2610.815,
+            "waiting": 4
+          },
+          {
+            "at_s": 240,
+            "completed": 46,
+            "live": 1,
+            "oldest_ms": 1368.595,
+            "p95_ms": 2743.535,
+            "waiting": 3
+          },
+          {
+            "at_s": 270,
+            "completed": 79,
+            "live": 0,
+            "oldest_ms": 893.644,
+            "p95_ms": 1765.098,
+            "waiting": 4
+          },
+          {
+            "at_s": 300,
+            "completed": 75,
+            "live": 1,
+            "oldest_ms": 835.299,
+            "p95_ms": 1443.023,
+            "waiting": 3
+          }
+        ],
+        "completed": 518,
+        "cutoff": {
+          "live": 1,
+          "oldest_ms": 835.299,
+          "waiting": 3
+        },
+        "drain_completions": 4,
+        "gap_from_s": 21.244449,
+        "gap_s": 2.379033,
+        "gap_to_s": 23.623482,
+        "left": 0,
+        "observed_wait_s": 5.336417,
+        "rate": 1.7266666666666666,
+        "wait_p95_ms": 3470.826
+      },
+      "worker": {
+        "bins": [
+          {
+            "at_s": 30,
+            "completed": 10,
+            "live": 1,
+            "oldest_ms": 0,
+            "p95_ms": 3943.744,
+            "waiting": 0
+          },
+          {
+            "at_s": 60,
+            "completed": 11,
+            "live": 1,
+            "oldest_ms": 0,
+            "p95_ms": 3844.797,
+            "waiting": 0
+          },
+          {
+            "at_s": 90,
+            "completed": 15,
+            "live": 0,
+            "oldest_ms": 58.99,
+            "p95_ms": 2561.712,
+            "waiting": 1
+          },
+          {
+            "at_s": 120,
+            "completed": 13,
+            "live": 1,
+            "oldest_ms": 0,
+            "p95_ms": 2831.944,
+            "waiting": 0
+          },
+          {
+            "at_s": 150,
+            "completed": 12,
+            "live": 1,
+            "oldest_ms": 0,
+            "p95_ms": 2994.799,
+            "waiting": 0
+          },
+          {
+            "at_s": 180,
+            "completed": 14,
+            "live": 0,
+            "oldest_ms": 1166.547,
+            "p95_ms": 2262.623,
+            "waiting": 1
+          },
+          {
+            "at_s": 210,
+            "completed": 13,
+            "live": 1,
+            "oldest_ms": 0,
+            "p95_ms": 2372.285,
+            "waiting": 0
+          },
+          {
+            "at_s": 240,
+            "completed": 13,
+            "live": 0,
+            "oldest_ms": 522.934,
+            "p95_ms": 2863.444,
+            "waiting": 1
+          },
+          {
+            "at_s": 270,
+            "completed": 19,
+            "live": 1,
+            "oldest_ms": 0,
+            "p95_ms": 1480.41,
+            "waiting": 0
+          },
+          {
+            "at_s": 300,
+            "completed": 19,
+            "live": 0,
+            "oldest_ms": 1107.997,
+            "p95_ms": 1259.168,
+            "waiting": 1
+          }
+        ],
+        "completed": 139,
+        "cutoff": {
+          "live": 0,
+          "oldest_ms": 1107.997,
+          "waiting": 1
+        },
+        "drain_completions": 1,
+        "gap_from_s": 2.912711,
+        "gap_s": 5.037639,
+        "gap_to_s": 7.95035,
+        "left": 0,
+        "observed_wait_s": 3.943744,
+        "rate": 0.4633333333333333,
+        "wait_p95_ms": 3192.051
+      }
+    },
+    "retry": {
+      "correct": 149,
+      "decisions": {
+        "bypasses": [
+          8,
+          7
+        ],
+        "refusals": [
+          9254,
+          143
+        ],
+        "shared_bins_pct": [
+          11.08743,
+          10.426856666666668,
+          10.098586666666666,
+          9.636103333333333,
+          12.761326666666667,
+          9.92764,
+          13.212753333333334,
+          12.319093333333333,
+          11.920936666666666,
+          9.999313333333333
+        ],
+        "shared_pct": 11.139004,
+        "yields": [
+          0,
+          0
+        ]
+      },
+      "drain_s": 1.082467,
+      "errors": 0,
+      "memory": {
+        "baseline_mib": 969.92578125,
+        "bins": [
+          {
+            "anon_mib": 340.3984375,
+            "at_s": 30,
+            "competing_pct": 27.96893600136047,
+            "file_mib": 914.74609375,
+            "held_mib": 237.1328125,
+            "median_mib": 291.123046875,
+            "peak_mib": 397.953125
+          },
+          {
+            "anon_mib": 340.359375,
+            "at_s": 60,
+            "competing_pct": 22.049925862068967,
+            "file_mib": 915.3828125,
+            "held_mib": 244.1640625,
+            "median_mib": 291.7265625,
+            "peak_mib": 374.5078125
+          },
+          {
+            "anon_mib": 340.15234375,
+            "at_s": 90,
+            "competing_pct": 36.83121888851006,
+            "file_mib": 916.01171875,
+            "held_mib": 226.5703125,
+            "median_mib": 291.93359375,
+            "peak_mib": 394.0546875
+          },
+          {
+            "anon_mib": 342.8984375,
+            "at_s": 120,
+            "competing_pct": 27.815484921178886,
+            "file_mib": 916.64453125,
+            "held_mib": 237.46484375,
+            "median_mib": 295.18359375,
+            "peak_mib": 392.59375
+          },
+          {
+            "anon_mib": 339.80859375,
+            "at_s": 150,
+            "competing_pct": 60.36643623897038,
+            "file_mib": 917.2421875,
+            "held_mib": 236.3671875,
+            "median_mib": 292.6484375,
+            "peak_mib": 381.8359375
+          },
+          {
+            "anon_mib": 332.58984375,
+            "at_s": 180,
+            "competing_pct": 53.030644434429924,
+            "file_mib": 917.83203125,
+            "held_mib": 232.890625,
+            "median_mib": 285.96875,
+            "peak_mib": 391.6171875
+          },
+          {
+            "anon_mib": 334.578125,
+            "at_s": 210,
+            "competing_pct": 68.43874292756708,
+            "file_mib": 918.41015625,
+            "held_mib": 217.26171875,
+            "median_mib": 289.81640625,
+            "peak_mib": 375.41015625
+          },
+          {
+            "anon_mib": 344.61328125,
+            "at_s": 240,
+            "competing_pct": 56.92723586393332,
+            "file_mib": 918.98828125,
+            "held_mib": 236.40625,
+            "median_mib": 299.9140625,
+            "peak_mib": 430.27734375
+          },
+          {
+            "anon_mib": 338.140625,
+            "at_s": 270,
+            "competing_pct": 58.37088778729157,
+            "file_mib": 919.58203125,
+            "held_mib": 228.765625,
+            "median_mib": 293.4453125,
+            "peak_mib": 390.04296875
+          },
+          {
+            "anon_mib": 337.94921875,
+            "at_s": 300,
+            "competing_pct": 55.88235294117647,
+            "file_mib": 920.16796875,
+            "held_mib": 222.375,
+            "median_mib": 293.73046875,
+            "peak_mib": 399.10546875
+          }
+        ],
+        "clock_span_us": 1.805,
+        "crossed": false,
+        "drain_growth_mib": 283.69140625,
+        "idle_growth_mib": 9.88671875,
+        "initial_anon_mib": 50.83203125,
+        "initial_file_mib": 914.43359375,
+        "max_gap_ms": 40.417,
+        "max_probe_gap_ms": 69.548344,
+        "peak_mib": 430.27734375,
+        "recovery": [
+          {
+            "anon_mib": 319.84375,
+            "at_s": 1,
+            "file_mib": 920.5,
+            "median_mib": 275.3125
+          },
+          {
+            "anon_mib": 146.48828125,
+            "at_s": 5,
+            "file_mib": 920.58203125,
+            "median_mib": 101.97265625
+          },
+          {
+            "anon_mib": 60.58984375,
+            "at_s": 10,
+            "file_mib": 920.68359375,
+            "median_mib": 15.9453125
+          },
+          {
+            "anon_mib": 60.58984375,
+            "at_s": 15,
+            "file_mib": 920.7890625,
+            "median_mib": 16.5078125
+          },
+          {
+            "anon_mib": 53.65625,
+            "at_s": 20,
+            "file_mib": 920.890625,
+            "median_mib": 9.68359375
+          },
+          {
+            "anon_mib": 53.65625,
+            "at_s": 25,
+            "file_mib": 920.984375,
+            "median_mib": 9.78125
+          },
+          {
+            "anon_mib": 53.65625,
+            "at_s": 30,
+            "file_mib": 921.078125,
+            "median_mib": 9.8828125
+          }
+        ]
+      },
+      "policy": "retry",
+      "sql": {
+        "bins": [
+          {
+            "at_s": 30,
+            "completed": 14,
+            "live": 1,
+            "oldest_ms": 5862.293,
+            "p95_ms": 10561.927,
+            "waiting": 3
+          },
+          {
+            "at_s": 60,
+            "completed": 17,
+            "live": 0,
+            "oldest_ms": 5380.584,
+            "p95_ms": 8872.028,
+            "waiting": 4
+          },
+          {
+            "at_s": 90,
+            "completed": 13,
+            "live": 0,
+            "oldest_ms": 7196.454,
+            "p95_ms": 10084.823,
+            "waiting": 4
+          },
+          {
+            "at_s": 120,
+            "completed": 13,
+            "live": 0,
+            "oldest_ms": 8016.563,
+            "p95_ms": 10777.404,
+            "waiting": 4
+          },
+          {
+            "at_s": 150,
+            "completed": 13,
+            "live": 0,
+            "oldest_ms": 7463.342,
+            "p95_ms": 11233.357,
+            "waiting": 4
+          },
+          {
+            "at_s": 180,
+            "completed": 17,
+            "live": 0,
+            "oldest_ms": 3705.133,
+            "p95_ms": 10201.663,
+            "waiting": 4
+          },
+          {
+            "at_s": 210,
+            "completed": 13,
+            "live": 0,
+            "oldest_ms": 8517.158,
+            "p95_ms": 10877.254,
+            "waiting": 4
+          },
+          {
+            "at_s": 240,
+            "completed": 21,
+            "live": 0,
+            "oldest_ms": 6358.072,
+            "p95_ms": 9091.065,
+            "waiting": 4
+          },
+          {
+            "at_s": 270,
+            "completed": 13,
+            "live": 1,
+            "oldest_ms": 6735.005,
+            "p95_ms": 9816.353,
+            "waiting": 3
+          },
+          {
+            "at_s": 300,
+            "completed": 11,
+            "live": 0,
+            "oldest_ms": 10165.395,
+            "p95_ms": 10776.229,
+            "waiting": 4
+          }
+        ],
+        "completed": 145,
+        "cutoff": {
+          "live": 0,
+          "oldest_ms": 10165.395,
+          "waiting": 4
+        },
+        "drain_completions": 4,
+        "gap_from_s": 177.310696,
+        "gap_s": 3.868397,
+        "gap_to_s": 181.179093,
+        "left": 0,
+        "observed_wait_s": 11.233357,
+        "rate": 0.48333333333333334,
+        "wait_p95_ms": 10727.233
+      },
+      "worker": {
+        "bins": [
+          {
+            "at_s": 30,
+            "completed": 63,
+            "live": 1,
+            "oldest_ms": 0,
+            "p95_ms": 4.568,
+            "waiting": 0
+          },
+          {
+            "at_s": 60,
+            "completed": 66,
+            "live": 1,
+            "oldest_ms": 0,
+            "p95_ms": 2.823,
+            "waiting": 0
+          },
+          {
+            "at_s": 90,
+            "completed": 63,
+            "live": 1,
+            "oldest_ms": 0,
+            "p95_ms": 3.455,
+            "waiting": 0
+          },
+          {
+            "at_s": 120,
+            "completed": 64,
+            "live": 1,
+            "oldest_ms": 0,
+            "p95_ms": 2.802,
+            "waiting": 0
+          },
+          {
+            "at_s": 150,
+            "completed": 59,
+            "live": 1,
+            "oldest_ms": 0,
+            "p95_ms": 14.352,
+            "waiting": 0
+          },
+          {
+            "at_s": 180,
+            "completed": 55,
+            "live": 1,
+            "oldest_ms": 0,
+            "p95_ms": 5.438,
+            "waiting": 0
+          },
+          {
+            "at_s": 210,
+            "completed": 58,
+            "live": 1,
+            "oldest_ms": 0,
+            "p95_ms": 14.731,
+            "waiting": 0
+          },
+          {
+            "at_s": 240,
+            "completed": 58,
+            "live": 1,
+            "oldest_ms": 0,
+            "p95_ms": 4.574,
+            "waiting": 0
+          },
+          {
+            "at_s": 270,
+            "completed": 61,
+            "live": 1,
+            "oldest_ms": 0,
+            "p95_ms": 4.056,
+            "waiting": 0
+          },
+          {
+            "at_s": 300,
+            "completed": 61,
+            "live": 1,
+            "oldest_ms": 0,
+            "p95_ms": 3.921,
+            "waiting": 0
+          }
+        ],
+        "completed": 608,
+        "cutoff": {
+          "live": 1,
+          "oldest_ms": 0,
+          "waiting": 0
+        },
+        "drain_completions": 1,
+        "gap_from_s": 174.330958,
+        "gap_s": 3.498647,
+        "gap_to_s": 177.829605,
+        "left": 0,
+        "observed_wait_s": 2.993834,
+        "rate": 2.026666666666667,
+        "wait_p95_ms": 4.777
+      }
+    }
+  }
+}

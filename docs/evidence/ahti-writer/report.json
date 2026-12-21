@@ -1,0 +1,4970 @@
+{
+  "ceiling_mib": 961.25,
+  "cooperative": {
+    "audit": {
+      "after_six_chunks": {
+        "alternate": {
+          "max_sql_wait_available_mib": 43.875,
+          "n": 16,
+          "new_grants": 0,
+          "sql_waits": 966,
+          "worker_waits": 0,
+          "worker_yields": 1002
+        },
+        "retry": {
+          "max_sql_wait_available_mib": 42.5703125,
+          "n": 15,
+          "new_grants": 0,
+          "sql_waits": 678,
+          "worker_waits": 678,
+          "worker_yields": 0
+        }
+      },
+      "appends": 191,
+      "below_chunk": 50,
+      "isolated": 171,
+      "last_example": {
+        "available_mib": 8.4375,
+        "end_us": 231696900615,
+        "pending_mib": 384.0,
+        "refill": 4,
+        "requests_mib": {
+          "sql": 224.0,
+          "worker": 128.0,
+          "writer": 64.0
+        },
+        "span_ms": 8.784,
+        "start_us": 231696891831,
+        "trial": 8
+      },
+      "losses": [
+        {
+          "anon_delta_mib": -127.8203125,
+          "chunk": 3,
+          "current_delta_mib": -63.75,
+          "refill": 1,
+          "trial": 2
+        },
+        {
+          "anon_delta_mib": -113.4140625,
+          "chunk": 3,
+          "current_delta_mib": -21.578125,
+          "refill": 4,
+          "trial": 3
+        },
+        {
+          "anon_delta_mib": -65.72265625,
+          "chunk": 1,
+          "current_delta_mib": -2.2578125,
+          "refill": 2,
+          "trial": 5
+        }
+      ],
+      "matched": 143,
+      "refusals": {
+        "sql": {
+          "refills": 29,
+          "verified": 496,
+          "waits": 1693,
+          "with_waits": 32,
+          "zero": 1189
+        },
+        "worker": {
+          "refills": 13,
+          "verified": 238,
+          "waits": 678,
+          "with_waits": 15,
+          "zero": 437
+        },
+        "writer": {
+          "refills": 25,
+          "verified": 422,
+          "waits": 1489,
+          "with_waits": 28,
+          "zero": 1063
+        }
+      }
+    },
+    "build": {
+      "client": "52d367638481c166e1b2123a83a627a49bfbd0460e4ac1cc4924d28c24b01823",
+      "guard": "2f21327349092ceecb924df89189f2e86542fcf9c99a721ee614eadcf55aa7cf",
+      "hz": 100,
+      "limit": 6442450944,
+      "linux": "7.3.6-300.fc45.x86_64",
+      "masks": [
+        [
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          9,
+          10,
+          12,
+          13,
+          14,
+          15
+        ]
+      ],
+      "revision": "466d43e554fe025bc9008cddc428d3420beab291",
+      "server": "63d5587d78e7ec986e1e731360d0a9edc74931bf2c72c130ba3f5c623f4269e3",
+      "start_utc": "2026-12-18T01:16:52Z",
+      "swap": 0,
+      "worker": "42a73531222f400350f4929ef09353a3d733a69c4cc55201069e4386cde2585e"
+    },
+    "by_size": {
+      "384": {
+        "by_deadline": 4,
+        "complete": 4,
+        "controlled": 4,
+        "crossed": 0,
+        "n": 4,
+        "no_progress": 0,
+        "peak": {
+          "maximum": 734.796875,
+          "median": 704.095703125,
+          "minimum": 658.140625,
+          "n": 4
+        },
+        "quiet_end": 3,
+        "requested_mib": 1536,
+        "resume_ms": {
+          "maximum": 108.73,
+          "median": 77.661,
+          "minimum": 59.399,
+          "n": 4
+        },
+        "sql": {
+          "completions": 8,
+          "next_grant_ms": {
+            "maximum": 108.73,
+            "median": 62.4775,
+            "minimum": 50.035,
+            "n": 4
+          },
+          "no_completions": 0,
+          "no_grants": 2,
+          "quiet_end": 4
+        },
+        "worker": {
+          "completions": 14,
+          "next_grant_ms": {
+            "maximum": 81.95,
+            "median": 50.083,
+            "minimum": 38.461,
+            "n": 4
+          },
+          "no_completions": 0,
+          "no_grants": 0,
+          "quiet_end": 3
+        },
+        "written": {
+          "maximum": 384,
+          "median": 384.0,
+          "minimum": 384,
+          "n": 4
+        },
+        "written_mib": 1536
+      },
+      "448": {
+        "by_deadline": 0,
+        "complete": 0,
+        "controlled": 4,
+        "crossed": 0,
+        "n": 4,
+        "no_progress": 0,
+        "peak": {
+          "maximum": 750.0390625,
+          "median": 722.1875,
+          "minimum": 677.828125,
+          "n": 4
+        },
+        "quiet_end": 4,
+        "requested_mib": 1792,
+        "resume_ms": {
+          "maximum": 93.162,
+          "median": 77.586,
+          "minimum": 75.374,
+          "n": 4
+        },
+        "sql": {
+          "completions": 7,
+          "next_grant_ms": {
+            "maximum": 93.162,
+            "median": 47.7495,
+            "minimum": 43.177,
+            "n": 4
+          },
+          "no_completions": 0,
+          "no_grants": 3,
+          "quiet_end": 4
+        },
+        "worker": {
+          "completions": 9,
+          "next_grant_ms": {
+            "maximum": 78.926,
+            "median": 75.81,
+            "minimum": 27.68,
+            "n": 4
+          },
+          "no_completions": 0,
+          "no_grants": 0,
+          "quiet_end": 4
+        },
+        "written": {
+          "maximum": 384,
+          "median": 384.0,
+          "minimum": 384,
+          "n": 4
+        },
+        "written_mib": 1536
+      },
+      "512": {
+        "by_deadline": 0,
+        "complete": 0,
+        "controlled": 4,
+        "crossed": 0,
+        "n": 4,
+        "no_progress": 0,
+        "peak": {
+          "maximum": 735.98828125,
+          "median": 721.08984375,
+          "minimum": 686.35546875,
+          "n": 4
+        },
+        "quiet_end": 3,
+        "requested_mib": 2048,
+        "resume_ms": {
+          "maximum": 111.427,
+          "median": 86.6905,
+          "minimum": 64.953,
+          "n": 4
+        },
+        "sql": {
+          "completions": 8,
+          "next_grant_ms": {
+            "maximum": 111.427,
+            "median": 60.655,
+            "minimum": 53.888,
+            "n": 4
+          },
+          "no_completions": 0,
+          "no_grants": 1,
+          "quiet_end": 4
+        },
+        "worker": {
+          "completions": 16,
+          "next_grant_ms": {
+            "maximum": 377.076,
+            "median": 86.6905,
+            "minimum": 31.022,
+            "n": 4
+          },
+          "no_completions": 0,
+          "no_grants": 0,
+          "quiet_end": 3
+        },
+        "written": {
+          "maximum": 384,
+          "median": 384.0,
+          "minimum": 320,
+          "n": 4
+        },
+        "written_mib": 1472
+      },
+      "576": {
+        "by_deadline": 0,
+        "complete": 0,
+        "controlled": 4,
+        "crossed": 0,
+        "n": 4,
+        "no_progress": 0,
+        "peak": {
+          "maximum": 736.8125,
+          "median": 726.48828125,
+          "minimum": 690.6484375,
+          "n": 4
+        },
+        "quiet_end": 3,
+        "requested_mib": 2304,
+        "resume_ms": {
+          "maximum": 88.682,
+          "median": 85.02449999999999,
+          "minimum": 69.703,
+          "n": 4
+        },
+        "sql": {
+          "completions": 7,
+          "next_grant_ms": {
+            "maximum": 88.682,
+            "median": 69.3065,
+            "minimum": 40.378,
+            "n": 4
+          },
+          "no_completions": 0,
+          "no_grants": 2,
+          "quiet_end": 4
+        },
+        "worker": {
+          "completions": 14,
+          "next_grant_ms": {
+            "maximum": 83.109,
+            "median": 50.8945,
+            "minimum": 19.018,
+            "n": 4
+          },
+          "no_completions": 0,
+          "no_grants": 0,
+          "quiet_end": 3
+        },
+        "written": {
+          "maximum": 384,
+          "median": 384.0,
+          "minimum": 384,
+          "n": 4
+        },
+        "written_mib": 1536
+      },
+      "640": {
+        "by_deadline": 0,
+        "complete": 0,
+        "controlled": 4,
+        "crossed": 0,
+        "n": 4,
+        "no_progress": 0,
+        "peak": {
+          "maximum": 746.10546875,
+          "median": 727.76171875,
+          "minimum": 717.87890625,
+          "n": 4
+        },
+        "quiet_end": 4,
+        "requested_mib": 2560,
+        "resume_ms": {
+          "maximum": 95.896,
+          "median": 75.5175,
+          "minimum": 70.47,
+          "n": 4
+        },
+        "sql": {
+          "completions": 6,
+          "next_grant_ms": {
+            "maximum": 95.896,
+            "median": 62.122,
+            "minimum": 38.974,
+            "n": 4
+          },
+          "no_completions": 0,
+          "no_grants": 2,
+          "quiet_end": 4
+        },
+        "worker": {
+          "completions": 8,
+          "next_grant_ms": {
+            "maximum": 76.438,
+            "median": 59.0535,
+            "minimum": 25.914,
+            "n": 4
+          },
+          "no_completions": 0,
+          "no_grants": 0,
+          "quiet_end": 4
+        },
+        "written": {
+          "maximum": 384,
+          "median": 384.0,
+          "minimum": 384,
+          "n": 4
+        },
+        "written_mib": 1536
+      },
+      "704": {
+        "by_deadline": 0,
+        "complete": 0,
+        "controlled": 4,
+        "crossed": 0,
+        "n": 4,
+        "no_progress": 0,
+        "peak": {
+          "maximum": 725.79296875,
+          "median": 717.271484375,
+          "minimum": 682.62109375,
+          "n": 4
+        },
+        "quiet_end": 3,
+        "requested_mib": 2816,
+        "resume_ms": {
+          "maximum": 100.69,
+          "median": 80.06450000000001,
+          "minimum": 60.952,
+          "n": 4
+        },
+        "sql": {
+          "completions": 6,
+          "next_grant_ms": {
+            "maximum": 100.69,
+            "median": 43.641999999999996,
+            "minimum": 31.793,
+            "n": 4
+          },
+          "no_completions": 0,
+          "no_grants": 3,
+          "quiet_end": 4
+        },
+        "worker": {
+          "completions": 14,
+          "next_grant_ms": {
+            "maximum": 82.974,
+            "median": 69.0535,
+            "minimum": 43.79,
+            "n": 4
+          },
+          "no_completions": 0,
+          "no_grants": 0,
+          "quiet_end": 3
+        },
+        "written": {
+          "maximum": 384,
+          "median": 384.0,
+          "minimum": 384,
+          "n": 4
+        },
+        "written_mib": 1536
+      },
+      "768": {
+        "by_deadline": 0,
+        "complete": 0,
+        "controlled": 4,
+        "crossed": 0,
+        "n": 4,
+        "no_progress": 0,
+        "peak": {
+          "maximum": 733.921875,
+          "median": 724.15234375,
+          "minimum": 683.703125,
+          "n": 4
+        },
+        "quiet_end": 2,
+        "requested_mib": 3072,
+        "resume_ms": {
+          "maximum": 187.007,
+          "median": 82.46549999999999,
+          "minimum": 78.176,
+          "n": 4
+        },
+        "sql": {
+          "completions": 6,
+          "next_grant_ms": {
+            "maximum": 187.007,
+            "median": 67.3905,
+            "minimum": 48.41,
+            "n": 4
+          },
+          "no_completions": 0,
+          "no_grants": 2,
+          "quiet_end": 4
+        },
+        "worker": {
+          "completions": 20,
+          "next_grant_ms": {
+            "maximum": 80.613,
+            "median": 74.71350000000001,
+            "minimum": 26.787,
+            "n": 4
+          },
+          "no_completions": 0,
+          "no_grants": 0,
+          "quiet_end": 2
+        },
+        "written": {
+          "maximum": 384,
+          "median": 384.0,
+          "minimum": 384,
+          "n": 4
+        },
+        "written_mib": 1536
+      },
+      "832": {
+        "by_deadline": 0,
+        "complete": 0,
+        "controlled": 4,
+        "crossed": 0,
+        "n": 4,
+        "no_progress": 0,
+        "peak": {
+          "maximum": 729.42578125,
+          "median": 726.392578125,
+          "minimum": 703.3203125,
+          "n": 4
+        },
+        "quiet_end": 2,
+        "requested_mib": 3328,
+        "resume_ms": {
+          "maximum": 182.156,
+          "median": 105.5215,
+          "minimum": 72.567,
+          "n": 4
+        },
+        "sql": {
+          "completions": 4,
+          "next_grant_ms": {
+            "maximum": 182.156,
+            "median": 96.7145,
+            "minimum": 31.994,
+            "n": 4
+          },
+          "no_completions": 0,
+          "no_grants": 4,
+          "quiet_end": 4
+        },
+        "worker": {
+          "completions": 18,
+          "next_grant_ms": {
+            "maximum": 73.275,
+            "median": 70.5415,
+            "minimum": 23.893,
+            "n": 4
+          },
+          "no_completions": 0,
+          "no_grants": 0,
+          "quiet_end": 2
+        },
+        "written": {
+          "maximum": 384,
+          "median": 384.0,
+          "minimum": 384,
+          "n": 4
+        },
+        "written_mib": 1536
+      }
+    },
+    "overall": {
+      "by_deadline": 4,
+      "complete": 4,
+      "controlled": 32,
+      "crossed": 0,
+      "n": 32,
+      "no_progress": 0,
+      "peak": {
+        "maximum": 750.0390625,
+        "median": 724.248046875,
+        "minimum": 658.140625,
+        "n": 32
+      },
+      "quiet_end": 24,
+      "requested_mib": 19456,
+      "resume_ms": {
+        "maximum": 187.007,
+        "median": 81.2815,
+        "minimum": 59.399,
+        "n": 32
+      },
+      "sql": {
+        "completions": 52,
+        "next_grant_ms": {
+          "maximum": 187.007,
+          "median": 54.7745,
+          "minimum": 31.793,
+          "n": 32
+        },
+        "no_completions": 0,
+        "no_grants": 19,
+        "quiet_end": 32
+      },
+      "worker": {
+        "completions": 113,
+        "next_grant_ms": {
+          "maximum": 377.076,
+          "median": 70.8605,
+          "minimum": 19.018,
+          "n": 32
+        },
+        "no_completions": 0,
+        "no_grants": 0,
+        "quiet_end": 24
+      },
+      "written": {
+        "maximum": 384,
+        "median": 384.0,
+        "minimum": 320,
+        "n": 32
+      },
+      "written_mib": 12224
+    },
+    "ranges": {
+      "competing_pct": {
+        "maximum": 47.855772486175375,
+        "median": 29.556425744639654,
+        "minimum": 8.97309680777238,
+        "n": 8
+      },
+      "drain_s": {
+        "maximum": 0.962794,
+        "median": 0.607702,
+        "minimum": 0.470966,
+        "n": 8
+      },
+      "max_gap_ms": {
+        "maximum": 17.59,
+        "median": 10.072,
+        "minimum": 8.393,
+        "n": 8
+      },
+      "max_probe_gap_ms": {
+        "maximum": 54.812362,
+        "median": 13.8367275,
+        "minimum": 11.33763,
+        "n": 8
+      },
+      "peak_mib": {
+        "maximum": 750.0390625,
+        "median": 735.392578125,
+        "minimum": 727.8984375,
+        "n": 8
+      },
+      "sql_gap_s": {
+        "maximum": 4.333468,
+        "median": 4.2080205,
+        "minimum": 4.131697,
+        "n": 8
+      },
+      "sql_wait_s": {
+        "maximum": 4.972717,
+        "median": 4.5811815,
+        "minimum": 4.492508,
+        "n": 8
+      },
+      "worker_gap_s": {
+        "maximum": 3.828159,
+        "median": 3.789396,
+        "minimum": 3.748105,
+        "n": 8
+      },
+      "worker_wait_s": {
+        "maximum": 3.363566,
+        "median": 3.3111249999999997,
+        "minimum": 3.263001,
+        "n": 8
+      }
+    },
+    "totals": {
+      "all_chunks": 338,
+      "chunks": 330,
+      "correct": 692,
+      "crossed": 0,
+      "errors": 0,
+      "left": 0,
+      "sql": 660
+    },
+    "trials": [
+      {
+        "all_chunks": 49,
+        "chunks": 48,
+        "competing_pct": 20.857291414752115,
+        "correct": 92,
+        "crossed": false,
+        "drain_s": 0.591778,
+        "errors": 0,
+        "initial_room_mib": 896.7890625,
+        "left": 0,
+        "max_gap_ms": 10.013,
+        "max_probe_gap_ms": 16.330098,
+        "peak_mib": 734.796875,
+        "policy": "retry",
+        "pulses": [
+          {
+            "at_s": 3.000166,
+            "audit": {
+              "below_chunk": 2,
+              "decisions": {
+                "sql": {
+                  "admits": 0,
+                  "max_wait_available_mib": 27.01171875,
+                  "min_permits": 4,
+                  "verified": 32,
+                  "waits": 64,
+                  "yields": 0,
+                  "zero": 32
+                },
+                "worker": {
+                  "admits": 0,
+                  "max_wait_available_mib": 27.01171875,
+                  "min_permits": 2,
+                  "verified": 32,
+                  "waits": 64,
+                  "yields": 0,
+                  "zero": 32
+                },
+                "writer": {
+                  "admits": 0,
+                  "max_wait_available_mib": null,
+                  "min_permits": null,
+                  "verified": 0,
+                  "waits": 0,
+                  "yields": 0,
+                  "zero": 0
+                }
+              },
+              "example": null,
+              "isolated": 6,
+              "losses": [],
+              "matched": 4
+            },
+            "before_release": {
+              "file_mib": 384.0,
+              "last_wait_available_mib": null,
+              "last_wait_pending_mib": null,
+              "other_pending_mib": 0,
+              "room_mib": 355.55078125,
+              "writer_pending_mib": 384,
+              "writer_waits_last_second": 0
+            },
+            "by_deadline": true,
+            "complete": true,
+            "controlled": true,
+            "crossed": false,
+            "first_chunk_ms": 39.835,
+            "granted": 6,
+            "last_chunk_ms": 2247.046,
+            "peak_mib": 734.796875,
+            "refusals": 263,
+            "residual_mib": 0.0,
+            "resume_ms": 73.372,
+            "shmem_mib": 384.0,
+            "size_mib": 384,
+            "sql": {
+              "completions": 1,
+              "late_completions": 0,
+              "new_grants": 0,
+              "next_grant_ms": 73.372
+            },
+            "worker": {
+              "completions": 2,
+              "late_completions": 0,
+              "new_grants": 1,
+              "next_grant_ms": 40.767
+            },
+            "writer_waits": 70,
+            "written_mib": 384
+          },
+          {
+            "at_s": 10.000504,
+            "audit": {
+              "below_chunk": 2,
+              "decisions": {
+                "sql": {
+                  "admits": 0,
+                  "max_wait_available_mib": 14.35546875,
+                  "min_permits": 4,
+                  "verified": 14,
+                  "waits": 61,
+                  "yields": 0,
+                  "zero": 47
+                },
+                "worker": {
+                  "admits": 0,
+                  "max_wait_available_mib": 14.35546875,
+                  "min_permits": 2,
+                  "verified": 14,
+                  "waits": 62,
+                  "yields": 0,
+                  "zero": 47
+                },
+                "writer": {
+                  "admits": 0,
+                  "max_wait_available_mib": 14.35546875,
+                  "min_permits": 1,
+                  "verified": 15,
+                  "waits": 62,
+                  "yields": 0,
+                  "zero": 47
+                }
+              },
+              "example": {
+                "available_mib": 14.35546875,
+                "end_us": 231250743947,
+                "pending_mib": 384.0,
+                "requests_mib": {
+                  "sql": 224.0,
+                  "worker": 128.0,
+                  "writer": 64.0
+                },
+                "span_ms": 23.929,
+                "start_us": 231250720018
+              },
+              "isolated": 4,
+              "losses": [],
+              "matched": 4
+            },
+            "before_release": {
+              "file_mib": 384.0,
+              "last_wait_available_mib": 14.35546875,
+              "last_wait_pending_mib": 384.0,
+              "other_pending_mib": 0,
+              "room_mib": 332.359375,
+              "writer_pending_mib": 384,
+              "writer_waits_last_second": 37
+            },
+            "by_deadline": false,
+            "complete": false,
+            "controlled": true,
+            "crossed": false,
+            "first_chunk_ms": 43.472,
+            "granted": 6,
+            "last_chunk_ms": 2349.452,
+            "peak_mib": 725.265625,
+            "refusals": 265,
+            "residual_mib": 0.0,
+            "resume_ms": 93.162,
+            "shmem_mib": 384.0,
+            "size_mib": 448,
+            "sql": {
+              "completions": 1,
+              "late_completions": 0,
+              "new_grants": 0,
+              "next_grant_ms": 93.162
+            },
+            "worker": {
+              "completions": 2,
+              "late_completions": 0,
+              "new_grants": 1,
+              "next_grant_ms": 27.68
+            },
+            "writer_waits": 136,
+            "written_mib": 384
+          },
+          {
+            "at_s": 17.000103,
+            "audit": {
+              "below_chunk": 0,
+              "decisions": {
+                "sql": {
+                  "admits": 0,
+                  "max_wait_available_mib": 37.26953125,
+                  "min_permits": 3,
+                  "verified": 2,
+                  "waits": 49,
+                  "yields": 0,
+                  "zero": 47
+                },
+                "worker": {
+                  "admits": 3,
+                  "max_wait_available_mib": null,
+                  "min_permits": null,
+                  "verified": 0,
+                  "waits": 0,
+                  "yields": 0,
+                  "zero": 0
+                },
+                "writer": {
+                  "admits": 0,
+                  "max_wait_available_mib": 19.796875,
+                  "min_permits": 1,
+                  "verified": 3,
+                  "waits": 49,
+                  "yields": 0,
+                  "zero": 46
+                }
+              },
+              "example": null,
+              "isolated": 5,
+              "losses": [],
+              "matched": 5
+            },
+            "before_release": {
+              "file_mib": 320.0,
+              "last_wait_available_mib": 0.0,
+              "last_wait_pending_mib": 448.0,
+              "other_pending_mib": 0,
+              "room_mib": 454.1484375,
+              "writer_pending_mib": 320,
+              "writer_waits_last_second": 37
+            },
+            "by_deadline": false,
+            "complete": false,
+            "controlled": true,
+            "crossed": false,
+            "first_chunk_ms": 43.528,
+            "granted": 5,
+            "last_chunk_ms": 2693.57,
+            "peak_mib": 686.35546875,
+            "refusals": 132,
+            "residual_mib": 0.0,
+            "resume_ms": 64.953,
+            "shmem_mib": 320.0,
+            "size_mib": 512,
+            "sql": {
+              "completions": 3,
+              "late_completions": 0,
+              "new_grants": 2,
+              "next_grant_ms": 64.953
+            },
+            "worker": {
+              "completions": 9,
+              "late_completions": 5,
+              "new_grants": 9,
+              "next_grant_ms": 377.076
+            },
+            "writer_waits": 131,
+            "written_mib": 320
+          },
+          {
+            "at_s": 24.0001,
+            "audit": {
+              "below_chunk": 2,
+              "decisions": {
+                "sql": {
+                  "admits": 0,
+                  "max_wait_available_mib": 21.8984375,
+                  "min_permits": 4,
+                  "verified": 17,
+                  "waits": 36,
+                  "yields": 0,
+                  "zero": 19
+                },
+                "worker": {
+                  "admits": 0,
+                  "max_wait_available_mib": 21.8984375,
+                  "min_permits": 2,
+                  "verified": 17,
+                  "waits": 37,
+                  "yields": 0,
+                  "zero": 20
+                },
+                "writer": {
+                  "admits": 0,
+                  "max_wait_available_mib": 21.8984375,
+                  "min_permits": 1,
+                  "verified": 17,
+                  "waits": 37,
+                  "yields": 0,
+                  "zero": 20
+                }
+              },
+              "example": {
+                "available_mib": 21.8984375,
+                "end_us": 231264739981,
+                "pending_mib": 384.0,
+                "requests_mib": {
+                  "sql": 224.0,
+                  "worker": 128.0,
+                  "writer": 64.0
+                },
+                "span_ms": 15.624,
+                "start_us": 231264724357
+              },
+              "isolated": 6,
+              "losses": [],
+              "matched": 6
+            },
+            "before_release": {
+              "file_mib": 361.50390625,
+              "last_wait_available_mib": 21.8984375,
+              "last_wait_pending_mib": 384.0,
+              "other_pending_mib": 0,
+              "room_mib": 396.23828125,
+              "writer_pending_mib": 384,
+              "writer_waits_last_second": 37
+            },
+            "by_deadline": false,
+            "complete": false,
+            "controlled": true,
+            "crossed": false,
+            "first_chunk_ms": 42.735,
+            "granted": 6,
+            "last_chunk_ms": 3010.196,
+            "peak_mib": 690.6484375,
+            "refusals": 172,
+            "residual_mib": 0.0,
+            "resume_ms": 86.94,
+            "shmem_mib": 384.0,
+            "size_mib": 576,
+            "sql": {
+              "completions": 3,
+              "late_completions": 0,
+              "new_grants": 2,
+              "next_grant_ms": 86.94
+            },
+            "worker": {
+              "completions": 7,
+              "late_completions": 3,
+              "new_grants": 6,
+              "next_grant_ms": 19.018
+            },
+            "writer_waits": 129,
+            "written_mib": 384
+          }
+        ],
+        "sql": 88,
+        "sql_gap_s": 4.171561,
+        "sql_wait_s": 4.505127,
+        "worker_gap_s": 3.748105,
+        "worker_wait_s": 3.287737
+      },
+      {
+        "all_chunks": 53,
+        "chunks": 52,
+        "competing_pct": 12.578039861351819,
+        "correct": 92,
+        "crossed": false,
+        "drain_s": 0.623626,
+        "errors": 0,
+        "initial_room_mib": 893.85546875,
+        "left": 0,
+        "max_gap_ms": 13.904,
+        "max_probe_gap_ms": 12.555828,
+        "peak_mib": 733.921875,
+        "policy": "retry",
+        "pulses": [
+          {
+            "at_s": 3.000109,
+            "audit": {
+              "below_chunk": 2,
+              "decisions": {
+                "sql": {
+                  "admits": 0,
+                  "max_wait_available_mib": 37.328125,
+                  "min_permits": 3,
+                  "verified": 35,
+                  "waits": 74,
+                  "yields": 0,
+                  "zero": 39
+                },
+                "worker": {
+                  "admits": 0,
+                  "max_wait_available_mib": 37.328125,
+                  "min_permits": 2,
+                  "verified": 35,
+                  "waits": 74,
+                  "yields": 0,
+                  "zero": 38
+                },
+                "writer": {
+                  "admits": 0,
+                  "max_wait_available_mib": 37.328125,
+                  "min_permits": 1,
+                  "verified": 35,
+                  "waits": 74,
+                  "yields": 0,
+                  "zero": 39
+                }
+              },
+              "example": {
+                "available_mib": 37.328125,
+                "end_us": 231305422651,
+                "pending_mib": 384.0,
+                "requests_mib": {
+                  "sql": 224.0,
+                  "worker": 128.0,
+                  "writer": 64.0
+                },
+                "span_ms": 23.477,
+                "start_us": 231305399174
+              },
+              "isolated": 6,
+              "losses": [
+                {
+                  "anon_delta_mib": -127.8203125,
+                  "chunk": 3,
+                  "current_delta_mib": -63.75
+                }
+              ],
+              "matched": 4
+            },
+            "before_release": {
+              "file_mib": 384.0,
+              "last_wait_available_mib": 37.328125,
+              "last_wait_pending_mib": 384.0,
+              "other_pending_mib": 0,
+              "room_mib": 366.1484375,
+              "writer_pending_mib": 384,
+              "writer_waits_last_second": 37
+            },
+            "by_deadline": false,
+            "complete": false,
+            "controlled": true,
+            "crossed": false,
+            "first_chunk_ms": 46.615,
+            "granted": 6,
+            "last_chunk_ms": 2014.157,
+            "peak_mib": 731.9140625,
+            "refusals": 270,
+            "residual_mib": 0.0,
+            "resume_ms": 74.597,
+            "shmem_mib": 384.0,
+            "size_mib": 640,
+            "sql": {
+              "completions": 1,
+              "late_completions": 0,
+              "new_grants": 0,
+              "next_grant_ms": 74.597
+            },
+            "worker": {
+              "completions": 2,
+              "late_completions": 0,
+              "new_grants": 1,
+              "next_grant_ms": 25.914
+            },
+            "writer_waits": 135,
+            "written_mib": 384
+          },
+          {
+            "at_s": 10.000102,
+            "audit": {
+              "below_chunk": 1,
+              "decisions": {
+                "sql": {
+                  "admits": 0,
+                  "max_wait_available_mib": 22.00390625,
+                  "min_permits": 4,
+                  "verified": 20,
+                  "waits": 35,
+                  "yields": 0,
+                  "zero": 15
+                },
+                "worker": {
+                  "admits": 0,
+                  "max_wait_available_mib": 22.00390625,
+                  "min_permits": 2,
+                  "verified": 20,
+                  "waits": 35,
+                  "yields": 0,
+                  "zero": 15
+                },
+                "writer": {
+                  "admits": 0,
+                  "max_wait_available_mib": 22.00390625,
+                  "min_permits": 1,
+                  "verified": 20,
+                  "waits": 35,
+                  "yields": 0,
+                  "zero": 15
+                }
+              },
+              "example": {
+                "available_mib": 22.00390625,
+                "end_us": 231312408526,
+                "pending_mib": 384.0,
+                "requests_mib": {
+                  "sql": 224.0,
+                  "worker": 128.0,
+                  "writer": 64.0
+                },
+                "span_ms": 5.204,
+                "start_us": 231312403322
+              },
+              "isolated": 4,
+              "losses": [],
+              "matched": 3
+            },
+            "before_release": {
+              "file_mib": 320.0,
+              "last_wait_available_mib": 22.00390625,
+              "last_wait_pending_mib": 384.0,
+              "other_pending_mib": 128,
+              "room_mib": 308.1875,
+              "writer_pending_mib": 320,
+              "writer_waits_last_second": 35
+            },
+            "by_deadline": false,
+            "complete": false,
+            "controlled": true,
+            "crossed": false,
+            "first_chunk_ms": 46.292,
+            "granted": 6,
+            "last_chunk_ms": 3054.725,
+            "peak_mib": 682.62109375,
+            "refusals": 170,
+            "residual_mib": 0.0,
+            "resume_ms": 60.952,
+            "shmem_mib": 384.0,
+            "size_mib": 704,
+            "sql": {
+              "completions": 3,
+              "late_completions": 0,
+              "new_grants": 2,
+              "next_grant_ms": 31.793
+            },
+            "worker": {
+              "completions": 7,
+              "late_completions": 3,
+              "new_grants": 6,
+              "next_grant_ms": 60.952
+            },
+            "writer_waits": 128,
+            "written_mib": 384
+          },
+          {
+            "at_s": 17.000102,
+            "audit": {
+              "below_chunk": 2,
+              "decisions": {
+                "sql": {
+                  "admits": 0,
+                  "max_wait_available_mib": 36.640625,
+                  "min_permits": 3,
+                  "verified": 17,
+                  "waits": 18,
+                  "yields": 0,
+                  "zero": 1
+                },
+                "worker": {
+                  "admits": 0,
+                  "max_wait_available_mib": 36.640625,
+                  "min_permits": 2,
+                  "verified": 17,
+                  "waits": 19,
+                  "yields": 0,
+                  "zero": 1
+                },
+                "writer": {
+                  "admits": 0,
+                  "max_wait_available_mib": 36.55078125,
+                  "min_permits": 1,
+                  "verified": 17,
+                  "waits": 19,
+                  "yields": 0,
+                  "zero": 2
+                }
+              },
+              "example": {
+                "available_mib": 35.89453125,
+                "end_us": 231319423535,
+                "pending_mib": 384.0,
+                "requests_mib": {
+                  "sql": 224.0,
+                  "worker": 128.0,
+                  "writer": 64.0
+                },
+                "span_ms": 22.193,
+                "start_us": 231319401342
+              },
+              "isolated": 6,
+              "losses": [],
+              "matched": 6
+            },
+            "before_release": {
+              "file_mib": 256.0,
+              "last_wait_available_mib": 35.89453125,
+              "last_wait_pending_mib": 384.0,
+              "other_pending_mib": 128,
+              "room_mib": 487.01171875,
+              "writer_pending_mib": 256,
+              "writer_waits_last_second": 31
+            },
+            "by_deadline": false,
+            "complete": false,
+            "controlled": true,
+            "crossed": false,
+            "first_chunk_ms": 40.604,
+            "granted": 6,
+            "last_chunk_ms": 3496.668,
+            "peak_mib": 733.921875,
+            "refusals": 164,
+            "residual_mib": 0.0,
+            "resume_ms": 84.318,
+            "shmem_mib": 384.0,
+            "size_mib": 768,
+            "sql": {
+              "completions": 1,
+              "late_completions": 0,
+              "new_grants": 0,
+              "next_grant_ms": 84.318
+            },
+            "worker": {
+              "completions": 8,
+              "late_completions": 4,
+              "new_grants": 7,
+              "next_grant_ms": 26.787
+            },
+            "writer_waits": 132,
+            "written_mib": 384
+          },
+          {
+            "at_s": 24.000453,
+            "audit": {
+              "below_chunk": 0,
+              "decisions": {
+                "sql": {
+                  "admits": 0,
+                  "max_wait_available_mib": 41.23046875,
+                  "min_permits": 3,
+                  "verified": 21,
+                  "waits": 36,
+                  "yields": 0,
+                  "zero": 14
+                },
+                "worker": {
+                  "admits": 0,
+                  "max_wait_available_mib": 41.23046875,
+                  "min_permits": 2,
+                  "verified": 22,
+                  "waits": 36,
+                  "yields": 0,
+                  "zero": 14
+                },
+                "writer": {
+                  "admits": 0,
+                  "max_wait_available_mib": 41.23046875,
+                  "min_permits": 1,
+                  "verified": 21,
+                  "waits": 36,
+                  "yields": 0,
+                  "zero": 15
+                }
+              },
+              "example": {
+                "available_mib": 34.6484375,
+                "end_us": 231326400749,
+                "pending_mib": 384.0,
+                "requests_mib": {
+                  "sql": 224.0,
+                  "worker": 128.0,
+                  "writer": 64.0
+                },
+                "span_ms": 18.725,
+                "start_us": 231326382024
+              },
+              "isolated": 4,
+              "losses": [],
+              "matched": 3
+            },
+            "before_release": {
+              "file_mib": 327.57421875,
+              "last_wait_available_mib": 41.23046875,
+              "last_wait_pending_mib": 384.0,
+              "other_pending_mib": 0,
+              "room_mib": 418.30078125,
+              "writer_pending_mib": 384,
+              "writer_waits_last_second": 36
+            },
+            "by_deadline": false,
+            "complete": false,
+            "controlled": true,
+            "crossed": false,
+            "first_chunk_ms": 39.185,
+            "granted": 6,
+            "last_chunk_ms": 3034.277,
+            "peak_mib": 724.88671875,
+            "refusals": 186,
+            "residual_mib": 0.0,
+            "resume_ms": 137.768,
+            "shmem_mib": 384.0,
+            "size_mib": 832,
+            "sql": {
+              "completions": 1,
+              "late_completions": 0,
+              "new_grants": 0,
+              "next_grant_ms": 137.768
+            },
+            "worker": {
+              "completions": 7,
+              "late_completions": 3,
+              "new_grants": 6,
+              "next_grant_ms": 23.893
+            },
+            "writer_waits": 133,
+            "written_mib": 384
+          }
+        ],
+        "sql": 88,
+        "sql_gap_s": 4.301236,
+        "sql_wait_s": 4.64718,
+        "worker_gap_s": 3.79596,
+        "worker_wait_s": 3.341575
+      },
+      {
+        "all_chunks": 37,
+        "chunks": 36,
+        "competing_pct": 28.52071687058418,
+        "correct": 92,
+        "crossed": false,
+        "drain_s": 0.681498,
+        "errors": 0,
+        "initial_room_mib": 892.15234375,
+        "left": 0,
+        "max_gap_ms": 9.602,
+        "max_probe_gap_ms": 13.088271,
+        "peak_mib": 729.42578125,
+        "policy": "alternate",
+        "pulses": [
+          {
+            "at_s": 3.000095,
+            "audit": {
+              "below_chunk": 2,
+              "decisions": {
+                "sql": {
+                  "admits": 0,
+                  "max_wait_available_mib": 38.43359375,
+                  "min_permits": 3,
+                  "verified": 27,
+                  "waits": 63,
+                  "yields": 0,
+                  "zero": 36
+                },
+                "worker": {
+                  "admits": 0,
+                  "max_wait_available_mib": null,
+                  "min_permits": null,
+                  "verified": 0,
+                  "waits": 0,
+                  "yields": 65,
+                  "zero": 0
+                },
+                "writer": {
+                  "admits": 0,
+                  "max_wait_available_mib": 38.43359375,
+                  "min_permits": 1,
+                  "verified": 26,
+                  "waits": 64,
+                  "yields": 0,
+                  "zero": 37
+                }
+              },
+              "example": null,
+              "isolated": 6,
+              "losses": [],
+              "matched": 6
+            },
+            "before_release": {
+              "file_mib": 384.0,
+              "last_wait_available_mib": 38.43359375,
+              "last_wait_pending_mib": 384.0,
+              "other_pending_mib": 0,
+              "room_mib": 355.75,
+              "writer_pending_mib": 384,
+              "writer_waits_last_second": 38
+            },
+            "by_deadline": false,
+            "complete": false,
+            "controlled": true,
+            "crossed": false,
+            "first_chunk_ms": 43.594,
+            "granted": 6,
+            "last_chunk_ms": 2297.118,
+            "peak_mib": 729.42578125,
+            "refusals": 146,
+            "residual_mib": 0.0,
+            "resume_ms": 73.275,
+            "shmem_mib": 384.0,
+            "size_mib": 832,
+            "sql": {
+              "completions": 1,
+              "late_completions": 0,
+              "new_grants": 0,
+              "next_grant_ms": 55.661
+            },
+            "worker": {
+              "completions": 2,
+              "late_completions": 0,
+              "new_grants": 1,
+              "next_grant_ms": 73.275
+            },
+            "writer_waits": 136,
+            "written_mib": 384
+          },
+          {
+            "at_s": 10.0001,
+            "audit": {
+              "below_chunk": 2,
+              "decisions": {
+                "sql": {
+                  "admits": 0,
+                  "max_wait_available_mib": 43.875,
+                  "min_permits": 3,
+                  "verified": 22,
+                  "waits": 65,
+                  "yields": 0,
+                  "zero": 43
+                },
+                "worker": {
+                  "admits": 0,
+                  "max_wait_available_mib": null,
+                  "min_permits": null,
+                  "verified": 0,
+                  "waits": 0,
+                  "yields": 67,
+                  "zero": 0
+                },
+                "writer": {
+                  "admits": 0,
+                  "max_wait_available_mib": 43.875,
+                  "min_permits": 1,
+                  "verified": 21,
+                  "waits": 66,
+                  "yields": 0,
+                  "zero": 44
+                }
+              },
+              "example": null,
+              "isolated": 6,
+              "losses": [],
+              "matched": 3
+            },
+            "before_release": {
+              "file_mib": 384.0,
+              "last_wait_available_mib": 43.875,
+              "last_wait_pending_mib": 384.0,
+              "other_pending_mib": 0,
+              "room_mib": 353.5859375,
+              "writer_pending_mib": 384,
+              "writer_waits_last_second": 38
+            },
+            "by_deadline": false,
+            "complete": false,
+            "controlled": true,
+            "crossed": false,
+            "first_chunk_ms": 44.87,
+            "granted": 6,
+            "last_chunk_ms": 2249.9,
+            "peak_mib": 725.19921875,
+            "refusals": 145,
+            "residual_mib": 0.0,
+            "resume_ms": 80.613,
+            "shmem_mib": 384.0,
+            "size_mib": 768,
+            "sql": {
+              "completions": 1,
+              "late_completions": 0,
+              "new_grants": 0,
+              "next_grant_ms": 50.463
+            },
+            "worker": {
+              "completions": 2,
+              "late_completions": 0,
+              "new_grants": 1,
+              "next_grant_ms": 80.613
+            },
+            "writer_waits": 137,
+            "written_mib": 384
+          },
+          {
+            "at_s": 17.000451,
+            "audit": {
+              "below_chunk": 1,
+              "decisions": {
+                "sql": {
+                  "admits": 0,
+                  "max_wait_available_mib": 1.578125,
+                  "min_permits": 4,
+                  "verified": 5,
+                  "waits": 59,
+                  "yields": 0,
+                  "zero": 53
+                },
+                "worker": {
+                  "admits": 0,
+                  "max_wait_available_mib": null,
+                  "min_permits": null,
+                  "verified": 0,
+                  "waits": 0,
+                  "yields": 59,
+                  "zero": 0
+                },
+                "writer": {
+                  "admits": 0,
+                  "max_wait_available_mib": 1.578125,
+                  "min_permits": 1,
+                  "verified": 5,
+                  "waits": 59,
+                  "yields": 0,
+                  "zero": 54
+                }
+              },
+              "example": null,
+              "isolated": 4,
+              "losses": [],
+              "matched": 4
+            },
+            "before_release": {
+              "file_mib": 384.0,
+              "last_wait_available_mib": 1.578125,
+              "last_wait_pending_mib": 384.0,
+              "other_pending_mib": 0,
+              "room_mib": 341.84765625,
+              "writer_pending_mib": 384,
+              "writer_waits_last_second": 37
+            },
+            "by_deadline": false,
+            "complete": false,
+            "controlled": true,
+            "crossed": false,
+            "first_chunk_ms": 42.204,
+            "granted": 6,
+            "last_chunk_ms": 2419.14,
+            "peak_mib": 716.0,
+            "refusals": 144,
+            "residual_mib": 0.0,
+            "resume_ms": 82.974,
+            "shmem_mib": 384.0,
+            "size_mib": 704,
+            "sql": {
+              "completions": 1,
+              "late_completions": 0,
+              "new_grants": 0,
+              "next_grant_ms": 53.777
+            },
+            "worker": {
+              "completions": 2,
+              "late_completions": 0,
+              "new_grants": 1,
+              "next_grant_ms": 82.974
+            },
+            "writer_waits": 135,
+            "written_mib": 384
+          },
+          {
+            "at_s": 24.000106,
+            "audit": {
+              "below_chunk": 2,
+              "decisions": {
+                "sql": {
+                  "admits": 0,
+                  "max_wait_available_mib": 24.72265625,
+                  "min_permits": 4,
+                  "verified": 22,
+                  "waits": 57,
+                  "yields": 0,
+                  "zero": 35
+                },
+                "worker": {
+                  "admits": 0,
+                  "max_wait_available_mib": null,
+                  "min_permits": null,
+                  "verified": 0,
+                  "waits": 0,
+                  "yields": 60,
+                  "zero": 0
+                },
+                "writer": {
+                  "admits": 0,
+                  "max_wait_available_mib": 24.72265625,
+                  "min_permits": 1,
+                  "verified": 22,
+                  "waits": 57,
+                  "yields": 0,
+                  "zero": 35
+                }
+              },
+              "example": null,
+              "isolated": 6,
+              "losses": [
+                {
+                  "anon_delta_mib": -113.4140625,
+                  "chunk": 3,
+                  "current_delta_mib": -21.578125
+                }
+              ],
+              "matched": 4
+            },
+            "before_release": {
+              "file_mib": 384.0,
+              "last_wait_available_mib": 24.72265625,
+              "last_wait_pending_mib": 384.0,
+              "other_pending_mib": 0,
+              "room_mib": 360.1171875,
+              "writer_pending_mib": 384,
+              "writer_waits_last_second": 37
+            },
+            "by_deadline": false,
+            "complete": false,
+            "controlled": true,
+            "crossed": false,
+            "first_chunk_ms": 41.729,
+            "granted": 6,
+            "last_chunk_ms": 2471.102,
+            "peak_mib": 717.87890625,
+            "refusals": 140,
+            "residual_mib": 0.0,
+            "resume_ms": 70.47,
+            "shmem_mib": 384.0,
+            "size_mib": 640,
+            "sql": {
+              "completions": 2,
+              "late_completions": 0,
+              "new_grants": 1,
+              "next_grant_ms": 49.647
+            },
+            "worker": {
+              "completions": 2,
+              "late_completions": 0,
+              "new_grants": 1,
+              "next_grant_ms": 70.47
+            },
+            "writer_waits": 136,
+            "written_mib": 384
+          }
+        ],
+        "sql": 88,
+        "sql_gap_s": 4.190517,
+        "sql_wait_s": 4.557997,
+        "worker_gap_s": 3.801867,
+        "worker_wait_s": 3.345155
+      },
+      {
+        "all_chunks": 38,
+        "chunks": 37,
+        "competing_pct": 30.592134618695127,
+        "correct": 93,
+        "crossed": false,
+        "drain_s": 0.652485,
+        "errors": 0,
+        "initial_room_mib": 891.43359375,
+        "left": 0,
+        "max_gap_ms": 10.102,
+        "max_probe_gap_ms": 11.33763,
+        "peak_mib": 736.8125,
+        "policy": "alternate",
+        "pulses": [
+          {
+            "at_s": 3.000207,
+            "audit": {
+              "below_chunk": 2,
+              "decisions": {
+                "sql": {
+                  "admits": 0,
+                  "max_wait_available_mib": 37.8984375,
+                  "min_permits": 3,
+                  "verified": 32,
+                  "waits": 62,
+                  "yields": 0,
+                  "zero": 29
+                },
+                "worker": {
+                  "admits": 0,
+                  "max_wait_available_mib": null,
+                  "min_permits": null,
+                  "verified": 0,
+                  "waits": 0,
+                  "yields": 65,
+                  "zero": 0
+                },
+                "writer": {
+                  "admits": 0,
+                  "max_wait_available_mib": 37.8984375,
+                  "min_permits": 1,
+                  "verified": 32,
+                  "waits": 62,
+                  "yields": 0,
+                  "zero": 30
+                }
+              },
+              "example": null,
+              "isolated": 6,
+              "losses": [],
+              "matched": 3
+            },
+            "before_release": {
+              "file_mib": 384.0,
+              "last_wait_available_mib": 37.8984375,
+              "last_wait_pending_mib": 384.0,
+              "other_pending_mib": 0,
+              "room_mib": 361.875,
+              "writer_pending_mib": 384,
+              "writer_waits_last_second": 37
+            },
+            "by_deadline": false,
+            "complete": false,
+            "controlled": true,
+            "crossed": false,
+            "first_chunk_ms": 40.393,
+            "granted": 6,
+            "last_chunk_ms": 2327.972,
+            "peak_mib": 736.8125,
+            "refusals": 144,
+            "residual_mib": 0.0,
+            "resume_ms": 83.109,
+            "shmem_mib": 384.0,
+            "size_mib": 576,
+            "sql": {
+              "completions": 1,
+              "late_completions": 0,
+              "new_grants": 0,
+              "next_grant_ms": 51.673
+            },
+            "worker": {
+              "completions": 2,
+              "late_completions": 0,
+              "new_grants": 1,
+              "next_grant_ms": 83.109
+            },
+            "writer_waits": 135,
+            "written_mib": 384
+          },
+          {
+            "at_s": 10.000085,
+            "audit": {
+              "below_chunk": 2,
+              "decisions": {
+                "sql": {
+                  "admits": 0,
+                  "max_wait_available_mib": 8.1328125,
+                  "min_permits": 4,
+                  "verified": 11,
+                  "waits": 71,
+                  "yields": 0,
+                  "zero": 59
+                },
+                "worker": {
+                  "admits": 0,
+                  "max_wait_available_mib": null,
+                  "min_permits": null,
+                  "verified": 0,
+                  "waits": 0,
+                  "yields": 75,
+                  "zero": 0
+                },
+                "writer": {
+                  "admits": 0,
+                  "max_wait_available_mib": 8.1328125,
+                  "min_permits": 1,
+                  "verified": 11,
+                  "waits": 71,
+                  "yields": 0,
+                  "zero": 60
+                }
+              },
+              "example": null,
+              "isolated": 4,
+              "losses": [],
+              "matched": 4
+            },
+            "before_release": {
+              "file_mib": 384.0,
+              "last_wait_available_mib": 7.94921875,
+              "last_wait_pending_mib": 384.0,
+              "other_pending_mib": 0,
+              "room_mib": 367.60546875,
+              "writer_pending_mib": 384,
+              "writer_waits_last_second": 37
+            },
+            "by_deadline": false,
+            "complete": false,
+            "controlled": true,
+            "crossed": false,
+            "first_chunk_ms": 66.467,
+            "granted": 6,
+            "last_chunk_ms": 2085.542,
+            "peak_mib": 710.23046875,
+            "refusals": 145,
+            "residual_mib": 0.0,
+            "resume_ms": 84.284,
+            "shmem_mib": 384.0,
+            "size_mib": 512,
+            "sql": {
+              "completions": 1,
+              "late_completions": 0,
+              "new_grants": 0,
+              "next_grant_ms": 53.888
+            },
+            "worker": {
+              "completions": 2,
+              "late_completions": 0,
+              "new_grants": 1,
+              "next_grant_ms": 84.284
+            },
+            "writer_waits": 134,
+            "written_mib": 384
+          },
+          {
+            "at_s": 17.000097,
+            "audit": {
+              "below_chunk": 0,
+              "decisions": {
+                "sql": {
+                  "admits": 0,
+                  "max_wait_available_mib": 32.94140625,
+                  "min_permits": 3,
+                  "verified": 31,
+                  "waits": 88,
+                  "yields": 0,
+                  "zero": 57
+                },
+                "worker": {
+                  "admits": 0,
+                  "max_wait_available_mib": null,
+                  "min_permits": null,
+                  "verified": 0,
+                  "waits": 0,
+                  "yields": 90,
+                  "zero": 0
+                },
+                "writer": {
+                  "admits": 0,
+                  "max_wait_available_mib": 32.94140625,
+                  "min_permits": 1,
+                  "verified": 31,
+                  "waits": 88,
+                  "yields": 0,
+                  "zero": 57
+                }
+              },
+              "example": null,
+              "isolated": 6,
+              "losses": [],
+              "matched": 6
+            },
+            "before_release": {
+              "file_mib": 384.0,
+              "last_wait_available_mib": 32.94140625,
+              "last_wait_pending_mib": 384.0,
+              "other_pending_mib": 0,
+              "room_mib": 382.69921875,
+              "writer_pending_mib": 384,
+              "writer_waits_last_second": 37
+            },
+            "by_deadline": false,
+            "complete": false,
+            "controlled": true,
+            "crossed": false,
+            "first_chunk_ms": 42.172,
+            "granted": 6,
+            "last_chunk_ms": 1627.16,
+            "peak_mib": 677.828125,
+            "refusals": 129,
+            "residual_mib": 0.0,
+            "resume_ms": 76.246,
+            "shmem_mib": 384.0,
+            "size_mib": 448,
+            "sql": {
+              "completions": 4,
+              "late_completions": 0,
+              "new_grants": 3,
+              "next_grant_ms": 45.849
+            },
+            "worker": {
+              "completions": 3,
+              "late_completions": 0,
+              "new_grants": 2,
+              "next_grant_ms": 76.246
+            },
+            "writer_waits": 131,
+            "written_mib": 384
+          },
+          {
+            "at_s": 24.000083,
+            "audit": {
+              "below_chunk": 2,
+              "decisions": {
+                "sql": {
+                  "admits": 0,
+                  "max_wait_available_mib": 9.96875,
+                  "min_permits": 4,
+                  "verified": 15,
+                  "waits": 56,
+                  "yields": 0,
+                  "zero": 41
+                },
+                "worker": {
+                  "admits": 0,
+                  "max_wait_available_mib": null,
+                  "min_permits": null,
+                  "verified": 0,
+                  "waits": 0,
+                  "yields": 57,
+                  "zero": 0
+                },
+                "writer": {
+                  "admits": 0,
+                  "max_wait_available_mib": null,
+                  "min_permits": null,
+                  "verified": 0,
+                  "waits": 0,
+                  "yields": 0,
+                  "zero": 0
+                }
+              },
+              "example": null,
+              "isolated": 4,
+              "losses": [],
+              "matched": 4
+            },
+            "before_release": {
+              "file_mib": 384.0,
+              "last_wait_available_mib": null,
+              "last_wait_pending_mib": null,
+              "other_pending_mib": 0,
+              "room_mib": 361.66015625,
+              "writer_pending_mib": 384,
+              "writer_waits_last_second": 0
+            },
+            "by_deadline": true,
+            "complete": true,
+            "controlled": true,
+            "crossed": false,
+            "first_chunk_ms": 44.065,
+            "granted": 6,
+            "last_chunk_ms": 2485.144,
+            "peak_mib": 658.140625,
+            "refusals": 132,
+            "residual_mib": 0.0,
+            "resume_ms": 81.95,
+            "shmem_mib": 384.0,
+            "size_mib": 384,
+            "sql": {
+              "completions": 3,
+              "late_completions": 0,
+              "new_grants": 2,
+              "next_grant_ms": 51.583
+            },
+            "worker": {
+              "completions": 2,
+              "late_completions": 0,
+              "new_grants": 1,
+              "next_grant_ms": 81.95
+            },
+            "writer_waits": 78,
+            "written_mib": 384
+          }
+        ],
+        "sql": 89,
+        "sql_gap_s": 4.166661,
+        "sql_wait_s": 4.554283,
+        "worker_gap_s": 3.828159,
+        "worker_wait_s": 3.363566
+      },
+      {
+        "all_chunks": 37,
+        "chunks": 36,
+        "competing_pct": 30.840217652099398,
+        "correct": 80,
+        "crossed": false,
+        "drain_s": 0.473048,
+        "errors": 0,
+        "initial_room_mib": 889.71484375,
+        "left": 0,
+        "max_gap_ms": 12.147,
+        "max_probe_gap_ms": 17.770127,
+        "peak_mib": 735.98828125,
+        "policy": "alternate",
+        "pulses": [
+          {
+            "at_s": 3.000106,
+            "audit": {
+              "below_chunk": 3,
+              "decisions": {
+                "sql": {
+                  "admits": 0,
+                  "max_wait_available_mib": 9.63671875,
+                  "min_permits": 4,
+                  "verified": 12,
+                  "waits": 47,
+                  "yields": 0,
+                  "zero": 34
+                },
+                "worker": {
+                  "admits": 0,
+                  "max_wait_available_mib": null,
+                  "min_permits": null,
+                  "verified": 0,
+                  "waits": 0,
+                  "yields": 52,
+                  "zero": 0
+                },
+                "writer": {
+                  "admits": 0,
+                  "max_wait_available_mib": 9.63671875,
+                  "min_permits": 1,
+                  "verified": 12,
+                  "waits": 47,
+                  "yields": 0,
+                  "zero": 35
+                }
+              },
+              "example": null,
+              "isolated": 6,
+              "losses": [],
+              "matched": 5
+            },
+            "before_release": {
+              "file_mib": 384.0,
+              "last_wait_available_mib": 9.38671875,
+              "last_wait_pending_mib": 384.0,
+              "other_pending_mib": 0,
+              "room_mib": 337.921875,
+              "writer_pending_mib": 384,
+              "writer_waits_last_second": 34
+            },
+            "by_deadline": false,
+            "complete": false,
+            "controlled": true,
+            "crossed": false,
+            "first_chunk_ms": 64.067,
+            "granted": 6,
+            "last_chunk_ms": 2647.708,
+            "peak_mib": 735.98828125,
+            "refusals": 126,
+            "residual_mib": 0.0,
+            "resume_ms": 89.097,
+            "shmem_mib": 384.0,
+            "size_mib": 512,
+            "sql": {
+              "completions": 2,
+              "late_completions": 0,
+              "new_grants": 1,
+              "next_grant_ms": 56.357
+            },
+            "worker": {
+              "completions": 3,
+              "late_completions": 0,
+              "new_grants": 2,
+              "next_grant_ms": 89.097
+            },
+            "writer_waits": 118,
+            "written_mib": 384
+          },
+          {
+            "at_s": 10.000081,
+            "audit": {
+              "below_chunk": 3,
+              "decisions": {
+                "sql": {
+                  "admits": 0,
+                  "max_wait_available_mib": 0,
+                  "min_permits": null,
+                  "verified": 0,
+                  "waits": 35,
+                  "yields": 0,
+                  "zero": 35
+                },
+                "worker": {
+                  "admits": 0,
+                  "max_wait_available_mib": null,
+                  "min_permits": null,
+                  "verified": 0,
+                  "waits": 0,
+                  "yields": 36,
+                  "zero": 0
+                },
+                "writer": {
+                  "admits": 0,
+                  "max_wait_available_mib": 0,
+                  "min_permits": null,
+                  "verified": 0,
+                  "waits": 36,
+                  "yields": 0,
+                  "zero": 36
+                }
+              },
+              "example": null,
+              "isolated": 4,
+              "losses": [
+                {
+                  "anon_delta_mib": -65.72265625,
+                  "chunk": 1,
+                  "current_delta_mib": -2.2578125
+                }
+              ],
+              "matched": 4
+            },
+            "before_release": {
+              "file_mib": 320.0,
+              "last_wait_available_mib": 0.0,
+              "last_wait_pending_mib": 384.0,
+              "other_pending_mib": 0,
+              "room_mib": 386.59765625,
+              "writer_pending_mib": 320,
+              "writer_waits_last_second": 36
+            },
+            "by_deadline": false,
+            "complete": false,
+            "controlled": true,
+            "crossed": false,
+            "first_chunk_ms": 85.289,
+            "granted": 6,
+            "last_chunk_ms": 3045.246,
+            "peak_mib": 725.84375,
+            "refusals": 139,
+            "residual_mib": 0.0,
+            "resume_ms": 69.703,
+            "shmem_mib": 384.0,
+            "size_mib": 576,
+            "sql": {
+              "completions": 2,
+              "late_completions": 0,
+              "new_grants": 1,
+              "next_grant_ms": 40.378
+            },
+            "worker": {
+              "completions": 3,
+              "late_completions": 0,
+              "new_grants": 2,
+              "next_grant_ms": 69.703
+            },
+            "writer_waits": 134,
+            "written_mib": 384
+          },
+          {
+            "at_s": 17.000068,
+            "audit": {
+              "below_chunk": 2,
+              "decisions": {
+                "sql": {
+                  "admits": 0,
+                  "max_wait_available_mib": 42.8671875,
+                  "min_permits": 3,
+                  "verified": 15,
+                  "waits": 68,
+                  "yields": 0,
+                  "zero": 52
+                },
+                "worker": {
+                  "admits": 0,
+                  "max_wait_available_mib": null,
+                  "min_permits": null,
+                  "verified": 0,
+                  "waits": 0,
+                  "yields": 72,
+                  "zero": 0
+                },
+                "writer": {
+                  "admits": 0,
+                  "max_wait_available_mib": null,
+                  "min_permits": null,
+                  "verified": 0,
+                  "waits": 0,
+                  "yields": 0,
+                  "zero": 0
+                }
+              },
+              "example": null,
+              "isolated": 6,
+              "losses": [],
+              "matched": 6
+            },
+            "before_release": {
+              "file_mib": 384.0,
+              "last_wait_available_mib": null,
+              "last_wait_pending_mib": null,
+              "other_pending_mib": 0,
+              "room_mib": 365.33203125,
+              "writer_pending_mib": 384,
+              "writer_waits_last_second": 0
+            },
+            "by_deadline": true,
+            "complete": true,
+            "controlled": true,
+            "crossed": false,
+            "first_chunk_ms": 42.321,
+            "granted": 6,
+            "last_chunk_ms": 2154.402,
+            "peak_mib": 712.10546875,
+            "refusals": 146,
+            "residual_mib": 0.0,
+            "resume_ms": 59.399,
+            "shmem_mib": 384.0,
+            "size_mib": 384,
+            "sql": {
+              "completions": 1,
+              "late_completions": 0,
+              "new_grants": 0,
+              "next_grant_ms": 50.035
+            },
+            "worker": {
+              "completions": 2,
+              "late_completions": 0,
+              "new_grants": 1,
+              "next_grant_ms": 59.399
+            },
+            "writer_waits": 66,
+            "written_mib": 384
+          },
+          {
+            "at_s": 24.000101,
+            "audit": {
+              "below_chunk": 0,
+              "decisions": {
+                "sql": {
+                  "admits": 0,
+                  "max_wait_available_mib": 24.83984375,
+                  "min_permits": 4,
+                  "verified": 13,
+                  "waits": 67,
+                  "yields": 0,
+                  "zero": 54
+                },
+                "worker": {
+                  "admits": 0,
+                  "max_wait_available_mib": null,
+                  "min_permits": null,
+                  "verified": 0,
+                  "waits": 0,
+                  "yields": 67,
+                  "zero": 0
+                },
+                "writer": {
+                  "admits": 0,
+                  "max_wait_available_mib": 24.83984375,
+                  "min_permits": 1,
+                  "verified": 12,
+                  "waits": 67,
+                  "yields": 0,
+                  "zero": 55
+                }
+              },
+              "example": null,
+              "isolated": 4,
+              "losses": [],
+              "matched": 4
+            },
+            "before_release": {
+              "file_mib": 384.0,
+              "last_wait_available_mib": 24.83984375,
+              "last_wait_pending_mib": 384.0,
+              "other_pending_mib": 0,
+              "room_mib": 337.08203125,
+              "writer_pending_mib": 384,
+              "writer_waits_last_second": 37
+            },
+            "by_deadline": false,
+            "complete": false,
+            "controlled": true,
+            "crossed": false,
+            "first_chunk_ms": 45.222,
+            "granted": 6,
+            "last_chunk_ms": 2194.866,
+            "peak_mib": 719.109375,
+            "refusals": 147,
+            "residual_mib": 0.0,
+            "resume_ms": 78.926,
+            "shmem_mib": 384.0,
+            "size_mib": 448,
+            "sql": {
+              "completions": 1,
+              "late_completions": 0,
+              "new_grants": 0,
+              "next_grant_ms": 49.65
+            },
+            "worker": {
+              "completions": 2,
+              "late_completions": 0,
+              "new_grants": 1,
+              "next_grant_ms": 78.926
+            },
+            "writer_waits": 134,
+            "written_mib": 384
+          }
+        ],
+        "sql": 76,
+        "sql_gap_s": 4.24317,
+        "sql_wait_s": 4.6109,
+        "worker_gap_s": 3.762891,
+        "worker_wait_s": 3.292937
+      },
+      {
+        "all_chunks": 38,
+        "chunks": 37,
+        "competing_pct": 8.97309680777238,
+        "correct": 91,
+        "crossed": false,
+        "drain_s": 0.470966,
+        "errors": 0,
+        "initial_room_mib": 888.41796875,
+        "left": 0,
+        "max_gap_ms": 8.393,
+        "max_probe_gap_ms": 11.611047,
+        "peak_mib": 727.8984375,
+        "policy": "alternate",
+        "pulses": [
+          {
+            "at_s": 3.00009,
+            "audit": {
+              "below_chunk": 2,
+              "decisions": {
+                "sql": {
+                  "admits": 0,
+                  "max_wait_available_mib": 13.53515625,
+                  "min_permits": 4,
+                  "verified": 13,
+                  "waits": 51,
+                  "yields": 0,
+                  "zero": 38
+                },
+                "worker": {
+                  "admits": 0,
+                  "max_wait_available_mib": null,
+                  "min_permits": null,
+                  "verified": 0,
+                  "waits": 0,
+                  "yields": 52,
+                  "zero": 0
+                },
+                "writer": {
+                  "admits": 0,
+                  "max_wait_available_mib": 13.53515625,
+                  "min_permits": 1,
+                  "verified": 13,
+                  "waits": 51,
+                  "yields": 0,
+                  "zero": 38
+                }
+              },
+              "example": null,
+              "isolated": 6,
+              "losses": [],
+              "matched": 6
+            },
+            "before_release": {
+              "file_mib": 384.0,
+              "last_wait_available_mib": 13.53515625,
+              "last_wait_pending_mib": 384.0,
+              "other_pending_mib": 0,
+              "room_mib": 347.19140625,
+              "writer_pending_mib": 384,
+              "writer_waits_last_second": 37
+            },
+            "by_deadline": false,
+            "complete": false,
+            "controlled": true,
+            "crossed": false,
+            "first_chunk_ms": 44.839,
+            "granted": 6,
+            "last_chunk_ms": 2640.153,
+            "peak_mib": 723.10546875,
+            "refusals": 145,
+            "residual_mib": 0.0,
+            "resume_ms": 78.176,
+            "shmem_mib": 384.0,
+            "size_mib": 768,
+            "sql": {
+              "completions": 2,
+              "late_completions": 0,
+              "new_grants": 1,
+              "next_grant_ms": 48.41
+            },
+            "worker": {
+              "completions": 3,
+              "late_completions": 0,
+              "new_grants": 2,
+              "next_grant_ms": 78.176
+            },
+            "writer_waits": 135,
+            "written_mib": 384
+          },
+          {
+            "at_s": 10.000105,
+            "audit": {
+              "below_chunk": 3,
+              "decisions": {
+                "sql": {
+                  "admits": 0,
+                  "max_wait_available_mib": 12.88671875,
+                  "min_permits": 4,
+                  "verified": 21,
+                  "waits": 59,
+                  "yields": 0,
+                  "zero": 38
+                },
+                "worker": {
+                  "admits": 0,
+                  "max_wait_available_mib": null,
+                  "min_permits": null,
+                  "verified": 0,
+                  "waits": 0,
+                  "yields": 63,
+                  "zero": 0
+                },
+                "writer": {
+                  "admits": 0,
+                  "max_wait_available_mib": 12.88671875,
+                  "min_permits": 1,
+                  "verified": 21,
+                  "waits": 60,
+                  "yields": 0,
+                  "zero": 39
+                }
+              },
+              "example": null,
+              "isolated": 6,
+              "losses": [],
+              "matched": 5
+            },
+            "before_release": {
+              "file_mib": 384.0,
+              "last_wait_available_mib": 12.88671875,
+              "last_wait_pending_mib": 384.0,
+              "other_pending_mib": 0,
+              "room_mib": 342.65625,
+              "writer_pending_mib": 384,
+              "writer_waits_last_second": 37
+            },
+            "by_deadline": false,
+            "complete": false,
+            "controlled": true,
+            "crossed": false,
+            "first_chunk_ms": 43.925,
+            "granted": 6,
+            "last_chunk_ms": 2380.036,
+            "peak_mib": 727.8984375,
+            "refusals": 144,
+            "residual_mib": 0.0,
+            "resume_ms": 72.567,
+            "shmem_mib": 384.0,
+            "size_mib": 832,
+            "sql": {
+              "completions": 1,
+              "late_completions": 0,
+              "new_grants": 0,
+              "next_grant_ms": 31.994
+            },
+            "worker": {
+              "completions": 2,
+              "late_completions": 0,
+              "new_grants": 1,
+              "next_grant_ms": 72.567
+            },
+            "writer_waits": 135,
+            "written_mib": 384
+          },
+          {
+            "at_s": 17.000099,
+            "audit": {
+              "below_chunk": 2,
+              "decisions": {
+                "sql": {
+                  "admits": 0,
+                  "max_wait_available_mib": 7.16015625,
+                  "min_permits": 4,
+                  "verified": 12,
+                  "waits": 61,
+                  "yields": 0,
+                  "zero": 49
+                },
+                "worker": {
+                  "admits": 0,
+                  "max_wait_available_mib": null,
+                  "min_permits": null,
+                  "verified": 0,
+                  "waits": 0,
+                  "yields": 63,
+                  "zero": 0
+                },
+                "writer": {
+                  "admits": 0,
+                  "max_wait_available_mib": 7.16015625,
+                  "min_permits": 1,
+                  "verified": 11,
+                  "waits": 62,
+                  "yields": 0,
+                  "zero": 50
+                }
+              },
+              "example": null,
+              "isolated": 6,
+              "losses": [],
+              "matched": 5
+            },
+            "before_release": {
+              "file_mib": 384.0,
+              "last_wait_available_mib": 7.16015625,
+              "last_wait_pending_mib": 384.0,
+              "other_pending_mib": 0,
+              "room_mib": 336.82421875,
+              "writer_pending_mib": 384,
+              "writer_waits_last_second": 37
+            },
+            "by_deadline": false,
+            "complete": false,
+            "controlled": true,
+            "crossed": false,
+            "first_chunk_ms": 42.333,
+            "granted": 6,
+            "last_chunk_ms": 2347.907,
+            "peak_mib": 723.609375,
+            "refusals": 142,
+            "residual_mib": 0.0,
+            "resume_ms": 76.438,
+            "shmem_mib": 384.0,
+            "size_mib": 640,
+            "sql": {
+              "completions": 2,
+              "late_completions": 0,
+              "new_grants": 1,
+              "next_grant_ms": 38.974
+            },
+            "worker": {
+              "completions": 2,
+              "late_completions": 0,
+              "new_grants": 1,
+              "next_grant_ms": 76.438
+            },
+            "writer_waits": 136,
+            "written_mib": 384
+          },
+          {
+            "at_s": 24.000104,
+            "audit": {
+              "below_chunk": 3,
+              "decisions": {
+                "sql": {
+                  "admits": 0,
+                  "max_wait_available_mib": 34.03515625,
+                  "min_permits": 3,
+                  "verified": 7,
+                  "waits": 57,
+                  "yields": 0,
+                  "zero": 50
+                },
+                "worker": {
+                  "admits": 0,
+                  "max_wait_available_mib": null,
+                  "min_permits": null,
+                  "verified": 0,
+                  "waits": 0,
+                  "yields": 59,
+                  "zero": 0
+                },
+                "writer": {
+                  "admits": 0,
+                  "max_wait_available_mib": 34.03515625,
+                  "min_permits": 1,
+                  "verified": 6,
+                  "waits": 58,
+                  "yields": 0,
+                  "zero": 51
+                }
+              },
+              "example": null,
+              "isolated": 6,
+              "losses": [],
+              "matched": 4
+            },
+            "before_release": {
+              "file_mib": 384.0,
+              "last_wait_available_mib": 34.03515625,
+              "last_wait_pending_mib": 384.0,
+              "other_pending_mib": 0,
+              "room_mib": 348.23828125,
+              "writer_pending_mib": 384,
+              "writer_waits_last_second": 37
+            },
+            "by_deadline": false,
+            "complete": false,
+            "controlled": true,
+            "crossed": false,
+            "first_chunk_ms": 41.728,
+            "granted": 6,
+            "last_chunk_ms": 2455.134,
+            "peak_mib": 718.54296875,
+            "refusals": 144,
+            "residual_mib": 0.0,
+            "resume_ms": 77.155,
+            "shmem_mib": 384.0,
+            "size_mib": 704,
+            "sql": {
+              "completions": 1,
+              "late_completions": 0,
+              "new_grants": 0,
+              "next_grant_ms": 33.507
+            },
+            "worker": {
+              "completions": 2,
+              "late_completions": 0,
+              "new_grants": 1,
+              "next_grant_ms": 77.155
+            },
+            "writer_waits": 136,
+            "written_mib": 384
+          }
+        ],
+        "sql": 87,
+        "sql_gap_s": 4.131697,
+        "sql_wait_s": 4.492508,
+        "worker_gap_s": 3.782832,
+        "worker_wait_s": 3.326212
+      },
+      {
+        "all_chunks": 45,
+        "chunks": 44,
+        "competing_pct": 47.855772486175375,
+        "correct": 70,
+        "crossed": false,
+        "drain_s": 0.962794,
+        "errors": 0,
+        "initial_room_mib": 887.234375,
+        "left": 0,
+        "max_gap_ms": 17.59,
+        "max_probe_gap_ms": 54.812362,
+        "peak_mib": 746.10546875,
+        "policy": "retry",
+        "pulses": [
+          {
+            "at_s": 3.000109,
+            "audit": {
+              "below_chunk": 1,
+              "decisions": {
+                "sql": {
+                  "admits": 0,
+                  "max_wait_available_mib": 23.28125,
+                  "min_permits": 4,
+                  "verified": 22,
+                  "waits": 60,
+                  "yields": 0,
+                  "zero": 38
+                },
+                "worker": {
+                  "admits": 0,
+                  "max_wait_available_mib": 23.28125,
+                  "min_permits": 2,
+                  "verified": 22,
+                  "waits": 60,
+                  "yields": 0,
+                  "zero": 38
+                },
+                "writer": {
+                  "admits": 0,
+                  "max_wait_available_mib": 23.28125,
+                  "min_permits": 1,
+                  "verified": 22,
+                  "waits": 61,
+                  "yields": 0,
+                  "zero": 39
+                }
+              },
+              "example": {
+                "available_mib": 23.28125,
+                "end_us": 231613862772,
+                "pending_mib": 384.0,
+                "requests_mib": {
+                  "sql": 224.0,
+                  "worker": 128.0,
+                  "writer": 64.0
+                },
+                "span_ms": 6.758,
+                "start_us": 231613856014
+              },
+              "isolated": 4,
+              "losses": [],
+              "matched": 4
+            },
+            "before_release": {
+              "file_mib": 384.0,
+              "last_wait_available_mib": 23.28125,
+              "last_wait_pending_mib": 384.0,
+              "other_pending_mib": 0,
+              "room_mib": 357.42578125,
+              "writer_pending_mib": 384,
+              "writer_waits_last_second": 37
+            },
+            "by_deadline": false,
+            "complete": false,
+            "controlled": true,
+            "crossed": false,
+            "first_chunk_ms": 41.62,
+            "granted": 6,
+            "last_chunk_ms": 2359.9,
+            "peak_mib": 725.79296875,
+            "refusals": 244,
+            "residual_mib": 0.0,
+            "resume_ms": 100.69,
+            "shmem_mib": 384.0,
+            "size_mib": 704,
+            "sql": {
+              "completions": 1,
+              "late_completions": 0,
+              "new_grants": 0,
+              "next_grant_ms": 100.69
+            },
+            "worker": {
+              "completions": 3,
+              "late_completions": 0,
+              "new_grants": 2,
+              "next_grant_ms": 43.79
+            },
+            "writer_waits": 134,
+            "written_mib": 384
+          },
+          {
+            "at_s": 10.000092,
+            "audit": {
+              "below_chunk": 0,
+              "decisions": {
+                "sql": {
+                  "admits": 0,
+                  "max_wait_available_mib": 7.57421875,
+                  "min_permits": 4,
+                  "verified": 3,
+                  "waits": 55,
+                  "yields": 0,
+                  "zero": 52
+                },
+                "worker": {
+                  "admits": 0,
+                  "max_wait_available_mib": 7.57421875,
+                  "min_permits": 2,
+                  "verified": 3,
+                  "waits": 55,
+                  "yields": 0,
+                  "zero": 52
+                },
+                "writer": {
+                  "admits": 0,
+                  "max_wait_available_mib": 7.57421875,
+                  "min_permits": 1,
+                  "verified": 3,
+                  "waits": 55,
+                  "yields": 0,
+                  "zero": 52
+                }
+              },
+              "example": {
+                "available_mib": 7.57421875,
+                "end_us": 231620860335,
+                "pending_mib": 384.0,
+                "requests_mib": {
+                  "sql": 224.0,
+                  "worker": 128.0,
+                  "writer": 64.0
+                },
+                "span_ms": 16.15,
+                "start_us": 231620844185
+              },
+              "isolated": 6,
+              "losses": [],
+              "matched": 4
+            },
+            "before_release": {
+              "file_mib": 384.0,
+              "last_wait_available_mib": 7.57421875,
+              "last_wait_pending_mib": 384.0,
+              "other_pending_mib": 0,
+              "room_mib": 342.3671875,
+              "writer_pending_mib": 384,
+              "writer_waits_last_second": 36
+            },
+            "by_deadline": false,
+            "complete": false,
+            "controlled": true,
+            "crossed": false,
+            "first_chunk_ms": 44.01,
+            "granted": 6,
+            "last_chunk_ms": 2497.944,
+            "peak_mib": 746.10546875,
+            "refusals": 262,
+            "residual_mib": 0.0,
+            "resume_ms": 95.896,
+            "shmem_mib": 384.0,
+            "size_mib": 640,
+            "sql": {
+              "completions": 1,
+              "late_completions": 0,
+              "new_grants": 0,
+              "next_grant_ms": 95.896
+            },
+            "worker": {
+              "completions": 2,
+              "late_completions": 0,
+              "new_grants": 1,
+              "next_grant_ms": 47.637
+            },
+            "writer_waits": 134,
+            "written_mib": 384
+          },
+          {
+            "at_s": 17.000103,
+            "audit": {
+              "below_chunk": 2,
+              "decisions": {
+                "sql": {
+                  "admits": 0,
+                  "max_wait_available_mib": 42.5703125,
+                  "min_permits": 3,
+                  "verified": 22,
+                  "waits": 23,
+                  "yields": 0,
+                  "zero": 0
+                },
+                "worker": {
+                  "admits": 0,
+                  "max_wait_available_mib": 42.5703125,
+                  "min_permits": 2,
+                  "verified": 22,
+                  "waits": 22,
+                  "yields": 0,
+                  "zero": 0
+                },
+                "writer": {
+                  "admits": 0,
+                  "max_wait_available_mib": 42.5703125,
+                  "min_permits": 1,
+                  "verified": 23,
+                  "waits": 23,
+                  "yields": 0,
+                  "zero": 0
+                }
+              },
+              "example": {
+                "available_mib": 42.5703125,
+                "end_us": 231627868481,
+                "pending_mib": 384.0,
+                "requests_mib": {
+                  "sql": 224.0,
+                  "worker": 128.0,
+                  "writer": 64.0
+                },
+                "span_ms": 30.415,
+                "start_us": 231627838066
+              },
+              "isolated": 6,
+              "losses": [],
+              "matched": 5
+            },
+            "before_release": {
+              "file_mib": 320.0,
+              "last_wait_available_mib": 42.5703125,
+              "last_wait_pending_mib": 384.0,
+              "other_pending_mib": 128,
+              "room_mib": 298.15234375,
+              "writer_pending_mib": 320,
+              "writer_waits_last_second": 32
+            },
+            "by_deadline": false,
+            "complete": false,
+            "controlled": true,
+            "crossed": false,
+            "first_chunk_ms": 59.202,
+            "granted": 6,
+            "last_chunk_ms": 3340.11,
+            "peak_mib": 703.3203125,
+            "refusals": 153,
+            "residual_mib": 0.0,
+            "resume_ms": 182.156,
+            "shmem_mib": 384.0,
+            "size_mib": 832,
+            "sql": {
+              "completions": 1,
+              "late_completions": 0,
+              "new_grants": 0,
+              "next_grant_ms": 182.156
+            },
+            "worker": {
+              "completions": 7,
+              "late_completions": 3,
+              "new_grants": 6,
+              "next_grant_ms": 68.516
+            },
+            "writer_waits": 109,
+            "written_mib": 384
+          },
+          {
+            "at_s": 24.000117,
+            "audit": {
+              "below_chunk": 2,
+              "decisions": {
+                "sql": {
+                  "admits": 0,
+                  "max_wait_available_mib": 0,
+                  "min_permits": null,
+                  "verified": 0,
+                  "waits": 11,
+                  "yields": 0,
+                  "zero": 11
+                },
+                "worker": {
+                  "admits": 0,
+                  "max_wait_available_mib": 0,
+                  "min_permits": null,
+                  "verified": 0,
+                  "waits": 10,
+                  "yields": 0,
+                  "zero": 10
+                },
+                "writer": {
+                  "admits": 0,
+                  "max_wait_available_mib": 0,
+                  "min_permits": null,
+                  "verified": 0,
+                  "waits": 10,
+                  "yields": 0,
+                  "zero": 10
+                }
+              },
+              "example": null,
+              "isolated": 6,
+              "losses": [],
+              "matched": 6
+            },
+            "before_release": {
+              "file_mib": 256.0,
+              "last_wait_available_mib": 0.0,
+              "last_wait_pending_mib": 384.0,
+              "other_pending_mib": 128,
+              "room_mib": 344.58984375,
+              "writer_pending_mib": 256,
+              "writer_waits_last_second": 24
+            },
+            "by_deadline": false,
+            "complete": false,
+            "controlled": true,
+            "crossed": false,
+            "first_chunk_ms": 78.615,
+            "granted": 6,
+            "last_chunk_ms": 3695.975,
+            "peak_mib": 683.703125,
+            "refusals": 130,
+            "residual_mib": 0.0,
+            "resume_ms": 187.007,
+            "shmem_mib": 384.0,
+            "size_mib": 768,
+            "sql": {
+              "completions": 2,
+              "late_completions": 0,
+              "new_grants": 1,
+              "next_grant_ms": 187.007
+            },
+            "worker": {
+              "completions": 7,
+              "late_completions": 3,
+              "new_grants": 6,
+              "next_grant_ms": 71.251
+            },
+            "writer_waits": 107,
+            "written_mib": 384
+          }
+        ],
+        "sql": 66,
+        "sql_gap_s": 4.333468,
+        "sql_wait_s": 4.972717,
+        "worker_gap_s": 3.808661,
+        "worker_wait_s": 3.296038
+      },
+      {
+        "all_chunks": 41,
+        "chunks": 40,
+        "competing_pct": 37.3973195347246,
+        "correct": 82,
+        "crossed": false,
+        "drain_s": 0.571305,
+        "errors": 0,
+        "initial_room_mib": 889.4765625,
+        "left": 0,
+        "max_gap_ms": 10.042,
+        "max_probe_gap_ms": 14.585184,
+        "peak_mib": 750.0390625,
+        "policy": "retry",
+        "pulses": [
+          {
+            "at_s": 3.000098,
+            "audit": {
+              "below_chunk": 1,
+              "decisions": {
+                "sql": {
+                  "admits": 0,
+                  "max_wait_available_mib": 0,
+                  "min_permits": null,
+                  "verified": 0,
+                  "waits": 39,
+                  "yields": 0,
+                  "zero": 39
+                },
+                "worker": {
+                  "admits": 0,
+                  "max_wait_available_mib": 0,
+                  "min_permits": null,
+                  "verified": 0,
+                  "waits": 39,
+                  "yields": 0,
+                  "zero": 39
+                },
+                "writer": {
+                  "admits": 0,
+                  "max_wait_available_mib": 0,
+                  "min_permits": null,
+                  "verified": 0,
+                  "waits": 39,
+                  "yields": 0,
+                  "zero": 39
+                }
+              },
+              "example": null,
+              "isolated": 6,
+              "losses": [],
+              "matched": 4
+            },
+            "before_release": {
+              "file_mib": 384.0,
+              "last_wait_available_mib": 0.0,
+              "last_wait_pending_mib": 384.0,
+              "other_pending_mib": 0,
+              "room_mib": 349.20703125,
+              "writer_pending_mib": 384,
+              "writer_waits_last_second": 36
+            },
+            "by_deadline": false,
+            "complete": false,
+            "controlled": true,
+            "crossed": false,
+            "first_chunk_ms": 54.75,
+            "granted": 6,
+            "last_chunk_ms": 2936.203,
+            "peak_mib": 750.0390625,
+            "refusals": 259,
+            "residual_mib": 0.0,
+            "resume_ms": 75.374,
+            "shmem_mib": 384.0,
+            "size_mib": 448,
+            "sql": {
+              "completions": 1,
+              "late_completions": 0,
+              "new_grants": 0,
+              "next_grant_ms": 43.177
+            },
+            "worker": {
+              "completions": 2,
+              "late_completions": 0,
+              "new_grants": 1,
+              "next_grant_ms": 75.374
+            },
+            "writer_waits": 133,
+            "written_mib": 384
+          },
+          {
+            "at_s": 10.000145,
+            "audit": {
+              "below_chunk": 0,
+              "decisions": {
+                "sql": {
+                  "admits": 0,
+                  "max_wait_available_mib": 17.2265625,
+                  "min_permits": 4,
+                  "verified": 10,
+                  "waits": 26,
+                  "yields": 0,
+                  "zero": 16
+                },
+                "worker": {
+                  "admits": 0,
+                  "max_wait_available_mib": 17.25,
+                  "min_permits": 2,
+                  "verified": 11,
+                  "waits": 26,
+                  "yields": 0,
+                  "zero": 15
+                },
+                "writer": {
+                  "admits": 0,
+                  "max_wait_available_mib": null,
+                  "min_permits": null,
+                  "verified": 0,
+                  "waits": 0,
+                  "yields": 0,
+                  "zero": 0
+                }
+              },
+              "example": null,
+              "isolated": 6,
+              "losses": [],
+              "matched": 2
+            },
+            "before_release": {
+              "file_mib": 320.0,
+              "last_wait_available_mib": 0.0,
+              "last_wait_pending_mib": 448.0,
+              "other_pending_mib": 128,
+              "room_mib": 296.94921875,
+              "writer_pending_mib": 320,
+              "writer_waits_last_second": 9
+            },
+            "by_deadline": true,
+            "complete": true,
+            "controlled": true,
+            "crossed": false,
+            "first_chunk_ms": 148.983,
+            "granted": 6,
+            "last_chunk_ms": 3293.696,
+            "peak_mib": 696.0859375,
+            "refusals": 154,
+            "residual_mib": 0.0,
+            "resume_ms": 108.73,
+            "shmem_mib": 384.0,
+            "size_mib": 384,
+            "sql": {
+              "completions": 3,
+              "late_completions": 0,
+              "new_grants": 2,
+              "next_grant_ms": 108.73
+            },
+            "worker": {
+              "completions": 8,
+              "late_completions": 3,
+              "new_grants": 7,
+              "next_grant_ms": 38.461
+            },
+            "writer_waits": 96,
+            "written_mib": 384
+          },
+          {
+            "at_s": 17.00009,
+            "audit": {
+              "below_chunk": 0,
+              "decisions": {
+                "sql": {
+                  "admits": 0,
+                  "max_wait_available_mib": 24.16796875,
+                  "min_permits": 4,
+                  "verified": 18,
+                  "waits": 58,
+                  "yields": 0,
+                  "zero": 40
+                },
+                "worker": {
+                  "admits": 0,
+                  "max_wait_available_mib": 24.16796875,
+                  "min_permits": 2,
+                  "verified": 18,
+                  "waits": 58,
+                  "yields": 0,
+                  "zero": 40
+                },
+                "writer": {
+                  "admits": 0,
+                  "max_wait_available_mib": 24.16796875,
+                  "min_permits": 1,
+                  "verified": 18,
+                  "waits": 59,
+                  "yields": 0,
+                  "zero": 41
+                }
+              },
+              "example": {
+                "available_mib": 24.16796875,
+                "end_us": 231689904349,
+                "pending_mib": 384.0,
+                "requests_mib": {
+                  "sql": 224.0,
+                  "worker": 128.0,
+                  "writer": 64.0
+                },
+                "span_ms": 6.726,
+                "start_us": 231689897623
+              },
+              "isolated": 4,
+              "losses": [],
+              "matched": 4
+            },
+            "before_release": {
+              "file_mib": 384.0,
+              "last_wait_available_mib": 24.16796875,
+              "last_wait_pending_mib": 384.0,
+              "other_pending_mib": 0,
+              "room_mib": 364.609375,
+              "writer_pending_mib": 384,
+              "writer_waits_last_second": 37
+            },
+            "by_deadline": false,
+            "complete": false,
+            "controlled": true,
+            "crossed": false,
+            "first_chunk_ms": 42.58,
+            "granted": 6,
+            "last_chunk_ms": 2411.365,
+            "peak_mib": 727.1328125,
+            "refusals": 264,
+            "residual_mib": 0.0,
+            "resume_ms": 88.682,
+            "shmem_mib": 384.0,
+            "size_mib": 576,
+            "sql": {
+              "completions": 1,
+              "late_completions": 0,
+              "new_grants": 0,
+              "next_grant_ms": 88.682
+            },
+            "worker": {
+              "completions": 2,
+              "late_completions": 0,
+              "new_grants": 1,
+              "next_grant_ms": 32.086
+            },
+            "writer_waits": 135,
+            "written_mib": 384
+          },
+          {
+            "at_s": 24.000077,
+            "audit": {
+              "below_chunk": 2,
+              "decisions": {
+                "sql": {
+                  "admits": 0,
+                  "max_wait_available_mib": 8.4375,
+                  "min_permits": 4,
+                  "verified": 5,
+                  "waits": 82,
+                  "yields": 0,
+                  "zero": 76
+                },
+                "worker": {
+                  "admits": 0,
+                  "max_wait_available_mib": 8.4375,
+                  "min_permits": 2,
+                  "verified": 5,
+                  "waits": 81,
+                  "yields": 0,
+                  "zero": 76
+                },
+                "writer": {
+                  "admits": 0,
+                  "max_wait_available_mib": 8.4375,
+                  "min_permits": 1,
+                  "verified": 5,
+                  "waits": 82,
+                  "yields": 0,
+                  "zero": 77
+                }
+              },
+              "example": {
+                "available_mib": 8.4375,
+                "end_us": 231696900615,
+                "pending_mib": 384.0,
+                "requests_mib": {
+                  "sql": 224.0,
+                  "worker": 128.0,
+                  "writer": 64.0
+                },
+                "span_ms": 8.784,
+                "start_us": 231696891831
+              },
+              "isolated": 6,
+              "losses": [],
+              "matched": 6
+            },
+            "before_release": {
+              "file_mib": 384.0,
+              "last_wait_available_mib": 8.4375,
+              "last_wait_pending_mib": 384.0,
+              "other_pending_mib": 0,
+              "room_mib": 356.85546875,
+              "writer_pending_mib": 384,
+              "writer_waits_last_second": 35
+            },
+            "by_deadline": false,
+            "complete": false,
+            "controlled": true,
+            "crossed": false,
+            "first_chunk_ms": 59.059,
+            "granted": 6,
+            "last_chunk_ms": 1706.957,
+            "peak_mib": 731.94921875,
+            "refusals": 254,
+            "residual_mib": 0.0,
+            "resume_ms": 111.427,
+            "shmem_mib": 384.0,
+            "size_mib": 512,
+            "sql": {
+              "completions": 2,
+              "late_completions": 0,
+              "new_grants": 1,
+              "next_grant_ms": 111.427
+            },
+            "worker": {
+              "completions": 2,
+              "late_completions": 0,
+              "new_grants": 1,
+              "next_grant_ms": 31.022
+            },
+            "writer_waits": 131,
+            "written_mib": 384
+          }
+        ],
+        "sql": 78,
+        "sql_gap_s": 4.225524,
+        "sql_wait_s": 4.604366,
+        "worker_gap_s": 3.781031,
+        "worker_wait_s": 3.263001
+      }
+    ]
+  },
+  "independent": {
+    "build": {
+      "client": "52d367638481c166e1b2123a83a627a49bfbd0460e4ac1cc4924d28c24b01823",
+      "guard": "b288f4bfca0556b2d1f6754fe652ad46d950def5987077fa2962d28f08379289",
+      "hz": 100,
+      "limit": 6442450944,
+      "linux": "7.3.6-300.fc45.x86_64",
+      "masks": [
+        [
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          9,
+          10,
+          12,
+          13,
+          14,
+          15
+        ]
+      ],
+      "revision": "466d43e554fe025bc9008cddc428d3420beab291",
+      "server": "63d5587d78e7ec986e1e731360d0a9edc74931bf2c72c130ba3f5c623f4269e3",
+      "start_utc": "2026-12-18T00:38:50Z",
+      "swap": 0,
+      "worker": "a72caf83e129e255db77845b41fd53233b9e6fe3d3ca14273becaa356ef68cdf"
+    },
+    "by_size": {
+      "384": {
+        "by_deadline": 4,
+        "complete": 4,
+        "controlled": 4,
+        "crossed": 0,
+        "n": 4,
+        "no_progress": 0,
+        "peak": {
+          "maximum": 868.72265625,
+          "median": 852.322265625,
+          "minimum": 810.75,
+          "n": 4
+        },
+        "quiet_end": 0,
+        "requested_mib": 1536,
+        "resume_ms": {
+          "maximum": 153.476,
+          "median": 90.362,
+          "minimum": 26.257,
+          "n": 4
+        },
+        "sql": {
+          "completions": 15,
+          "next_grant_ms": {
+            "maximum": 153.476,
+            "median": 90.362,
+            "minimum": 26.257,
+            "n": 4
+          },
+          "no_completions": 0,
+          "no_grants": 0,
+          "quiet_end": 0
+        },
+        "worker": {
+          "completions": 27,
+          "next_grant_ms": {
+            "maximum": 510.248,
+            "median": 335.44,
+            "minimum": 162.311,
+            "n": 4
+          },
+          "no_completions": 0,
+          "no_grants": 0,
+          "quiet_end": 0
+        },
+        "written": {
+          "maximum": 384,
+          "median": 384.0,
+          "minimum": 384,
+          "n": 4
+        },
+        "written_mib": 1536
+      },
+      "448": {
+        "by_deadline": 4,
+        "complete": 4,
+        "controlled": 4,
+        "crossed": 0,
+        "n": 4,
+        "no_progress": 0,
+        "peak": {
+          "maximum": 930.390625,
+          "median": 884.82421875,
+          "minimum": 868.6953125,
+          "n": 4
+        },
+        "quiet_end": 0,
+        "requested_mib": 1792,
+        "resume_ms": {
+          "maximum": 292.939,
+          "median": 68.67500000000001,
+          "minimum": 33.719,
+          "n": 4
+        },
+        "sql": {
+          "completions": 13,
+          "next_grant_ms": {
+            "maximum": 292.939,
+            "median": 68.67500000000001,
+            "minimum": 33.719,
+            "n": 4
+          },
+          "no_completions": 0,
+          "no_grants": 0,
+          "quiet_end": 2
+        },
+        "worker": {
+          "completions": 26,
+          "next_grant_ms": {
+            "maximum": 752.144,
+            "median": 348.244,
+            "minimum": 140.391,
+            "n": 4
+          },
+          "no_completions": 0,
+          "no_grants": 0,
+          "quiet_end": 0
+        },
+        "written": {
+          "maximum": 448,
+          "median": 448.0,
+          "minimum": 448,
+          "n": 4
+        },
+        "written_mib": 1792
+      },
+      "512": {
+        "by_deadline": 4,
+        "complete": 4,
+        "controlled": 4,
+        "crossed": 3,
+        "n": 4,
+        "no_progress": 0,
+        "peak": {
+          "maximum": 1009.37890625,
+          "median": 996.642578125,
+          "minimum": 947.546875,
+          "n": 4
+        },
+        "quiet_end": 1,
+        "requested_mib": 2048,
+        "resume_ms": {
+          "maximum": 120.825,
+          "median": 74.60849999999999,
+          "minimum": 52.776,
+          "n": 4
+        },
+        "sql": {
+          "completions": 8,
+          "next_grant_ms": {
+            "maximum": 120.825,
+            "median": 74.60849999999999,
+            "minimum": 52.776,
+            "n": 4
+          },
+          "no_completions": 0,
+          "no_grants": 0,
+          "quiet_end": 3
+        },
+        "worker": {
+          "completions": 17,
+          "next_grant_ms": {
+            "maximum": 452.821,
+            "median": 136.9375,
+            "minimum": 48.112,
+            "n": 4
+          },
+          "no_completions": 0,
+          "no_grants": 0,
+          "quiet_end": 2
+        },
+        "written": {
+          "maximum": 512,
+          "median": 512.0,
+          "minimum": 512,
+          "n": 4
+        },
+        "written_mib": 2048
+      },
+      "576": {
+        "by_deadline": 4,
+        "complete": 4,
+        "controlled": 4,
+        "crossed": 4,
+        "n": 4,
+        "no_progress": 0,
+        "peak": {
+          "maximum": 1063.29296875,
+          "median": 1008.240234375,
+          "minimum": 961.8671875,
+          "n": 4
+        },
+        "quiet_end": 2,
+        "requested_mib": 2304,
+        "resume_ms": {
+          "maximum": 107.649,
+          "median": 74.831,
+          "minimum": 55.904,
+          "n": 4
+        },
+        "sql": {
+          "completions": 6,
+          "next_grant_ms": {
+            "maximum": 107.649,
+            "median": 46.7685,
+            "minimum": 31.536,
+            "n": 4
+          },
+          "no_completions": 0,
+          "no_grants": 2,
+          "quiet_end": 4
+        },
+        "worker": {
+          "completions": 12,
+          "next_grant_ms": {
+            "maximum": 192.383,
+            "median": 94.06049999999999,
+            "minimum": 55.904,
+            "n": 4
+          },
+          "no_completions": 0,
+          "no_grants": 0,
+          "quiet_end": 2
+        },
+        "written": {
+          "maximum": 576,
+          "median": 576.0,
+          "minimum": 576,
+          "n": 4
+        },
+        "written_mib": 2304
+      },
+      "640": {
+        "by_deadline": 4,
+        "complete": 4,
+        "controlled": 4,
+        "crossed": 4,
+        "n": 4,
+        "no_progress": 0,
+        "peak": {
+          "maximum": 1099.26171875,
+          "median": 1004.162109375,
+          "minimum": 977.93359375,
+          "n": 4
+        },
+        "quiet_end": 2,
+        "requested_mib": 2560,
+        "resume_ms": {
+          "maximum": 123.987,
+          "median": 82.8515,
+          "minimum": 44.39,
+          "n": 4
+        },
+        "sql": {
+          "completions": 8,
+          "next_grant_ms": {
+            "maximum": 123.987,
+            "median": 74.1325,
+            "minimum": 21.19,
+            "n": 4
+          },
+          "no_completions": 0,
+          "no_grants": 0,
+          "quiet_end": 4
+        },
+        "worker": {
+          "completions": 8,
+          "next_grant_ms": {
+            "maximum": 437.006,
+            "median": 47.653999999999996,
+            "minimum": 19.968,
+            "n": 4
+          },
+          "no_completions": 0,
+          "no_grants": 0,
+          "quiet_end": 2
+        },
+        "written": {
+          "maximum": 640,
+          "median": 640.0,
+          "minimum": 640,
+          "n": 4
+        },
+        "written_mib": 2560
+      },
+      "704": {
+        "by_deadline": 4,
+        "complete": 4,
+        "controlled": 4,
+        "crossed": 4,
+        "n": 4,
+        "no_progress": 0,
+        "peak": {
+          "maximum": 1162.625,
+          "median": 1149.6015625,
+          "minimum": 1044.8125,
+          "n": 4
+        },
+        "quiet_end": 4,
+        "requested_mib": 2816,
+        "resume_ms": {
+          "maximum": 143.643,
+          "median": 93.463,
+          "minimum": 50.217,
+          "n": 4
+        },
+        "sql": {
+          "completions": 7,
+          "next_grant_ms": {
+            "maximum": 143.643,
+            "median": 78.7725,
+            "minimum": 21.03,
+            "n": 4
+          },
+          "no_completions": 0,
+          "no_grants": 1,
+          "quiet_end": 4
+        },
+        "worker": {
+          "completions": 7,
+          "next_grant_ms": {
+            "maximum": 69.364,
+            "median": 41.8935,
+            "minimum": 27.147,
+            "n": 4
+          },
+          "no_completions": 0,
+          "no_grants": 1,
+          "quiet_end": 4
+        },
+        "written": {
+          "maximum": 704,
+          "median": 704.0,
+          "minimum": 704,
+          "n": 4
+        },
+        "written_mib": 2816
+      },
+      "768": {
+        "by_deadline": 4,
+        "complete": 4,
+        "controlled": 4,
+        "crossed": 4,
+        "n": 4,
+        "no_progress": 0,
+        "peak": {
+          "maximum": 1235.5234375,
+          "median": 1103.21484375,
+          "minimum": 1092.1796875,
+          "n": 4
+        },
+        "quiet_end": 4,
+        "requested_mib": 3072,
+        "resume_ms": {
+          "maximum": 112.384,
+          "median": 77.11449999999999,
+          "minimum": 76.881,
+          "n": 4
+        },
+        "sql": {
+          "completions": 7,
+          "next_grant_ms": {
+            "maximum": 112.384,
+            "median": 77.11449999999999,
+            "minimum": 76.881,
+            "n": 4
+          },
+          "no_completions": 0,
+          "no_grants": 1,
+          "quiet_end": 4
+        },
+        "worker": {
+          "completions": 6,
+          "next_grant_ms": {
+            "maximum": 53.792,
+            "median": 32.7245,
+            "minimum": 25.155,
+            "n": 4
+          },
+          "no_completions": 0,
+          "no_grants": 2,
+          "quiet_end": 4
+        },
+        "written": {
+          "maximum": 768,
+          "median": 768.0,
+          "minimum": 768,
+          "n": 4
+        },
+        "written_mib": 3072
+      },
+      "832": {
+        "by_deadline": 4,
+        "complete": 4,
+        "controlled": 4,
+        "crossed": 4,
+        "n": 4,
+        "no_progress": 0,
+        "peak": {
+          "maximum": 1273.19140625,
+          "median": 1214.05078125,
+          "minimum": 1145.015625,
+          "n": 4
+        },
+        "quiet_end": 4,
+        "requested_mib": 3328,
+        "resume_ms": {
+          "maximum": 166.753,
+          "median": 100.0885,
+          "minimum": 79.128,
+          "n": 4
+        },
+        "sql": {
+          "completions": 8,
+          "next_grant_ms": {
+            "maximum": 166.753,
+            "median": 100.0885,
+            "minimum": 76.984,
+            "n": 4
+          },
+          "no_completions": 0,
+          "no_grants": 0,
+          "quiet_end": 4
+        },
+        "worker": {
+          "completions": 7,
+          "next_grant_ms": {
+            "maximum": 79.128,
+            "median": 59.47,
+            "minimum": 38.647,
+            "n": 4
+          },
+          "no_completions": 0,
+          "no_grants": 1,
+          "quiet_end": 4
+        },
+        "written": {
+          "maximum": 832,
+          "median": 832.0,
+          "minimum": 832,
+          "n": 4
+        },
+        "written_mib": 3328
+      }
+    },
+    "overall": {
+      "by_deadline": 32,
+      "complete": 32,
+      "controlled": 32,
+      "crossed": 23,
+      "n": 32,
+      "no_progress": 0,
+      "peak": {
+        "maximum": 1273.19140625,
+        "median": 1013.728515625,
+        "minimum": 810.75,
+        "n": 32
+      },
+      "quiet_end": 17,
+      "requested_mib": 19456,
+      "resume_ms": {
+        "maximum": 292.939,
+        "median": 82.7245,
+        "minimum": 26.257,
+        "n": 32
+      },
+      "sql": {
+        "completions": 72,
+        "next_grant_ms": {
+          "maximum": 292.939,
+          "median": 77.155,
+          "minimum": 21.03,
+          "n": 32
+        },
+        "no_completions": 0,
+        "no_grants": 4,
+        "quiet_end": 25
+      },
+      "worker": {
+        "completions": 110,
+        "next_grant_ms": {
+          "maximum": 752.144,
+          "median": 71.613,
+          "minimum": 19.968,
+          "n": 32
+        },
+        "no_completions": 0,
+        "no_grants": 4,
+        "quiet_end": 18
+      },
+      "written": {
+        "maximum": 832,
+        "median": 608.0,
+        "minimum": 384,
+        "n": 32
+      },
+      "written_mib": 19456
+    },
+    "ranges": {
+      "competing_pct": {
+        "maximum": 96.51279199110122,
+        "median": 38.036566168329514,
+        "minimum": 6.384672238330775,
+        "n": 8
+      },
+      "drain_s": {
+        "maximum": 1.257142,
+        "median": 0.566012,
+        "minimum": 0.458908,
+        "n": 8
+      },
+      "max_gap_ms": {
+        "maximum": 31.463,
+        "median": 13.5465,
+        "minimum": 11.424,
+        "n": 8
+      },
+      "max_probe_gap_ms": {
+        "maximum": 72.990809,
+        "median": 17.7726015,
+        "minimum": 12.114516,
+        "n": 8
+      },
+      "peak_mib": {
+        "maximum": 1273.19140625,
+        "median": 1112.275390625,
+        "minimum": 978.4765625,
+        "n": 8
+      },
+      "sql_gap_s": {
+        "maximum": 4.244546,
+        "median": 4.157495,
+        "minimum": 3.922705,
+        "n": 8
+      },
+      "sql_wait_s": {
+        "maximum": 4.721961,
+        "median": 4.557568,
+        "minimum": 4.369387,
+        "n": 8
+      },
+      "worker_gap_s": {
+        "maximum": 4.125392,
+        "median": 3.993666,
+        "minimum": 2.009773,
+        "n": 8
+      },
+      "worker_wait_s": {
+        "maximum": 3.668604,
+        "median": 3.4601430000000004,
+        "minimum": 1.561337,
+        "n": 8
+      }
+    },
+    "totals": {
+      "all_chunks": 332,
+      "chunks": 324,
+      "correct": 655,
+      "crossed": 8,
+      "errors": 0,
+      "left": 0,
+      "sql": 623
+    },
+    "trials": [
+      {
+        "all_chunks": 57,
+        "chunks": 56,
+        "competing_pct": 45.831447963800905,
+        "correct": 89,
+        "crossed": true,
+        "drain_s": 0.581906,
+        "errors": 0,
+        "initial_room_mib": 896.66796875,
+        "left": 0,
+        "max_gap_ms": 14.131,
+        "max_probe_gap_ms": 18.158915,
+        "peak_mib": 1063.29296875,
+        "policy": "retry",
+        "pulses": [
+          {
+            "at_s": 3.000392,
+            "by_deadline": true,
+            "complete": true,
+            "controlled": true,
+            "crossed": false,
+            "peak_mib": 842.296875,
+            "refusals": 130,
+            "residual_mib": 0.0,
+            "resume_ms": 26.257,
+            "shmem_mib": 384.0,
+            "size_mib": 384,
+            "sql": {
+              "completions": 3,
+              "late_completions": 1,
+              "new_grants": 2,
+              "next_grant_ms": 26.257
+            },
+            "worker": {
+              "completions": 9,
+              "late_completions": 5,
+              "new_grants": 9,
+              "next_grant_ms": 480.962
+            },
+            "written_mib": 384
+          },
+          {
+            "at_s": 10.020911,
+            "by_deadline": true,
+            "complete": true,
+            "controlled": true,
+            "crossed": false,
+            "peak_mib": 877.96875,
+            "refusals": 135,
+            "residual_mib": 0.0,
+            "resume_ms": 33.719,
+            "shmem_mib": 448.0,
+            "size_mib": 448,
+            "sql": {
+              "completions": 2,
+              "late_completions": 0,
+              "new_grants": 1,
+              "next_grant_ms": 33.719
+            },
+            "worker": {
+              "completions": 8,
+              "late_completions": 4,
+              "new_grants": 8,
+              "next_grant_ms": 140.391
+            },
+            "written_mib": 448
+          },
+          {
+            "at_s": 17.027443,
+            "by_deadline": true,
+            "complete": true,
+            "controlled": true,
+            "crossed": true,
+            "peak_mib": 999.3671875,
+            "refusals": 149,
+            "residual_mib": 0.0,
+            "resume_ms": 52.776,
+            "shmem_mib": 512.0,
+            "size_mib": 512,
+            "sql": {
+              "completions": 2,
+              "late_completions": 0,
+              "new_grants": 1,
+              "next_grant_ms": 52.776
+            },
+            "worker": {
+              "completions": 7,
+              "late_completions": 4,
+              "new_grants": 7,
+              "next_grant_ms": 200.013
+            },
+            "written_mib": 512
+          },
+          {
+            "at_s": 24.000321,
+            "by_deadline": true,
+            "complete": true,
+            "controlled": true,
+            "crossed": true,
+            "peak_mib": 1063.29296875,
+            "refusals": 225,
+            "residual_mib": 0.0,
+            "resume_ms": 107.649,
+            "shmem_mib": 576.0,
+            "size_mib": 576,
+            "sql": {
+              "completions": 2,
+              "late_completions": 0,
+              "new_grants": 1,
+              "next_grant_ms": 107.649
+            },
+            "worker": {
+              "completions": 3,
+              "late_completions": 1,
+              "new_grants": 3,
+              "next_grant_ms": 100.076
+            },
+            "written_mib": 576
+          }
+        ],
+        "sql": 85,
+        "sql_gap_s": 3.986291,
+        "sql_wait_s": 4.369387,
+        "worker_gap_s": 3.019775,
+        "worker_wait_s": 2.547176
+      },
+      {
+        "all_chunks": 34,
+        "chunks": 33,
+        "competing_pct": 47.97175141242938,
+        "correct": 82,
+        "crossed": true,
+        "drain_s": 0.599646,
+        "errors": 0,
+        "initial_room_mib": 890.8125,
+        "left": 0,
+        "max_gap_ms": 14.067,
+        "max_probe_gap_ms": 16.626909,
+        "peak_mib": 1266.84375,
+        "policy": "retry",
+        "pulses": [
+          {
+            "at_s": 3.000395,
+            "by_deadline": true,
+            "complete": true,
+            "controlled": true,
+            "crossed": true,
+            "peak_mib": 990.24609375,
+            "refusals": 255,
+            "residual_mib": 0.0,
+            "resume_ms": 114.785,
+            "shmem_mib": 640.0,
+            "size_mib": 640,
+            "sql": {
+              "completions": 2,
+              "late_completions": 0,
+              "new_grants": 1,
+              "next_grant_ms": 114.785
+            },
+            "worker": {
+              "completions": 1,
+              "late_completions": 0,
+              "new_grants": 1,
+              "next_grant_ms": 19.968
+            },
+            "written_mib": 640
+          },
+          {
+            "at_s": 10.018874,
+            "by_deadline": true,
+            "complete": true,
+            "controlled": true,
+            "crossed": true,
+            "peak_mib": 1044.8125,
+            "refusals": 261,
+            "residual_mib": 0.0,
+            "resume_ms": 143.643,
+            "shmem_mib": 704.0,
+            "size_mib": 704,
+            "sql": {
+              "completions": 2,
+              "late_completions": 0,
+              "new_grants": 1,
+              "next_grant_ms": 143.643
+            },
+            "worker": {
+              "completions": 1,
+              "late_completions": 0,
+              "new_grants": 0,
+              "next_grant_ms": 27.147
+            },
+            "written_mib": 704
+          },
+          {
+            "at_s": 17.000675,
+            "by_deadline": true,
+            "complete": true,
+            "controlled": true,
+            "crossed": true,
+            "peak_mib": 1092.1796875,
+            "refusals": 264,
+            "residual_mib": 0.0,
+            "resume_ms": 76.903,
+            "shmem_mib": 768.0,
+            "size_mib": 768,
+            "sql": {
+              "completions": 2,
+              "late_completions": 0,
+              "new_grants": 1,
+              "next_grant_ms": 76.903
+            },
+            "worker": {
+              "completions": 2,
+              "late_completions": 0,
+              "new_grants": 1,
+              "next_grant_ms": 25.155
+            },
+            "written_mib": 768
+          },
+          {
+            "at_s": 24.007565,
+            "by_deadline": true,
+            "complete": true,
+            "controlled": true,
+            "crossed": true,
+            "peak_mib": 1266.84375,
+            "refusals": 254,
+            "residual_mib": 0.0,
+            "resume_ms": 166.753,
+            "shmem_mib": 832.0,
+            "size_mib": 832,
+            "sql": {
+              "completions": 2,
+              "late_completions": 0,
+              "new_grants": 1,
+              "next_grant_ms": 166.753
+            },
+            "worker": {
+              "completions": 2,
+              "late_completions": 0,
+              "new_grants": 1,
+              "next_grant_ms": 67.089
+            },
+            "written_mib": 832
+          }
+        ],
+        "sql": 78,
+        "sql_gap_s": 4.244546,
+        "sql_wait_s": 4.62672,
+        "worker_gap_s": 4.116781,
+        "worker_wait_s": 3.628752
+      },
+      {
+        "all_chunks": 36,
+        "chunks": 35,
+        "competing_pct": 12.990196078431373,
+        "correct": 96,
+        "crossed": true,
+        "drain_s": 0.550118,
+        "errors": 0,
+        "initial_room_mib": 889.31640625,
+        "left": 0,
+        "max_gap_ms": 12.427,
+        "max_probe_gap_ms": 17.964437,
+        "peak_mib": 1273.19140625,
+        "policy": "alternate",
+        "pulses": [
+          {
+            "at_s": 3.000334,
+            "by_deadline": true,
+            "complete": true,
+            "controlled": true,
+            "crossed": true,
+            "peak_mib": 1273.19140625,
+            "refusals": 139,
+            "residual_mib": 0.0,
+            "resume_ms": 79.128,
+            "shmem_mib": 832.0,
+            "size_mib": 832,
+            "sql": {
+              "completions": 2,
+              "late_completions": 0,
+              "new_grants": 1,
+              "next_grant_ms": 76.984
+            },
+            "worker": {
+              "completions": 2,
+              "late_completions": 0,
+              "new_grants": 1,
+              "next_grant_ms": 79.128
+            },
+            "written_mib": 832
+          },
+          {
+            "at_s": 10.006361,
+            "by_deadline": true,
+            "complete": true,
+            "controlled": true,
+            "crossed": true,
+            "peak_mib": 1107.50390625,
+            "refusals": 144,
+            "residual_mib": 0.0,
+            "resume_ms": 77.326,
+            "shmem_mib": 768.0,
+            "size_mib": 768,
+            "sql": {
+              "completions": 1,
+              "late_completions": 0,
+              "new_grants": 0,
+              "next_grant_ms": 77.326
+            },
+            "worker": {
+              "completions": 1,
+              "late_completions": 0,
+              "new_grants": 0,
+              "next_grant_ms": 40.169
+            },
+            "written_mib": 768
+          },
+          {
+            "at_s": 17.000305,
+            "by_deadline": true,
+            "complete": true,
+            "controlled": true,
+            "crossed": true,
+            "peak_mib": 1152.71875,
+            "refusals": 145,
+            "residual_mib": 0.0,
+            "resume_ms": 69.364,
+            "shmem_mib": 704.0,
+            "size_mib": 704,
+            "sql": {
+              "completions": 1,
+              "late_completions": 0,
+              "new_grants": 0,
+              "next_grant_ms": 39.983
+            },
+            "worker": {
+              "completions": 2,
+              "late_completions": 0,
+              "new_grants": 1,
+              "next_grant_ms": 69.364
+            },
+            "written_mib": 704
+          },
+          {
+            "at_s": 24.000286,
+            "by_deadline": true,
+            "complete": true,
+            "controlled": true,
+            "crossed": true,
+            "peak_mib": 1099.26171875,
+            "refusals": 139,
+            "residual_mib": 0.0,
+            "resume_ms": 50.918,
+            "shmem_mib": 640.0,
+            "size_mib": 640,
+            "sql": {
+              "completions": 2,
+              "late_completions": 0,
+              "new_grants": 1,
+              "next_grant_ms": 21.19
+            },
+            "worker": {
+              "completions": 2,
+              "late_completions": 0,
+              "new_grants": 1,
+              "next_grant_ms": 50.918
+            },
+            "written_mib": 640
+          }
+        ],
+        "sql": 92,
+        "sql_gap_s": 4.164521,
+        "sql_wait_s": 4.488416,
+        "worker_gap_s": 4.125392,
+        "worker_wait_s": 3.668604
+      },
+      {
+        "all_chunks": 33,
+        "chunks": 32,
+        "competing_pct": 96.51279199110122,
+        "correct": 48,
+        "crossed": true,
+        "drain_s": 1.257142,
+        "errors": 0,
+        "initial_room_mib": 887.63671875,
+        "left": 0,
+        "max_gap_ms": 31.463,
+        "max_probe_gap_ms": 72.990809,
+        "peak_mib": 978.4765625,
+        "policy": "alternate",
+        "pulses": [
+          {
+            "at_s": 3.000703,
+            "by_deadline": true,
+            "complete": true,
+            "controlled": true,
+            "crossed": true,
+            "peak_mib": 978.4765625,
+            "refusals": 118,
+            "residual_mib": 0.0,
+            "resume_ms": 88.045,
+            "shmem_mib": 576.0,
+            "size_mib": 576,
+            "sql": {
+              "completions": 2,
+              "late_completions": 0,
+              "new_grants": 1,
+              "next_grant_ms": 31.92
+            },
+            "worker": {
+              "completions": 2,
+              "late_completions": 0,
+              "new_grants": 1,
+              "next_grant_ms": 88.045
+            },
+            "written_mib": 576
+          },
+          {
+            "at_s": 10.005515,
+            "by_deadline": true,
+            "complete": true,
+            "controlled": true,
+            "crossed": false,
+            "peak_mib": 947.546875,
+            "refusals": 100,
+            "residual_mib": 0.0,
+            "resume_ms": 120.825,
+            "shmem_mib": 512.0,
+            "size_mib": 512,
+            "sql": {
+              "completions": 3,
+              "late_completions": 1,
+              "new_grants": 2,
+              "next_grant_ms": 120.825
+            },
+            "worker": {
+              "completions": 2,
+              "late_completions": 0,
+              "new_grants": 2,
+              "next_grant_ms": 452.821
+            },
+            "written_mib": 512
+          },
+          {
+            "at_s": 17.003399,
+            "by_deadline": true,
+            "complete": true,
+            "controlled": true,
+            "crossed": false,
+            "peak_mib": 891.6796875,
+            "refusals": 84,
+            "residual_mib": 0.0,
+            "resume_ms": 292.939,
+            "shmem_mib": 448.0,
+            "size_mib": 448,
+            "sql": {
+              "completions": 4,
+              "late_completions": 2,
+              "new_grants": 3,
+              "next_grant_ms": 292.939
+            },
+            "worker": {
+              "completions": 4,
+              "late_completions": 1,
+              "new_grants": 4,
+              "next_grant_ms": 752.144
+            },
+            "written_mib": 448
+          },
+          {
+            "at_s": 24.020717,
+            "by_deadline": true,
+            "complete": true,
+            "controlled": true,
+            "crossed": false,
+            "peak_mib": 810.75,
+            "refusals": 98,
+            "residual_mib": 0.0,
+            "resume_ms": 153.476,
+            "shmem_mib": 384.0,
+            "size_mib": 384,
+            "sql": {
+              "completions": 4,
+              "late_completions": 2,
+              "new_grants": 4,
+              "next_grant_ms": 153.476
+            },
+            "worker": {
+              "completions": 4,
+              "late_completions": 2,
+              "new_grants": 4,
+              "next_grant_ms": 510.248
+            },
+            "written_mib": 384
+          }
+        ],
+        "sql": 44,
+        "sql_gap_s": 3.922705,
+        "sql_wait_s": 4.721961,
+        "worker_gap_s": 3.899964,
+        "worker_wait_s": 3.312386
+      },
+      {
+        "all_chunks": 40,
+        "chunks": 39,
+        "competing_pct": 80.64263760827046,
+        "correct": 68,
+        "crossed": true,
+        "drain_s": 0.857287,
+        "errors": 0,
+        "initial_room_mib": 891.89453125,
+        "left": 0,
+        "max_gap_ms": 14.508,
+        "max_probe_gap_ms": 44.160883,
+        "peak_mib": 1038.00390625,
+        "policy": "alternate",
+        "pulses": [
+          {
+            "at_s": 3.00026,
+            "by_deadline": true,
+            "complete": true,
+            "controlled": true,
+            "crossed": true,
+            "peak_mib": 1009.37890625,
+            "refusals": 133,
+            "residual_mib": 0.0,
+            "resume_ms": 89.344,
+            "shmem_mib": 512.0,
+            "size_mib": 512,
+            "sql": {
+              "completions": 1,
+              "late_completions": 0,
+              "new_grants": 1,
+              "next_grant_ms": 89.344
+            },
+            "worker": {
+              "completions": 2,
+              "late_completions": 0,
+              "new_grants": 1,
+              "next_grant_ms": 48.112
+            },
+            "written_mib": 512
+          },
+          {
+            "at_s": 10.000339,
+            "by_deadline": true,
+            "complete": true,
+            "controlled": true,
+            "crossed": true,
+            "peak_mib": 1038.00390625,
+            "refusals": 132,
+            "residual_mib": 0.0,
+            "resume_ms": 55.904,
+            "shmem_mib": 576.0,
+            "size_mib": 576,
+            "sql": {
+              "completions": 1,
+              "late_completions": 0,
+              "new_grants": 0,
+              "next_grant_ms": 31.536
+            },
+            "worker": {
+              "completions": 2,
+              "late_completions": 0,
+              "new_grants": 1,
+              "next_grant_ms": 55.904
+            },
+            "written_mib": 576
+          },
+          {
+            "at_s": 17.00035,
+            "by_deadline": true,
+            "complete": true,
+            "controlled": true,
+            "crossed": false,
+            "peak_mib": 862.34765625,
+            "refusals": 124,
+            "residual_mib": 0.0,
+            "resume_ms": 140.319,
+            "shmem_mib": 384.0,
+            "size_mib": 384,
+            "sql": {
+              "completions": 5,
+              "late_completions": 2,
+              "new_grants": 4,
+              "next_grant_ms": 140.319
+            },
+            "worker": {
+              "completions": 5,
+              "late_completions": 2,
+              "new_grants": 5,
+              "next_grant_ms": 189.918
+            },
+            "written_mib": 384
+          },
+          {
+            "at_s": 24.010554,
+            "by_deadline": true,
+            "complete": true,
+            "controlled": true,
+            "crossed": false,
+            "peak_mib": 868.6953125,
+            "refusals": 121,
+            "residual_mib": 0.0,
+            "resume_ms": 95.76,
+            "shmem_mib": 448.0,
+            "size_mib": 448,
+            "sql": {
+              "completions": 5,
+              "late_completions": 3,
+              "new_grants": 4,
+              "next_grant_ms": 95.76
+            },
+            "worker": {
+              "completions": 5,
+              "late_completions": 2,
+              "new_grants": 5,
+              "next_grant_ms": 366.378
+            },
+            "written_mib": 448
+          }
+        ],
+        "sql": 64,
+        "sql_gap_s": 4.181603,
+        "sql_wait_s": 4.720116,
+        "worker_gap_s": 3.858393,
+        "worker_wait_s": 3.325572
+      },
+      {
+        "all_chunks": 35,
+        "chunks": 34,
+        "competing_pct": 25.710741186586414,
+        "correct": 91,
+        "crossed": true,
+        "drain_s": 0.458908,
+        "errors": 0,
+        "initial_room_mib": 889.7421875,
+        "left": 0,
+        "max_gap_ms": 11.424,
+        "max_probe_gap_ms": 12.114516,
+        "peak_mib": 1161.2578125,
+        "policy": "alternate",
+        "pulses": [
+          {
+            "at_s": 3.007045,
+            "by_deadline": true,
+            "complete": true,
+            "controlled": true,
+            "crossed": true,
+            "peak_mib": 1098.92578125,
+            "refusals": 138,
+            "residual_mib": 0.0,
+            "resume_ms": 112.384,
+            "shmem_mib": 768.0,
+            "size_mib": 768,
+            "sql": {
+              "completions": 2,
+              "late_completions": 0,
+              "new_grants": 1,
+              "next_grant_ms": 112.384
+            },
+            "worker": {
+              "completions": 1,
+              "late_completions": 0,
+              "new_grants": 0,
+              "next_grant_ms": 53.792
+            },
+            "written_mib": 768
+          },
+          {
+            "at_s": 10.00035,
+            "by_deadline": true,
+            "complete": true,
+            "controlled": true,
+            "crossed": true,
+            "peak_mib": 1161.2578125,
+            "refusals": 137,
+            "residual_mib": 0.0,
+            "resume_ms": 86.321,
+            "shmem_mib": 832.0,
+            "size_mib": 832,
+            "sql": {
+              "completions": 2,
+              "late_completions": 0,
+              "new_grants": 1,
+              "next_grant_ms": 86.321
+            },
+            "worker": {
+              "completions": 2,
+              "late_completions": 0,
+              "new_grants": 1,
+              "next_grant_ms": 51.851
+            },
+            "written_mib": 832
+          },
+          {
+            "at_s": 17.010538,
+            "by_deadline": true,
+            "complete": true,
+            "controlled": true,
+            "crossed": true,
+            "peak_mib": 977.93359375,
+            "refusals": 140,
+            "residual_mib": 0.0,
+            "resume_ms": 44.39,
+            "shmem_mib": 640.0,
+            "size_mib": 640,
+            "sql": {
+              "completions": 2,
+              "late_completions": 0,
+              "new_grants": 1,
+              "next_grant_ms": 33.48
+            },
+            "worker": {
+              "completions": 2,
+              "late_completions": 1,
+              "new_grants": 1,
+              "next_grant_ms": 44.39
+            },
+            "written_mib": 640
+          },
+          {
+            "at_s": 24.000346,
+            "by_deadline": true,
+            "complete": true,
+            "controlled": true,
+            "crossed": true,
+            "peak_mib": 1146.484375,
+            "refusals": 142,
+            "residual_mib": 0.0,
+            "resume_ms": 50.217,
+            "shmem_mib": 704.0,
+            "size_mib": 704,
+            "sql": {
+              "completions": 2,
+              "late_completions": 0,
+              "new_grants": 1,
+              "next_grant_ms": 21.03
+            },
+            "worker": {
+              "completions": 2,
+              "late_completions": 0,
+              "new_grants": 1,
+              "next_grant_ms": 50.217
+            },
+            "written_mib": 704
+          }
+        ],
+        "sql": 87,
+        "sql_gap_s": 4.059868,
+        "sql_wait_s": 4.474407,
+        "worker_gap_s": 4.087368,
+        "worker_wait_s": 3.594714
+      },
+      {
+        "all_chunks": 36,
+        "chunks": 35,
+        "competing_pct": 30.24168437285812,
+        "correct": 83,
+        "crossed": true,
+        "drain_s": 0.510758,
+        "errors": 0,
+        "initial_room_mib": 888.234375,
+        "left": 0,
+        "max_gap_ms": 11.467,
+        "max_probe_gap_ms": 17.580766,
+        "peak_mib": 1235.5234375,
+        "policy": "retry",
+        "pulses": [
+          {
+            "at_s": 3.000346,
+            "by_deadline": true,
+            "complete": true,
+            "controlled": true,
+            "crossed": true,
+            "peak_mib": 1162.625,
+            "refusals": 249,
+            "residual_mib": 0.0,
+            "resume_ms": 117.562,
+            "shmem_mib": 704.0,
+            "size_mib": 704,
+            "sql": {
+              "completions": 2,
+              "late_completions": 0,
+              "new_grants": 1,
+              "next_grant_ms": 117.562
+            },
+            "worker": {
+              "completions": 2,
+              "late_completions": 0,
+              "new_grants": 1,
+              "next_grant_ms": 33.57
+            },
+            "written_mib": 704
+          },
+          {
+            "at_s": 10.000313,
+            "by_deadline": true,
+            "complete": true,
+            "controlled": true,
+            "crossed": true,
+            "peak_mib": 1018.078125,
+            "refusals": 232,
+            "residual_mib": 0.0,
+            "resume_ms": 123.987,
+            "shmem_mib": 640.0,
+            "size_mib": 640,
+            "sql": {
+              "completions": 2,
+              "late_completions": 0,
+              "new_grants": 1,
+              "next_grant_ms": 123.987
+            },
+            "worker": {
+              "completions": 3,
+              "late_completions": 1,
+              "new_grants": 3,
+              "next_grant_ms": 437.006
+            },
+            "written_mib": 640
+          },
+          {
+            "at_s": 17.009781,
+            "by_deadline": true,
+            "complete": true,
+            "controlled": true,
+            "crossed": true,
+            "peak_mib": 1145.015625,
+            "refusals": 277,
+            "residual_mib": 0.0,
+            "resume_ms": 113.856,
+            "shmem_mib": 832.0,
+            "size_mib": 832,
+            "sql": {
+              "completions": 2,
+              "late_completions": 0,
+              "new_grants": 1,
+              "next_grant_ms": 113.856
+            },
+            "worker": {
+              "completions": 1,
+              "late_completions": 0,
+              "new_grants": 0,
+              "next_grant_ms": 38.647
+            },
+            "written_mib": 832
+          },
+          {
+            "at_s": 24.000359,
+            "by_deadline": true,
+            "complete": true,
+            "controlled": true,
+            "crossed": true,
+            "peak_mib": 1235.5234375,
+            "refusals": 262,
+            "residual_mib": 0.0,
+            "resume_ms": 76.881,
+            "shmem_mib": 768.0,
+            "size_mib": 768,
+            "sql": {
+              "completions": 2,
+              "late_completions": 0,
+              "new_grants": 1,
+              "next_grant_ms": 76.881
+            },
+            "worker": {
+              "completions": 2,
+              "late_completions": 0,
+              "new_grants": 1,
+              "next_grant_ms": 25.28
+            },
+            "written_mib": 768
+          }
+        ],
+        "sql": 79,
+        "sql_gap_s": 4.202268,
+        "sql_wait_s": 4.706229,
+        "worker_gap_s": 4.118708,
+        "worker_wait_s": 3.662035
+      },
+      {
+        "all_chunks": 61,
+        "chunks": 60,
+        "competing_pct": 6.384672238330775,
+        "correct": 98,
+        "crossed": true,
+        "drain_s": 0.471076,
+        "errors": 0,
+        "initial_room_mib": 886.87890625,
+        "left": 0,
+        "max_gap_ms": 13.026,
+        "max_probe_gap_ms": 12.899859,
+        "peak_mib": 993.91796875,
+        "policy": "retry",
+        "pulses": [
+          {
+            "at_s": 3.000909,
+            "by_deadline": true,
+            "complete": true,
+            "controlled": true,
+            "crossed": false,
+            "peak_mib": 930.390625,
+            "refusals": 143,
+            "residual_mib": 0.0,
+            "resume_ms": 41.59,
+            "shmem_mib": 448.0,
+            "size_mib": 448,
+            "sql": {
+              "completions": 2,
+              "late_completions": 0,
+              "new_grants": 1,
+              "next_grant_ms": 41.59
+            },
+            "worker": {
+              "completions": 9,
+              "late_completions": 5,
+              "new_grants": 9,
+              "next_grant_ms": 330.11
+            },
+            "written_mib": 448
+          },
+          {
+            "at_s": 10.000368,
+            "by_deadline": true,
+            "complete": true,
+            "controlled": true,
+            "crossed": false,
+            "peak_mib": 868.72265625,
+            "refusals": 131,
+            "residual_mib": 0.0,
+            "resume_ms": 40.405,
+            "shmem_mib": 384.0,
+            "size_mib": 384,
+            "sql": {
+              "completions": 3,
+              "late_completions": 1,
+              "new_grants": 2,
+              "next_grant_ms": 40.405
+            },
+            "worker": {
+              "completions": 9,
+              "late_completions": 4,
+              "new_grants": 9,
+              "next_grant_ms": 162.311
+            },
+            "written_mib": 384
+          },
+          {
+            "at_s": 17.01493,
+            "by_deadline": true,
+            "complete": true,
+            "controlled": true,
+            "crossed": true,
+            "peak_mib": 961.8671875,
+            "refusals": 202,
+            "residual_mib": 0.0,
+            "resume_ms": 61.617,
+            "shmem_mib": 576.0,
+            "size_mib": 576,
+            "sql": {
+              "completions": 1,
+              "late_completions": 0,
+              "new_grants": 0,
+              "next_grant_ms": 61.617
+            },
+            "worker": {
+              "completions": 5,
+              "late_completions": 4,
+              "new_grants": 5,
+              "next_grant_ms": 192.383
+            },
+            "written_mib": 576
+          },
+          {
+            "at_s": 24.005509,
+            "by_deadline": true,
+            "complete": true,
+            "controlled": true,
+            "crossed": true,
+            "peak_mib": 993.91796875,
+            "refusals": 174,
+            "residual_mib": 0.0,
+            "resume_ms": 59.873,
+            "shmem_mib": 512.0,
+            "size_mib": 512,
+            "sql": {
+              "completions": 2,
+              "late_completions": 0,
+              "new_grants": 1,
+              "next_grant_ms": 59.873
+            },
+            "worker": {
+              "completions": 6,
+              "late_completions": 4,
+              "new_grants": 6,
+              "next_grant_ms": 73.862
+            },
+            "written_mib": 512
+          }
+        ],
+        "sql": 94,
+        "sql_gap_s": 4.150469,
+        "sql_wait_s": 4.470234,
+        "worker_gap_s": 2.009773,
+        "worker_wait_s": 1.561337
+      }
+    ]
+  }
+}

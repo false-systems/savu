@@ -1,0 +1,3966 @@
+{
+  "ceiling_mib": 961.25,
+  "held": {
+    "build": {
+      "client": "52d367638481c166e1b2123a83a627a49bfbd0460e4ac1cc4924d28c24b01823",
+      "guard": "2f21327349092ceecb924df89189f2e86542fcf9c99a721ee614eadcf55aa7cf",
+      "hz": 100,
+      "limit": 6442450944,
+      "linux": "7.3.6-300.fc45.x86_64",
+      "masks": [
+        [
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          9,
+          10,
+          12,
+          13,
+          14,
+          15
+        ]
+      ],
+      "revision": "466d43e554fe025bc9008cddc428d3420beab291",
+      "server": "63d5587d78e7ec986e1e731360d0a9edc74931bf2c72c130ba3f5c623f4269e3",
+      "start_utc": "2026-12-18T01:16:52Z",
+      "swap": 0,
+      "worker": "42a73531222f400350f4929ef09353a3d733a69c4cc55201069e4386cde2585e"
+    },
+    "by_size": {
+      "384": {
+        "by_deadline": 4,
+        "complete": 4,
+        "controlled": 4,
+        "crossed": 0,
+        "n": 4,
+        "no_progress": 0,
+        "peak": {
+          "maximum": 734.796875,
+          "median": 704.095703125,
+          "minimum": 658.140625,
+          "n": 4
+        },
+        "quiet_end": 3,
+        "requested_mib": 1536,
+        "resume_ms": {
+          "maximum": 108.73,
+          "median": 77.661,
+          "minimum": 59.399,
+          "n": 4
+        },
+        "sql": {
+          "completions": 8,
+          "next_grant_ms": {
+            "maximum": 108.73,
+            "median": 62.4775,
+            "minimum": 50.035,
+            "n": 4
+          },
+          "no_completions": 0,
+          "no_grants": 2,
+          "quiet_end": 4
+        },
+        "worker": {
+          "completions": 14,
+          "next_grant_ms": {
+            "maximum": 81.95,
+            "median": 50.083,
+            "minimum": 38.461,
+            "n": 4
+          },
+          "no_completions": 0,
+          "no_grants": 0,
+          "quiet_end": 3
+        },
+        "written": {
+          "maximum": 384,
+          "median": 384.0,
+          "minimum": 384,
+          "n": 4
+        },
+        "written_mib": 1536
+      },
+      "448": {
+        "by_deadline": 0,
+        "complete": 0,
+        "controlled": 4,
+        "crossed": 0,
+        "n": 4,
+        "no_progress": 0,
+        "peak": {
+          "maximum": 750.0390625,
+          "median": 722.1875,
+          "minimum": 677.828125,
+          "n": 4
+        },
+        "quiet_end": 4,
+        "requested_mib": 1792,
+        "resume_ms": {
+          "maximum": 93.162,
+          "median": 77.586,
+          "minimum": 75.374,
+          "n": 4
+        },
+        "sql": {
+          "completions": 7,
+          "next_grant_ms": {
+            "maximum": 93.162,
+            "median": 47.7495,
+            "minimum": 43.177,
+            "n": 4
+          },
+          "no_completions": 0,
+          "no_grants": 3,
+          "quiet_end": 4
+        },
+        "worker": {
+          "completions": 9,
+          "next_grant_ms": {
+            "maximum": 78.926,
+            "median": 75.81,
+            "minimum": 27.68,
+            "n": 4
+          },
+          "no_completions": 0,
+          "no_grants": 0,
+          "quiet_end": 4
+        },
+        "written": {
+          "maximum": 384,
+          "median": 384.0,
+          "minimum": 384,
+          "n": 4
+        },
+        "written_mib": 1536
+      },
+      "512": {
+        "by_deadline": 0,
+        "complete": 0,
+        "controlled": 4,
+        "crossed": 0,
+        "n": 4,
+        "no_progress": 0,
+        "peak": {
+          "maximum": 735.98828125,
+          "median": 721.08984375,
+          "minimum": 686.35546875,
+          "n": 4
+        },
+        "quiet_end": 3,
+        "requested_mib": 2048,
+        "resume_ms": {
+          "maximum": 111.427,
+          "median": 86.6905,
+          "minimum": 64.953,
+          "n": 4
+        },
+        "sql": {
+          "completions": 8,
+          "next_grant_ms": {
+            "maximum": 111.427,
+            "median": 60.655,
+            "minimum": 53.888,
+            "n": 4
+          },
+          "no_completions": 0,
+          "no_grants": 1,
+          "quiet_end": 4
+        },
+        "worker": {
+          "completions": 16,
+          "next_grant_ms": {
+            "maximum": 377.076,
+            "median": 86.6905,
+            "minimum": 31.022,
+            "n": 4
+          },
+          "no_completions": 0,
+          "no_grants": 0,
+          "quiet_end": 3
+        },
+        "written": {
+          "maximum": 384,
+          "median": 384.0,
+          "minimum": 320,
+          "n": 4
+        },
+        "written_mib": 1472
+      },
+      "576": {
+        "by_deadline": 0,
+        "complete": 0,
+        "controlled": 4,
+        "crossed": 0,
+        "n": 4,
+        "no_progress": 0,
+        "peak": {
+          "maximum": 736.8125,
+          "median": 726.48828125,
+          "minimum": 690.6484375,
+          "n": 4
+        },
+        "quiet_end": 3,
+        "requested_mib": 2304,
+        "resume_ms": {
+          "maximum": 88.682,
+          "median": 85.02449999999999,
+          "minimum": 69.703,
+          "n": 4
+        },
+        "sql": {
+          "completions": 7,
+          "next_grant_ms": {
+            "maximum": 88.682,
+            "median": 69.3065,
+            "minimum": 40.378,
+            "n": 4
+          },
+          "no_completions": 0,
+          "no_grants": 2,
+          "quiet_end": 4
+        },
+        "worker": {
+          "completions": 14,
+          "next_grant_ms": {
+            "maximum": 83.109,
+            "median": 50.8945,
+            "minimum": 19.018,
+            "n": 4
+          },
+          "no_completions": 0,
+          "no_grants": 0,
+          "quiet_end": 3
+        },
+        "written": {
+          "maximum": 384,
+          "median": 384.0,
+          "minimum": 384,
+          "n": 4
+        },
+        "written_mib": 1536
+      },
+      "640": {
+        "by_deadline": 0,
+        "complete": 0,
+        "controlled": 4,
+        "crossed": 0,
+        "n": 4,
+        "no_progress": 0,
+        "peak": {
+          "maximum": 746.10546875,
+          "median": 727.76171875,
+          "minimum": 717.87890625,
+          "n": 4
+        },
+        "quiet_end": 4,
+        "requested_mib": 2560,
+        "resume_ms": {
+          "maximum": 95.896,
+          "median": 75.5175,
+          "minimum": 70.47,
+          "n": 4
+        },
+        "sql": {
+          "completions": 6,
+          "next_grant_ms": {
+            "maximum": 95.896,
+            "median": 62.122,
+            "minimum": 38.974,
+            "n": 4
+          },
+          "no_completions": 0,
+          "no_grants": 2,
+          "quiet_end": 4
+        },
+        "worker": {
+          "completions": 8,
+          "next_grant_ms": {
+            "maximum": 76.438,
+            "median": 59.0535,
+            "minimum": 25.914,
+            "n": 4
+          },
+          "no_completions": 0,
+          "no_grants": 0,
+          "quiet_end": 4
+        },
+        "written": {
+          "maximum": 384,
+          "median": 384.0,
+          "minimum": 384,
+          "n": 4
+        },
+        "written_mib": 1536
+      },
+      "704": {
+        "by_deadline": 0,
+        "complete": 0,
+        "controlled": 4,
+        "crossed": 0,
+        "n": 4,
+        "no_progress": 0,
+        "peak": {
+          "maximum": 725.79296875,
+          "median": 717.271484375,
+          "minimum": 682.62109375,
+          "n": 4
+        },
+        "quiet_end": 3,
+        "requested_mib": 2816,
+        "resume_ms": {
+          "maximum": 100.69,
+          "median": 80.06450000000001,
+          "minimum": 60.952,
+          "n": 4
+        },
+        "sql": {
+          "completions": 6,
+          "next_grant_ms": {
+            "maximum": 100.69,
+            "median": 43.641999999999996,
+            "minimum": 31.793,
+            "n": 4
+          },
+          "no_completions": 0,
+          "no_grants": 3,
+          "quiet_end": 4
+        },
+        "worker": {
+          "completions": 14,
+          "next_grant_ms": {
+            "maximum": 82.974,
+            "median": 69.0535,
+            "minimum": 43.79,
+            "n": 4
+          },
+          "no_completions": 0,
+          "no_grants": 0,
+          "quiet_end": 3
+        },
+        "written": {
+          "maximum": 384,
+          "median": 384.0,
+          "minimum": 384,
+          "n": 4
+        },
+        "written_mib": 1536
+      },
+      "768": {
+        "by_deadline": 0,
+        "complete": 0,
+        "controlled": 4,
+        "crossed": 0,
+        "n": 4,
+        "no_progress": 0,
+        "peak": {
+          "maximum": 733.921875,
+          "median": 724.15234375,
+          "minimum": 683.703125,
+          "n": 4
+        },
+        "quiet_end": 2,
+        "requested_mib": 3072,
+        "resume_ms": {
+          "maximum": 187.007,
+          "median": 82.46549999999999,
+          "minimum": 78.176,
+          "n": 4
+        },
+        "sql": {
+          "completions": 6,
+          "next_grant_ms": {
+            "maximum": 187.007,
+            "median": 67.3905,
+            "minimum": 48.41,
+            "n": 4
+          },
+          "no_completions": 0,
+          "no_grants": 2,
+          "quiet_end": 4
+        },
+        "worker": {
+          "completions": 20,
+          "next_grant_ms": {
+            "maximum": 80.613,
+            "median": 74.71350000000001,
+            "minimum": 26.787,
+            "n": 4
+          },
+          "no_completions": 0,
+          "no_grants": 0,
+          "quiet_end": 2
+        },
+        "written": {
+          "maximum": 384,
+          "median": 384.0,
+          "minimum": 384,
+          "n": 4
+        },
+        "written_mib": 1536
+      },
+      "832": {
+        "by_deadline": 0,
+        "complete": 0,
+        "controlled": 4,
+        "crossed": 0,
+        "n": 4,
+        "no_progress": 0,
+        "peak": {
+          "maximum": 729.42578125,
+          "median": 726.392578125,
+          "minimum": 703.3203125,
+          "n": 4
+        },
+        "quiet_end": 2,
+        "requested_mib": 3328,
+        "resume_ms": {
+          "maximum": 182.156,
+          "median": 105.5215,
+          "minimum": 72.567,
+          "n": 4
+        },
+        "sql": {
+          "completions": 4,
+          "next_grant_ms": {
+            "maximum": 182.156,
+            "median": 96.7145,
+            "minimum": 31.994,
+            "n": 4
+          },
+          "no_completions": 0,
+          "no_grants": 4,
+          "quiet_end": 4
+        },
+        "worker": {
+          "completions": 18,
+          "next_grant_ms": {
+            "maximum": 73.275,
+            "median": 70.5415,
+            "minimum": 23.893,
+            "n": 4
+          },
+          "no_completions": 0,
+          "no_grants": 0,
+          "quiet_end": 2
+        },
+        "written": {
+          "maximum": 384,
+          "median": 384.0,
+          "minimum": 384,
+          "n": 4
+        },
+        "written_mib": 1536
+      }
+    },
+    "overall": {
+      "by_deadline": 4,
+      "complete": 4,
+      "controlled": 32,
+      "crossed": 0,
+      "n": 32,
+      "no_progress": 0,
+      "peak": {
+        "maximum": 750.0390625,
+        "median": 724.248046875,
+        "minimum": 658.140625,
+        "n": 32
+      },
+      "quiet_end": 24,
+      "requested_mib": 19456,
+      "resume_ms": {
+        "maximum": 187.007,
+        "median": 81.2815,
+        "minimum": 59.399,
+        "n": 32
+      },
+      "sql": {
+        "completions": 52,
+        "next_grant_ms": {
+          "maximum": 187.007,
+          "median": 54.7745,
+          "minimum": 31.793,
+          "n": 32
+        },
+        "no_completions": 0,
+        "no_grants": 19,
+        "quiet_end": 32
+      },
+      "worker": {
+        "completions": 113,
+        "next_grant_ms": {
+          "maximum": 377.076,
+          "median": 70.8605,
+          "minimum": 19.018,
+          "n": 32
+        },
+        "no_completions": 0,
+        "no_grants": 0,
+        "quiet_end": 24
+      },
+      "written": {
+        "maximum": 384,
+        "median": 384.0,
+        "minimum": 320,
+        "n": 32
+      },
+      "written_mib": 12224
+    },
+    "ranges": {
+      "competing_pct": {
+        "maximum": 47.855772486175375,
+        "median": 29.556425744639654,
+        "minimum": 8.97309680777238,
+        "n": 8
+      },
+      "drain_s": {
+        "maximum": 0.962794,
+        "median": 0.607702,
+        "minimum": 0.470966,
+        "n": 8
+      },
+      "max_gap_ms": {
+        "maximum": 17.59,
+        "median": 10.072,
+        "minimum": 8.393,
+        "n": 8
+      },
+      "max_probe_gap_ms": {
+        "maximum": 54.812362,
+        "median": 13.8367275,
+        "minimum": 11.33763,
+        "n": 8
+      },
+      "peak_mib": {
+        "maximum": 750.0390625,
+        "median": 735.392578125,
+        "minimum": 727.8984375,
+        "n": 8
+      },
+      "sql_gap_s": {
+        "maximum": 4.333468,
+        "median": 4.2080205,
+        "minimum": 4.131697,
+        "n": 8
+      },
+      "sql_wait_s": {
+        "maximum": 4.972717,
+        "median": 4.5811815,
+        "minimum": 4.492508,
+        "n": 8
+      },
+      "worker_gap_s": {
+        "maximum": 3.828159,
+        "median": 3.789396,
+        "minimum": 3.748105,
+        "n": 8
+      },
+      "worker_wait_s": {
+        "maximum": 3.363566,
+        "median": 3.3111249999999997,
+        "minimum": 3.263001,
+        "n": 8
+      }
+    },
+    "totals": {
+      "all_chunks": 338,
+      "chunks": 330,
+      "correct": 692,
+      "crossed": 0,
+      "errors": 0,
+      "left": 0,
+      "sql": 660
+    }
+  },
+  "independent": {
+    "build": {
+      "client": "52d367638481c166e1b2123a83a627a49bfbd0460e4ac1cc4924d28c24b01823",
+      "guard": "b288f4bfca0556b2d1f6754fe652ad46d950def5987077fa2962d28f08379289",
+      "hz": 100,
+      "limit": 6442450944,
+      "linux": "7.3.6-300.fc45.x86_64",
+      "masks": [
+        [
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          9,
+          10,
+          12,
+          13,
+          14,
+          15
+        ]
+      ],
+      "revision": "466d43e554fe025bc9008cddc428d3420beab291",
+      "server": "63d5587d78e7ec986e1e731360d0a9edc74931bf2c72c130ba3f5c623f4269e3",
+      "start_utc": "2026-12-18T00:38:50Z",
+      "swap": 0,
+      "worker": "a72caf83e129e255db77845b41fd53233b9e6fe3d3ca14273becaa356ef68cdf"
+    },
+    "by_size": {
+      "384": {
+        "by_deadline": 4,
+        "complete": 4,
+        "controlled": 4,
+        "crossed": 0,
+        "n": 4,
+        "no_progress": 0,
+        "peak": {
+          "maximum": 868.72265625,
+          "median": 852.322265625,
+          "minimum": 810.75,
+          "n": 4
+        },
+        "quiet_end": 0,
+        "requested_mib": 1536,
+        "resume_ms": {
+          "maximum": 153.476,
+          "median": 90.362,
+          "minimum": 26.257,
+          "n": 4
+        },
+        "sql": {
+          "completions": 15,
+          "next_grant_ms": {
+            "maximum": 153.476,
+            "median": 90.362,
+            "minimum": 26.257,
+            "n": 4
+          },
+          "no_completions": 0,
+          "no_grants": 0,
+          "quiet_end": 0
+        },
+        "worker": {
+          "completions": 27,
+          "next_grant_ms": {
+            "maximum": 510.248,
+            "median": 335.44,
+            "minimum": 162.311,
+            "n": 4
+          },
+          "no_completions": 0,
+          "no_grants": 0,
+          "quiet_end": 0
+        },
+        "written": {
+          "maximum": 384,
+          "median": 384.0,
+          "minimum": 384,
+          "n": 4
+        },
+        "written_mib": 1536
+      },
+      "448": {
+        "by_deadline": 4,
+        "complete": 4,
+        "controlled": 4,
+        "crossed": 0,
+        "n": 4,
+        "no_progress": 0,
+        "peak": {
+          "maximum": 930.390625,
+          "median": 884.82421875,
+          "minimum": 868.6953125,
+          "n": 4
+        },
+        "quiet_end": 0,
+        "requested_mib": 1792,
+        "resume_ms": {
+          "maximum": 292.939,
+          "median": 68.67500000000001,
+          "minimum": 33.719,
+          "n": 4
+        },
+        "sql": {
+          "completions": 13,
+          "next_grant_ms": {
+            "maximum": 292.939,
+            "median": 68.67500000000001,
+            "minimum": 33.719,
+            "n": 4
+          },
+          "no_completions": 0,
+          "no_grants": 0,
+          "quiet_end": 2
+        },
+        "worker": {
+          "completions": 26,
+          "next_grant_ms": {
+            "maximum": 752.144,
+            "median": 348.244,
+            "minimum": 140.391,
+            "n": 4
+          },
+          "no_completions": 0,
+          "no_grants": 0,
+          "quiet_end": 0
+        },
+        "written": {
+          "maximum": 448,
+          "median": 448.0,
+          "minimum": 448,
+          "n": 4
+        },
+        "written_mib": 1792
+      },
+      "512": {
+        "by_deadline": 4,
+        "complete": 4,
+        "controlled": 4,
+        "crossed": 3,
+        "n": 4,
+        "no_progress": 0,
+        "peak": {
+          "maximum": 1009.37890625,
+          "median": 996.642578125,
+          "minimum": 947.546875,
+          "n": 4
+        },
+        "quiet_end": 1,
+        "requested_mib": 2048,
+        "resume_ms": {
+          "maximum": 120.825,
+          "median": 74.60849999999999,
+          "minimum": 52.776,
+          "n": 4
+        },
+        "sql": {
+          "completions": 8,
+          "next_grant_ms": {
+            "maximum": 120.825,
+            "median": 74.60849999999999,
+            "minimum": 52.776,
+            "n": 4
+          },
+          "no_completions": 0,
+          "no_grants": 0,
+          "quiet_end": 3
+        },
+        "worker": {
+          "completions": 17,
+          "next_grant_ms": {
+            "maximum": 452.821,
+            "median": 136.9375,
+            "minimum": 48.112,
+            "n": 4
+          },
+          "no_completions": 0,
+          "no_grants": 0,
+          "quiet_end": 2
+        },
+        "written": {
+          "maximum": 512,
+          "median": 512.0,
+          "minimum": 512,
+          "n": 4
+        },
+        "written_mib": 2048
+      },
+      "576": {
+        "by_deadline": 4,
+        "complete": 4,
+        "controlled": 4,
+        "crossed": 4,
+        "n": 4,
+        "no_progress": 0,
+        "peak": {
+          "maximum": 1063.29296875,
+          "median": 1008.240234375,
+          "minimum": 961.8671875,
+          "n": 4
+        },
+        "quiet_end": 2,
+        "requested_mib": 2304,
+        "resume_ms": {
+          "maximum": 107.649,
+          "median": 74.831,
+          "minimum": 55.904,
+          "n": 4
+        },
+        "sql": {
+          "completions": 6,
+          "next_grant_ms": {
+            "maximum": 107.649,
+            "median": 46.7685,
+            "minimum": 31.536,
+            "n": 4
+          },
+          "no_completions": 0,
+          "no_grants": 2,
+          "quiet_end": 4
+        },
+        "worker": {
+          "completions": 12,
+          "next_grant_ms": {
+            "maximum": 192.383,
+            "median": 94.06049999999999,
+            "minimum": 55.904,
+            "n": 4
+          },
+          "no_completions": 0,
+          "no_grants": 0,
+          "quiet_end": 2
+        },
+        "written": {
+          "maximum": 576,
+          "median": 576.0,
+          "minimum": 576,
+          "n": 4
+        },
+        "written_mib": 2304
+      },
+      "640": {
+        "by_deadline": 4,
+        "complete": 4,
+        "controlled": 4,
+        "crossed": 4,
+        "n": 4,
+        "no_progress": 0,
+        "peak": {
+          "maximum": 1099.26171875,
+          "median": 1004.162109375,
+          "minimum": 977.93359375,
+          "n": 4
+        },
+        "quiet_end": 2,
+        "requested_mib": 2560,
+        "resume_ms": {
+          "maximum": 123.987,
+          "median": 82.8515,
+          "minimum": 44.39,
+          "n": 4
+        },
+        "sql": {
+          "completions": 8,
+          "next_grant_ms": {
+            "maximum": 123.987,
+            "median": 74.1325,
+            "minimum": 21.19,
+            "n": 4
+          },
+          "no_completions": 0,
+          "no_grants": 0,
+          "quiet_end": 4
+        },
+        "worker": {
+          "completions": 8,
+          "next_grant_ms": {
+            "maximum": 437.006,
+            "median": 47.653999999999996,
+            "minimum": 19.968,
+            "n": 4
+          },
+          "no_completions": 0,
+          "no_grants": 0,
+          "quiet_end": 2
+        },
+        "written": {
+          "maximum": 640,
+          "median": 640.0,
+          "minimum": 640,
+          "n": 4
+        },
+        "written_mib": 2560
+      },
+      "704": {
+        "by_deadline": 4,
+        "complete": 4,
+        "controlled": 4,
+        "crossed": 4,
+        "n": 4,
+        "no_progress": 0,
+        "peak": {
+          "maximum": 1162.625,
+          "median": 1149.6015625,
+          "minimum": 1044.8125,
+          "n": 4
+        },
+        "quiet_end": 4,
+        "requested_mib": 2816,
+        "resume_ms": {
+          "maximum": 143.643,
+          "median": 93.463,
+          "minimum": 50.217,
+          "n": 4
+        },
+        "sql": {
+          "completions": 7,
+          "next_grant_ms": {
+            "maximum": 143.643,
+            "median": 78.7725,
+            "minimum": 21.03,
+            "n": 4
+          },
+          "no_completions": 0,
+          "no_grants": 1,
+          "quiet_end": 4
+        },
+        "worker": {
+          "completions": 7,
+          "next_grant_ms": {
+            "maximum": 69.364,
+            "median": 41.8935,
+            "minimum": 27.147,
+            "n": 4
+          },
+          "no_completions": 0,
+          "no_grants": 1,
+          "quiet_end": 4
+        },
+        "written": {
+          "maximum": 704,
+          "median": 704.0,
+          "minimum": 704,
+          "n": 4
+        },
+        "written_mib": 2816
+      },
+      "768": {
+        "by_deadline": 4,
+        "complete": 4,
+        "controlled": 4,
+        "crossed": 4,
+        "n": 4,
+        "no_progress": 0,
+        "peak": {
+          "maximum": 1235.5234375,
+          "median": 1103.21484375,
+          "minimum": 1092.1796875,
+          "n": 4
+        },
+        "quiet_end": 4,
+        "requested_mib": 3072,
+        "resume_ms": {
+          "maximum": 112.384,
+          "median": 77.11449999999999,
+          "minimum": 76.881,
+          "n": 4
+        },
+        "sql": {
+          "completions": 7,
+          "next_grant_ms": {
+            "maximum": 112.384,
+            "median": 77.11449999999999,
+            "minimum": 76.881,
+            "n": 4
+          },
+          "no_completions": 0,
+          "no_grants": 1,
+          "quiet_end": 4
+        },
+        "worker": {
+          "completions": 6,
+          "next_grant_ms": {
+            "maximum": 53.792,
+            "median": 32.7245,
+            "minimum": 25.155,
+            "n": 4
+          },
+          "no_completions": 0,
+          "no_grants": 2,
+          "quiet_end": 4
+        },
+        "written": {
+          "maximum": 768,
+          "median": 768.0,
+          "minimum": 768,
+          "n": 4
+        },
+        "written_mib": 3072
+      },
+      "832": {
+        "by_deadline": 4,
+        "complete": 4,
+        "controlled": 4,
+        "crossed": 4,
+        "n": 4,
+        "no_progress": 0,
+        "peak": {
+          "maximum": 1273.19140625,
+          "median": 1214.05078125,
+          "minimum": 1145.015625,
+          "n": 4
+        },
+        "quiet_end": 4,
+        "requested_mib": 3328,
+        "resume_ms": {
+          "maximum": 166.753,
+          "median": 100.0885,
+          "minimum": 79.128,
+          "n": 4
+        },
+        "sql": {
+          "completions": 8,
+          "next_grant_ms": {
+            "maximum": 166.753,
+            "median": 100.0885,
+            "minimum": 76.984,
+            "n": 4
+          },
+          "no_completions": 0,
+          "no_grants": 0,
+          "quiet_end": 4
+        },
+        "worker": {
+          "completions": 7,
+          "next_grant_ms": {
+            "maximum": 79.128,
+            "median": 59.47,
+            "minimum": 38.647,
+            "n": 4
+          },
+          "no_completions": 0,
+          "no_grants": 1,
+          "quiet_end": 4
+        },
+        "written": {
+          "maximum": 832,
+          "median": 832.0,
+          "minimum": 832,
+          "n": 4
+        },
+        "written_mib": 3328
+      }
+    },
+    "overall": {
+      "by_deadline": 32,
+      "complete": 32,
+      "controlled": 32,
+      "crossed": 23,
+      "n": 32,
+      "no_progress": 0,
+      "peak": {
+        "maximum": 1273.19140625,
+        "median": 1013.728515625,
+        "minimum": 810.75,
+        "n": 32
+      },
+      "quiet_end": 17,
+      "requested_mib": 19456,
+      "resume_ms": {
+        "maximum": 292.939,
+        "median": 82.7245,
+        "minimum": 26.257,
+        "n": 32
+      },
+      "sql": {
+        "completions": 72,
+        "next_grant_ms": {
+          "maximum": 292.939,
+          "median": 77.155,
+          "minimum": 21.03,
+          "n": 32
+        },
+        "no_completions": 0,
+        "no_grants": 4,
+        "quiet_end": 25
+      },
+      "worker": {
+        "completions": 110,
+        "next_grant_ms": {
+          "maximum": 752.144,
+          "median": 71.613,
+          "minimum": 19.968,
+          "n": 32
+        },
+        "no_completions": 0,
+        "no_grants": 4,
+        "quiet_end": 18
+      },
+      "written": {
+        "maximum": 832,
+        "median": 608.0,
+        "minimum": 384,
+        "n": 32
+      },
+      "written_mib": 19456
+    },
+    "ranges": {
+      "competing_pct": {
+        "maximum": 96.51279199110122,
+        "median": 38.036566168329514,
+        "minimum": 6.384672238330775,
+        "n": 8
+      },
+      "drain_s": {
+        "maximum": 1.257142,
+        "median": 0.566012,
+        "minimum": 0.458908,
+        "n": 8
+      },
+      "max_gap_ms": {
+        "maximum": 31.463,
+        "median": 13.5465,
+        "minimum": 11.424,
+        "n": 8
+      },
+      "max_probe_gap_ms": {
+        "maximum": 72.990809,
+        "median": 17.7726015,
+        "minimum": 12.114516,
+        "n": 8
+      },
+      "peak_mib": {
+        "maximum": 1273.19140625,
+        "median": 1112.275390625,
+        "minimum": 978.4765625,
+        "n": 8
+      },
+      "sql_gap_s": {
+        "maximum": 4.244546,
+        "median": 4.157495,
+        "minimum": 3.922705,
+        "n": 8
+      },
+      "sql_wait_s": {
+        "maximum": 4.721961,
+        "median": 4.557568,
+        "minimum": 4.369387,
+        "n": 8
+      },
+      "worker_gap_s": {
+        "maximum": 4.125392,
+        "median": 3.993666,
+        "minimum": 2.009773,
+        "n": 8
+      },
+      "worker_wait_s": {
+        "maximum": 3.668604,
+        "median": 3.4601430000000004,
+        "minimum": 1.561337,
+        "n": 8
+      }
+    },
+    "totals": {
+      "all_chunks": 332,
+      "chunks": 324,
+      "correct": 655,
+      "crossed": 8,
+      "errors": 0,
+      "left": 0,
+      "sql": 623
+    }
+  },
+  "observed": {
+    "build": {
+      "client": "52d367638481c166e1b2123a83a627a49bfbd0460e4ac1cc4924d28c24b01823",
+      "guard": "2f21327349092ceecb924df89189f2e86542fcf9c99a721ee614eadcf55aa7cf",
+      "hz": 100,
+      "limit": 6442450944,
+      "linux": "7.3.6-300.fc45.x86_64",
+      "masks": [
+        [
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          9,
+          10,
+          12,
+          13,
+          14,
+          15
+        ]
+      ],
+      "revision": "466d43e554fe025bc9008cddc428d3420beab291",
+      "server": "63d5587d78e7ec986e1e731360d0a9edc74931bf2c72c130ba3f5c623f4269e3",
+      "start_utc": "2026-12-18T01:48:58Z",
+      "swap": 0,
+      "worker": "42a73531222f400350f4929ef09353a3d733a69c4cc55201069e4386cde2585e"
+    },
+    "by_size": {
+      "384": {
+        "by_deadline": 4,
+        "complete": 4,
+        "controlled": 4,
+        "crossed": 0,
+        "n": 4,
+        "no_progress": 0,
+        "peak": {
+          "maximum": 849.109375,
+          "median": 829.78125,
+          "minimum": 799.3828125,
+          "n": 4
+        },
+        "quiet_end": 0,
+        "requested_mib": 1536,
+        "resume_ms": {
+          "maximum": 66.881,
+          "median": 52.857,
+          "minimum": 46.014,
+          "n": 4
+        },
+        "sql": {
+          "completions": 19,
+          "next_grant_ms": {
+            "maximum": 290.971,
+            "median": 57.5275,
+            "minimum": 46.014,
+            "n": 4
+          },
+          "no_completions": 0,
+          "no_grants": 0,
+          "quiet_end": 0
+        },
+        "worker": {
+          "completions": 28,
+          "next_grant_ms": {
+            "maximum": 284.836,
+            "median": 138.935,
+            "minimum": 57.54,
+            "n": 4
+          },
+          "no_completions": 0,
+          "no_grants": 0,
+          "quiet_end": 0
+        },
+        "written": {
+          "maximum": 384,
+          "median": 384.0,
+          "minimum": 384,
+          "n": 4
+        },
+        "written_mib": 1536
+      },
+      "448": {
+        "by_deadline": 4,
+        "complete": 4,
+        "controlled": 4,
+        "crossed": 0,
+        "n": 4,
+        "no_progress": 0,
+        "peak": {
+          "maximum": 900.32421875,
+          "median": 876.22265625,
+          "minimum": 860.41015625,
+          "n": 4
+        },
+        "quiet_end": 0,
+        "requested_mib": 1792,
+        "resume_ms": {
+          "maximum": 98.017,
+          "median": 77.965,
+          "minimum": 28.98,
+          "n": 4
+        },
+        "sql": {
+          "completions": 15,
+          "next_grant_ms": {
+            "maximum": 98.017,
+            "median": 77.965,
+            "minimum": 28.98,
+            "n": 4
+          },
+          "no_completions": 0,
+          "no_grants": 0,
+          "quiet_end": 2
+        },
+        "worker": {
+          "completions": 23,
+          "next_grant_ms": {
+            "maximum": 346.794,
+            "median": 201.798,
+            "minimum": 101.378,
+            "n": 4
+          },
+          "no_completions": 0,
+          "no_grants": 0,
+          "quiet_end": 0
+        },
+        "written": {
+          "maximum": 448,
+          "median": 448.0,
+          "minimum": 448,
+          "n": 4
+        },
+        "written_mib": 1792
+      },
+      "512": {
+        "by_deadline": 4,
+        "complete": 4,
+        "controlled": 4,
+        "crossed": 0,
+        "n": 4,
+        "no_progress": 0,
+        "peak": {
+          "maximum": 932.11328125,
+          "median": 926.369140625,
+          "minimum": 907.7890625,
+          "n": 4
+        },
+        "quiet_end": 0,
+        "requested_mib": 2048,
+        "resume_ms": {
+          "maximum": 101.069,
+          "median": 75.915,
+          "minimum": 41.305,
+          "n": 4
+        },
+        "sql": {
+          "completions": 15,
+          "next_grant_ms": {
+            "maximum": 101.069,
+            "median": 75.915,
+            "minimum": 41.305,
+            "n": 4
+          },
+          "no_completions": 0,
+          "no_grants": 0,
+          "quiet_end": 2
+        },
+        "worker": {
+          "completions": 26,
+          "next_grant_ms": {
+            "maximum": 362.534,
+            "median": 239.9405,
+            "minimum": 101.174,
+            "n": 4
+          },
+          "no_completions": 0,
+          "no_grants": 0,
+          "quiet_end": 1
+        },
+        "written": {
+          "maximum": 512,
+          "median": 512.0,
+          "minimum": 512,
+          "n": 4
+        },
+        "written_mib": 2048
+      },
+      "576": {
+        "by_deadline": 4,
+        "complete": 4,
+        "controlled": 4,
+        "crossed": 0,
+        "n": 4,
+        "no_progress": 0,
+        "peak": {
+          "maximum": 931.02734375,
+          "median": 919.810546875,
+          "minimum": 849.296875,
+          "n": 4
+        },
+        "quiet_end": 2,
+        "requested_mib": 2304,
+        "resume_ms": {
+          "maximum": 101.352,
+          "median": 58.504000000000005,
+          "minimum": 50.734,
+          "n": 4
+        },
+        "sql": {
+          "completions": 11,
+          "next_grant_ms": {
+            "maximum": 101.352,
+            "median": 58.504000000000005,
+            "minimum": 14.925,
+            "n": 4
+          },
+          "no_completions": 0,
+          "no_grants": 1,
+          "quiet_end": 4
+        },
+        "worker": {
+          "completions": 24,
+          "next_grant_ms": {
+            "maximum": 393.026,
+            "median": 131.8025,
+            "minimum": 50.734,
+            "n": 4
+          },
+          "no_completions": 0,
+          "no_grants": 0,
+          "quiet_end": 2
+        },
+        "written": {
+          "maximum": 576,
+          "median": 576.0,
+          "minimum": 576,
+          "n": 4
+        },
+        "written_mib": 2304
+      },
+      "640": {
+        "by_deadline": 3,
+        "complete": 3,
+        "controlled": 4,
+        "crossed": 0,
+        "n": 4,
+        "no_progress": 0,
+        "peak": {
+          "maximum": 960.8828125,
+          "median": 938.916015625,
+          "minimum": 917.27734375,
+          "n": 4
+        },
+        "quiet_end": 3,
+        "requested_mib": 2560,
+        "resume_ms": {
+          "maximum": 99.067,
+          "median": 63.1775,
+          "minimum": 43.547,
+          "n": 4
+        },
+        "sql": {
+          "completions": 10,
+          "next_grant_ms": {
+            "maximum": 99.067,
+            "median": 56.5155,
+            "minimum": 12.903,
+            "n": 4
+          },
+          "no_completions": 0,
+          "no_grants": 1,
+          "quiet_end": 4
+        },
+        "worker": {
+          "completions": 15,
+          "next_grant_ms": {
+            "maximum": 173.849,
+            "median": 52.5325,
+            "minimum": 3.481,
+            "n": 4
+          },
+          "no_completions": 0,
+          "no_grants": 0,
+          "quiet_end": 3
+        },
+        "written": {
+          "maximum": 640,
+          "median": 640.0,
+          "minimum": 576,
+          "n": 4
+        },
+        "written_mib": 2496
+      },
+      "704": {
+        "by_deadline": 2,
+        "complete": 2,
+        "controlled": 4,
+        "crossed": 0,
+        "n": 4,
+        "no_progress": 0,
+        "peak": {
+          "maximum": 958.6484375,
+          "median": 941.9765625,
+          "minimum": 930.9453125,
+          "n": 4
+        },
+        "quiet_end": 2,
+        "requested_mib": 2816,
+        "resume_ms": {
+          "maximum": 78.792,
+          "median": 65.985,
+          "minimum": 55.158,
+          "n": 4
+        },
+        "sql": {
+          "completions": 13,
+          "next_grant_ms": {
+            "maximum": 65.715,
+            "median": 51.5925,
+            "minimum": 41.831,
+            "n": 4
+          },
+          "no_completions": 0,
+          "no_grants": 0,
+          "quiet_end": 4
+        },
+        "worker": {
+          "completions": 21,
+          "next_grant_ms": {
+            "maximum": 163.705,
+            "median": 74.9675,
+            "minimum": 66.255,
+            "n": 4
+          },
+          "no_completions": 0,
+          "no_grants": 0,
+          "quiet_end": 2
+        },
+        "written": {
+          "maximum": 704,
+          "median": 640.0,
+          "minimum": 576,
+          "n": 4
+        },
+        "written_mib": 2560
+      },
+      "768": {
+        "by_deadline": 1,
+        "complete": 1,
+        "controlled": 4,
+        "crossed": 1,
+        "n": 4,
+        "no_progress": 0,
+        "peak": {
+          "maximum": 961.359375,
+          "median": 950.81640625,
+          "minimum": 928.42578125,
+          "n": 4
+        },
+        "quiet_end": 2,
+        "requested_mib": 3072,
+        "resume_ms": {
+          "maximum": 159.037,
+          "median": 81.7245,
+          "minimum": 46.927,
+          "n": 4
+        },
+        "sql": {
+          "completions": 10,
+          "next_grant_ms": {
+            "maximum": 159.037,
+            "median": 59.3655,
+            "minimum": 46.927,
+            "n": 4
+          },
+          "no_completions": 0,
+          "no_grants": 1,
+          "quiet_end": 4
+        },
+        "worker": {
+          "completions": 18,
+          "next_grant_ms": {
+            "maximum": 167.689,
+            "median": 81.7245,
+            "minimum": 55.606,
+            "n": 4
+          },
+          "no_completions": 0,
+          "no_grants": 1,
+          "quiet_end": 2
+        },
+        "written": {
+          "maximum": 768,
+          "median": 640.0,
+          "minimum": 576,
+          "n": 4
+        },
+        "written_mib": 2624
+      },
+      "832": {
+        "by_deadline": 0,
+        "complete": 0,
+        "controlled": 4,
+        "crossed": 0,
+        "n": 4,
+        "no_progress": 0,
+        "peak": {
+          "maximum": 958.4375,
+          "median": 949.099609375,
+          "minimum": 905.87890625,
+          "n": 4
+        },
+        "quiet_end": 2,
+        "requested_mib": 3328,
+        "resume_ms": {
+          "maximum": 241.272,
+          "median": 128.7215,
+          "minimum": 57.268,
+          "n": 4
+        },
+        "sql": {
+          "completions": 6,
+          "next_grant_ms": {
+            "maximum": 241.272,
+            "median": 71.9345,
+            "minimum": 57.268,
+            "n": 4
+          },
+          "no_completions": 0,
+          "no_grants": 1,
+          "quiet_end": 4
+        },
+        "worker": {
+          "completions": 19,
+          "next_grant_ms": {
+            "maximum": 474.448,
+            "median": 280.154,
+            "minimum": 112.892,
+            "n": 4
+          },
+          "no_completions": 0,
+          "no_grants": 0,
+          "quiet_end": 2
+        },
+        "written": {
+          "maximum": 768,
+          "median": 704.0,
+          "minimum": 576,
+          "n": 4
+        },
+        "written_mib": 2752
+      }
+    },
+    "observations": {
+      "confirmation_ms": {
+        "maximum": 164.605,
+        "median": 7.1434999999999995,
+        "minimum": 5.999,
+        "n": 282
+      },
+      "deadline_mib": 18048,
+      "delayed_checks": 54,
+      "extra_mib": 5888,
+      "grants_after_six": {
+        "sql": 19,
+        "worker": 111
+      },
+      "less": 0,
+      "missing": 1,
+      "more": 28,
+      "peak_mib": 961.359375,
+      "reached_six": 32,
+      "return_ms": {
+        "maximum": 174.675,
+        "median": 7.9215,
+        "minimum": 6.196,
+        "n": 282
+      },
+      "unused": 1
+    },
+    "overall": {
+      "by_deadline": 22,
+      "complete": 22,
+      "controlled": 32,
+      "crossed": 1,
+      "n": 32,
+      "no_progress": 0,
+      "peak": {
+        "maximum": 961.359375,
+        "median": 929.328125,
+        "minimum": 799.3828125,
+        "n": 32
+      },
+      "quiet_end": 11,
+      "requested_mib": 19456,
+      "resume_ms": {
+        "maximum": 241.272,
+        "median": 65.985,
+        "minimum": 28.98,
+        "n": 32
+      },
+      "sql": {
+        "completions": 99,
+        "next_grant_ms": {
+          "maximum": 290.971,
+          "median": 60.322,
+          "minimum": 12.903,
+          "n": 32
+        },
+        "no_completions": 0,
+        "no_grants": 4,
+        "quiet_end": 24
+      },
+      "worker": {
+        "completions": 174,
+        "next_grant_ms": {
+          "maximum": 474.448,
+          "median": 122.39399999999999,
+          "minimum": 3.481,
+          "n": 32
+        },
+        "no_completions": 0,
+        "no_grants": 1,
+        "quiet_end": 12
+      },
+      "written": {
+        "maximum": 768,
+        "median": 576.0,
+        "minimum": 384,
+        "n": 32
+      },
+      "written_mib": 18112
+    },
+    "ranges": {
+      "competing_pct": {
+        "maximum": 88.11566748384222,
+        "median": 53.161471764269656,
+        "minimum": 13.112499133448875,
+        "n": 8
+      },
+      "drain_s": {
+        "maximum": 2.024463,
+        "median": 0.7013835,
+        "minimum": 0.533697,
+        "n": 8
+      },
+      "max_gap_ms": {
+        "maximum": 36.281,
+        "median": 15.48,
+        "minimum": 8.563,
+        "n": 8
+      },
+      "max_probe_gap_ms": {
+        "maximum": 526.762769,
+        "median": 29.587177,
+        "minimum": 11.788424,
+        "n": 8
+      },
+      "peak_mib": {
+        "maximum": 961.359375,
+        "median": 937.591796875,
+        "minimum": 912.32421875,
+        "n": 8
+      },
+      "sql_gap_s": {
+        "maximum": 4.668989,
+        "median": 4.205159,
+        "minimum": 3.224448,
+        "n": 8
+      },
+      "sql_wait_s": {
+        "maximum": 5.473314,
+        "median": 4.6401115,
+        "minimum": 3.656504,
+        "n": 8
+      },
+      "worker_gap_s": {
+        "maximum": 4.146739,
+        "median": 2.9678825,
+        "minimum": 0.65669,
+        "n": 8
+      },
+      "worker_wait_s": {
+        "maximum": 3.630105,
+        "median": 2.480099,
+        "minimum": 0.007025,
+        "n": 8
+      }
+    },
+    "totals": {
+      "all_chunks": 389,
+      "chunks": 381,
+      "correct": 613,
+      "crossed": 1,
+      "errors": 0,
+      "left": 0,
+      "sql": 581
+    },
+    "trials": [
+      {
+        "all_chunks": 59,
+        "chunks": 58,
+        "competing_pct": 50.96479350033852,
+        "correct": 70,
+        "crossed": false,
+        "drain_s": 0.647353,
+        "errors": 0,
+        "initial_room_mib": 864.9453125,
+        "left": 0,
+        "max_gap_ms": 17.312,
+        "max_probe_gap_ms": 24.410166,
+        "peak_mib": 931.39453125,
+        "policy": "retry",
+        "pulses": [
+          {
+            "after_six": {
+              "sql": 1,
+              "worker": 6
+            },
+            "at_s": 3.001181,
+            "by_deadline": true,
+            "complete": true,
+            "confirmation_peak_mib": 841.65234375,
+            "confirmed_ms": [
+              8.086,
+              8.656,
+              8.593,
+              7.097,
+              9.828,
+              7.055
+            ],
+            "controlled": true,
+            "crossed": false,
+            "deadline_mib": 384,
+            "delayed_checks": 0,
+            "final_shmem_mib": 384.0,
+            "final_wait": null,
+            "first_chunk_ms": 167.467,
+            "granted": 6,
+            "last_chunk_ms": 716.023,
+            "missing_confirmation": 0,
+            "peak_mib": 849.109375,
+            "refusals": 119,
+            "residual_mib": 0.0,
+            "resume_ms": 66.881,
+            "return_ms": [
+              13.501,
+              12.827,
+              26.598,
+              7.731,
+              10.554,
+              7.508
+            ],
+            "size_mib": 384,
+            "sql": {
+              "completions": 2,
+              "late_completions": 1,
+              "new_grants": 1,
+              "next_grant_ms": 66.881
+            },
+            "unused": 0,
+            "worker": {
+              "completions": 7,
+              "late_completions": 4,
+              "new_grants": 7,
+              "next_grant_ms": 183.828
+            },
+            "writer_waits": 0,
+            "written_mib": 384
+          },
+          {
+            "after_six": {
+              "sql": 0,
+              "worker": 5
+            },
+            "at_s": 10.00022,
+            "by_deadline": true,
+            "complete": true,
+            "confirmation_peak_mib": 879.51953125,
+            "confirmed_ms": [
+              7.063,
+              8.105,
+              6.94,
+              6.393,
+              34.077,
+              6.665,
+              6.64
+            ],
+            "controlled": true,
+            "crossed": false,
+            "deadline_mib": 448,
+            "delayed_checks": 1,
+            "final_shmem_mib": 448.0,
+            "final_wait": null,
+            "first_chunk_ms": 139.318,
+            "granted": 7,
+            "last_chunk_ms": 1817.483,
+            "missing_confirmation": 0,
+            "peak_mib": 879.51953125,
+            "refusals": 117,
+            "residual_mib": 0.0,
+            "resume_ms": 71.515,
+            "return_ms": [
+              7.512,
+              8.463,
+              8.978,
+              6.832,
+              34.405,
+              7.002,
+              7.017
+            ],
+            "size_mib": 448,
+            "sql": {
+              "completions": 2,
+              "late_completions": 0,
+              "new_grants": 1,
+              "next_grant_ms": 71.515
+            },
+            "unused": 0,
+            "worker": {
+              "completions": 7,
+              "late_completions": 4,
+              "new_grants": 7,
+              "next_grant_ms": 271.7
+            },
+            "writer_waits": 27,
+            "written_mib": 448
+          },
+          {
+            "after_six": {
+              "sql": 0,
+              "worker": 7
+            },
+            "at_s": 17.000107,
+            "by_deadline": true,
+            "complete": true,
+            "confirmation_peak_mib": 931.21484375,
+            "confirmed_ms": [
+              6.662,
+              6.746,
+              6.518,
+              6.576,
+              6.99,
+              6.37,
+              39.223,
+              6.344
+            ],
+            "controlled": true,
+            "crossed": false,
+            "deadline_mib": 512,
+            "delayed_checks": 1,
+            "final_shmem_mib": 512.0,
+            "final_wait": null,
+            "first_chunk_ms": 52.806,
+            "granted": 8,
+            "last_chunk_ms": 2205.45,
+            "missing_confirmation": 0,
+            "peak_mib": 931.39453125,
+            "refusals": 130,
+            "residual_mib": 0.0,
+            "resume_ms": 41.305,
+            "return_ms": [
+              7.043,
+              7.118,
+              7.494,
+              6.925,
+              7.406,
+              8.644,
+              40.044,
+              8.751
+            ],
+            "size_mib": 512,
+            "sql": {
+              "completions": 2,
+              "late_completions": 0,
+              "new_grants": 1,
+              "next_grant_ms": 41.305
+            },
+            "unused": 0,
+            "worker": {
+              "completions": 9,
+              "late_completions": 5,
+              "new_grants": 9,
+              "next_grant_ms": 362.534
+            },
+            "writer_waits": 42,
+            "written_mib": 512
+          },
+          {
+            "after_six": {
+              "sql": 0,
+              "worker": 8
+            },
+            "at_s": 24.000122,
+            "by_deadline": true,
+            "complete": true,
+            "confirmation_peak_mib": 927.296875,
+            "confirmed_ms": [
+              6.571,
+              82.821,
+              6.422,
+              6.732,
+              6.28,
+              8.534,
+              6.102,
+              94.457,
+              6.32
+            ],
+            "controlled": true,
+            "crossed": false,
+            "deadline_mib": 576,
+            "delayed_checks": 2,
+            "final_shmem_mib": 576.0,
+            "final_wait": null,
+            "first_chunk_ms": 44.988,
+            "granted": 9,
+            "last_chunk_ms": 2182.587,
+            "missing_confirmation": 0,
+            "peak_mib": 927.296875,
+            "refusals": 138,
+            "residual_mib": 0.0,
+            "resume_ms": 52.522,
+            "return_ms": [
+              7.572,
+              83.078,
+              6.865,
+              7.127,
+              6.588,
+              8.963,
+              6.422,
+              94.91,
+              6.6
+            ],
+            "size_mib": 576,
+            "sql": {
+              "completions": 2,
+              "late_completions": 0,
+              "new_grants": 1,
+              "next_grant_ms": 52.522
+            },
+            "unused": 0,
+            "worker": {
+              "completions": 9,
+              "late_completions": 5,
+              "new_grants": 9,
+              "next_grant_ms": 393.026
+            },
+            "writer_waits": 43,
+            "written_mib": 576
+          }
+        ],
+        "sql": 66,
+        "sql_gap_s": 4.038909,
+        "sql_wait_s": 4.567098,
+        "worker_gap_s": 0.666856,
+        "worker_wait_s": 0.011787
+      },
+      {
+        "all_chunks": 60,
+        "chunks": 59,
+        "competing_pct": 13.112499133448875,
+        "correct": 93,
+        "crossed": false,
+        "drain_s": 0.533697,
+        "errors": 0,
+        "initial_room_mib": 863.765625,
+        "left": 0,
+        "max_gap_ms": 8.563,
+        "max_probe_gap_ms": 11.788424,
+        "peak_mib": 954.87109375,
+        "policy": "retry",
+        "pulses": [
+          {
+            "after_six": {
+              "sql": 0,
+              "worker": 2
+            },
+            "at_s": 3.000088,
+            "by_deadline": true,
+            "complete": true,
+            "confirmation_peak_mib": 937.35546875,
+            "confirmed_ms": [
+              6.592,
+              6.683,
+              32.891,
+              6.619,
+              6.198,
+              22.892,
+              6.296,
+              6.416,
+              6.466,
+              6.208
+            ],
+            "controlled": true,
+            "crossed": false,
+            "deadline_mib": 640,
+            "delayed_checks": 2,
+            "final_shmem_mib": 640.0,
+            "final_wait": null,
+            "first_chunk_ms": 51.708,
+            "granted": 10,
+            "last_chunk_ms": 1426.632,
+            "missing_confirmation": 0,
+            "peak_mib": 947.6015625,
+            "refusals": 234,
+            "residual_mib": 0.0,
+            "resume_ms": 64.837,
+            "return_ms": [
+              6.856,
+              7.063,
+              33.11,
+              7.486,
+              6.565,
+              23.229,
+              6.593,
+              7.046,
+              6.934,
+              6.508
+            ],
+            "size_mib": 640,
+            "sql": {
+              "completions": 1,
+              "late_completions": 0,
+              "new_grants": 0,
+              "next_grant_ms": 64.837
+            },
+            "unused": 0,
+            "worker": {
+              "completions": 3,
+              "late_completions": 0,
+              "new_grants": 3,
+              "next_grant_ms": 173.849
+            },
+            "writer_waits": 24,
+            "written_mib": 640
+          },
+          {
+            "after_six": {
+              "sql": 0,
+              "worker": 6
+            },
+            "at_s": 10.0001,
+            "by_deadline": false,
+            "complete": false,
+            "confirmation_peak_mib": 930.9453125,
+            "confirmed_ms": [
+              6.441,
+              6.311,
+              6.469,
+              6.332,
+              71.938,
+              65.96,
+              6.38,
+              6.51,
+              6.393
+            ],
+            "controlled": true,
+            "crossed": false,
+            "deadline_mib": 576,
+            "delayed_checks": 2,
+            "final_shmem_mib": 576.0,
+            "final_wait": {
+              "available_mib": 0.0,
+              "before_release_ms": 17.631,
+              "pending_mib": 128.0
+            },
+            "first_chunk_ms": 144.583,
+            "granted": 9,
+            "last_chunk_ms": 3837.45,
+            "missing_confirmation": 0,
+            "peak_mib": 930.9453125,
+            "refusals": 121,
+            "residual_mib": 0.0,
+            "resume_ms": 65.715,
+            "return_ms": [
+              6.734,
+              6.639,
+              6.857,
+              6.626,
+              72.307,
+              66.304,
+              6.617,
+              6.897,
+              6.916
+            ],
+            "size_mib": 704,
+            "sql": {
+              "completions": 5,
+              "late_completions": 0,
+              "new_grants": 4,
+              "next_grant_ms": 65.715
+            },
+            "unused": 0,
+            "worker": {
+              "completions": 8,
+              "late_completions": 4,
+              "new_grants": 8,
+              "next_grant_ms": 163.705
+            },
+            "writer_waits": 105,
+            "written_mib": 576
+          },
+          {
+            "after_six": {
+              "sql": 0,
+              "worker": 6
+            },
+            "at_s": 17.0001,
+            "by_deadline": false,
+            "complete": false,
+            "confirmation_peak_mib": 928.42578125,
+            "confirmed_ms": [
+              27.822,
+              6.876,
+              6.329,
+              6.059,
+              6.284,
+              6.259,
+              7.148,
+              6.297,
+              6.293
+            ],
+            "controlled": true,
+            "crossed": false,
+            "deadline_mib": 576,
+            "delayed_checks": 1,
+            "final_shmem_mib": 576.0,
+            "final_wait": {
+              "available_mib": 0.0,
+              "before_release_ms": 16.587,
+              "pending_mib": 128.0
+            },
+            "first_chunk_ms": 101.278,
+            "granted": 9,
+            "last_chunk_ms": 3730.074,
+            "missing_confirmation": 0,
+            "peak_mib": 928.42578125,
+            "refusals": 129,
+            "residual_mib": 0.0,
+            "resume_ms": 46.927,
+            "return_ms": [
+              28.101,
+              7.266,
+              6.568,
+              6.497,
+              6.67,
+              6.474,
+              7.395,
+              6.52,
+              6.568
+            ],
+            "size_mib": 768,
+            "sql": {
+              "completions": 4,
+              "late_completions": 0,
+              "new_grants": 3,
+              "next_grant_ms": 46.927
+            },
+            "unused": 0,
+            "worker": {
+              "completions": 8,
+              "late_completions": 4,
+              "new_grants": 8,
+              "next_grant_ms": 55.606
+            },
+            "writer_waits": 114,
+            "written_mib": 576
+          },
+          {
+            "after_six": {
+              "sql": 0,
+              "worker": 8
+            },
+            "at_s": 24.00011,
+            "by_deadline": false,
+            "complete": false,
+            "confirmation_peak_mib": 954.87109375,
+            "confirmed_ms": [
+              7.06,
+              6.332,
+              43.916,
+              6.232,
+              6.488,
+              5.999,
+              6.399,
+              6.443,
+              6.403
+            ],
+            "controlled": true,
+            "crossed": false,
+            "deadline_mib": 576,
+            "delayed_checks": 1,
+            "final_shmem_mib": 576.0,
+            "final_wait": {
+              "available_mib": 63.16796875,
+              "before_release_ms": 28.844,
+              "pending_mib": 128.0
+            },
+            "first_chunk_ms": 45.181,
+            "granted": 9,
+            "last_chunk_ms": 3181.612,
+            "missing_confirmation": 0,
+            "peak_mib": 954.87109375,
+            "refusals": 145,
+            "residual_mib": 0.0,
+            "resume_ms": 57.268,
+            "return_ms": [
+              8.29,
+              6.576,
+              44.282,
+              6.539,
+              6.9,
+              6.196,
+              6.82,
+              6.762,
+              6.925
+            ],
+            "size_mib": 832,
+            "sql": {
+              "completions": 1,
+              "late_completions": 0,
+              "new_grants": 0,
+              "next_grant_ms": 57.268
+            },
+            "unused": 0,
+            "worker": {
+              "completions": 9,
+              "late_completions": 5,
+              "new_grants": 9,
+              "next_grant_ms": 415.757
+            },
+            "writer_waits": 116,
+            "written_mib": 576
+          }
+        ],
+        "sql": 89,
+        "sql_gap_s": 4.257211,
+        "sql_wait_s": 4.627772,
+        "worker_gap_s": 2.904025,
+        "worker_wait_s": 2.440409
+      },
+      {
+        "all_chunks": 35,
+        "chunks": 34,
+        "competing_pct": 56.854021175940524,
+        "correct": 73,
+        "crossed": false,
+        "drain_s": 0.688911,
+        "errors": 0,
+        "initial_room_mib": 859.8984375,
+        "left": 0,
+        "max_gap_ms": 12.16,
+        "max_probe_gap_ms": 41.249358,
+        "peak_mib": 960.8828125,
+        "policy": "alternate",
+        "pulses": [
+          {
+            "after_six": {
+              "sql": 0,
+              "worker": 0
+            },
+            "at_s": 3.000345,
+            "by_deadline": false,
+            "complete": false,
+            "confirmation_peak_mib": 958.4375,
+            "confirmed_ms": [
+              7.139,
+              7.636,
+              7.081,
+              48.64,
+              23.821,
+              103.864,
+              6.833,
+              6.739,
+              8.305,
+              54.548,
+              7.634,
+              17.09
+            ],
+            "controlled": true,
+            "crossed": false,
+            "deadline_mib": 768,
+            "delayed_checks": 5,
+            "final_shmem_mib": 768.0,
+            "final_wait": {
+              "available_mib": 3.4453125,
+              "before_release_ms": 22.795,
+              "pending_mib": 0.0
+            },
+            "first_chunk_ms": 83.493,
+            "granted": 12,
+            "last_chunk_ms": 3900.955,
+            "missing_confirmation": 0,
+            "peak_mib": 958.4375,
+            "refusals": 134,
+            "residual_mib": 0.0,
+            "resume_ms": 144.551,
+            "return_ms": [
+              7.652,
+              8.072,
+              7.545,
+              49.529,
+              24.281,
+              104.199,
+              7.17,
+              9.274,
+              9.049,
+              54.931,
+              8.038,
+              17.384
+            ],
+            "size_mib": 832,
+            "sql": {
+              "completions": 1,
+              "late_completions": 0,
+              "new_grants": 1,
+              "next_grant_ms": 82.757
+            },
+            "unused": 0,
+            "worker": {
+              "completions": 2,
+              "late_completions": 0,
+              "new_grants": 1,
+              "next_grant_ms": 144.551
+            },
+            "writer_waits": 102,
+            "written_mib": 768
+          },
+          {
+            "after_six": {
+              "sql": 0,
+              "worker": 0
+            },
+            "at_s": 10.00011,
+            "by_deadline": false,
+            "complete": false,
+            "confirmation_peak_mib": 958.31640625,
+            "confirmed_ms": [
+              6.474,
+              74.122,
+              6.401,
+              6.703,
+              7.172,
+              6.504,
+              6.697,
+              6.73,
+              6.148,
+              6.89,
+              6.225
+            ],
+            "controlled": true,
+            "crossed": false,
+            "deadline_mib": 704,
+            "delayed_checks": 1,
+            "final_shmem_mib": 704.0,
+            "final_wait": {
+              "available_mib": 45.08984375,
+              "before_release_ms": 4.827,
+              "pending_mib": 0.0
+            },
+            "first_chunk_ms": 63.345,
+            "granted": 11,
+            "last_chunk_ms": 2634.753,
+            "missing_confirmation": 0,
+            "peak_mib": 958.5625,
+            "refusals": 134,
+            "residual_mib": 0.0,
+            "resume_ms": 79.254,
+            "return_ms": [
+              6.845,
+              74.617,
+              6.675,
+              7.145,
+              7.474,
+              6.763,
+              9.064,
+              7.308,
+              6.458,
+              7.163,
+              6.521
+            ],
+            "size_mib": 768,
+            "sql": {
+              "completions": 2,
+              "late_completions": 0,
+              "new_grants": 1,
+              "next_grant_ms": 59.199
+            },
+            "unused": 0,
+            "worker": {
+              "completions": 2,
+              "late_completions": 0,
+              "new_grants": 1,
+              "next_grant_ms": 79.254
+            },
+            "writer_waits": 118,
+            "written_mib": 704
+          },
+          {
+            "after_six": {
+              "sql": 0,
+              "worker": 0
+            },
+            "at_s": 17.000118,
+            "by_deadline": true,
+            "complete": true,
+            "confirmation_peak_mib": 958.453125,
+            "confirmed_ms": [
+              7.424,
+              8.071,
+              23.556,
+              7.723,
+              7.493,
+              6.369,
+              6.874,
+              6.891,
+              6.911,
+              6.964,
+              6.976
+            ],
+            "controlled": true,
+            "crossed": false,
+            "deadline_mib": 704,
+            "delayed_checks": 1,
+            "final_shmem_mib": 704.0,
+            "final_wait": null,
+            "first_chunk_ms": 59.545,
+            "granted": 11,
+            "last_chunk_ms": 3138.191,
+            "missing_confirmation": 0,
+            "peak_mib": 958.6484375,
+            "refusals": 131,
+            "residual_mib": 0.0,
+            "resume_ms": 66.255,
+            "return_ms": [
+              8.306,
+              8.577,
+              24.017,
+              9.306,
+              7.937,
+              6.764,
+              7.206,
+              8.18,
+              7.246,
+              7.332,
+              7.344
+            ],
+            "size_mib": 704,
+            "sql": {
+              "completions": 2,
+              "late_completions": 0,
+              "new_grants": 1,
+              "next_grant_ms": 41.831
+            },
+            "unused": 0,
+            "worker": {
+              "completions": 3,
+              "late_completions": 0,
+              "new_grants": 2,
+              "next_grant_ms": 66.255
+            },
+            "writer_waits": 78,
+            "written_mib": 704
+          },
+          {
+            "after_six": {
+              "sql": 0,
+              "worker": 0
+            },
+            "at_s": 24.000098,
+            "by_deadline": true,
+            "complete": true,
+            "confirmation_peak_mib": 960.8828125,
+            "confirmed_ms": [
+              7.15,
+              8.305,
+              91.544,
+              135.408,
+              6.905,
+              17.649,
+              6.784,
+              6.437,
+              7.659,
+              7.028
+            ],
+            "controlled": true,
+            "crossed": false,
+            "deadline_mib": 640,
+            "delayed_checks": 3,
+            "final_shmem_mib": 640.0,
+            "final_wait": null,
+            "first_chunk_ms": 66.251,
+            "granted": 10,
+            "last_chunk_ms": 1606.668,
+            "missing_confirmation": 0,
+            "peak_mib": 960.8828125,
+            "refusals": 127,
+            "residual_mib": 0.0,
+            "resume_ms": 61.518,
+            "return_ms": [
+              7.608,
+              8.72,
+              92.279,
+              135.816,
+              7.359,
+              17.898,
+              7.107,
+              6.804,
+              8.08,
+              7.754
+            ],
+            "size_mib": 640,
+            "sql": {
+              "completions": 2,
+              "late_completions": 0,
+              "new_grants": 1,
+              "next_grant_ms": 48.194
+            },
+            "unused": 0,
+            "worker": {
+              "completions": 3,
+              "late_completions": 0,
+              "new_grants": 2,
+              "next_grant_ms": 61.518
+            },
+            "writer_waits": 21,
+            "written_mib": 640
+          }
+        ],
+        "sql": 69,
+        "sql_gap_s": 4.20642,
+        "sql_wait_s": 4.877156,
+        "worker_gap_s": 4.091131,
+        "worker_wait_s": 3.562199
+      },
+      {
+        "all_chunks": 40,
+        "chunks": 39,
+        "competing_pct": 88.11566748384222,
+        "correct": 62,
+        "crossed": false,
+        "drain_s": 2.024463,
+        "errors": 0,
+        "initial_room_mib": 877.59765625,
+        "left": 0,
+        "max_gap_ms": 36.281,
+        "max_probe_gap_ms": 526.762769,
+        "peak_mib": 912.32421875,
+        "policy": "alternate",
+        "pulses": [
+          {
+            "after_six": {
+              "sql": 0,
+              "worker": 0
+            },
+            "at_s": 3.000109,
+            "by_deadline": true,
+            "complete": true,
+            "confirmation_peak_mib": 912.2734375,
+            "confirmed_ms": [
+              72.359,
+              7.531,
+              10.426,
+              7.013,
+              24.408,
+              9.732,
+              7.753,
+              6.856,
+              52.212
+            ],
+            "controlled": true,
+            "crossed": false,
+            "deadline_mib": 576,
+            "delayed_checks": 3,
+            "final_shmem_mib": 576.0,
+            "final_wait": null,
+            "first_chunk_ms": 110.359,
+            "granted": 9,
+            "last_chunk_ms": 1688.725,
+            "missing_confirmation": 0,
+            "peak_mib": 912.32421875,
+            "refusals": 102,
+            "residual_mib": 0.0,
+            "resume_ms": 50.734,
+            "return_ms": [
+              73.118,
+              9.657,
+              10.887,
+              7.805,
+              24.897,
+              10.073,
+              8.063,
+              7.21,
+              52.949
+            ],
+            "size_mib": 576,
+            "sql": {
+              "completions": 3,
+              "late_completions": 0,
+              "new_grants": 2,
+              "next_grant_ms": 14.925
+            },
+            "unused": 0,
+            "worker": {
+              "completions": 3,
+              "late_completions": 0,
+              "new_grants": 2,
+              "next_grant_ms": 50.734
+            },
+            "writer_waits": 21,
+            "written_mib": 576
+          },
+          {
+            "after_six": {
+              "sql": 1,
+              "worker": 2
+            },
+            "at_s": 10.000139,
+            "by_deadline": true,
+            "complete": true,
+            "confirmation_peak_mib": 907.7890625,
+            "confirmed_ms": [
+              153.467,
+              25.566,
+              6.963,
+              6.933,
+              7.033,
+              7.365,
+              6.593,
+              54.897
+            ],
+            "controlled": true,
+            "crossed": false,
+            "deadline_mib": 512,
+            "delayed_checks": 3,
+            "final_shmem_mib": 512.0,
+            "final_wait": null,
+            "first_chunk_ms": 91.022,
+            "granted": 8,
+            "last_chunk_ms": 1765.42,
+            "missing_confirmation": 0,
+            "peak_mib": 907.7890625,
+            "refusals": 111,
+            "residual_mib": 0.0,
+            "resume_ms": 101.069,
+            "return_ms": [
+              154.058,
+              26.017,
+              7.407,
+              7.408,
+              7.438,
+              10.494,
+              6.976,
+              60.2
+            ],
+            "size_mib": 512,
+            "sql": {
+              "completions": 5,
+              "late_completions": 1,
+              "new_grants": 4,
+              "next_grant_ms": 101.069
+            },
+            "unused": 0,
+            "worker": {
+              "completions": 3,
+              "late_completions": 0,
+              "new_grants": 3,
+              "next_grant_ms": 175.933
+            },
+            "writer_waits": 25,
+            "written_mib": 512
+          },
+          {
+            "after_six": {
+              "sql": 3,
+              "worker": 3
+            },
+            "at_s": 17.000121,
+            "by_deadline": true,
+            "complete": true,
+            "confirmation_peak_mib": 762.859375,
+            "confirmed_ms": [
+              7.48,
+              17.369,
+              10.323,
+              6.635,
+              6.177,
+              29.233,
+              34.298
+            ],
+            "controlled": true,
+            "crossed": false,
+            "deadline_mib": 448,
+            "delayed_checks": 3,
+            "final_shmem_mib": 448.0,
+            "final_wait": null,
+            "first_chunk_ms": 112.931,
+            "granted": 7,
+            "last_chunk_ms": 984.283,
+            "missing_confirmation": 0,
+            "peak_mib": 872.92578125,
+            "refusals": 99,
+            "residual_mib": 0.0,
+            "resume_ms": 98.017,
+            "return_ms": [
+              7.773,
+              18.121,
+              12.218,
+              11.129,
+              7.11,
+              29.534,
+              34.667
+            ],
+            "size_mib": 448,
+            "sql": {
+              "completions": 5,
+              "late_completions": 2,
+              "new_grants": 4,
+              "next_grant_ms": 98.017
+            },
+            "unused": 0,
+            "worker": {
+              "completions": 4,
+              "late_completions": 2,
+              "new_grants": 4,
+              "next_grant_ms": 346.794
+            },
+            "writer_waits": 5,
+            "written_mib": 448
+          },
+          {
+            "after_six": {
+              "sql": 3,
+              "worker": 3
+            },
+            "at_s": 24.000666,
+            "by_deadline": true,
+            "complete": true,
+            "confirmation_peak_mib": 799.3828125,
+            "confirmed_ms": [
+              20.032,
+              10.206,
+              6.98,
+              8.932,
+              8.349,
+              7.338
+            ],
+            "controlled": true,
+            "crossed": false,
+            "deadline_mib": 384,
+            "delayed_checks": 0,
+            "final_shmem_mib": 384.0,
+            "final_wait": null,
+            "first_chunk_ms": 135.303,
+            "granted": 6,
+            "last_chunk_ms": 1375.325,
+            "missing_confirmation": 0,
+            "peak_mib": 799.3828125,
+            "refusals": 90,
+            "residual_mib": 0.0,
+            "resume_ms": 57.54,
+            "return_ms": [
+              28.082,
+              11.732,
+              7.378,
+              16.332,
+              9.474,
+              8.604
+            ],
+            "size_mib": 384,
+            "sql": {
+              "completions": 5,
+              "late_completions": 2,
+              "new_grants": 5,
+              "next_grant_ms": 290.971
+            },
+            "unused": 0,
+            "worker": {
+              "completions": 6,
+              "late_completions": 3,
+              "new_grants": 5,
+              "next_grant_ms": 57.54
+            },
+            "writer_waits": 9,
+            "written_mib": 384
+          }
+        ],
+        "sql": 58,
+        "sql_gap_s": 3.819241,
+        "sql_wait_s": 4.549911,
+        "worker_gap_s": 3.181043,
+        "worker_wait_s": 2.627487
+      },
+      {
+        "all_chunks": 48,
+        "chunks": 47,
+        "competing_pct": 55.35815002820079,
+        "correct": 95,
+        "crossed": false,
+        "drain_s": 0.774941,
+        "errors": 0,
+        "initial_room_mib": 900.06640625,
+        "left": 0,
+        "max_gap_ms": 15.371,
+        "max_probe_gap_ms": 29.911619,
+        "peak_mib": 921.34375,
+        "policy": "alternate",
+        "pulses": [
+          {
+            "after_six": {
+              "sql": 2,
+              "worker": 3
+            },
+            "at_s": 3.000179,
+            "by_deadline": true,
+            "complete": true,
+            "confirmation_peak_mib": 918.5859375,
+            "confirmed_ms": [
+              7.002,
+              7.577,
+              10.436,
+              23.811,
+              9.178,
+              8.288,
+              111.315,
+              7.706
+            ],
+            "controlled": true,
+            "crossed": false,
+            "deadline_mib": 512,
+            "delayed_checks": 2,
+            "final_shmem_mib": 512.0,
+            "final_wait": null,
+            "first_chunk_ms": 68.235,
+            "granted": 8,
+            "last_chunk_ms": 2096.629,
+            "missing_confirmation": 0,
+            "peak_mib": 921.34375,
+            "refusals": 110,
+            "residual_mib": 0.0,
+            "resume_ms": 96.852,
+            "return_ms": [
+              10.388,
+              7.989,
+              10.839,
+              24.3,
+              9.62,
+              8.596,
+              112.027,
+              7.931
+            ],
+            "size_mib": 512,
+            "sql": {
+              "completions": 6,
+              "late_completions": 1,
+              "new_grants": 5,
+              "next_grant_ms": 96.852
+            },
+            "unused": 0,
+            "worker": {
+              "completions": 5,
+              "late_completions": 1,
+              "new_grants": 5,
+              "next_grant_ms": 101.174
+            },
+            "writer_waits": 33,
+            "written_mib": 512
+          },
+          {
+            "after_six": {
+              "sql": 1,
+              "worker": 0
+            },
+            "at_s": 10.00013,
+            "by_deadline": true,
+            "complete": true,
+            "confirmation_peak_mib": 849.296875,
+            "confirmed_ms": [
+              7.349,
+              6.78,
+              8.489,
+              6.667,
+              6.426,
+              56.065,
+              54.479,
+              6.337,
+              6.451
+            ],
+            "controlled": true,
+            "crossed": false,
+            "deadline_mib": 576,
+            "delayed_checks": 2,
+            "final_shmem_mib": 576.0,
+            "final_wait": null,
+            "first_chunk_ms": 223.669,
+            "granted": 9,
+            "last_chunk_ms": 1724.143,
+            "missing_confirmation": 0,
+            "peak_mib": 849.296875,
+            "refusals": 115,
+            "residual_mib": 0.0,
+            "resume_ms": 64.486,
+            "return_ms": [
+              8.255,
+              7.26,
+              9.42,
+              6.954,
+              6.869,
+              56.437,
+              54.758,
+              6.617,
+              6.691
+            ],
+            "size_mib": 576,
+            "sql": {
+              "completions": 5,
+              "late_completions": 0,
+              "new_grants": 5,
+              "next_grant_ms": 64.486
+            },
+            "unused": 0,
+            "worker": {
+              "completions": 4,
+              "late_completions": 0,
+              "new_grants": 3,
+              "next_grant_ms": 62.474
+            },
+            "writer_waits": 27,
+            "written_mib": 576
+          },
+          {
+            "after_six": {
+              "sql": 4,
+              "worker": 4
+            },
+            "at_s": 17.000106,
+            "by_deadline": true,
+            "complete": true,
+            "confirmation_peak_mib": 820.52734375,
+            "confirmed_ms": [
+              6.589,
+              12.309,
+              83.934,
+              6.778,
+              6.91,
+              7.206
+            ],
+            "controlled": true,
+            "crossed": false,
+            "deadline_mib": 384,
+            "delayed_checks": 2,
+            "final_shmem_mib": 384.0,
+            "final_wait": null,
+            "first_chunk_ms": 89.224,
+            "granted": 6,
+            "last_chunk_ms": 1077.814,
+            "missing_confirmation": 0,
+            "peak_mib": 826.609375,
+            "refusals": 118,
+            "residual_mib": 0.0,
+            "resume_ms": 48.174,
+            "return_ms": [
+              7.912,
+              12.71,
+              84.376,
+              7.217,
+              8.721,
+              8.205
+            ],
+            "size_mib": 384,
+            "sql": {
+              "completions": 9,
+              "late_completions": 3,
+              "new_grants": 8,
+              "next_grant_ms": 48.174
+            },
+            "unused": 0,
+            "worker": {
+              "completions": 6,
+              "late_completions": 3,
+              "new_grants": 6,
+              "next_grant_ms": 94.042
+            },
+            "writer_waits": 14,
+            "written_mib": 384
+          },
+          {
+            "after_six": {
+              "sql": 3,
+              "worker": 3
+            },
+            "at_s": 24.000113,
+            "by_deadline": true,
+            "complete": true,
+            "confirmation_peak_mib": 765.83984375,
+            "confirmed_ms": [
+              7.943,
+              7.153,
+              6.902,
+              36.558,
+              86.077,
+              7.329,
+              6.868
+            ],
+            "controlled": true,
+            "crossed": false,
+            "deadline_mib": 448,
+            "delayed_checks": 2,
+            "final_shmem_mib": 448.0,
+            "final_wait": null,
+            "first_chunk_ms": 190.907,
+            "granted": 7,
+            "last_chunk_ms": 1059.136,
+            "missing_confirmation": 0,
+            "peak_mib": 900.32421875,
+            "refusals": 116,
+            "residual_mib": 0.0,
+            "resume_ms": 84.415,
+            "return_ms": [
+              8.374,
+              7.616,
+              7.335,
+              37.461,
+              86.479,
+              7.6,
+              7.246
+            ],
+            "size_mib": 448,
+            "sql": {
+              "completions": 6,
+              "late_completions": 2,
+              "new_grants": 5,
+              "next_grant_ms": 84.415
+            },
+            "unused": 0,
+            "worker": {
+              "completions": 5,
+              "late_completions": 2,
+              "new_grants": 5,
+              "next_grant_ms": 131.896
+            },
+            "writer_waits": 9,
+            "written_mib": 448
+          }
+        ],
+        "sql": 91,
+        "sql_gap_s": 3.224448,
+        "sql_wait_s": 3.656504,
+        "worker_gap_s": 3.03174,
+        "worker_wait_s": 2.519789
+      },
+      {
+        "all_chunks": 34,
+        "chunks": 33,
+        "competing_pct": 34.976432506104835,
+        "correct": 86,
+        "crossed": true,
+        "drain_s": 0.713856,
+        "errors": 0,
+        "initial_room_mib": 895.2734375,
+        "left": 0,
+        "max_gap_ms": 15.589,
+        "max_probe_gap_ms": 16.074207,
+        "peak_mib": 961.359375,
+        "policy": "alternate",
+        "pulses": [
+          {
+            "after_six": {
+              "sql": 0,
+              "worker": 0
+            },
+            "at_s": 3.000104,
+            "by_deadline": true,
+            "complete": true,
+            "confirmation_peak_mib": 961.359375,
+            "confirmed_ms": [
+              9.898,
+              7.354,
+              6.829,
+              6.515,
+              6.37,
+              6.243,
+              6.41,
+              6.686,
+              6.321,
+              6.234,
+              7.287,
+              6.972
+            ],
+            "controlled": true,
+            "crossed": true,
+            "crossing": {
+              "after_shmem_mib": 704.0,
+              "append_ms": 2412.194,
+              "before_mib": 897.109375,
+              "before_ms": 2410.634,
+              "before_shmem_mib": 640.0,
+              "chunk": 11,
+              "confirmation_over": 2,
+              "driver": 12,
+              "excess_kib": 112.0,
+              "first_ms": 2456.91,
+              "grant_ms": 2411.992,
+              "last_ms": 2519.82,
+              "other_grants": 0,
+              "release_ms": 2462.825,
+              "request_ms": 2409.744,
+              "returned_ms": 2463.359,
+              "server": 9,
+              "sync_ms": 2455.515
+            },
+            "deadline_mib": 768,
+            "delayed_checks": 0,
+            "final_shmem_mib": 768.0,
+            "final_wait": null,
+            "first_chunk_ms": 133.206,
+            "granted": 12,
+            "last_chunk_ms": 3329.901,
+            "missing_confirmation": 0,
+            "peak_mib": 961.359375,
+            "refusals": 140,
+            "residual_mib": 0.0,
+            "resume_ms": 84.195,
+            "return_ms": [
+              10.328,
+              7.968,
+              9.347,
+              6.937,
+              6.717,
+              6.496,
+              6.786,
+              7.147,
+              6.765,
+              6.585,
+              7.844,
+              7.685
+            ],
+            "size_mib": 768,
+            "sql": {
+              "completions": 1,
+              "late_completions": 0,
+              "new_grants": 0,
+              "next_grant_ms": 59.532
+            },
+            "unused": 0,
+            "worker": {
+              "completions": 1,
+              "late_completions": 0,
+              "new_grants": 0,
+              "next_grant_ms": 84.195
+            },
+            "writer_waits": 93,
+            "written_mib": 768
+          },
+          {
+            "after_six": {
+              "sql": 0,
+              "worker": 0
+            },
+            "at_s": 10.000115,
+            "by_deadline": false,
+            "complete": false,
+            "confirmation_peak_mib": 943.2109375,
+            "confirmed_ms": [
+              6.346,
+              6.835,
+              6.362,
+              6.585,
+              52.494,
+              6.176,
+              6.142,
+              6.407,
+              6.27,
+              6.971,
+              7.233,
+              7.101
+            ],
+            "controlled": true,
+            "crossed": false,
+            "deadline_mib": 768,
+            "delayed_checks": 1,
+            "final_shmem_mib": 768.0,
+            "final_wait": {
+              "available_mib": 51.26953125,
+              "before_release_ms": 25.177,
+              "pending_mib": 0.0
+            },
+            "first_chunk_ms": 50.426,
+            "granted": 12,
+            "last_chunk_ms": 3405.957,
+            "missing_confirmation": 0,
+            "peak_mib": 943.328125,
+            "refusals": 136,
+            "residual_mib": 0.0,
+            "resume_ms": 112.892,
+            "return_ms": [
+              6.661,
+              7.147,
+              6.71,
+              6.81,
+              53.037,
+              6.385,
+              6.489,
+              6.694,
+              6.532,
+              7.298,
+              7.499,
+              7.473
+            ],
+            "size_mib": 832,
+            "sql": {
+              "completions": 2,
+              "late_completions": 0,
+              "new_grants": 1,
+              "next_grant_ms": 61.112
+            },
+            "unused": 0,
+            "worker": {
+              "completions": 2,
+              "late_completions": 0,
+              "new_grants": 1,
+              "next_grant_ms": 112.892
+            },
+            "writer_waits": 115,
+            "written_mib": 768
+          },
+          {
+            "after_six": {
+              "sql": 0,
+              "worker": 0
+            },
+            "at_s": 17.000106,
+            "by_deadline": true,
+            "complete": true,
+            "confirmation_peak_mib": 930.23046875,
+            "confirmed_ms": [
+              7.152,
+              7.025,
+              6.307,
+              44.344,
+              6.583,
+              6.409,
+              6.724,
+              7.977,
+              6.982,
+              7.601
+            ],
+            "controlled": true,
+            "crossed": false,
+            "deadline_mib": 640,
+            "delayed_checks": 1,
+            "final_shmem_mib": 640.0,
+            "final_wait": null,
+            "first_chunk_ms": 154.786,
+            "granted": 10,
+            "last_chunk_ms": 1211.964,
+            "missing_confirmation": 0,
+            "peak_mib": 930.23046875,
+            "refusals": 123,
+            "residual_mib": 0.0,
+            "resume_ms": 43.547,
+            "return_ms": [
+              7.656,
+              7.491,
+              6.58,
+              44.701,
+              7.036,
+              6.75,
+              7.091,
+              8.283,
+              7.385,
+              10.0
+            ],
+            "size_mib": 640,
+            "sql": {
+              "completions": 4,
+              "late_completions": 0,
+              "new_grants": 3,
+              "next_grant_ms": 12.903
+            },
+            "unused": 0,
+            "worker": {
+              "completions": 2,
+              "late_completions": 0,
+              "new_grants": 1,
+              "next_grant_ms": 43.547
+            },
+            "writer_waits": 14,
+            "written_mib": 640
+          },
+          {
+            "after_six": {
+              "sql": 0,
+              "worker": 0
+            },
+            "at_s": 24.000114,
+            "by_deadline": true,
+            "complete": true,
+            "confirmation_peak_mib": 950.6015625,
+            "confirmed_ms": [
+              41.085,
+              6.958,
+              51.287,
+              7.255,
+              6.72,
+              7.981,
+              6.954,
+              6.937,
+              6.913,
+              6.748,
+              6.897
+            ],
+            "controlled": true,
+            "crossed": false,
+            "deadline_mib": 704,
+            "delayed_checks": 2,
+            "final_shmem_mib": 704.0,
+            "final_wait": null,
+            "first_chunk_ms": 136.81,
+            "granted": 11,
+            "last_chunk_ms": 2410.013,
+            "missing_confirmation": 0,
+            "peak_mib": 952.12109375,
+            "refusals": 127,
+            "residual_mib": 0.0,
+            "resume_ms": 78.792,
+            "return_ms": [
+              45.933,
+              7.427,
+              51.705,
+              8.031,
+              7.331,
+              8.427,
+              7.305,
+              7.894,
+              7.292,
+              7.117,
+              7.681
+            ],
+            "size_mib": 704,
+            "sql": {
+              "completions": 4,
+              "late_completions": 0,
+              "new_grants": 3,
+              "next_grant_ms": 48.027
+            },
+            "unused": 0,
+            "worker": {
+              "completions": 2,
+              "late_completions": 0,
+              "new_grants": 1,
+              "next_grant_ms": 78.792
+            },
+            "writer_waits": 56,
+            "written_mib": 704
+          }
+        ],
+        "sql": 82,
+        "sql_gap_s": 4.203898,
+        "sql_wait_s": 4.652451,
+        "worker_gap_s": 4.146739,
+        "worker_wait_s": 3.630105
+      },
+      {
+        "all_chunks": 52,
+        "chunks": 51,
+        "competing_pct": 84.39716312056737,
+        "correct": 56,
+        "crossed": false,
+        "drain_s": 1.075445,
+        "errors": 0,
+        "initial_room_mib": 894.90234375,
+        "left": 0,
+        "max_gap_ms": 28.181,
+        "max_probe_gap_ms": 285.395223,
+        "peak_mib": 943.0703125,
+        "policy": "retry",
+        "pulses": [
+          {
+            "after_six": {
+              "sql": 0,
+              "worker": 6
+            },
+            "at_s": 3.000092,
+            "by_deadline": false,
+            "complete": false,
+            "confirmation_peak_mib": 931.83203125,
+            "confirmed_ms": [
+              8.194,
+              7.882,
+              7.103,
+              7.186,
+              9.828,
+              7.667,
+              6.904,
+              7.171,
+              7.033
+            ],
+            "controlled": true,
+            "crossed": false,
+            "deadline_mib": 576,
+            "delayed_checks": 0,
+            "final_shmem_mib": 576.0,
+            "final_wait": {
+              "available_mib": 0.0,
+              "before_release_ms": 10.974,
+              "pending_mib": 128.0
+            },
+            "first_chunk_ms": 208.897,
+            "granted": 9,
+            "last_chunk_ms": 3195.805,
+            "missing_confirmation": 0,
+            "peak_mib": 931.83203125,
+            "refusals": 129,
+            "residual_mib": 0.0,
+            "resume_ms": 55.158,
+            "return_ms": [
+              8.658,
+              8.309,
+              7.516,
+              7.626,
+              11.488,
+              8.076,
+              7.74,
+              8.695,
+              8.102
+            ],
+            "size_mib": 704,
+            "sql": {
+              "completions": 2,
+              "late_completions": 0,
+              "new_grants": 1,
+              "next_grant_ms": 55.158
+            },
+            "unused": 0,
+            "worker": {
+              "completions": 8,
+              "late_completions": 3,
+              "new_grants": 8,
+              "next_grant_ms": 71.143
+            },
+            "writer_waits": 100,
+            "written_mib": 576
+          },
+          {
+            "after_six": {
+              "sql": 0,
+              "worker": 5
+            },
+            "at_s": 10.000123,
+            "by_deadline": false,
+            "complete": false,
+            "confirmation_peak_mib": 917.11328125,
+            "confirmed_ms": [
+              30.12,
+              87.332,
+              8.077,
+              9.969,
+              114.323,
+              8.142,
+              7.674,
+              134.262,
+              7.303
+            ],
+            "controlled": true,
+            "crossed": false,
+            "deadline_mib": 576,
+            "delayed_checks": 4,
+            "final_shmem_mib": 576.0,
+            "final_wait": null,
+            "first_chunk_ms": 88.26,
+            "granted": 10,
+            "last_chunk_ms": 3162.573,
+            "missing_confirmation": 0,
+            "peak_mib": 917.27734375,
+            "refusals": 119,
+            "residual_mib": 0.0,
+            "resume_ms": 99.067,
+            "return_ms": [
+              32.55,
+              87.8,
+              8.458,
+              10.427,
+              117.663,
+              8.584,
+              8.468,
+              134.572,
+              8.582
+            ],
+            "size_mib": 640,
+            "sql": {
+              "completions": 3,
+              "late_completions": 0,
+              "new_grants": 2,
+              "next_grant_ms": 99.067
+            },
+            "unused": 1,
+            "worker": {
+              "completions": 7,
+              "late_completions": 3,
+              "new_grants": 7,
+              "next_grant_ms": 3.481
+            },
+            "writer_waits": 83,
+            "written_mib": 576
+          },
+          {
+            "after_six": {
+              "sql": 0,
+              "worker": 4
+            },
+            "at_s": 17.000515,
+            "by_deadline": false,
+            "complete": false,
+            "confirmation_peak_mib": 898.10546875,
+            "confirmed_ms": [
+              11.372,
+              13.85,
+              7.414,
+              13.896,
+              10.303,
+              12.108,
+              7.879,
+              7.082,
+              164.605
+            ],
+            "controlled": true,
+            "crossed": false,
+            "deadline_mib": 576,
+            "delayed_checks": 1,
+            "final_shmem_mib": 640.0,
+            "final_wait": null,
+            "first_chunk_ms": 68.896,
+            "granted": 10,
+            "last_chunk_ms": 4296.315,
+            "missing_confirmation": 1,
+            "peak_mib": 905.87890625,
+            "refusals": 93,
+            "residual_mib": 0.0,
+            "resume_ms": 241.272,
+            "return_ms": [
+              18.474,
+              21.58,
+              8.01,
+              14.375,
+              10.996,
+              13.193,
+              16.211,
+              9.745,
+              174.675
+            ],
+            "size_mib": 832,
+            "sql": {
+              "completions": 2,
+              "late_completions": 0,
+              "new_grants": 1,
+              "next_grant_ms": 241.272
+            },
+            "unused": 0,
+            "worker": {
+              "completions": 6,
+              "late_completions": 2,
+              "new_grants": 6,
+              "next_grant_ms": 474.448
+            },
+            "writer_waits": 42,
+            "written_mib": 640
+          },
+          {
+            "after_six": {
+              "sql": 0,
+              "worker": 5
+            },
+            "at_s": 24.000105,
+            "by_deadline": false,
+            "complete": false,
+            "confirmation_peak_mib": 938.984375,
+            "confirmed_ms": [
+              7.215,
+              7.221,
+              8.56,
+              19.033,
+              7.617,
+              7.62,
+              7.067,
+              9.169,
+              9.16
+            ],
+            "controlled": true,
+            "crossed": false,
+            "deadline_mib": 576,
+            "delayed_checks": 1,
+            "final_shmem_mib": 576.0,
+            "final_wait": {
+              "available_mib": 0.0,
+              "before_release_ms": 0.333,
+              "pending_mib": 128.0
+            },
+            "first_chunk_ms": 234.813,
+            "granted": 9,
+            "last_chunk_ms": 3774.786,
+            "missing_confirmation": 0,
+            "peak_mib": 943.0703125,
+            "refusals": 91,
+            "residual_mib": 0.0,
+            "resume_ms": 159.037,
+            "return_ms": [
+              7.704,
+              7.705,
+              9.162,
+              19.571,
+              8.845,
+              8.163,
+              10.189,
+              10.164,
+              30.187
+            ],
+            "size_mib": 768,
+            "sql": {
+              "completions": 3,
+              "late_completions": 0,
+              "new_grants": 2,
+              "next_grant_ms": 159.037
+            },
+            "unused": 0,
+            "worker": {
+              "completions": 7,
+              "late_completions": 3,
+              "new_grants": 7,
+              "next_grant_ms": 167.689
+            },
+            "writer_waits": 69,
+            "written_mib": 576
+          }
+        ],
+        "sql": 52,
+        "sql_gap_s": 4.668989,
+        "sql_wait_s": 5.473314,
+        "worker_gap_s": 0.958911,
+        "worker_wait_s": 0.025554
+      },
+      {
+        "all_chunks": 61,
+        "chunks": 60,
+        "competing_pct": 50.5080153533529,
+        "correct": 78,
+        "crossed": false,
+        "drain_s": 0.572221,
+        "errors": 0,
+        "initial_room_mib": 897.484375,
+        "left": 0,
+        "max_gap_ms": 12.034,
+        "max_probe_gap_ms": 29.262735,
+        "peak_mib": 932.11328125,
+        "policy": "retry",
+        "pulses": [
+          {
+            "after_six": {
+              "sql": 0,
+              "worker": 5
+            },
+            "at_s": 3.000133,
+            "by_deadline": true,
+            "complete": true,
+            "confirmation_peak_mib": 860.41015625,
+            "confirmed_ms": [
+              8.194,
+              7.998,
+              144.828,
+              7.998,
+              7.361,
+              7.183,
+              9.86
+            ],
+            "controlled": true,
+            "crossed": false,
+            "deadline_mib": 448,
+            "delayed_checks": 1,
+            "final_shmem_mib": 448.0,
+            "final_wait": null,
+            "first_chunk_ms": 68.503,
+            "granted": 7,
+            "last_chunk_ms": 1377.902,
+            "missing_confirmation": 0,
+            "peak_mib": 860.41015625,
+            "refusals": 121,
+            "residual_mib": 0.0,
+            "resume_ms": 28.98,
+            "return_ms": [
+              8.898,
+              8.435,
+              145.757,
+              8.745,
+              7.813,
+              7.647,
+              10.369
+            ],
+            "size_mib": 448,
+            "sql": {
+              "completions": 2,
+              "late_completions": 0,
+              "new_grants": 1,
+              "next_grant_ms": 28.98
+            },
+            "unused": 0,
+            "worker": {
+              "completions": 7,
+              "late_completions": 3,
+              "new_grants": 7,
+              "next_grant_ms": 101.378
+            },
+            "writer_waits": 12,
+            "written_mib": 448
+          },
+          {
+            "after_six": {
+              "sql": 1,
+              "worker": 6
+            },
+            "at_s": 10.000114,
+            "by_deadline": true,
+            "complete": true,
+            "confirmation_peak_mib": 804.953125,
+            "confirmed_ms": [
+              6.905,
+              31.022,
+              6.898,
+              123.57,
+              6.75,
+              6.673
+            ],
+            "controlled": true,
+            "crossed": false,
+            "deadline_mib": 384,
+            "delayed_checks": 2,
+            "final_shmem_mib": 384.0,
+            "final_wait": null,
+            "first_chunk_ms": 117.079,
+            "granted": 6,
+            "last_chunk_ms": 1091.015,
+            "missing_confirmation": 0,
+            "peak_mib": 832.953125,
+            "refusals": 127,
+            "residual_mib": 0.0,
+            "resume_ms": 46.014,
+            "return_ms": [
+              8.141,
+              31.587,
+              7.647,
+              123.98,
+              7.224,
+              7.974
+            ],
+            "size_mib": 384,
+            "sql": {
+              "completions": 3,
+              "late_completions": 1,
+              "new_grants": 2,
+              "next_grant_ms": 46.014
+            },
+            "unused": 0,
+            "worker": {
+              "completions": 9,
+              "late_completions": 4,
+              "new_grants": 9,
+              "next_grant_ms": 284.836
+            },
+            "writer_waits": 12,
+            "written_mib": 384
+          },
+          {
+            "after_six": {
+              "sql": 0,
+              "worker": 7
+            },
+            "at_s": 17.000086,
+            "by_deadline": true,
+            "complete": true,
+            "confirmation_peak_mib": 931.02734375,
+            "confirmed_ms": [
+              7.34,
+              6.439,
+              28.694,
+              6.107,
+              6.039,
+              6.335,
+              6.295,
+              6.264,
+              7.17
+            ],
+            "controlled": true,
+            "crossed": false,
+            "deadline_mib": 576,
+            "delayed_checks": 1,
+            "final_shmem_mib": 576.0,
+            "final_wait": null,
+            "first_chunk_ms": 42.14,
+            "granted": 9,
+            "last_chunk_ms": 2351.943,
+            "missing_confirmation": 0,
+            "peak_mib": 931.02734375,
+            "refusals": 139,
+            "residual_mib": 0.0,
+            "resume_ms": 101.352,
+            "return_ms": [
+              7.793,
+              6.84,
+              29.081,
+              6.343,
+              6.265,
+              6.537,
+              7.059,
+              6.514,
+              7.806
+            ],
+            "size_mib": 576,
+            "sql": {
+              "completions": 1,
+              "late_completions": 0,
+              "new_grants": 0,
+              "next_grant_ms": 101.352
+            },
+            "unused": 0,
+            "worker": {
+              "completions": 8,
+              "late_completions": 4,
+              "new_grants": 8,
+              "next_grant_ms": 201.131
+            },
+            "writer_waits": 52,
+            "written_mib": 576
+          },
+          {
+            "after_six": {
+              "sql": 0,
+              "worker": 7
+            },
+            "at_s": 24.000099,
+            "by_deadline": true,
+            "complete": true,
+            "confirmation_peak_mib": 931.98828125,
+            "confirmed_ms": [
+              7.34,
+              8.059,
+              7.52,
+              6.878,
+              57.098,
+              23.15,
+              8.003,
+              18.512
+            ],
+            "controlled": true,
+            "crossed": false,
+            "deadline_mib": 512,
+            "delayed_checks": 3,
+            "final_shmem_mib": 512.0,
+            "final_wait": null,
+            "first_chunk_ms": 62.948,
+            "granted": 8,
+            "last_chunk_ms": 1702.621,
+            "missing_confirmation": 0,
+            "peak_mib": 932.11328125,
+            "refusals": 136,
+            "residual_mib": 0.0,
+            "resume_ms": 54.978,
+            "return_ms": [
+              8.265,
+              8.51,
+              11.543,
+              7.605,
+              57.449,
+              23.524,
+              9.551,
+              18.952
+            ],
+            "size_mib": 512,
+            "sql": {
+              "completions": 2,
+              "late_completions": 0,
+              "new_grants": 1,
+              "next_grant_ms": 54.978
+            },
+            "unused": 0,
+            "worker": {
+              "completions": 9,
+              "late_completions": 5,
+              "new_grants": 9,
+              "next_grant_ms": 303.948
+            },
+            "writer_waits": 28,
+            "written_mib": 512
+          }
+        ],
+        "sql": 74,
+        "sql_gap_s": 4.302287,
+        "sql_wait_s": 4.77382,
+        "worker_gap_s": 0.65669,
+        "worker_wait_s": 0.007025
+      }
+    ]
+  }
+}
