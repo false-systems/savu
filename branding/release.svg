@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 426" role="img" aria-labelledby="t d">
+  <title id="t">Returning capacity and recovering pages</title>
+  <desc id="d">In this possible sequence the last owner frees the buffer and returns its reservation. The allocator keeps the pages for reuse, and Linux charge remains high until a later reclaim. Timing and recovery are not guaranteed.</desc>
+  <rect width="1200" height="426" fill="#f1ebdc"/>
+  <g fill="#57594f" font-family="'Geist Mono',ui-monospace,Menlo,monospace" font-size="20">
+    <text x="56" y="51">03  /  RELEASE</text>
+    <text x="1073" y="51" text-anchor="end">POSSIBLE SEQUENCE</text>
+  </g>
+  <path d="M1092 44H1144L1134 34M1144 44L1134 54" stroke="#171715" stroke-width="2" fill="none"/>
+  <path d="M56 77H1144M566 146V379M984 146V379" stroke="#b9b3a5" stroke-width="2"/>
+  <path d="M324 186H1144M324 267H1144M324 348H1144" stroke="#b9b3a5" stroke-width="2" stroke-dasharray="6 8"/>
+  <path d="M324 186H566" stroke="#171715" stroke-width="29"/>
+  <path d="M324 267H566" stroke="#c75b36" stroke-width="29"/>
+  <path d="M566 267H984" stroke="#c75b36" stroke-dasharray="7 7" stroke-width="29"/>
+  <path d="M324 348H984" stroke="#d4aa4e" stroke-width="29"/>
+  <circle cx="984" cy="348" r="15" fill="#171715"/>
+  <g font-family="Geist,'Helvetica Neue',Arial,sans-serif" fill="#171715" font-size="26">
+    <text x="56" y="195">Pool reservation</text>
+    <text x="56" y="276">Allocator pages</text>
+    <text x="56" y="357">Linux charge</text>
+    <g text-anchor="middle">
+      <text x="566" y="127">Last owner drops</text>
+      <text x="984" y="127">Later reclaim</text>
+      <text x="775" y="237" font-size="23">Kept for reuse</text>
+    </g>
+  </g>
+</svg>

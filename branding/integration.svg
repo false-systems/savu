@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 472" role="img" aria-labelledby="t d">
+  <title id="t">Host and DataFusion integration</title>
+  <desc id="d">The host reserves from the same finite pool as the engine and explicitly checks application growth with the shared guard. DataFusion uses the PressurePool adapter. Its fallible growth must pass the guard and then the underlying pool. The guard reads cgroup headroom.</desc>
+  <rect width="1200" height="472" fill="#f1ebdc"/>
+  <g font-family="'Geist Mono',ui-monospace,Menlo,monospace" fill="#57594f" font-size="20">
+    <text x="56" y="51">04  /  INTEGRATION</text>
+    <text x="1144" y="51" text-anchor="end">FALLIBLE GROWTH</text>
+  </g>
+  <path d="M56 77H1144" stroke="#b9b3a5" stroke-width="2"/>
+  <g fill="none" stroke="#171715" stroke-width="2.5">
+    <rect x="56" y="123" width="256" height="88"/>
+    <rect x="56" y="316" width="256" height="88"/>
+    <rect x="419" y="316" width="260" height="88" fill="#d4aa4e" stroke="none"/>
+    <rect x="792" y="123" width="352" height="88" fill="#171715"/>
+    <rect x="792" y="316" width="352" height="88" fill="#c75b36" stroke="none"/>
+    <path d="M312 167H784L773 156M784 167L773 178M312 360H411L400 349M411 360L400 371"/>
+    <path d="M679 360H784L773 349M784 360L773 371M729 360V167"/>
+    <path d="M184 211V256H904V308L893 297M904 308L915 297" stroke="#f1ebdc" stroke-width="12"/>
+    <path d="M184 211V256H904V308L893 297M904 308L915 297"/>
+    <circle cx="729" cy="167" r="5" fill="#171715"/>
+    <circle cx="729" cy="360" r="5" fill="#171715"/>
+    <path d="M1040 404V442H868" stroke-dasharray="6 6"/>
+  </g>
+  <g fill="#171715" text-anchor="middle" font-family="Geist,'Helvetica Neue',Arial,sans-serif" font-size="27">
+    <text x="184" y="177">Host application</text>
+    <text x="184" y="370">DataFusion</text>
+    <text x="549" y="370">PressurePool</text>
+    <text x="968" y="177" fill="#f1ebdc">Finite logical pool</text>
+    <text x="968" y="370" fill="white">PressureGuard</text>
+    <g font-size="23">
+      <text x="511" y="148">Reserve before build</text>
+      <text x="511" y="239">Check application growth</text>
+      <text x="856" y="449" text-anchor="end">Reads cgroup headroom</text>
+    </g>
+  </g>
+</svg>

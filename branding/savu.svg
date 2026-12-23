@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 368" role="img" aria-labelledby="title description">
+  <title id="title">Savu · Memory admission for analytical systems.</title>
+  <desc id="description">False Systems. Three offset measures on a common grid. Reservations appear in blocks, allocator pages in strips, and kernel charge as a continuous span.</desc>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.5" fill="#b9b3a5"/>
+    </pattern>
+    <pattern id="pages" width="16" height="52" patternUnits="userSpaceOnUse">
+      <rect width="12" height="52" fill="#c75b36"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="368" fill="#f1ebdc"/>
+  <path d="M40 40H56M48 32V48M1144 328H1160M1152 320V336" stroke="#171715" stroke-width="2"/>
+  <text x="64" y="93" fill="#57594f" font-family="'Geist Mono',ui-monospace,Menlo,monospace" font-size="21" letter-spacing="2">FALSE SYSTEMS  /  RESEARCH</text>
+  <g fill="#171715" font-family="Geist,'Helvetica Neue',Arial,sans-serif">
+    <text x="57" y="230" font-weight="600" font-size="156" letter-spacing="-8">Savu</text>
+    <text x="65" y="295" font-size="31" letter-spacing="-.8">Memory admission for analytical systems.</text>
+  </g>
+  <rect x="686" y="46" width="454" height="267" fill="url(#grid)"/>
+  <path d="M746 51V304M1010 51V304" stroke="#b9b3a5" stroke-width="2"/>
+  <path d="M746 78h80v52h-80zM838 78h80v52h-80zM930 78h80v52h-80z" fill="#171715"/>
+  <rect x="704" y="155" width="364" height="52" fill="url(#pages)"/>
+  <path d="M746 232H1108V284H746Z" fill="#d4aa4e"/>
+  <circle cx="1108" cy="258" r="26" fill="#171715"/>
+  <circle cx="1108" cy="258" r="9" fill="#f1ebdc"/>
+</svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 398" role="img" aria-labelledby="t d">
+  <title id="t">Three views of memory</title>
+  <desc id="d">Sequential readings. A pool tracks reported reservations. A process allocator reports allocated bytes, active pages and retained address space. The kernel reports memory charged to the cgroup, including other tasks. Symbols show categories, not amounts.</desc>
+  <rect width="1200" height="398" fill="#f1ebdc"/>
+  <g font-family="'Geist Mono',ui-monospace,Menlo,monospace" font-size="20" fill="#57594f">
+    <text x="56" y="51">01  /  THREE VIEWS</text>
+    <text x="1144" y="51" text-anchor="end">SEQUENTIAL READINGS</text>
+  </g>
+  <path d="M56 77H1144M400 102V350M792 102V350" stroke="#b9b3a5" stroke-width="2"/>
+  <path d="M56 132h72v44H56ZM138 132h72v44h-72ZM220 132h72v44h-72Z" fill="#171715"/>
+  <path d="M452 126V170M470 126V170M488 126V170M506 126V170M524 126V170M542 126V170M560 126V170M578 126V170M596 126V170M614 126V170M632 126V170M650 126V170" stroke="#c75b36" stroke-width="13"/>
+  <path d="M672 127H731V169H672Z" stroke="#171715" stroke-width="2" fill="none" stroke-dasharray="6 6"/>
+  <rect x="836" y="120" width="220" height="44" fill="#d4aa4e"/>
+  <circle cx="1056" cy="142" r="22" fill="#171715"/>
+  <circle cx="1056" cy="142" r="7" fill="#f1ebdc"/>
+  <g font-family="Geist,'Helvetica Neue',Arial,sans-serif" fill="#171715">
+    <g font-size="33" font-weight="600" letter-spacing="-1">
+      <text x="56" y="233">Engine</text>
+      <text x="445" y="233">Allocator</text>
+      <text x="836" y="233">Linux</text>
+    </g>
+    <g font-size="25">
+      <text x="56" y="279">Logical reservations</text>
+      <text x="56" y="313">reported to one</text>
+      <text x="56" y="347">DataFusion pool</text>
+      <text x="445" y="279">Allocated bytes,</text>
+      <text x="445" y="313">active pages, retained</text>
+      <text x="445" y="347">address space</text>
+      <text x="836" y="279">Cgroup charge,</text>
+      <text x="836" y="313">including file cache</text>
+      <text x="836" y="347">and other tasks</text>
+    </g>
+  </g>
+</svg>
