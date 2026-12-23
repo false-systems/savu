@@ -10,8 +10,9 @@ no benchmark result or timing.
 ### Observed
 
 The [Stage 3 freeze](evidence/q0-native/freeze.sha256) was pushed to draft
-PR #19 at `e05e0de326163db25218bc83cbaa9c08de247900`. Its 26 entries
-matched at launch. Repository gate run
+PR #19 at `e05e0de326163db25218bc83cbaa9c08de247900`. The launch check passed.
+All [28 frozen inputs](q0-result.md#checking-the-freeze-after-integration)
+verify against the original commit. Repository gate run
 `99f40e08b81200ca2c0f384fe1a6dbf16b7b29e76100af9f44b58143482466bb`
 passed all 17 tasks and verified against that exact commit. The receipt
 SHA-256 is `85ecc4e784f42215c015fac6d0fda2dfaed996bd0b5edd9437e30d7afd762631`.

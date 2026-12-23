@@ -27,12 +27,28 @@ one placeholder row. Case M remained a planning record.
 [File identity](evidence/q0-native/file-identity.json) · [Case S EXPLAIN](evidence/q0-native/explain.json)
 
 The freeze was pushed at `e05e0de326163db25218bc83cbaa9c08de247900`.
-All 26 entries in the manifest matched at launch. One repository gate
+The launch check passed. All 28 manifest entries also verify against
+the original commit. One repository gate
 run `99f40e08b81200ca2c0f384fe1a6dbf16b7b29e76100af9f44b58143482466bb`
 passed all 17 tasks. The receipt verified against the freeze commit and has
 SHA-256 `85ecc4e784f42215c015fac6d0fda2dfaed996bd0b5edd9437e30d7afd762631`.
 The schedule completed five attempts in order, once each.
 [Freeze manifest](evidence/q0-native/freeze.sha256) · [Schedule](q0-native-schedule.md)
+
+### Checking the freeze after integration
+
+The initial report counted 26 entries. The original manifest contains 28.
+The workspace lock and gate files have since changed. The [baseline](evidence/q0-native/baseline/)
+preserves their original bytes. From the repository root, verify the
+unchanged manifest using those three files for the historical inputs.
+
+```sh
+d=docs/evidence/q0-native
+sed -e "s|  Cargo.lock$|  $d/baseline/Cargo.lock.txt|" \
+    -e "s|  sykli.json$|  $d/baseline/sykli.json|" \
+    -e "s|  sykli.lock$|  $d/baseline/sykli.lock|" \
+    "$d/freeze.sha256" | sha256sum --check -
+```
 
 ### Controls
 
