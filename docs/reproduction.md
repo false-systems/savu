@@ -34,7 +34,8 @@ For a narrower check run the components directly.
 cargo test --locked --test execution_contract
 cargo test --locked --all-features
 (cd spec && lake build && lake exe savu-vectors ../vectors &&
-  lake exe savu-pressure-vectors ../vectors/pressure/admission.json)
+  lake exe savu-pressure-vectors ../vectors/pressure/admission.json &&
+  lake exe savu-lending-vectors ../vectors/lending/recall.json)
 ```
 
 The [execution fixture](../crates/savu/tests/execution_contract.rs) runs
@@ -68,6 +69,17 @@ are in the [standalone study](evidence/iox-pool/README.md).
 
 ```sh
 python3 -B experiments/iox-pool/replay.py
+```
+
+The [lending guide](../experiments/df-lending/README.md) covers two
+three-pod comparisons and tests of the earlier callback adapter.
+Replay both policy schedules and check the archived sources locally.
+
+```sh
+e=docs/evidence/df-lending
+sha256sum --check "$e/manifest.sha256"
+python3 -B experiments/df-lending/replay.py "$e/raw" | cmp - "$e/summary.json"
+python3 -B experiments/df-lending/replay.py "$e/checked" --checked | cmp - "$e/checked.json"
 ```
 
 ## Replay archived results

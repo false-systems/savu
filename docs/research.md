@@ -41,7 +41,13 @@ fixed allowance protects a small request and limits a larger query
 when its peer is idle. The [55.2.0 port](evidence/iox-pool/results.csv)
 and [InfluxDB fork](evidence/iox-pool/fork.csv) have different cutoffs.
 [Replay both builds](../experiments/iox-pool/README.md) or see the
-[open comparison](roadmap.md#can-an-idle-query-lend-its-allowance).
+[remaining questions](roadmap.md#can-an-idle-query-lend-its-allowance).
+
+The [lending study](df-lending-result.md) compares a fixed allowance,
+direct sharing, a forecast queue and a Savu host with a recall deadline.
+A [second queue](evidence/df-lending/checked.json) checked each increase
+and kept every protected promise. Lending avoided some retries and
+missed nine promises per run. [Reproduce both runs](../experiments/df-lending/README.md).
 
 ## Where does the memory go?
 

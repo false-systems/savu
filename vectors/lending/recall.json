@@ -1,0 +1,12 @@
+{
+  "scenarios": [
+    {"name":"protected idle capacity", "capacity":128,"other":0,"floor":32,"borrowed":96,"guaranteed":0,"returned":0,"extra":0,"need":0,"lend":true,"grant":true},
+    {"name":"no return guarantee", "capacity":128,"other":0,"floor":32,"borrowed":110,"guaranteed":0,"returned":0,"extra":0,"need":14,"lend":false,"grant":false},
+    {"name":"voluntary return after a weak promise", "capacity":128,"other":0,"floor":32,"borrowed":110,"guaranteed":13,"returned":14,"extra":0,"need":14,"lend":false,"grant":true},
+    {"name":"short return", "capacity":128,"other":0,"floor":32,"borrowed":110,"guaranteed":14,"returned":13,"extra":0,"need":14,"lend":true,"grant":false},
+    {"name":"exact return", "capacity":128,"other":0,"floor":32,"borrowed":110,"guaranteed":14,"returned":14,"extra":0,"need":14,"lend":true,"grant":true},
+    {"name":"intervening growth", "capacity":128,"other":0,"floor":32,"borrowed":110,"guaranteed":14,"returned":14,"extra":1,"need":14,"lend":true,"grant":false},
+    {"name":"other charges included", "capacity":128,"other":8,"floor":32,"borrowed":110,"guaranteed":22,"returned":22,"extra":0,"need":22,"lend":true,"grant":true},
+    {"name":"cancelled and returned", "capacity":128,"other":0,"floor":32,"borrowed":110,"guaranteed":14,"returned":110,"extra":0,"need":14,"lend":true,"grant":true}
+  ]
+}

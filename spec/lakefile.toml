@@ -1,5 +1,5 @@
 name = "savu"
-defaultTargets = ["Savu", "savu-vectors", "savu-pressure-vectors"]
+defaultTargets = ["Savu", "savu-vectors", "savu-pressure-vectors", "savu-lending-vectors"]
 leanOptions = { warningAsError = true }
 
 [[lean_lib]]
@@ -12,3 +12,7 @@ root = "Main"
 [[lean_exe]]
 name = "savu-pressure-vectors"
 root = "PressureMain"
+
+[[lean_exe]]
+name = "savu-lending-vectors"
+root = "LendingMain"

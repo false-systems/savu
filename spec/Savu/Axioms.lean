@@ -1,3 +1,4 @@
+import Savu.Lending
 import Lean
 import Savu.Theorems
 import Savu.PressureFacts
@@ -24,6 +25,12 @@ elab "#assert_standard_axioms " ids:ident* : command => do
         throwErrorAt id "{name} depends on {ax}"
 
 #assert_standard_axioms
+  Savu.Lending.threshold
+  Savu.Lending.guarantee
+  Savu.Lending.no_recall
+  Savu.Lending.residual
+  Savu.Lending.intervening_growth
+  Savu.Lending.example_128
   Savu.conservation
   Savu.protection
   Savu.reclaim_spares_protected

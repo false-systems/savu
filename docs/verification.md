@@ -49,6 +49,25 @@ that a particular server meets these premises, or that a successful grant
 ensures progress. Wakeups, callbacks, timing and cancellation are outside
 the pressure proofs.
 
+## Lending and recall
+
+The [lending model](../spec/Savu/Lending.lean) treats the net bytes
+acknowledged by a deadline as an input. Given a fixed budget and room
+for the protected floor in isolation, `threshold` characterizes the
+minimum return. `guarantee` quantifies over all returns from a stated
+lower bound through the full loan. `no_recall` covers a zero lower
+bound. `residual` accounts for a partial return. `intervening_growth`
+shows why any positive competing growth defeats an exact repayment
+when the initial demand including the floor already meets or exceeds
+the budget.
+
+The [Lean runner](../spec/LendingMain.lean) and [Rust experiment](../experiments/df-lending/src/recall.rs)
+check [eight common scenarios](../vectors/lending/recall.json).
+The [K3s observations](df-lending-result.md) test a host protocol.
+Neither the proof nor the vectors establish that a borrower releases
+memory, the host observes it in time, or Linux returns physical pages.
+The experiment leaves the library's ledger transitions unchanged.
+
 ## Agreement checks
 
 - The [shared vectors](../vectors/) contain 43 ledger and settlement

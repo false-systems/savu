@@ -1,0 +1,17 @@
+--- a/src/main.rs
++++ b/src/main.rs
+@@ -49 +49 @@
+-    Queue,
++    Checked,
+@@ -52 +52 @@
+-const POLICIES: [Policy; 4] = [Policy::Direct, Policy::Iox, Policy::Queue, Policy::Savu];
++const POLICIES: [Policy; 4] = [Policy::Direct, Policy::Iox, Policy::Checked, Policy::Savu];
+@@ -256 +256 @@
+-    let mut deferred = p == Policy::Queue && c.forecast() + FLOOR > budget;
++    let mut deferred = false;
+@@ -267,2 +267,3 @@
+-            if p == Policy::Savu
+-                && !recall::lend(CAP, c.other(), FLOOR, target, c.promised().min(target))
++            if (p == Policy::Checked && target + FLOOR > budget)
++                || (p == Policy::Savu
++                    && !recall::lend(CAP, c.other(), FLOOR, target, c.promised().min(target)))

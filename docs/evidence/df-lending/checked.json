@@ -1,0 +1,449 @@
+{
+  "binary_sha256": "db6d95391807a01452617970e486efe9102ea87af9f27d77dc3fb8736fd124c0",
+  "cpu_quota": {
+    "1": {
+      "cgroup": {
+        "end": 133152768,
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "memory.max": 805306368,
+        "memory.swap.max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0,
+        "peak": 192921600,
+        "sock_throttled": 0,
+        "start": 136716288
+      },
+      "policies": {
+        "Checked": {
+          "a": {
+            "ok": 20
+          },
+          "a_misses_by_case": {},
+          "b": {
+            "cancelled": 1,
+            "ok": 19
+          },
+          "deferred": 19,
+          "max_admission_us": 2776,
+          "pairs": 19,
+          "retried": 18,
+          "retry_range_us": [
+            17843,
+            37069
+          ],
+          "trials": 20
+        },
+        "Direct": {
+          "a": {
+            "ok": 2,
+            "refused": 18
+          },
+          "a_misses_by_case": {
+            "Exact": 1,
+            "Extra": 1,
+            "Late": 1,
+            "Nonreturnable": 1,
+            "Partial": 1,
+            "Pressure": 4,
+            "PressurePaid": 4,
+            "Under10": 1,
+            "Under100": 1,
+            "Under25": 1,
+            "Under50": 1,
+            "UnderWeak": 1
+          },
+          "b": {
+            "cancelled": 1,
+            "ok": 19
+          },
+          "deferred": 0,
+          "max_admission_us": 6001,
+          "pairs": 1,
+          "retried": 0,
+          "retry_range_us": [],
+          "trials": 20
+        },
+        "Iox": {
+          "a": {
+            "ok": 20
+          },
+          "a_misses_by_case": {},
+          "b": {
+            "ok": 1,
+            "refused": 19
+          },
+          "deferred": 0,
+          "max_admission_us": 1631,
+          "pairs": 1,
+          "retried": 0,
+          "retry_range_us": [],
+          "trials": 20
+        },
+        "Savu": {
+          "a": {
+            "ok": 17,
+            "short": 2,
+            "timeout": 1
+          },
+          "a_misses_by_case": {
+            "Extra": 1,
+            "Late": 1,
+            "Partial": 1
+          },
+          "b": {
+            "cancelled": 1,
+            "ok": 19
+          },
+          "deferred": 6,
+          "max_admission_us": 302785,
+          "pairs": 16,
+          "retried": 6,
+          "retry_range_us": [
+            19452,
+            35116
+          ],
+          "trials": 20
+        }
+      },
+      "writes": {
+        "Pressure": 1565,
+        "PressurePaid": 2141
+      }
+    },
+    "2": {
+      "cgroup": {
+        "end": 114581504,
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "memory.max": 805306368,
+        "memory.swap.max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0,
+        "peak": 175824896,
+        "sock_throttled": 0,
+        "start": 129552384
+      },
+      "policies": {
+        "Checked": {
+          "a": {
+            "ok": 20
+          },
+          "a_misses_by_case": {},
+          "b": {
+            "cancelled": 1,
+            "ok": 19
+          },
+          "deferred": 19,
+          "max_admission_us": 126,
+          "pairs": 19,
+          "retried": 18,
+          "retry_range_us": [
+            19181,
+            36580
+          ],
+          "trials": 20
+        },
+        "Direct": {
+          "a": {
+            "ok": 2,
+            "refused": 18
+          },
+          "a_misses_by_case": {
+            "Exact": 1,
+            "Extra": 1,
+            "Late": 1,
+            "Nonreturnable": 1,
+            "Partial": 1,
+            "Pressure": 4,
+            "PressurePaid": 4,
+            "Under10": 1,
+            "Under100": 1,
+            "Under25": 1,
+            "Under50": 1,
+            "UnderWeak": 1
+          },
+          "b": {
+            "cancelled": 1,
+            "ok": 19
+          },
+          "deferred": 0,
+          "max_admission_us": 4778,
+          "pairs": 1,
+          "retried": 0,
+          "retry_range_us": [],
+          "trials": 20
+        },
+        "Iox": {
+          "a": {
+            "ok": 20
+          },
+          "a_misses_by_case": {},
+          "b": {
+            "ok": 1,
+            "refused": 19
+          },
+          "deferred": 0,
+          "max_admission_us": 2235,
+          "pairs": 1,
+          "retried": 0,
+          "retry_range_us": [],
+          "trials": 20
+        },
+        "Savu": {
+          "a": {
+            "ok": 17,
+            "short": 2,
+            "timeout": 1
+          },
+          "a_misses_by_case": {
+            "Extra": 1,
+            "Late": 1,
+            "Partial": 1
+          },
+          "b": {
+            "cancelled": 1,
+            "ok": 19
+          },
+          "deferred": 6,
+          "max_admission_us": 303148,
+          "pairs": 16,
+          "retried": 6,
+          "retry_range_us": [
+            28829,
+            39876
+          ],
+          "trials": 20
+        }
+      },
+      "writes": {
+        "Pressure": 2487,
+        "PressurePaid": 2088
+      }
+    },
+    "4": {
+      "cgroup": {
+        "end": 129232896,
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "memory.max": 805306368,
+        "memory.swap.max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0,
+        "peak": 184074240,
+        "sock_throttled": 0,
+        "start": 129130496
+      },
+      "policies": {
+        "Checked": {
+          "a": {
+            "ok": 20
+          },
+          "a_misses_by_case": {},
+          "b": {
+            "cancelled": 1,
+            "ok": 19
+          },
+          "deferred": 19,
+          "max_admission_us": 340,
+          "pairs": 19,
+          "retried": 18,
+          "retry_range_us": [
+            16102,
+            36792
+          ],
+          "trials": 20
+        },
+        "Direct": {
+          "a": {
+            "ok": 2,
+            "refused": 18
+          },
+          "a_misses_by_case": {
+            "Exact": 1,
+            "Extra": 1,
+            "Late": 1,
+            "Nonreturnable": 1,
+            "Partial": 1,
+            "Pressure": 4,
+            "PressurePaid": 4,
+            "Under10": 1,
+            "Under100": 1,
+            "Under25": 1,
+            "Under50": 1,
+            "UnderWeak": 1
+          },
+          "b": {
+            "cancelled": 1,
+            "ok": 19
+          },
+          "deferred": 0,
+          "max_admission_us": 6619,
+          "pairs": 1,
+          "retried": 0,
+          "retry_range_us": [],
+          "trials": 20
+        },
+        "Iox": {
+          "a": {
+            "ok": 20
+          },
+          "a_misses_by_case": {},
+          "b": {
+            "ok": 1,
+            "refused": 19
+          },
+          "deferred": 0,
+          "max_admission_us": 396,
+          "pairs": 1,
+          "retried": 0,
+          "retry_range_us": [],
+          "trials": 20
+        },
+        "Savu": {
+          "a": {
+            "ok": 17,
+            "short": 2,
+            "timeout": 1
+          },
+          "a_misses_by_case": {
+            "Extra": 1,
+            "Late": 1,
+            "Partial": 1
+          },
+          "b": {
+            "cancelled": 1,
+            "ok": 19
+          },
+          "deferred": 6,
+          "max_admission_us": 302047,
+          "pairs": 16,
+          "retried": 6,
+          "retry_range_us": [
+            17148,
+            31157
+          ],
+          "trials": 20
+        }
+      },
+      "writes": {
+        "Pressure": 1881,
+        "PressurePaid": 2458
+      }
+    }
+  },
+  "matched": {
+    "both_completed_without_savu_retry": {
+      "Exact": 3,
+      "PressurePaid": 12,
+      "Under10": 3,
+      "Under100": 3,
+      "Under25": 3,
+      "Under50": 3
+    },
+    "outcomes": {
+      "both_completed": 48,
+      "cancellation": 3,
+      "checked_only": 9
+    },
+    "retries_avoided_on_common_success": 27
+  },
+  "policies": {
+    "Checked": {
+      "a": {
+        "ok": 60
+      },
+      "a_misses_by_case": {},
+      "b": {
+        "cancelled": 3,
+        "ok": 57
+      },
+      "deferred": 57,
+      "max_admission_us": 2776,
+      "pairs": 57,
+      "retried": 54,
+      "retry_range_us": [
+        16102,
+        37069
+      ],
+      "trials": 60
+    },
+    "Direct": {
+      "a": {
+        "ok": 6,
+        "refused": 54
+      },
+      "a_misses_by_case": {
+        "Exact": 3,
+        "Extra": 3,
+        "Late": 3,
+        "Nonreturnable": 3,
+        "Partial": 3,
+        "Pressure": 12,
+        "PressurePaid": 12,
+        "Under10": 3,
+        "Under100": 3,
+        "Under25": 3,
+        "Under50": 3,
+        "UnderWeak": 3
+      },
+      "b": {
+        "cancelled": 3,
+        "ok": 57
+      },
+      "deferred": 0,
+      "max_admission_us": 6619,
+      "pairs": 3,
+      "retried": 0,
+      "retry_range_us": [],
+      "trials": 60
+    },
+    "Iox": {
+      "a": {
+        "ok": 60
+      },
+      "a_misses_by_case": {},
+      "b": {
+        "ok": 3,
+        "refused": 57
+      },
+      "deferred": 0,
+      "max_admission_us": 2235,
+      "pairs": 3,
+      "retried": 0,
+      "retry_range_us": [],
+      "trials": 60
+    },
+    "Savu": {
+      "a": {
+        "ok": 51,
+        "short": 6,
+        "timeout": 3
+      },
+      "a_misses_by_case": {
+        "Extra": 3,
+        "Late": 3,
+        "Partial": 3
+      },
+      "b": {
+        "cancelled": 3,
+        "ok": 57
+      },
+      "deferred": 18,
+      "max_admission_us": 303148,
+      "pairs": 48,
+      "retried": 18,
+      "retry_range_us": [
+        17148,
+        39876
+      ],
+      "trials": 60
+    }
+  }
+}

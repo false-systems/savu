@@ -1,0 +1,15 @@
+0d81aac6110d861877463118271db9672077ca09451cbcff22a64f26b55186d4  bench
+cpu.max 400000 100000
+memory.max 805306368
+memory.swap.max 0
+start 129552384
+end 129351680
+peak 184541184
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+sock_throttled 0
+0d81aac6110d861877463118271db9672077ca09451cbcff22a64f26b55186d4  bench

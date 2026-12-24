@@ -53,6 +53,15 @@ used known peaks and workers that could wait independently. The studies
 leave open whether a host can reuse idle capacity and still honour a
 small query's memory promise when it returns.
 
+The [host lending experiment](df-lending-result.md) tested scripted
+grants and disposable host scratch before SQL. A queue that checked
+each increase completed every non-cancelled pair. Lending allowed
+earlier starts in some cases, with missed promises when a return
+assumption failed. The next comparison needs the same queue and a
+borrower holding live operator state during recall. Define an end-to-end
+latency target for each class and count deadline misses alongside
+completions. A request to spill alone establishes no return deadline.
+
 For a matched comparison, keep the engine revision, worker count, total
 budget, input order and arrival schedule fixed across direct DataFusion,
 a conservative peak queue, the IOx per-query pool and the Savu ledger
