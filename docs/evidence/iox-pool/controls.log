@@ -1,0 +1,9 @@
+
+running 2 tests
+test protecting_small_requests ... slot=0MiB large_granted=true small_granted=false
+slot=4MiB large_granted=false small_granted=true
+ok
+test tests::test_per_query_memory_pool ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

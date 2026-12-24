@@ -1,0 +1,10 @@
+This experimental host combines the Savu paired example (Apache-2.0)
+and the InfluxData IOx PerQueryMemoryPool (MIT, see LICENSE-IOX)
+from https://github.com/influxdata/influxdb/blob/185688a5a813016c0d26ec10abbad2ca770670ed/core/iox_query/src/memory_pool.rs
+The per-query pool uses the upstream code with a pool name and a Display
+implementation added for DataFusion 55.2.0. The host adds two-slot budget
+accounting and trial selection. The adapted unit test checks the typed
+refusal and omits the version-dependent text snapshot.
+The separate fork.rs embeds lines 118-247 of the upstream file without
+changing the IOx pool implementation. The host code is adapted for the
+DataFusion version pinned by that checkout.

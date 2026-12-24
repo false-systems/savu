@@ -1,0 +1,82 @@
+{
+  "pairs": 43,
+  "by_total_and_slot_mib": {
+    "14/0": {
+      "race_completed": 0,
+      "race_overlap": 2,
+      "Serial": "ok",
+      "Held": "refused"
+    },
+    "14/2": {
+      "race_completed": 0,
+      "race_overlap": 2,
+      "Serial": "ok",
+      "Held": "refused"
+    },
+    "14/4": {
+      "race_completed": 0,
+      "race_overlap": 2,
+      "Serial": "refused",
+      "Held": "refused"
+    },
+    "14/6": {
+      "race_completed": 0,
+      "race_overlap": 2,
+      "Serial": "refused",
+      "Held": "refused"
+    },
+    "18/0": {
+      "race_completed": 2,
+      "race_overlap": 2,
+      "Serial": "ok",
+      "Held": "refused"
+    },
+    "18/4": {
+      "race_completed": 1,
+      "race_overlap": 2,
+      "Serial": "ok",
+      "Held": "refused"
+    },
+    "18/7": {
+      "race_completed": 0,
+      "race_overlap": 2,
+      "Serial": "refused",
+      "Held": "refused"
+    },
+    "22/0": {
+      "race_completed": 2,
+      "race_overlap": 2,
+      "Serial": "ok",
+      "Held": "ok"
+    },
+    "22/4": {
+      "race_completed": 2,
+      "race_overlap": 2,
+      "Serial": "ok",
+      "Held": "ok"
+    },
+    "22/7": {
+      "race_completed": 2,
+      "race_overlap": 2,
+      "Serial": "ok",
+      "Held": "ok"
+    }
+  },
+  "serial_cutoff": [
+    {
+      "slot": 7307263,
+      "available": 11567105,
+      "outcome": "ok"
+    },
+    {
+      "slot": 7307264,
+      "available": 11567104,
+      "outcome": "ok"
+    },
+    {
+      "slot": 7307265,
+      "available": 11567103,
+      "outcome": "refused"
+    }
+  ]
+}

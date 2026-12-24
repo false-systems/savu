@@ -10,6 +10,39 @@ preserve earlier decisions. Use the [integration guide](integration.md)
 for the current library. See also the [host design](memory-admission.md)
 and [pressure proof assumptions](pressure-verification.md).
 
+## Can one real query be admitted before it starts?
+
+ClickBench q0 counts rows in one Parquet file. Its [planning study](clickbench-q0-parquet-audit.md)
+and [saved plans](clickbench-q0-plan.json) distinguish the statistics-enabled
+literal plan from the statistics-disabled scan. Only the latter ran in
+the [whole-query experiment](q0-result.md). The three successful attempts
+leave twelve of the ledger's 23 entries classified as missing.
+
+| Question | Record |
+| --- | --- |
+| Who owns each allocation? | [Scan audit](q0-scan-audit.md), [ledger](q0-ledger.md), [ledger template](whole-query-ledger-template.md) |
+| What was fixed before execution? | [Preflight](q0-native-preflight.md), [frozen schedule](q0-native-schedule.md), [manifest](evidence/q0-native/freeze.sha256) |
+| How long do the footer reads overlap? | [Separate decoder study](q0-metadata-result.md), [replay](../experiments/q0-metadata/README.md) |
+| Can input order affect admission elsewhere? | [DataFusion release and main comparison](datafusion.md#the-same-query-at-two-revisions), [standalone SQL test](../experiments/df-reservations/README.md) |
+
+### What if two queries share a pool?
+
+The [paired-query study](df-paired-result.md) compares serial execution,
+a peer holding a real grant, and two freely competing sessions.
+[Reproduce the matrix](../experiments/df-reservations/paired.md) or
+[inspect the archived outcomes](evidence/df-paired/summary.json).
+
+The [three K3s admission cycles](df-admission-result.md) compare direct
+competition, queuing by isolated peak and a host that waits on Savu ledger
+decisions. [Replay the measurements](../experiments/df-admission/README.md).
+
+The [IOx per-query pool study](evidence/iox-pool/README.md) tests how a
+fixed allowance protects a small request and limits a larger query
+when its peer is idle. The [55.2.0 port](evidence/iox-pool/results.csv)
+and [InfluxDB fork](evidence/iox-pool/fork.csv) have different cutoffs.
+[Replay both builds](../experiments/iox-pool/README.md) or see the
+[open comparison](roadmap.md#can-an-idle-query-lend-its-allowance).
+
 ## Where does the memory go?
 
 | Question | Studies |

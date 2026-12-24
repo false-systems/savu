@@ -1,0 +1,4 @@
+keep limit=2963604 raw_peak=2963604 raw_after_decoder=0 layout_peak=12943538 decoded=12943370 after_decoder=9979494 estimate=9886275 residual=0 final_raw=0
+keep limit=2963603 refused before body copy copies=1 final_raw=0
+clear limit=2439316 raw_peak=2439316 raw_after_decoder=0 layout_peak=12419210 decoded=12419042 after_decoder=9979494 estimate=9886275 residual=0 final_raw=0
+clear limit=2439315 refused before body copy copies=1 final_raw=0

@@ -7,7 +7,7 @@ stream. DataFusion owns its execution policy and decides how operators
 respond to pressure. Savu can supply a host policy around a finite pool,
 coordinate application allocations and measure the resulting process.
 
-The published experiments discussed here used DataFusion 55.2.0 and
+The original experiments used DataFusion 55.2.0 and
 Arrow 59.3.2. See the [dependency hashes](evidence/query-enforcement/dependencies.sha256)
 and [lockfile](../Cargo.lock). The upstream review below was refreshed on
 2026-12-23. The [November source review](upstream-memory.md) is a dated
@@ -32,8 +32,9 @@ cannot refuse earlier allocations through that later call.
 Upstream [removed the legacy implementation](https://github.com/apache/datafusion/pull/27743).
 On the [reviewed partial aggregation path](https://github.com/apache/datafusion/blob/3f47099ee7622cd6286b5f02af20e02a31ec5882/datafusion/physical-plan/src/aggregates/hash_stream.rs#L375-L414),
 `aggregate_batch` precedes a conditional `try_resize` on the early-emission
-path. This is a source reading of one path. The historical failure and
-peak figures require a new experiment on the current operators.
+path. This is a source reading of one path. The earlier OOM still needs a fresh reproduction.
+The [new comparison](#the-same-query-at-two-revisions) covers single-mode
+aggregation under finite pool limits.
 
 Both the [release adapter](https://github.com/apache/datafusion/blob/55.2.0/datafusion/execution/src/memory_pool/arrow.rs#L49-L65)
 and the [reviewed DataFusion adapter](https://github.com/apache/datafusion/blob/3f47099ee7622cd6286b5f02af20e02a31ec5882/datafusion/execution/src/memory_pool/arrow.rs#L35-L54)
@@ -70,6 +71,55 @@ exercise a related lifetime issue when a client keeps an output alive.
 These observations concern different owners and do not reproduce the
 specific slice accounting issue in #22526.
 
+## The same query at two revisions
+
+**At a 9 MiB pool limit, swapping the final two rows changed the outcome
+on both tested revisions.** One ordering returned every correct group.
+The other exhausted its reservation budget. Both returned the pool to
+zero. This is a result about an execution budget. No physical memory
+limit was imposed by this fixture.
+
+The [standalone test](../experiments/df-reservations/tests/reservations.rs)
+uses `SELECT key, COUNT(*) AS n FROM t GROUP BY key` on 1,835,008
+non-null Int64 rows in batches of 4,096. There are 229,376 groups in
+one partition. Key zero occurs 15 times, the final key once, and each
+other key eight times. The final two rows contain zero and the only
+occurrence of the final key. Every batch boundary has the same number
+of distinct keys in both orders. Temporary files are disabled.
+
+| DataFusion and Arrow | Last row is new, 64 MiB pool | Last row repeats, 64 MiB pool | Runs |
+| --- | ---: | ---: | --- |
+| 55.2.0 and 59.3.2 | 7,897,088 | 11,567,104 | [First](evidence/df-reservations/pinned-1.txt) · [Second](evidence/df-reservations/pinned-2.txt) |
+| [3f47099e](https://github.com/apache/datafusion/commit/3f47099ee7622cd6286b5f02af20e02a31ec5882) and 60.2.0 | 8,683,640 | 13,140,088 | [First](evidence/df-reservations/upstream-1.txt) · [Second](evidence/df-reservations/upstream-2.txt) |
+
+The numbers are peak reported pool reservations in bytes. Both orders
+completed at 64 MiB. Both returned a typed resource error at one byte.
+On success a one-value slice remained readable after all output batches
+dropped. The eight logical bytes shared a key buffer of 2,097,152 bytes
+capacity at zero pool reservation. This illustrates a buffer lifetime.
+It does not establish a leak or identify an accounting defect.
+
+The release peaks reproduce the [archived pair](query-enforcement-result.md#the-final-two-rows-matter)
+without Savu or Ahti. The [current single-mode dispatch](https://github.com/apache/datafusion/blob/3f47099ee7622cd6286b5f02af20e02a31ec5882/datafusion/physical-plan/src/aggregates/mod.rs#L1416-L1420)
+uses a different implementation from 55.2.0. It [reserves the initial table](https://github.com/apache/datafusion/blob/3f47099ee7622cd6286b5f02af20e02a31ec5882/datafusion/physical-plan/src/aggregates/single_stream.rs#L192-L198)
+and [processes the batch before resizing](https://github.com/apache/datafusion/blob/3f47099ee7622cd6286b5f02af20e02a31ec5882/datafusion/physical-plan/src/aggregates/single_stream.rs#L340-L351).
+These are source observations. The test did not trace individual
+allocations or establish that the earlier duplicate-lookup mechanism
+explains the new peaks. Neither the old OOM nor a general input-order
+rule follows from these runs.
+
+[Reproduction commands](../experiments/df-reservations/README.md) ·
+[Source and output hashes](evidence/df-reservations/manifest.sha256)
+
+The comparison was exploratory on x86-64 Linux, Rust 1.97.1. We chose
+9 MiB after seeing the high-budget peaks. Each saved invocation ran
+the entire matrix in a fresh test process. The test accepts either
+correct completion or a checked refusal at that middle limit.
+
+The [paired follow-up](df-paired-result.md) keeps the SQL and input
+distributions fixed while varying how long a second query holds a grant.
+It separates simultaneous starts from simultaneous reservation peaks.
+
 ## Possible upstream tests
 
 | Candidate | Portable check | Question for maintainers |
@@ -78,19 +128,20 @@ specific slice accounting issue in #22526.
 | Duplicate at a table boundary | Vary the final key order at constant frequencies. Compare peak pool demand and correct output. Keep allocator-specific byte totals in a benchmark. | Is a reservation trace useful alongside aggregation memory-limit tests? |
 | Shared Arrow output | Keep a slice live after dropping its parent, then release the final owner. Distinguish shared backing buffers from independently allocated metadata. | Which layer should own deduplication and which should report retained capacity? |
 
-These are proposals. First reproduce against a recorded upstream revision
-and minimize the fixture so a maintainer can run it without Savu or Ahti.
+The paired test is ready for maintainer feedback. The other cases need
+separate fixtures. No patch has been submitted.
 
 ## Draft community introduction
 
-> We have been comparing DataFusion reservations with allocator and Linux
-> cgroup measurements in a host-side study. In DataFusion 55.2.0, swapping
-> the last two rows of an integer GROUP BY changed peak reservations even
-> though group counts at batch boundaries stayed fixed. We also recorded
-> how input batch size changed the outcome of a guarded aggregation.
+> Would a small GROUP BY test for reservation release be useful upstream?
+> We ran the same single-partition Int64 COUNT on DataFusion 55.2.0 and
+> [3f47099e](https://github.com/apache/datafusion/commit/3f47099ee7622cd6286b5f02af20e02a31ec5882).
+> Swapping the final two rows preserved the key frequencies and group
+> counts at every batch boundary. With a 9 MiB pool and spilling disabled,
+> one order completed and the other returned a resource error on both
+> revisions. Every run returned the pool to zero.
 >
-> Here are the [paired observations](https://github.com/false-systems/savu/blob/deb1f177feca04b29b2a3d7cf9002dcdaaa10709/docs/query-enforcement-result.md#the-final-two-rows-matter)
-> and [reservation timing study](https://github.com/false-systems/savu/blob/c63fd061e4afb0526feff666dddd55af36ae3636/docs/gap-report.md#classification-of-the-adversarial-failure).
-> Since grouped aggregation has changed, which current path would be most
-> useful to recheck? Would a small regression fixture comparing reservation
-> events and final release be useful alongside the memory-limit tests?
+> Here are the [original measurements](https://github.com/false-systems/savu/blob/deb1f177feca04b29b2a3d7cf9002dcdaaa10709/docs/query-enforcement-result.md#the-final-two-rows-matter).
+> We have a self-contained Rust test that uses DataFusion and Tokio.
+> Would you prefer a test for correct results, typed refusal and final
+> release, with the input-order comparison left as a diagnostic?

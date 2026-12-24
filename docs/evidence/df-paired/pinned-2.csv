@@ -1,0 +1,10 @@
+mode,mib,peer,target,peer_result,target_result,held,peer_peak,target_peak,peak,overlap_peak,peer_refusals,target_refusals,final
+Solo,9,-,N,none,ok,0,0,7897088,7897088,0,0,0,0
+Solo,9,-,D,none,refused,0,0,7897088,7897088,0,0,1,0
+Serial,18,N,N,ok,ok,0,7897088,7897088,7897088,0,0,0,0
+Serial,18,N,D,ok,ok,0,7897088,11567104,11567104,0,0,0,0
+Held,18,N,N,ok,ok,7897088,7897088,7897088,15794176,15794176,0,0,0
+Held,18,N,D,ok,refused,7897088,7897088,7897088,15794176,15794176,0,1,0
+Held,26,N,D,ok,ok,7897088,7897088,11567104,19464192,19464192,0,0,0
+Race,18,N,D,ok,ok,0,7897088,11567104,15794176,15794176,0,0,0
+Race,18,D,N,refused,ok,0,7897088,7897088,15794176,15794176,1,0,0

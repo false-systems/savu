@@ -1,0 +1,7 @@
+b66ebf8a1cfffc97125deae4505af556a361f7a637a2eb603bc45ad1943ef16a  experiments/q0-metadata/Cargo.toml
+5f190be42f14baad5c52dd2eef32e667e25b4f04db5bb66181c957f157b92dcd  experiments/q0-metadata/Cargo.lock
+8964b5f3b0d2f08aa236e33062d0c256a7c710754cef72cfb860d11bebb5954e  experiments/q0-metadata/replay.py
+8af730c399e8af90eed114016ffadbdfdff92539113ab0ca51b4eee8e9c49213  experiments/q0-metadata/src/main.rs
+7700e940c0c4589b1a50d1f645f423e74fa4bc6c9f57a015da4a6c248a03b0ff  experiments/q0-metadata/src/meter.rs
+b7df428ff393a90accb1508ce206ce60716bbcfe52580ec4dea8934237044fd6  docs/evidence/q0-metadata/meta-1.txt
+b7df428ff393a90accb1508ce206ce60716bbcfe52580ec4dea8934237044fd6  docs/evidence/q0-metadata/meta-2.txt

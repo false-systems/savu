@@ -27,6 +27,18 @@ that a simpler queue can outperform a pressure-aware policy with ample
 headroom. We also observed a guarded aggregation running out of memory
 before its first query reservation. These limits guide the next work.
 
+We followed ClickBench q0 from file registration to result delivery.
+Three runs under a 512 MiB limit succeeded. The ledger still lacks a
+whole-query bound. We isolated one reason small results can require
+substantial memory by replaying the Parquet footer separately.
+
+We also built a Rust test that DataFusion and Arrow contributors can run
+without Savu. On both a release and a later Apache source revision,
+swapping two input rows changed whether a GROUP BY fit the same 9 MiB
+pool. The test checks correct output, refusal and release without fixing
+a particular implementation's byte counts. It has not been submitted
+upstream.
+
 ## How we would use API credits
 
 We request Codex API credits for public maintenance and validation work.
@@ -43,6 +55,8 @@ acceptance criteria. No private host data is needed.
 
 ## Supporting material
 
+- [ClickBench ledger](../q0-ledger.md) and [Parquet follow-up](../q0-metadata-result.md)
+- [Standalone comparison](../datafusion.md#the-same-query-at-two-revisions)
 - [Experiment catalogue](../research.md)
 - [Proof scope and shared checks](../verification.md)
 - [Candidate upstream tests](../datafusion.md#possible-upstream-tests)

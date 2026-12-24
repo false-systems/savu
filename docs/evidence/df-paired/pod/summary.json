@@ -1,0 +1,82 @@
+{
+  "pinned": {
+    "cases": {
+      "Solo/9/-/N": {
+        "none/ok": 3
+      },
+      "Solo/9/-/D": {
+        "none/refused": 3
+      },
+      "Serial/18/N/N": {
+        "ok/ok": 3
+      },
+      "Serial/18/N/D": {
+        "ok/ok": 3
+      },
+      "Held/18/N/N": {
+        "ok/ok": 3
+      },
+      "Held/18/N/D": {
+        "ok/refused": 3
+      },
+      "Held/26/N/D": {
+        "ok/ok": 3
+      },
+      "Race/18/N/D": {
+        "ok/ok": 3,
+        "observed_overlap": 3
+      },
+      "Race/18/D/N": {
+        "ok/ok": 2,
+        "observed_overlap": 3,
+        "refused/ok": 1
+      }
+    },
+    "cgroup_peak_bytes": [
+      361140224,
+      361992192,
+      361992192
+    ],
+    "binary_sha256": "86a6f2583da0af41a65cdcf559a4dfd7752e310eae9aa30fbde651c6b12b0285"
+  },
+  "upstream": {
+    "cases": {
+      "Solo/9/-/N": {
+        "none/ok": 3
+      },
+      "Solo/9/-/D": {
+        "none/refused": 3
+      },
+      "Serial/18/N/N": {
+        "ok/ok": 3
+      },
+      "Serial/18/N/D": {
+        "ok/ok": 3
+      },
+      "Held/18/N/N": {
+        "ok/ok": 3
+      },
+      "Held/18/N/D": {
+        "ok/refused": 3
+      },
+      "Held/26/N/D": {
+        "ok/ok": 3
+      },
+      "Race/18/N/D": {
+        "ok/ok": 3,
+        "observed_overlap": 3
+      },
+      "Race/18/D/N": {
+        "ok/ok": 2,
+        "observed_overlap": 3,
+        "refused/ok": 1
+      }
+    },
+    "cgroup_peak_bytes": [
+      361140224,
+      361140224,
+      364744704
+    ],
+    "binary_sha256": "a54cf9dc7ccd26970730bc5424d843f64401622b671ff8927ea11b5225395201"
+  }
+}

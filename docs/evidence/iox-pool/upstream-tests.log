@@ -1,0 +1,8 @@
+     Running unittests src/lib.rs (target/debug/deps/iox_query-2e23e28da4451357)
+
+running 2 tests
+test memory_pool::tests::test_oom_tracking_memory_pool ... ok
+test memory_pool::tests::test_per_query_memory_pool ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 599 filtered out; finished in 0.16s
+

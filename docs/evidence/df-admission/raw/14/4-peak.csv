@@ -1,0 +1,2 @@
+mode,mib,rep,order,a,b,peak_a,peak_b,combined,overlap,refused_a,refused_b,waits_a,waits_b,wait_us_a,wait_us_b,safety_waits,elapsed_us,before,sampled_peak,samples,after,final
+Peak,14,4,DN,ok,ok,11567104,7897088,11567104,0,0,0,0,1,0,2280427,0,4770639,149798912,198885376,470,175534080,0

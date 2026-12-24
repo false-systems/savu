@@ -1,0 +1,3 @@
+mode,mib,slot_bytes,peer,target,peer_result,target_result,held,peer_peak,target_peak,peak,overlap_peak,peer_refusals,target_refusals,final
+Solo,64,0,-,N,none,ok,0,0,7897152,7897152,0,0,0,0
+Solo,64,0,-,D,none,ok,0,0,11567168,11567168,0,0,0,0

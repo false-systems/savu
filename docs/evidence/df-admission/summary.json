@@ -1,0 +1,157 @@
+{
+  "pods": {
+    "df": {
+      "binary": "49470985d44e3681bd04617d2054b36acf9d801d2a807af91379cd3e62f42123",
+      "pressure_probe": "incomplete hierarchy: mount root is a non-root cgroup; ancestor limits are hidden",
+      "peak": 209362944
+    },
+    "savu": {
+      "binary": "49470985d44e3681bd04617d2054b36acf9d801d2a807af91379cd3e62f42123",
+      "pressure_probe": "incomplete hierarchy: mount root is a non-root cgroup; ancestor limits are hidden",
+      "peak": 196132864
+    }
+  },
+  "cycles": {
+    "14": {
+      "Direct": {
+        "pairs": 6,
+        "both_ok": 0,
+        "refused": {
+          "N": 2,
+          "D": 4
+        },
+        "overlapped": 6,
+        "waited": 0,
+        "waited_for_completion_room": 0,
+        "median_total_wait_ms": 0.0,
+        "median_complete_ms": null,
+        "max_combined": 13697024,
+        "median_sampled_peak": 198619136.0
+      },
+      "Peak": {
+        "pairs": 6,
+        "both_ok": 6,
+        "refused": {
+          "N": 0,
+          "D": 0
+        },
+        "overlapped": 0,
+        "waited": 6,
+        "waited_for_completion_room": 0,
+        "median_total_wait_ms": 2285.6165,
+        "median_complete_ms": 4742.9045,
+        "max_combined": 11567104,
+        "median_sampled_peak": 198922240.0
+      },
+      "Savu": {
+        "pairs": 6,
+        "both_ok": 6,
+        "refused": {
+          "N": 0,
+          "D": 0
+        },
+        "overlapped": 6,
+        "waited": 6,
+        "waited_for_completion_room": 1,
+        "median_total_wait_ms": 1153.596,
+        "median_complete_ms": 4981.482,
+        "max_combined": 13697024,
+        "median_sampled_peak": 190605312.0
+      }
+    },
+    "18": {
+      "Direct": {
+        "pairs": 6,
+        "both_ok": 6,
+        "refused": {
+          "N": 0,
+          "D": 0
+        },
+        "overlapped": 6,
+        "waited": 0,
+        "waited_for_completion_room": 0,
+        "median_total_wait_ms": 0.0,
+        "median_complete_ms": 4705.765,
+        "max_combined": 15794176,
+        "median_sampled_peak": 204283904.0
+      },
+      "Peak": {
+        "pairs": 6,
+        "both_ok": 6,
+        "refused": {
+          "N": 0,
+          "D": 0
+        },
+        "overlapped": 0,
+        "waited": 6,
+        "waited_for_completion_room": 0,
+        "median_total_wait_ms": 2062.093,
+        "median_complete_ms": 4536.7065,
+        "max_combined": 11567104,
+        "median_sampled_peak": 194713600.0
+      },
+      "Savu": {
+        "pairs": 6,
+        "both_ok": 6,
+        "refused": {
+          "N": 0,
+          "D": 0
+        },
+        "overlapped": 6,
+        "waited": 2,
+        "waited_for_completion_room": 0,
+        "median_total_wait_ms": 0.0,
+        "median_complete_ms": 4570.4735,
+        "max_combined": 15794176,
+        "median_sampled_peak": 195172352.0
+      }
+    },
+    "22": {
+      "Direct": {
+        "pairs": 6,
+        "both_ok": 6,
+        "refused": {
+          "N": 0,
+          "D": 0
+        },
+        "overlapped": 6,
+        "waited": 0,
+        "waited_for_completion_room": 0,
+        "median_total_wait_ms": 0.0,
+        "median_complete_ms": 4744.753,
+        "max_combined": 19464192,
+        "median_sampled_peak": 204529664.0
+      },
+      "Peak": {
+        "pairs": 6,
+        "both_ok": 6,
+        "refused": {
+          "N": 0,
+          "D": 0
+        },
+        "overlapped": 6,
+        "waited": 0,
+        "waited_for_completion_room": 0,
+        "median_total_wait_ms": 0.0,
+        "median_complete_ms": 4510.3455,
+        "max_combined": 15794176,
+        "median_sampled_peak": 204539904.0
+      },
+      "Savu": {
+        "pairs": 6,
+        "both_ok": 6,
+        "refused": {
+          "N": 0,
+          "D": 0
+        },
+        "overlapped": 6,
+        "waited": 0,
+        "waited_for_completion_room": 0,
+        "median_total_wait_ms": 0.0,
+        "median_complete_ms": 4414.6205,
+        "max_combined": 19464192,
+        "median_sampled_peak": 190951424.0
+      }
+    }
+  }
+}

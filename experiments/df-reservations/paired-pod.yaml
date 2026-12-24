@@ -1,0 +1,46 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  generateName: savu-pair-
+  labels:
+    app.kubernetes.io/name: savu-pair
+spec:
+  restartPolicy: Never
+  activeDeadlineSeconds: 1800
+  terminationGracePeriodSeconds: 2
+  nodeSelector:
+    kubernetes.io/arch: amd64
+  automountServiceAccountToken: false
+  enableServiceLinks: false
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 65532
+    runAsGroup: 65532
+    fsGroup: 65532
+    seccompProfile:
+      type: RuntimeDefault
+  containers:
+    - name: study
+      image: registry.fedoraproject.org/fedora@sha256:278bbb8021a5529d295f10999b12253c788bd9c51552637ce1e66386a9669ca0
+      command: ["/usr/bin/sleep", "1800"]
+      workingDir: /work
+      securityContext:
+        readOnlyRootFilesystem: true
+        allowPrivilegeEscalation: false
+        capabilities:
+          drop: ["ALL"]
+      resources:
+        requests:
+          cpu: 100m
+          memory: 256Mi
+        limits:
+          cpu: "1"
+          memory: 768Mi
+          ephemeral-storage: 512Mi
+      volumeMounts:
+        - name: scratch
+          mountPath: /work
+  volumes:
+    - name: scratch
+      emptyDir:
+        sizeLimit: 448Mi

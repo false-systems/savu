@@ -61,7 +61,9 @@ admission decision. See the [retry protocol](docs/integration.md#rechecking-admi
 
 These comparisons use different workloads and controls. The Ahti
 experiments used dedicated builds and drivers. The policies tested
-there are experimental host choices.
+there are experimental host choices. See the [standalone DataFusion
+test](docs/datafusion.md#the-same-query-at-two-revisions) for a case where
+swapping two input rows changed whether a query fit a 9 MiB pool.
 
 **A correct logical estimate can still miss the physical peak.**
 For a constrained Int64 GROUP BY with COUNT, all nine admitted queries
@@ -97,6 +99,13 @@ finish within one second in 31 of 32 busy windows, compared with 1 of 32
 for a single decision. Both policies retried immediately. The file was
 synthetic, CPU contention varied and the driver ran outside Ahti.
 [Recheck study](docs/ahti-recheck-result.md) · [Measurements](docs/evidence/ahti-recheck/report.json)
+
+**A small result can require substantial planning memory.** ClickBench
+q0 returned a count of 99,997,497 in three runs under a 512 MiB limit
+with statistics disabled. The result buffer held eight bytes. A separate
+footer replay still held about 10 MB of requested allocations after the
+decoder dropped. Whole-query admission remains unproved.
+[Query ledger](docs/q0-ledger.md) · [Footer replay](docs/q0-metadata-result.md)
 
 The [research index](docs/research.md) includes the allocator reuse
 comparisons, negative results, earlier predictions and replay instructions.

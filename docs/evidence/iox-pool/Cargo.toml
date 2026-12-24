@@ -1,0 +1,15 @@
+[package]
+name = "df-reservations"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[dependencies]
+datafusion = { version = "=55.2.0", default-features = false, features = ["sql"] }
+tokio = { version = "1", features = ["rt"] }
+
+[profile.dev]
+debug = 0
+incremental = false

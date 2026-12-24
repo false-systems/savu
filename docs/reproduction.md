@@ -46,6 +46,30 @@ and an alternative that reserves completion space in advance. Their
 assertions cover ownership and correct replies. Allocator intervals
 belong to the serial comparison only.
 
+## Follow-up experiments
+
+The normal gate runs the [DataFusion test](../experiments/df-reservations/README.md)
+against the locked release and the [footer tests](../experiments/q0-metadata/README.md)
+with synthetic input. The [upstream comparison](datafusion.md#the-same-query-at-two-revisions)
+and [real footer replay](q0-metadata-result.md) have separate commands.
+Neither requires re-running the closed q0 schedule.
+
+Verify their source and saved output from the repository root.
+
+```sh
+sha256sum --check docs/evidence/df-reservations/manifest.sha256
+sha256sum --check docs/evidence/q0-metadata/manifest.sha256
+```
+
+The [IOx comparison](../experiments/iox-pool/README.md) has a separate
+offline replay. It checks both query matrices, the solo calibrations
+and the reservation control. The original hosts and build instructions
+are in the [standalone study](evidence/iox-pool/README.md).
+
+```sh
+python3 -B experiments/iox-pool/replay.py
+```
+
 ## Replay archived results
 
 For the single-waiter study the checker reads both stores and reproduces

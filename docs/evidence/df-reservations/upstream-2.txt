@@ -1,0 +1,6 @@
+last-new limit=67108864 peak=8683640 final=0 slice_bytes=8 backing_capacity=2097152
+last-duplicate limit=67108864 peak=13140088 final=0 slice_bytes=8 backing_capacity=2097152
+last-new limit=9437184 peak=8683640 final=0 slice_bytes=8 backing_capacity=2097152
+last-duplicate limit=9437184 peak=8683640 refused=1 final=0
+last-new limit=1 peak=0 refused=1 final=0
+last-duplicate limit=1 peak=0 refused=1 final=0

@@ -13,6 +13,23 @@ of physical observations. A host would retain control of queueing,
 eviction and cancellation. The test of that separation is a second engine
 using the same accounting rules without linking DataFusion or Ahti.
 
+## A possible boundary between engines and hosts
+
+This is a design proposal. The existing [adapter](integration.md#datafusion-reservation-growth)
+uses DataFusion types throughout. A second adapter would have to pass
+the same tests with no DataFusion dependency.
+
+| Responsibility | Candidate contract | First check |
+| --- | --- | --- |
+| Engine adapter | Declare whether a growth request can fail, when it occurs relative to allocation and which owner returns the reservation. | Replay the [paired query](datafusion.md#the-same-query-at-two-revisions) with both a refusal and a retained output. |
+| Admission library | Account for a provisional promise exactly once. Commit it on acceptance and return it on refusal. Keep physical growth distinct from the lifetime of a logical reservation. | Replay the [shared pressure scenarios](verification.md#agreement-checks) with two callers and a rejected parent grant. |
+| Host | Own background allowances, waiting, cancellation and cache policy. Transfer responsibility for retained output and in-flight reads explicitly. | Drop the query while a slice, cache entry or read still owns data. Check the last release in each account. |
+
+An adapter that first observes a request after allocation can report it
+but cannot promise refusal before that allocation. The [footer study](q0-metadata-result.md)
+gives a smaller case for testing a pre-allocation decision. Track decoder,
+cache and reader ownership separately before generalizing the interface.
+
 ## What would change an admission decision?
 
 | Open question | Evidence so far | Useful next comparison |
@@ -27,6 +44,32 @@ The earlier [query roadmap](query-memory-roadmap.md) explains why work,
 input ownership and delivery need separate checks. Follow its later
 [experiments](research.md#admission-and-query-memory) before treating a
 historical next step as open.
+
+## Can an idle query lend its allowance?
+
+The [IOx study](evidence/iox-pool/README.md) demonstrates the cost and
+benefit of a fixed allowance. The [K3s ledger experiment](df-admission-result.md)
+used known peaks and workers that could wait independently. The studies
+leave open whether a host can reuse idle capacity and still honour a
+small query's memory promise when it returns.
+
+For a matched comparison, keep the engine revision, worker count, total
+budget, input order and arrival schedule fixed across direct DataFusion,
+a conservative peak queue, the IOx per-query pool and the Savu ledger
+host. Include an idle slot and a zero-allowance control. Report refusals,
+completions, timeouts and wait times separately for each query class.
+
+| Proposed experiment | What to check |
+| --- | --- |
+| Isolation | Submit short queries before and during a large aggregation. Can the short queries still obtain their promised bytes and finish on time? |
+| Lending | Let a large query borrow idle capacity. Ask for it back while the borrower still holds its buffers. Record when capacity actually becomes reusable. Include a borrower that cannot release, spill or be cancelled in time. |
+| Prediction error | Compare known peaks with estimates reduced by 10%, 25%, 50% and 100%. Record which requests stall or fail after admission. Treat a zero estimate as a separate control. |
+| Sustained pressure | Repeat mixed arrivals on K3s with background ingestion and retained allocator memory. Record pool balances, cgroup charges and memory events separately. Check whether the physical guard can observe ancestor limits before claiming physical admission. |
+
+Define the return deadline before testing. A ledger cut records a
+decision. The host must show that the promised capacity is available
+by the deadline. A missed deadline counts even if both queries later
+finish.
 
 ## What Savu does not do yet
 
